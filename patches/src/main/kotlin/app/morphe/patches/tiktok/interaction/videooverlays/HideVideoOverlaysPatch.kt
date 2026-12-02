@@ -9,6 +9,7 @@ package app.morphe.patches.tiktok.interaction.videooverlays
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.util.addInstruction
 import app.morphe.patcher.Fingerprint
@@ -90,6 +91,15 @@ val hideVideoOverlaysPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out Hide Footnotes on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // The people you may know tag (#462), the same way: required where
+        // MayKnowTagAnchorsTest holds the gate, left out with a note anywhere else.
+        val mayKnowGate = try {
+            MayKnowTagGateFingerprint.method.also { it.requireLocals(PATCH_NAME, 1) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the people you may know tag on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         // The Following tab's LIVE and stories row (#262), the same way: required where
         // FollowingSkylightAnchorsTest holds the toggle, left out with a note anywhere else.
         val skylightToggle = try {
@@ -147,6 +157,15 @@ val hideVideoOverlaysPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out the repost bar on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // The play icon a tap fades in over a paused video (#489), the same way: required where
+        // PauseIconAnchorsTest holds both play button classes, left out with a note anywhere else.
+        val pauseIcon = try {
+            PLAY_BUTTON_CLASSES.map { mutableClassDefBy(it).pauseIconHooks(PATCH_NAME) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the pause icon on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         // The music disc's two switches (#68), the same way: required where MusicDiscSpinAnchorsTest
         // holds every hold on the disc's way, left out with a note anywhere else.
         val musicDisc = try {
@@ -172,9 +191,19 @@ val hideVideoOverlaysPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out the music disc switches on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // Glass sheets and menus (#549): each sheet's hooks on their own, the same way: required
+        // where GlassSheetsAnchorsTest holds them, left out with a note anywhere else.
+        val glassSheets = resolveGlassSheets(PATCH_NAME, packageMetadata.versionName in declaredVersions()) {
+            mutableClassDefByOrNull(it)
+        }
         // A missing new control must not leave an otherwise failed patch partly applied.
         controls()
         badgeList()
+        // The extension reads the switch as each sheet lays out, so it needs no restart. The
+        // markers run before checkHooks, which reports the hooks this build didn't take.
+        glassSheets.forEach { it.apply() }
+        status.addInstruction(0, "invoke-static {}, $GLASS_SHEETS_EXTENSION->checkHooks()V")
+        glassSheets.forEach { status.addInstruction(0, "invoke-static {}, $GLASS_SHEETS_EXTENSION->${it.marker}()V") }
         // The regional Report button above the creator's avatar (issue #21). Answering false is
         // the state every region without the button already runs in.
         reportGate.guardAtEntry(
@@ -192,6 +221,23 @@ val hideVideoOverlaysPatch = bytecodePatch(
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableFootnotes()V",
+            )
+        }
+        // Both of the tag's triggers ask this gate, and false is what a video without one gets.
+        if (mayKnowGate != null) {
+            mayKnowGate.hideMayKnowTag(PATCH_NAME)
+            status.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableMayKnowTag()V",
+            )
+        }
+        // A tap still pauses and plays; only the icon's alpha goes to zero, and the switch is read
+        // on every pause, so it needs no restart.
+        if (pauseIcon != null) {
+            pauseIcon.forEach { it.hide() }
+            status.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enablePauseIcon()V",
             )
         }
         // The Following row folds through the same toggle TikTok uses when it has nothing to

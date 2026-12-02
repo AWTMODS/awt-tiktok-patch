@@ -66,7 +66,8 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         if (SettingsStatus.feedFilterEnabled) addWordsAndCountries(context);
         if (SettingsStatus.feedFilterEnabled && SettingsStatus.liveFeedFilterEnabled) addLiveFeed(context);
         if (SettingsStatus.seenVideoFilterEnabled) addSeenVideoRules(context);
-        if (SettingsStatus.feedFilterEnabled) addAdvanced(context);
+        // Offline videos and the count are hooked only by TikTok's own Feed filter (#48).
+        if (SettingsStatus.feedFilterEnabled && SettingsStatus.fullFeedFilterEnabled) addAdvanced(context);
     }
 
 
@@ -77,12 +78,16 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                 "Hide TikTok Shop", "Hide TikTok Shop posts from the feed, and the shop buttons under captions.",
                 Settings.HIDE_SHOP
         ));
-        addPreference(new TogglePreference(
-                context,
-                "Hide TikTok Shop in search", "Hide the Products block and product cards in search results.",
-                Settings.HIDE_SEARCH_SHOP
-        ));
-        addPreference(new SearchTabChecklistPreference(context));
+        // TikTok Lite's Feed filter (#48) never sees search, the Friends tab or Following's order.
+        boolean full = SettingsStatus.fullFeedFilterEnabled;
+        if (full) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide TikTok Shop in search", "Hide the Products block and product cards in search results.",
+                    Settings.HIDE_SEARCH_SHOP
+            ));
+            addPreference(new SearchTabChecklistPreference(context));
+        }
         addPreference(new TogglePreference(
                 context,
                 "Hide LIVE videos", "Hide LIVE videos from the feed.",
@@ -102,18 +107,20 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                 "Hide the fill-in videos TikTok sends to For You without picking them for you. When a whole batch is fill-in, only its first video stays so the feed doesn't run dry.",
                 Settings.HIDE_UNPERSONALIZED_FOR_YOU
         ));
-        addPreference(new TogglePreference(
-                context,
-                "Show only mutual friends on the Friends tab",
-                "On the Friends tab, hide posts, reposts and LIVEs from accounts that aren't a mutual follow, suggested accounts included. Your own posts stay.",
-                Settings.FRIENDS_MUTUALS_ONLY
-        ));
-        addPreference(new TogglePreference(
-                context,
-                "Latest first on Following",
-                "Play the Following feed newest post first. A newer post that loads later moves up to right after the video you're watching, and nothing you've already scrolled past moves. Ads and LIVEs keep their place.",
-                Settings.FOLLOWING_LATEST_FIRST
-        ));
+        if (full) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Show only mutual friends on the Friends tab",
+                    "On the Friends tab, hide posts, reposts and LIVEs from accounts that aren't a mutual follow, suggested accounts included. Your own posts stay.",
+                    Settings.FRIENDS_MUTUALS_ONLY
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Latest first on Following",
+                    "Play the Following feed newest post first. A newer post that loads later moves up to right after the video you're watching, and nothing you've already scrolled past moves. Ads and LIVEs keep their place.",
+                    Settings.FOLLOWING_LATEST_FIRST
+            ));
+        }
         addPreference(new TogglePreference(
                 context,
                 "Hide stories", "Hide stories from the feed.",
@@ -160,6 +167,12 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                 "Hide subscriber-only videos",
                 "Hide posts only a creator's subscribers can watch, the ones with a lock, on the feed and on profiles.",
                 Settings.HIDE_SUBSCRIBER_ONLY
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Hide playable games",
+                "Hide the mini games you can play right in the For You feed.",
+                Settings.HIDE_PLAYABLE_GAMES
         ));
         // A kind of post, not an ad: its summary says it goes even when the badge isn't paid.
         addPreference(new TogglePreference(context, "Filter location-tagged videos",
@@ -278,9 +291,36 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                 .withSamplePreview(app.morphe.extension.tiktok.settings.L10n.t("Sample caption to test"),
                         app.morphe.extension.tiktok.feedfilter.KeywordRulePreview.MAX_SAMPLE_CHARS,
                         app.morphe.extension.tiktok.feedfilter.KeywordRulePreview::result));
+        addPreference(new InputTextPreference(context, "Only show videos with these words",
+                "For You only. Separate words or phrases with commas, like #recipe, cooking. A "
+                        + "video stays only when its caption or hashtags match one, with the same "
+                        + "rules as Blocked caption words. A batch with no match keeps one video so "
+                        + "the feed keeps moving. Leave it empty to show everything.",
+                Settings.KEPT_CAPTION_WORDS)
+                .withCheck(app.morphe.extension.tiktok.feedfilter.KeywordRules::problem)
+                .withSamplePreview(app.morphe.extension.tiktok.settings.L10n.t("Sample caption to test"),
+                        app.morphe.extension.tiktok.feedfilter.KeywordRulePreview.MAX_SAMPLE_CHARS,
+                        app.morphe.extension.tiktok.feedfilter.KeywordRulePreview::result));
         addPreference(new TogglePreference(context, "Match text stickers too",
                 "Also hide videos whose text stickers match a blocked caption word. Text stickers are the words a creator types over the video in TikTok's editor. Text that's part of the picture itself can't be read.",
                 Settings.BLOCKED_WORDS_IN_STICKERS));
+        if (SettingsStatus.promoSkipEnabled) {
+            // Skip promo lines (#493): the same list editor, matched against each caption line.
+            addPreference(new TogglePreference(context, "Skip promo lines",
+                    "Skips the part of a video where a caption line has a word from Promo words, "
+                            + "like a casino or promo code plug, and shows Undo. It reads the "
+                            + "video's own captions, so a video without any plays as usual.",
+                    Settings.SKIP_PROMO_LINES));
+            addPreference(new InputTextPreference(context, "Promo words",
+                    "Separate words or phrases with commas, like casino, promo code. Capital "
+                            + "letters don't matter, and \"a\" & \"b\" or \"a\" !& \"b\" work as "
+                            + "they do for Blocked caption words.",
+                    Settings.SKIP_PROMO_WORDS)
+                    .withCheck(app.morphe.extension.tiktok.feedfilter.KeywordRules::problem)
+                    .withSamplePreview(app.morphe.extension.tiktok.settings.L10n.t("Sample caption to test"),
+                            app.morphe.extension.tiktok.feedfilter.KeywordRulePreview.MAX_SAMPLE_CHARS,
+                            app.morphe.extension.tiktok.feedfilter.KeywordRulePreview::result));
+        }
         addPreference(new InputTextPreference(context, "Only from these countries",
                 "Separate country codes with commas, like GB, IE. Videos posted from anywhere "
                         + "else are hidden. Leave empty for all countries.",

@@ -27,7 +27,7 @@ import org.junit.rules.TemporaryFolder
 
 class BuildDetailsPatchTest {
     @get:Rule val temporary = TemporaryFolder()
-    private val target = packageMetadata("com.zhiliaoapp.musically", "47.8.3", "2024708030")
+    private val target = packageMetadata("com.zhiliaoapp.musically", "48.0.4", "2024800040")
     private val fingerprint = "A1234567890123456789B" + "c".repeat(43)
 
     @Test fun `bundle manifest paths preserve plus spaces percent and unicode and release the jar`() {
@@ -157,7 +157,7 @@ class BuildDetailsPatchTest {
     }
 
     @Test fun `target facts match all declared builds and never capture unreviewed package names`() {
-        AppCompatibilities.tiktok().forEach { compatibility ->
+        AppCompatibilities.tiktokAndLite().forEach { compatibility ->
             compatibility.targets.forEach { app ->
                 assertFalse(app.versionCodes.isNullOrEmpty())
                 app.versionCodes.orEmpty().values.distinct().forEach { code ->
@@ -181,7 +181,7 @@ class BuildDetailsPatchTest {
 
     /** The extension validates targets from its own copy. This fixture ties that copy to the catalog. */
     @Test fun `runtime target fixture is exactly the declared builds`() {
-        val declared = AppCompatibilities.tiktok().flatMap { compatibility ->
+        val declared = AppCompatibilities.tiktokAndLite().flatMap { compatibility ->
             compatibility.targets.flatMap { app ->
                 app.versionCodes.orEmpty().values.distinct().map { "${compatibility.packageName}/${app.version}=$it" }
             }
@@ -239,7 +239,7 @@ class BuildDetailsPatchTest {
 
     @Test fun `resource choices add only raw metadata dependencies and live retains its existing bytecode`() {
         listOf(p2pRelayBlockerPatch, languagePackPurgerPatch,
-            studioCreationDebloatPatch, hidePlayStoreUpdatePatch, changeAppNamePatch,
+            studioCreationDebloatPatch, changeAppNamePatch,
             trustUserCertificatesPatch).forEach { patch ->
             assertTrue("${patch.name} has no metadata dependency", buildDetailsPatch in dependencies(patch))
             assertEquals("${patch.name} brings more than the build record", emptySet<Patch>(), beyondBuildRecord(patch))
@@ -257,6 +257,13 @@ class BuildDetailsPatchTest {
         assertTrue("AMOLED has no metadata dependency", buildDetailsPatch in amoled)
         assertTrue("AMOLED lost the comment bar hook", sharedExtensionPatch in amoled)
         val shared = dependencies(sharedExtensionPatch) + dependencies(settingsPatch)
+        // Hide Play Store update offer stopped being resources only with #506: TikTok's own reads
+        // of its package take the stock code back through the extension, and nothing else comes.
+        val playStore = dependencies(hidePlayStoreUpdatePatch)
+        assertTrue("Hide Play Store update offer has no metadata dependency", buildDetailsPatch in playStore)
+        assertTrue("Hide Play Store update offer lost the stock version code", sharedExtensionPatch in playStore)
+        assertEquals("Hide Play Store update offer brings more than the extension", emptySet<Patch>(),
+            beyondBuildRecord(hidePlayStoreUpdatePatch) - dependencies(sharedExtensionPatch))
         val amoledOwn = beyondBuildRecord(amoledThemePatch).filter { it !in shared && sharedExtensionPatch in it.dependencies }
         assertEquals("AMOLED's own hooks are the palette repaint, the comment bar, the web pages and the switch",
             4, amoledOwn.size)

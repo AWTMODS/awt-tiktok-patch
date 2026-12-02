@@ -5,8 +5,10 @@ import app.morphe.takes
 import app.morphe.patches.tiktok.feedfilter.COMMENT_TOP_BAR_BRIDGE_BASE
 import app.morphe.patches.tiktok.feedfilter.TAKO_COMMENT_TOP_BAR_BRIDGE
 import app.morphe.patches.tiktok.feedfilter.TAKO_COMMENT_TOP_BAR_SERVICE
+import app.morphe.patches.tiktok.feedfilter.TAKO_TOP_ICON_ASSEM
 import app.morphe.patches.tiktok.feedfilter.COLD_START_STORES
 import app.morphe.patches.tiktok.feedfilter.coldStartCall
+import app.morphe.patches.tiktok.feedfilter.coldStartHelperCalls
 import app.morphe.patches.tiktok.feedfilter.coldStartOrchestrators
 import app.morphe.patches.tiktok.feedfilter.countColdStartFeedItemListStores
 import app.morphe.patches.tiktok.feedfilter.isCommentTopBarCanShow
@@ -34,7 +36,14 @@ import app.morphe.patches.tiktok.interaction.exactcounts.COMPACT_COUNT_FORMATTER
 import app.morphe.patches.tiktok.interaction.exactcounts.COUNT_FORMATTERS
 import app.morphe.patches.tiktok.interaction.exactcounts.CompactCountFormatterFingerprint
 import app.morphe.patches.tiktok.interaction.exactcounts.CountFormatterFingerprint
+import app.morphe.patches.tiktok.interaction.exactcounts.LIVE_COUNT_FORMATTERS
+import app.morphe.patches.tiktok.interaction.exactcounts.LiveCountDisplayFingerprint
+import app.morphe.patches.tiktok.interaction.exactcounts.SupporterScoreTextFingerprint
+import app.morphe.patches.tiktok.interaction.exactcounts.hookCountFormatter
+import app.morphe.patches.tiktok.interaction.exactcounts.hookSupporterScoreText
 import app.morphe.patches.tiktok.interaction.exactcounts.isCountFormatter
+import app.morphe.patches.tiktok.interaction.exactcounts.isLiveCountFormatter
+import app.morphe.patches.tiktok.interaction.exactcounts.supporterScoreField
 import app.morphe.patches.tiktok.interaction.engagement.ProfileGridBindFingerprint
 import app.morphe.patches.tiktok.interaction.engagement.ProfileGridHolderBindFingerprint
 import app.morphe.patches.tiktok.interaction.engagement.gridCountSite
@@ -84,8 +93,10 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -99,6 +110,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+
+/** The score a LIVE supporters list row carries, as the server sent it (#552). */
+private const val RANK_SCORE = "Lcom/bytedance/android/livesdk/rank/api/model/Rank;->score:J"
 
 /**
  * Instruction-level anchors the patches use on TikTok remain unique on every
@@ -274,6 +288,48 @@ class TikTokPatchAnchorsMatchFixturesTest {
                 takoGate.implementation!!.instructions.any {
                     it.opcode == Opcode.CONST_4 && (it as NarrowLiteralInstruction).narrowLiteral == 0
                 })
+        }
+    }
+
+    /**
+     * PR #475. The home top bar's Tako icon assem keeps one onCreate that opens with its super
+     * call, has no try block or branch onto the guard's spot, has a local for the answer, and
+     * still adds its callback to a ConcurrentLinkedDeque, the step the guard skips. onDestroy
+     * removes it again, which is a no-op for a callback that was never added.
+     */
+    @Test
+    fun `the home top bar Tako icon assem keeps a guardable onCreate on every retained fixture`() {
+        val deque = "Ljava/util/concurrent/ConcurrentLinkedDeque;"
+        val apks = fixtures()
+        for (apk in apks) {
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val assem = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }
+                .singleOrNull { it.type == TAKO_TOP_ICON_ASSEM }
+            assertNotNull("${apk.name}: no $TAKO_TOP_ICON_ASSEM", assem)
+            val creates = assem!!.methods.filter { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
+            assertEquals("${apk.name}: one onCreate()V", 1, creates.size)
+            val body = creates.single().implementation!!
+            val code = body.instructions.toList()
+            assertEquals("${apk.name}: onCreate opens with its super call", Opcode.INVOKE_SUPER, code.first().opcode)
+            assertTrue("${apk.name}: onCreate has a try block", body.tryBlocks.isEmpty())
+            assertTrue("${apk.name}: onCreate has no local for the guard", body.registerCount - 1 >= 1)
+            val offsets = code.runningFold(0) { at, it -> at + it.codeUnits }
+            val branchTargets = code.withIndex().filter { it.value is OffsetInstruction }
+                .map { offsets[it.index] + (it.value as OffsetInstruction).codeOffset }
+            assertFalse("${apk.name}: something branches onto the instruction after the super call",
+                offsets[1] in branchTargets)
+            assertTrue("${apk.name}: onCreate no longer adds its callback to the config manager's list",
+                code.any {
+                    val target = (it as? ReferenceInstruction)?.reference as? MethodReference
+                    target != null && target.definingClass == deque && target.name == "add"
+                })
+            assertTrue("${apk.name}: onDestroy no longer removes the callback",
+                assem.methods.single { it.name == "onDestroy" && it.parameterTypes.isEmpty() }
+                    .implementation!!.instructions.any {
+                        val target = (it as? ReferenceInstruction)?.reference as? MethodReference
+                        target != null && target.definingClass == deque && target.name == "remove"
+                    })
         }
     }
 
@@ -716,10 +772,107 @@ class TikTokPatchAnchorsMatchFixturesTest {
     }
 
     /**
+     * #552: Show exact counts also hooks TikTok LIVE's own count formatters, found by the gift
+     * coin formatter's log line: six on 48.0.2, each rounding to whole K, M or B, and none taken
+     * by the feed's fingerprints. The class's 1K+ formatter, an at-least figure, stays TikTok's.
+     * The supporters list's score text is one method, and the long it formats is the one its row
+     * is built with from Rank.score.
+     */
+    @Test
+    fun `LIVE count formatters and the supporters score text resolve on every declared build`() {
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val classes = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }.toList()
+            val coin = classes.flatMap { cls -> cls.methods.filter { LiveCountDisplayFingerprint.takes(it, cls) } }
+            assertEquals("coin formatters", 1, coin.size)
+            val liveClass = classes.single { it.type == coin.single().definingClass }
+            val live = liveClass.methods.filter { it.isLiveCountFormatter() }
+            assertTrue("${live.size} LIVE count formatters", live.size in LIVE_COUNT_FORMATTERS)
+            assertTrue("the coin formatter is one of them", coin.single() in live)
+            assertTrue("the 1K+ formatter stays TikTok's",
+                liveClass.methods.any { it.isCountFormatter() && !it.isLiveCountFormatter() })
+            val feed = classes.flatMap { cls ->
+                cls.methods.filter { CountFormatterFingerprint.takes(it, cls) || CompactCountFormatterFingerprint.takes(it, cls) }
+            }
+            assertTrue("a LIVE formatter the feed's hooks take too", live.none { it in feed })
+
+            val texts = classes.flatMap { cls -> cls.methods.filter { SupporterScoreTextFingerprint.takes(it, cls) } }
+            assertEquals("supporters score texts", 1, texts.size)
+            val field = texts.single().supporterScoreField(liveClass.type)
+            assertNotNull("the score the row text formats", field)
+            val row = classes.single { it.type == field!!.definingClass }
+            // The row's constructor keeps its first long parameter in that field...
+            val init = row.methods.single { m ->
+                m.name == "<init>" && m.implementation!!.instructions.any {
+                    it.opcode == Opcode.IPUT_WIDE && ((it as ReferenceInstruction).reference as FieldReference).name == field!!.name
+                }
+            }
+            val params = init.parameterTypes.map(CharSequence::toString)
+            val firstLong = params.indexOf("J")
+            val thisRegister = init.implementation!!.registerCount -
+                (1 + params.sumOf { if (it == "J" || it == "D") 2 else 1 })
+            val scoreRegister = thisRegister + 1 + params.take(firstLong).sumOf { if (it == "J" || it == "D") 2 else 1 }
+            val stored = init.implementation!!.instructions.single {
+                it.opcode == Opcode.IPUT_WIDE && ((it as ReferenceInstruction).reference as FieldReference).name == field!!.name
+            }
+            assertEquals("the field holds the first long", scoreRegister, (stored as TwoRegisterInstruction).registerA)
+            // ...and the supporters list builds a row from Rank.score.
+            val fromRankScore = classes.any { cls ->
+                cls.methods.any { m -> m.buildsRowFrom(init, firstLong, params, RANK_SCORE) }
+            }
+            assertTrue("a row built from Rank.score", fromRankScore)
+
+            // The hooks land on the real methods: the row sits in a register past v15 on 48.0.2.
+            fun Method.code() = implementation!!.instructions.filter { it.opcode != Opcode.NOP }
+            val text = texts.single()
+            val hookedText = MutableMethod(text).apply { hookSupporterScoreText(field!!) }.code()
+            assertEquals(Opcode.MOVE_OBJECT_FROM16, hookedText[0].opcode)
+            assertEquals("the row is p3", text.implementation!!.registerCount - 1,
+                (hookedText[0] as TwoRegisterInstruction).registerB)
+            assertEquals(Opcode.IGET_WIDE, hookedText[1].opcode)
+            assertEquals(field!!.name, ((hookedText[1] as ReferenceInstruction).reference as FieldReference).name)
+            assertEquals(text.code().size + 6, hookedText.size)
+            assertEquals(text.code().first().opcode, hookedText[6].opcode)
+            live.forEach { formatter ->
+                val hooked = MutableMethod(formatter).apply { hookCountFormatter() }.code()
+                assertEquals("${formatter.name} asks first", "format",
+                    ((hooked[0] as ReferenceInstruction).reference as MethodReference).name)
+                assertEquals(formatter.code().size + 4, hooked.size)
+            }
+        }
+    }
+
+    /** Whether [this] calls [init] with the long at [firstLong] read from [source] just before. */
+    private fun Method.buildsRowFrom(init: Method, firstLong: Int, params: List<String>, source: String): Boolean {
+        val instructions = implementation?.instructions?.toList() ?: return false
+        return instructions.indices.any { at ->
+            val call = instructions[at]
+            val callee = (call as? ReferenceInstruction)?.reference as? MethodReference
+            if (call.opcode != Opcode.INVOKE_DIRECT && call.opcode != Opcode.INVOKE_DIRECT_RANGE) return@any false
+            if (callee == null || callee.definingClass != init.definingClass || callee.name != "<init>" ||
+                callee.parameterTypes.map(CharSequence::toString) != params) return@any false
+            val offset = 1 + params.take(firstLong).sumOf { if (it == "J" || it == "D") 2 else 1 }
+            val register = when (call) {
+                is RegisterRangeInstruction -> call.startRegister + offset
+                is FiveRegisterInstruction -> listOf(call.registerC, call.registerD, call.registerE, call.registerF, call.registerG)[offset]
+                else -> return@any false
+            }
+            val writer = (at - 1 downTo 0).map { instructions[it] }.firstOrNull {
+                it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == register
+            }
+            writer?.opcode == Opcode.IGET_WIDE &&
+                ((writer as ReferenceInstruction).reference as FieldReference).let { "${it.definingClass}->${it.name}:${it.type}" } == source
+        }
+    }
+
+    /**
      * Show engagement rate hooks the profile grid adapter's bind right after the cell's view count
      * is formatted, and hands the extension the text and the cell's Aweme. One bind per declared
      * build, the item in the register its statistics were asked of, and the text the one the
-     * cell's next setText writes (v9 and v13 on 47.8.3, v1 and v12 on 47.7.3).
+     * cell's next setText writes (v7 and v12 on 47.9.2, v9 and v13 on 47.8.3, v8 and v13 on
+     * 48.0.2, v9 and v13 on 48.0.4). The register pin is per build; the move-result and setText checks below hold the
+     * site to the dex itself.
      */
     @Test
     fun `profile grid view count site for engagement rate resolves on every declared build`() {
@@ -970,6 +1123,26 @@ class TikTokPatchAnchorsMatchFixturesTest {
             assertTrue(
                 "Aweme.isSubOnlyVideo()Z is missing",
                 aweme.methods.any { it.name == "isSubOnlyVideo" && it.parameterTypes.isEmpty() && it.returnType == "Z" },
+            )
+        }
+    }
+
+    /**
+     * A save refuses a video whose stream is encrypted for the player's DRM (#544) by asking
+     * Video.enableIntertrustDrm() by name, filled from the feed's is_drm_source. A build that
+     * drops or renames it leaves only the read after the download to catch the locked file.
+     */
+    @Test
+    fun `the DRM source flag resolves on every declared build`() {
+        val videoType = "Lcom/ss/android/ugc/aweme/feed/model/Video;"
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val video = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }
+                .firstOrNull { it.type == videoType } ?: throw AssertionError("$videoType is missing")
+            assertTrue(
+                "Video.enableIntertrustDrm()Z is missing",
+                video.methods.any { it.name == "enableIntertrustDrm" && it.parameterTypes.isEmpty() && it.returnType == "Z" },
             )
         }
     }
@@ -1235,7 +1408,8 @@ class TikTokPatchAnchorsMatchFixturesTest {
                     it.name == getter && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
                 })
             }
-            // Account facts reads these by their real names; a renamed or retyped one says Not sent.
+            // Account facts reads these by their real names; a renamed or retyped one says Unknown.
+            val honor = "Lcom/ss/android/ugc/aweme/profile/model/UserHonor;"
             val accountFields = classes.getValue(user).fields.associate { it.name to it.type }
             for ((name, type) in listOf(
                 "_createTime" to "Ljava/lang/Long;",
@@ -1247,9 +1421,16 @@ class TikTokPatchAnchorsMatchFixturesTest {
                 "nickNameModifyTs" to "I",
                 "isSecret" to "Z",
                 "hasOpenFavorite" to "Z",
+                "awemeCount" to "I",
+                "favoritingCount" to "I",
+                "collectCount" to "I",
+                "repostCount" to "I",
+                "secUid" to "Ljava/lang/String;",
+                "userHonor" to honor,
             )) {
                 assertEquals("the account's $name", type, accountFields[name])
             }
+            assertEquals("the gifter level", 1, classes.getValue(honor).fields.count { it.name == "level" && it.type == "I" })
         }
     }
 
@@ -1419,7 +1600,17 @@ class TikTokPatchAnchorsMatchFixturesTest {
                 }.toMap()
             val orchestrators = coldStartOrchestrators(goldenCache.single(), offlineCache.single(), calls)
             assertEquals("${apk.name}: cold-start orchestrators", 1, orchestrators.size)
-            val coldMethods = (goldenCache + offlineCache + orchestrators).distinctBy { it.anchorSignature() }
+            // And the static helpers holding a store R8 outlined out of the orchestrator.
+            val helperCalls = coldStartHelperCalls(orchestrators.single(), goldenCache.single(), offlineCache.single())
+            val helperTypes = helperCalls.map { it.definingClass }.toSet()
+            val helperCallNames = helperCalls.map { it.coldStartCall() }.toSet()
+            val helpers = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }
+                .filter { it.type in helperTypes }
+                .flatMap { it.methods.asSequence() }
+                .filter { it.coldStartCall() in helperCallNames && it.countColdStartFeedItemListStores() > 0 }
+                .toList()
+            val coldMethods = (goldenCache + offlineCache + orchestrators + helpers).distinctBy { it.anchorSignature() }
             assertEquals(
                 "${apk.name}: cold-cache FeedItemList stores",
                 COLD_START_STORES,

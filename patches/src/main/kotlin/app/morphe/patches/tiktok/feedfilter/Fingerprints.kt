@@ -129,7 +129,7 @@ internal fun com.android.tools.smali.dexlib2.iface.instruction.Instruction.isMod
 /**
  * Where a list the reader opened from a grid becomes the list TikTok's profile model plays: a
  * collection, or another grid handing its loaded videos to the video page (X.0OfL.LJIIL on 47.1.4,
- * called through X.0OfH from the collection click and one other grid). It copies the grid's list
+ * called through X.0PhI from the collection click and one other grid). It copies the grid's list
  * into the model's FeedItemList with setItems, then writes the paging on it. That FeedItemList
  * carries no profile uid and no profile parse saw it, so its getItems read ran the main feed's
  * rules (#135). R8 names the class and method; the shape and the maxCursor write name it.
@@ -162,7 +162,7 @@ internal object OpenedListFillFingerprint : Fingerprint(
  * The Following feed's loader: the static method that builds a `FollowFeedList` from the request
  * and reads its items back. It took the request and a cache on 47.5.3 (`LX/0NMJ;->LIZ`) and
  * five on 47.6.3 (`LX/0NHh;->LIZ`, a tag, a cursor and a count joining), and four on 47.7.2
- * (`LX/1Pba;->LIZ`, the cache gone), so only
+ * (`LX/1QBz;->LIZ`, the cache gone), so only
  * "more than one" is asked of the parameter list. The one-argument cache lookup beside it also
  * reads the items, but never logs the "feed" it was asked for.
  */
@@ -211,12 +211,13 @@ internal const val FOLLOWING_CACHE_DESCRIPTOR =
 /**
  * The Following feed's restore of the list TikTok saved last run ([skipSavedFollowingFirstVideo]).
  * It takes the saved cache, checks its age against FollowingCacheConfigModel.expiredTime and shows
- * the saved list's first post. R8 names the class and method; the cache and its fields keep their
- * real names.
+ * the saved list's first post. 47.9.1 inlined all of it into the list's refreshList; the cache and
+ * its fields keep their real names.
  */
 internal object FollowingCacheRestoreFingerprint : Fingerprint(
+    name = "refreshList",
     returnType = "V",
-    parameters = listOf(FOLLOWING_CACHE_DESCRIPTOR, "Ljava/util/List;", "Z"),
+    parameters = listOf("[Ljava/lang/Object;"),
     // The field the custom check needs, so the patcher's index finds the few methods reading it.
     filters = listOf(fieldAccess(definingClass = FOLLOWING_CACHE_DESCRIPTOR, name = "updateTime")),
     custom = { method, _ ->
@@ -335,8 +336,24 @@ internal object ColdStartGoldenCacheFingerprint : Fingerprint(
 )
 
 /** The call descriptor of a cold-start cache method, as an invoke site names it. */
-internal fun Method.coldStartCall(): String =
+internal fun MethodReference.coldStartCall(): String =
     "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
+
+/**
+ * The static calls [orchestrator] makes to methods answering a flag, the golden and the offline
+ * method aside: where R8 outlines one of the orchestrator's own stores. 47.9.2 moved the cold
+ * cache's parse and store into `LX/03PA;->LIZIZ(Ljava/lang/String;)Z`, which stores the parsed list
+ * and answers whether one came back, the same hit flag the orchestrator branches on. A caller keeps
+ * the ones whose method holds a FeedItemList store.
+ */
+internal fun coldStartHelperCalls(orchestrator: Method, golden: Method, offline: Method): List<MethodReference> {
+    val cacheMethods = setOf(golden.coldStartCall(), offline.coldStartCall())
+    return orchestrator.implementation?.instructions?.toList().orEmpty()
+        .filter { it.opcode == Opcode.INVOKE_STATIC || it.opcode == Opcode.INVOKE_STATIC_RANGE }
+        .mapNotNull { it.getReference<MethodReference>() }
+        .filter { it.returnType == "Z" && it.coldStartCall() !in cacheMethods }
+        .distinctBy { it.coldStartCall() }
+}
 
 /**
  * The methods that call both the golden and the offline cache method, those two aside: the cold
@@ -349,7 +366,10 @@ internal fun <M : Method> coldStartOrchestrators(golden: Method, offline: Method
     }.keys.toList()
 }
 
-/** The cold start's FeedItemList stores: the orchestrator's, the golden method's and the offline method's. */
+/**
+ * The cold start's FeedItemList stores: the orchestrator's (one of them in a helper it calls on
+ * 47.9.3, see [coldStartHelperCalls]), the golden method's and the offline method's.
+ */
 internal const val COLD_START_STORES = 5
 
 internal object ColdStartOfflineCacheFingerprint : Fingerprint(
@@ -642,11 +662,12 @@ internal const val DYNAMIC_PATCH_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/discove
 internal const val LYNX_SSR_INFO_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/search/pages/result/topsearch/core/model/LynxSSRInfo;"
 
 /**
- * The Top results list's own Lynx card holder binding a card's data into its row (LX/0Kar;->P5
+ * The Top results list's own Lynx card holder binding a card's data into its row (LX/0Kaw;->P5
  * on 47.0.3, called by the results adapter's bind). The Short Drama block is bound here: TikTok
  * builds it from a streamed chunk's patches and slots it into the adapter, past the result list
- * [SearchResultRequestIdFingerprint] filters. Named by the real types among its ten parameters:
- * the DynamicPatch second, the Lynx server-render info fifth and the card itself ninth.
+ * [SearchResultRequestIdFingerprint] filters. Named by the real types among its eleven parameters:
+ * the DynamicPatch second, the Lynx server-render info fifth and the card itself ninth. 48.0.2
+ * added the trailing flag (LX/0JrO;->V5 there); 47.9.3's bind took ten.
  */
 internal object SearchLynxHolderBindFingerprint : Fingerprint(
     returnType = "V",
@@ -661,6 +682,7 @@ internal object SearchLynxHolderBindFingerprint : Fingerprint(
         "Z",
         SEARCH_MIX_FEED_DESCRIPTOR,
         "I",
+        "Z",
     ),
     filters = listOf(
         methodCall(
@@ -776,6 +798,16 @@ internal object TakoAiFeedButtonSetVisibleFingerprint : Fingerprint(
                 reference.returnType == "Z"
         }
     },
+)
+
+/** The assem behind the home top bar's Tako icon (PR #475); its name has stayed readable since 47.7.1. */
+internal const val TAKO_TOP_ICON_ASSEM = "Lcom/ss/android/ugc/aweme/tako/feed/topicon/TakoTopIconAssem;"
+
+internal object TakoTopIconCreateFingerprint : Fingerprint(
+    definingClass = TAKO_TOP_ICON_ASSEM,
+    name = "onCreate",
+    returnType = "V",
+    parameters = emptyList(),
 )
 
 /**
@@ -1148,7 +1180,7 @@ internal fun Instruction.isTabListFill(): Boolean =
  * The static setup each search results page runs before its strip: it fills TikTok's own default
  * tab list (tab infos that keep their key in their name field) from the local tab config, or from
  * TikTok's choose and reorder tabs, each time through one clear-and-add-all helper, and hands that
- * list on as the strip's fallback. On 47.8.3 the strip's view model takes the served list only
+ * list on as the strip's fallback. On 47.9.3 the strip's view model takes the served list only
  * when it holds as many tabs as this default and keeps the default otherwise, so tabs the served
  * list loses have to go from this one too. R8-named class and method with real-named parameters;
  * the one static taking them that asks for the choose and reorder view model.
@@ -1357,7 +1389,9 @@ internal object RecUserCardInsertFingerprint : Fingerprint(
 /**
  * The Lemon8 card handler's request builder, a LIZJ(handler, FeedCardInsertData, List) that
  * answers a list of card type requests. Every card-insert handler has this shape, and the one
- * that keeps the not-interested time of the Lemon8 big card is the only one with this key.
+ * that keeps the not-interested time of the Lemon8 big card is the only one with this key
+ * (LX/055i on 47.9.3). TikTok 48.0.2 dropped the handler, so nothing matches there and the
+ * patch skips the guard.
  */
 internal object Lemon8CardRequestFingerprint : Fingerprint(
     returnType = "Ljava/util/List;",
@@ -1367,6 +1401,18 @@ internal object Lemon8CardRequestFingerprint : Fingerprint(
         "Ljava/util/List;",
     ),
     strings = listOf("fyp_big_card_not_interested_time"),
+)
+
+/**
+ * The full-screen "people you may know" card's request builder (#478), X.07lI.LIZLLL(List, X) on
+ * 47.9.3: it reads the last round's card results and answers a one-item list asking for card
+ * type 49 (FEED_REC_USER_BIG_CARD, drawn by TTRecUserBigCardViewHolder), or an empty list when
+ * TikTok's experiment is off. Its log line names the flow index it asks at.
+ */
+internal object RecUserBigCardRequestFingerprint : Fingerprint(
+    returnType = "Ljava/util/List;",
+    parameters = listOf("Ljava/util/List;", "L"),
+    strings = listOf("insert big card to request at flow idx "),
 )
 
 /** Loads the Lynx view behind an inserted card, which happens before any list filter runs. */
@@ -1405,7 +1451,7 @@ internal object ShareGuideFingerprint : Fingerprint(
  * int, the booleans and the default-argument mask last. Only the number of booleans is left
  * open, since 47.5.3 added a fifth one ({@code LX/0IkF;->LJJLIIJ}).
  *
- * <p>47.8.3 ({@code LX/0Jyf;->LJJZZI}) added a sixth boolean and an int after them, answers an
+ * <p>47.9.1 ({@code LX/0Jur;->LJLIIIL}) added a sixth boolean and an int after them, answers an
  * int instead of nothing, and moved the request-type comparison that loads the two strings into
  * an instance method of the provider ({@code LJLIL(I)V}) that the handler calls with the page's
  * size, so the strings are looked for in the handler or in that method (see
@@ -1441,7 +1487,8 @@ private fun Method.loadsLiveRequestTypes(): Boolean {
 /**
  * Where the LIVE page handler compares its provider's request type with the LIVE rows' names:
  * the handler itself through 47.7.3, or the one method of the [provider] it calls virtually
- * that loads both names (47.8.3's {@code LJLIL(I)V}). Null when neither loads them.
+ * that loads both names (47.9.1's {@code LJLIL(I)V}, 48.0.2's {@code LJLJJLL(I)V}). Null when
+ * neither loads them.
  */
 internal fun Method.liveRequestTypeCheck(provider: ClassDef): Method? {
     if (loadsLiveRequestTypes()) return this

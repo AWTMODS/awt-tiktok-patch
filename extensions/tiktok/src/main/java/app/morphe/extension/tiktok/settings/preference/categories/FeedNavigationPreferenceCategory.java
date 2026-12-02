@@ -96,10 +96,28 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                             + "Your region and your feed stay as they are.",
                     Settings.FRIENDS_TOP_TAB
             ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Community in the bottom bar",
+                    "Community leaves the tabs at the top of the feed and gets a button in the bottom bar, "
+                            + "with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it "
+                            + "takes the place of Friends or Discover there.",
+                    Settings.COMMUNITY_BOTTOM_TAB
+            ));
         }
         addPreference(new ChoicePreference(context, "Open TikTok on", Settings.START_PAGE,
                 new String[]{"TikTok default", "For You", "Following", "Friends", "Discover", "Inbox", "Profile"},
                 new String[]{StartPage.TIKTOK, StartPage.FOR_YOU, StartPage.FOLLOWING, StartPage.FRIENDS, StartPage.DISCOVER, StartPage.INBOX, StartPage.PROFILE}));
+        // The start page's Back hook leaves from Home, so the row needs both of the patch's hooks.
+        if (SettingsStatus.feedNavigationEnabled && SettingsStatus.exitWithOneBackEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Exit with one Back",
+                    "Back on Home leaves TikTok right away, with no \"Tap again to exit\" message. From "
+                            + "another tab, Back still takes you to Home first, or to the tab Open TikTok on picks.",
+                    Settings.EXIT_WITH_ONE_BACK
+            ));
+        }
         addPreference(new TogglePreference(
                 context,
                 "Show TikTok's feed buttons",

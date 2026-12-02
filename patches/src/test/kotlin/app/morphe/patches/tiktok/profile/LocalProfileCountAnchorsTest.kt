@@ -46,11 +46,11 @@ class LocalProfileCountAnchorsTest {
             assertTrue(found.legacy.first.parameterTypes.isEmpty())
             assertEquals(mapOf(
                 ProfileCountMetric.FOLLOWERS to listOf("(I)V", "(Z)V"),
-                ProfileCountMetric.FOLLOWING to listOf("LJJLI()Z"),
-                ProfileCountMetric.LIKES to listOf("LJJLI()Z"),
+                ProfileCountMetric.FOLLOWING to listOf("$PROTOCOL_BIND()Z"),
+                ProfileCountMetric.LIKES to listOf("$PROTOCOL_BIND()Z"),
             ), found.sites.mapValues { (_, sites) -> sites.map { (method, _) ->
                 // R8 renames the follower setters (47.4.3 LJJLIL and LJLJJL); the bind keeps its name.
-                if (method.name == "LJJLI") signature(method) else signature(method).removePrefix(method.name) }.sorted() })
+                if (method.name == PROTOCOL_BIND) signature(method) else signature(method).removePrefix(method.name) }.sorted() })
             assertEquals("(I${NUMBER}${STRING})$TEXT", found.formatter.toString().substringAfter("->${found.formatter.name}"))
             val formatter = found.classes.getValue(found.formatter.definingClass).methods.single {
                 it.name == found.formatter.name && it.parameterTypes.map(CharSequence::toString) == listOf("I", NUMBER, STRING) && it.returnType == TEXT
@@ -159,14 +159,61 @@ class LocalProfileCountAnchorsTest {
                 val code = bridge.implementation!!.instructions.toList()
                 val enabled = code.indexOfFirst { it.getReference<MethodReference>()?.name == "enabled" }
                 assertEquals(if (legacy) 1 else 2, enabled)
+                assertEquals(LOCAL_COUNTS, code[enabled].getReference<MethodReference>()!!.definingClass)
                 if (!legacy) assertEquals(found.formatter.toString(), code[0].getReference<MethodReference>().toString())
-                val branchIndex = enabled + 2
-                assertEquals(Opcode.IF_EQZ, code[branchIndex].opcode)
-                val branch = code[branchIndex] as OffsetInstruction
-                val fallBack = code.single { it.location.codeAddress == code[branchIndex].location.codeAddress + branch.codeOffset }
-                assertEquals(if (legacy) Opcode.INVOKE_VIRTUAL else Opcode.RETURN_OBJECT, fallBack.opcode)
-                if (legacy) assertEquals("setText", fallBack.getReference<MethodReference>()!!.name)
+                // Off for both switches, the newer layout goes straight to the native text too.
+                val branchIndex = enabled + if (legacy) 2 else 5
+                fun target(at: Int): com.android.tools.smali.dexlib2.iface.instruction.Instruction {
+                    assertEquals(Opcode.IF_EQZ, code[at].opcode)
+                    val branch = code[at] as OffsetInstruction
+                    return code.single { it.location.codeAddress == code[at].location.codeAddress + branch.codeOffset }
+                }
+                // The native text and the local one both reach the private list tint, which hands
+                // back the text in v0 for the return or the setText (#549).
+                val fallBack = target(branchIndex)
+                val tintAt = code.indexOfFirst { it === fallBack }
+                assertEquals(Opcode.INVOKE_STATIC, fallBack.opcode)
+                val tint = fallBack.getReference<MethodReference>()!!
+                assertEquals("$PRIVATE_LISTS->tint(Ljava/lang/Object;$TEXT)$TEXT", tint.toString())
+                val sentToTint = fallBack as FiveRegisterInstruction
+                assertEquals(2, sentToTint.registerCount)
+                assertEquals(bridge.implementation!!.registerCount - bridge.numberOfParameterRegisters, sentToTint.registerC)
+                assertEquals(0, sentToTint.registerD)
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, code[tintAt + 1].opcode)
+                assertEquals(0, (code[tintAt + 1] as com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA)
+                val shown = code[tintAt + 2]
+                assertEquals(if (legacy) Opcode.INVOKE_VIRTUAL else Opcode.RETURN_OBJECT, shown.opcode)
+                if (legacy) {
+                    assertEquals("setText", shown.getReference<MethodReference>()!!.name)
+                    assertEquals(0, (shown as FiveRegisterInstruction).registerD)
+                    assertEquals(Opcode.RETURN_VOID, code[tintAt + 3].opcode)
+                } else {
+                    assertEquals(0, (shown as com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA)
+                }
+                // The local text, when chosen, runs straight on into the same tint.
+                val chosen = code.indexOfFirst { it.getReference<MethodReference>()?.name == "choose" }
+                assertEquals(tintAt, chosen + 2)
+                assertEquals(1, code.count { it.getReference<MethodReference>()?.definingClass == PRIVATE_LISTS })
+                assertEquals(emptyList<app.morphe.BridgeTypeFlow.Problem>(), app.morphe.BridgeTypeFlow.check(bridge))
                 val calls = code.mapNotNull { it.getReference<MethodReference>() }
+                val records = code.withIndex().filter { (_, it) -> it.getReference<MethodReference>()?.definingClass == PROFILE_CHANGES &&
+                    it.getReference<MethodReference>()?.name == "count" }
+                if (legacy) {
+                    // The older layout only has the formatted text, which can't be compared.
+                    assertTrue(calls.none { it.definingClass == PROFILE_CHANGES })
+                } else {
+                    assertEquals(PROFILE_CHANGES, code[enabled + 2].getReference<MethodReference>()!!.definingClass)
+                    val (at, record) = records.single()
+                    assertEquals(listOf(STRING, STRING, NUMBER), record.getReference<MethodReference>()!!.parameterTypes.map(CharSequence::toString))
+                    // The number recorded is TikTok's own, the bridge's second argument.
+                    val sent = record as FiveRegisterInstruction
+                    assertEquals(bridge.implementation!!.registerCount - bridge.numberOfParameterRegisters + 2, sent.registerE)
+                    // Local profile counts still decides alone whether the text is swapped.
+                    assertSame(fallBack, target(at + 1))
+                    assertEquals((code[enabled + 1] as com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA,
+                        (code[at + 1] as com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction).registerA)
+                    assertTrue(at < code.indexOfFirst { it.getReference<MethodReference>()?.name == "override" })
+                }
                 assertTrue(calls.any { it.definingClass == PROFILE_COMMON_INFO && it.name == "getUserProfileInfo" })
                 assertTrue(calls.any { it.definingClass == PROFILE_INFO && it.name == "getUid" })
                 assertEquals(1, calls.count { it.definingClass == LOCAL_COUNTS && it.name == "override" })

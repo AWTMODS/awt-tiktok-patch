@@ -19,6 +19,8 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.interaction.blockauthor.BlockServiceFingerprint
 import app.morphe.patches.tiktok.interaction.blockauthor.sessionPlaybackBridgePatch
 import app.morphe.patches.tiktok.interaction.gesture.doubleTapPatch
+import app.morphe.patches.tiktok.misc.absettings.appAbTypedClasses
+import app.morphe.patches.tiktok.misc.absettings.hookAppAbIntBoundary
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
@@ -54,6 +56,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/CommentTools;"
 private const val TRANSLATED_COMMENT_FILTER_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/TranslatedCommentFilter;"
+internal const val COMMENT_SHEET_GATES_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/CommentSheetGates;"
 private const val COMMENT_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/comment/model/Comment;"
 private const val COMMENT_LIST_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/comment/model/CommentItemList;"
 private const val TOUCH_LISTENER_DESCRIPTOR = "Landroid/view/View\$OnTouchListener;"
@@ -154,7 +157,7 @@ internal fun MutableMethod.resolveCommentSuggestionGate(): CommentToolsWrite {
 }
 
 /**
- * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/0nh6;`
+ * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/0q9g;`
  * on 46.2.3, `LX/0lNa;` on 46.8.3), but the line its bind logs is the same on every build and in
  * no other method of the app.
  */
@@ -299,15 +302,30 @@ val commentToolsPatch = bytecodePatch(
                 write
             },
             {
-                // A comment survey comes from one config getter, and null is its own answer for
-                // no survey. Hide comment surveys asks first and, on yes, answers null.
+                // Share any comment (#481): a comment TikTok won't let you send to a chat or share
+                // carries the refusal in two getters, and every share check reads them, so both
+                // answer 0 first while the switch is on.
+                val dm = CommentDmShareBlockFingerprint.method
+                val acl = CommentShareAclCodeFingerprint.method
+                dm.requireLocals("Comment tools", 1)
+                acl.requireLocals("Comment tools", 1)
+                val write: CommentToolsWrite = {
+                    dm.answerShareable()
+                    acl.answerShareable()
+                }
+                write
+            },
+            {
+                // A comment survey comes from one resolver, and an empty holder is its own answer
+                // for no survey. Hide comment surveys asks first and, on yes, answers that holder.
                 val method = CommentSurveyConfigFingerprint.method
                 method.requireLocals("Comment tools", 1)
+                val none = method.noCommentSurveyAnswer()
                 val write: CommentToolsWrite = {
                     method.guardAtEntry(
                         "Comment tools",
                         "invoke-static {}, $COMMENT_SURVEY_CLASS_DESCRIPTOR->hide()Z",
-                        "const/4 v0, 0x0\nreturn-object v0",
+                        "sget-object v0, ${none.definingClass}->${none.name}:${none.type}\nreturn-object v0",
                     )
                 }
                 write
@@ -343,6 +361,21 @@ val commentToolsPatch = bytecodePatch(
             },
             { CaptionRowFingerprint.method.resolveCaptionRow() },
             {
+                // The caption row draws the caption as posted, where the feed follows TikTok's
+                // translation (#488). The row's bind hands its video over first and binds a copy
+                // carrying the translation the feed would show, read off TikTok's own cache.
+                val native = captionTranslationNative(
+                    CaptionRichTranslationFingerprint.originalMethod,
+                    CaptionPlainTranslationFingerprint.originalMethod,
+                ) { classDefByOrNull(it) }
+                val row = CaptionRowViewBindFingerprint.method.resolveCaptionRowTranslation()
+                val write: CommentToolsWrite = {
+                    row()
+                    installCaptionTranslationBridges(native)
+                }
+                write
+            },
+            {
                 // Block this commenter in the menu a long press on a comment opens (#169). The
                 // finished rows pass through the extension on their way into the panel's adapter,
                 // and the row's icon is TikTok's own block glyph in the menu's icon style.
@@ -351,7 +384,15 @@ val commentToolsPatch = bytecodePatch(
                     AdReportActionKeyFingerprint.matchAll().map { it.originalClassDef },
                     ProfileBlockActionKeyFingerprint.originalClassDef,
                 )
-                CommentMenuListFingerprint.method.resolveCommentMenuBlock(icon)
+                val rows = CommentMenuListFingerprint.method.resolveCommentMenuBlock(icon)
+                // With comment_share_expose_revamp at 3 a long press opens a share-style panel
+                // instead of this menu (#417). The extension answers 2 for it while a row is on,
+                // which keeps the share button and takes TikTok's own fallback to the menu.
+                val write: CommentToolsWrite = {
+                    rows()
+                    hookAppAbIntBoundary(COMMENT_MENU_BLOCK_DESCRIPTOR, "panelGate")
+                }
+                write
             },
             {
                 val settingsStatus = SettingsStatusLoadFingerprint.method
@@ -452,6 +493,27 @@ val commentToolsPatch = bytecodePatch(
                     method.addInstructions(responseReadyIndex, bridge)
                 }
                 write
+            },
+            {
+                // Two comment sheet experiments, answered where TikTok reads them (#479):
+                // comment_panel_full_page at 1 builds the expand button on every sheet, and
+                // video_shrink_by_comment off 1 keeps the feed video full size under the sheet.
+                // The AB classes are resolved here so a build without them fails before any write.
+                appAbTypedClasses()
+                val write: CommentToolsWrite = {
+                    hookAppAbIntBoundary(COMMENT_SHEET_GATES_DESCRIPTOR, "answer")
+                }
+                write
+            },
+            // The expand button stretches the sheet to the window's height less 8dp, and the
+            // window runs under the status bar, so its top buttons went under the clock (#556).
+            { CommentSheetExpandClickFingerprint.method.resolveExpandedSheetHeight() },
+            // Remember expanded comments (#558): the expand click's flag writes are kept, and
+            // the button gets tapped again when the container hands it the next video's click.
+            // After the height write, since it finds the click's lines again once that one ran.
+            {
+                CommentSheetExpandClickFingerprint.method
+                    .resolveRememberExpandedComments(mutableClassDefBy(COMMENT_PAGE_CONTAINER).methods)
             },
         )
     }

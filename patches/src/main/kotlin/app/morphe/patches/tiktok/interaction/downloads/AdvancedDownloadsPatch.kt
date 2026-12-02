@@ -29,6 +29,7 @@ import app.morphe.patches.tiktok.interaction.engagement.ProfileGridHolderBindFin
 import app.morphe.patches.tiktok.interaction.engagement.profileGridCountPatch
 import app.morphe.patches.tiktok.interaction.sharesheet.SHARE_SAVE_COVER
 import app.morphe.patches.tiktok.interaction.sharesheet.SHARE_SAVE_EPISODES
+import app.morphe.patches.tiktok.interaction.sharesheet.SHARE_SAVE_SOUND
 import app.morphe.patches.tiktok.interaction.sharesheet.addOwnedShareAction
 import app.morphe.patches.tiktok.interaction.sharesheet.ownedShareActionsPatch
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
@@ -345,7 +346,8 @@ val advancedDownloadsPatch = bytecodePatch(
     description = "Adds more ways to save: pick the video quality, save full-size photos, the " +
         "sound on its own or a photo post as one video, hold a profile picture or story to save " +
         "it, save a story, a video's cover or a mini drama's episodes from the share sheet, put " +
-        "a save button on the video, and pick videos on a profile grid to save in one run. " +
+        "a save button on the video, and pick videos on a profile grid to save in one run (or " +
+        "delete your own picked posts). " +
         "Starts off. Turn it on in " +
         "Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons " +
         "on videos.",
@@ -436,6 +438,8 @@ val advancedDownloadsPatch = bytecodePatch(
         holdStoryReleaseForPicker(resolveStoryLongPressTimer().interceptStoryLongPress())
         hookStoryShareSave()
         addOwnedShareAction(SHARE_SAVE_COVER)
+        // Save sound, just the video's sound, right after Save cover in the same row (#562).
+        addOwnedShareAction(SHARE_SAVE_SOUND)
         // Save episodes on a short drama episode's share sheet: a checklist of the drama (#444).
         addOwnedShareAction(SHARE_SAVE_EPISODES)
         // The grid cell holder's bind, which the count hook above already found, for picking
@@ -443,6 +447,8 @@ val advancedDownloadsPatch = bytecodePatch(
         ProfileGridHolderBindFingerprint.method.hookGridPick { classDefByOrNull(it)?.superclass }
         // A Favorites collection folder draws its posts with a holder of its own.
         CollectionGridHolderBindFingerprint.method.hookGridPickFromField { classDefByOrNull(it)?.superclass }
+        // Export on someone's Followers and Following lists, read from the rows TikTok loaded (#549).
+        hookFollowListExport()
 
         SettingsStatusLoadFingerprint.method.addInstruction(0,
             "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableAdvancedDownloads()V")

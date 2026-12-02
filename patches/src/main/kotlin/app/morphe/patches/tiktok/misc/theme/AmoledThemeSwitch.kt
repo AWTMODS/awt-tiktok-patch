@@ -24,6 +24,7 @@ import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.classesCallingMethods
 import app.morphe.util.findMutableMethodOf
 import app.morphe.util.getReference
+import app.morphe.util.readOnly
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -238,7 +239,8 @@ internal fun hookAmoledThemeSwitch(): AmoledThemeSwitchSites {
     val wrappers = classesCallingMethods(setOf(THEME_WRAPPER_INIT))
         .filterNot { it.startsWith("Lapp/morphe/extension/") }
         .mapNotNull { classDefByOrNull(it) }
-        .flatMap { owner -> owner.methods.flatMap { themeWrapperPairs(owner, it) } }
+        // Read only, so a caller made mutable earlier doesn't keep a built copy of every body (#497).
+        .flatMap { owner -> owner.methods.flatMap { themeWrapperPairs(owner, it.readOnly()) } }
     val dialogs = dialogSites()
     if (applyStyles.isEmpty() || dialogs.isEmpty()) {
         throw PatchException("AMOLED dark theme: TikTok's theme calls aren't where they were.")
@@ -274,10 +276,16 @@ internal fun hookAmoledThemeSwitch(): AmoledThemeSwitchSites {
     return AmoledThemeSwitchSites(activity.originalMethod, applyStyles, setThemes, wrappers, dialogs)
 }
 
-/** The switch for AMOLED dark theme in Adrmodtt settings, and the hooks it drives (#372). */
-internal val amoledThemeSwitchPatch = bytecodePatch {
+/**
+ * The switch for AMOLED dark theme in Hushfeed settings, and the hooks it drives (#372), while
+ * [active] (the patch's inAppSwitch option). Left out, it changes nothing: its hooks rebuild
+ * about 700 of TikTok's classes, the most of any Hushfeed patch, and a 32-bit Morphe Manager
+ * runs out of memory with them and every other patch (47.9.2, 2026-11-19).
+ */
+internal fun amoledThemeSwitchPatch(active: () -> Boolean) = bytecodePatch {
     dependsOn(settingsPatch, sharedExtensionPatch)
     execute {
+        if (!active()) return@execute
         hookAmoledThemeSwitch()
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,

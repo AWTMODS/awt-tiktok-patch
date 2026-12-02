@@ -56,6 +56,7 @@ public final class GhostMode {
     private static final String STORY_PLAY_STATS = "story play stats";
     private static final String ONLINE_STATUS = "online status";
     static final String LIVE_ENTER = "live enter";
+    static final String LOCAL_LIKE = "like";
 
     /** TikTok's aweme types for a story; getIsTikTokStory covers the rest. */
     private static final int STORY_TYPE = 40;
@@ -159,12 +160,30 @@ public final class GhostMode {
     }
 
     /**
+     * TikTok Lite's activity status report (#502) reads its status API object and sends nothing
+     * when there isn't one. Handed null while {@link #shouldBlockOnlineStatus()} holds the report
+     * back, and the object itself otherwise.
+     */
+    public static Object onlineStatusReporter(Object api) {
+        if (api == null) return null;
+        return shouldBlockOnlineStatus() ? null : api;
+    }
+
+    /**
      * A LIVE room enter, the request that puts you on the host's viewer list (#420). Held back
      * while Ghost mode and its Watch LIVEs unseen switch are on, unless the eye was tapped in
      * that room to let the host see you.
      */
     static boolean holdLiveEnter(boolean revealed) {
         return answer(LIVE_ENTER, !revealed && Settings.GHOST_MODE.get() && Settings.GHOST_HIDE_LIVE_VIEWS.get());
+    }
+
+    /**
+     * A video like, answered on the phone while Ghost mode and its Keep likes on this phone
+     * switch are on ({@link LocalLikes}), and sent otherwise.
+     */
+    static boolean keepLike(boolean on) {
+        return answer(LOCAL_LIKE, on);
     }
 
     static boolean isStory(Aweme aweme) {

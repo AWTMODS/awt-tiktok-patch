@@ -9,12 +9,19 @@ package app.morphe.extension.tiktok.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import app.morphe.extension.tiktok.misc.EffectDeviceSpoof;
 import app.morphe.extension.tiktok.privacy.StoreIdentity;
+import app.morphe.extension.tiktok.font.EmojiFont;
+import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.AppIconPreference;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
+import app.morphe.extension.tiktok.settings.preference.CustomBadgePreference;
+import app.morphe.extension.tiktok.settings.preference.FollowListExportPreference;
 import app.morphe.extension.tiktok.settings.preference.ImportedFontPreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.ProfileShortcutChecklistPreference;
@@ -22,6 +29,7 @@ import app.morphe.extension.tiktok.settings.preference.ProfileTabChecklistPrefer
 import app.morphe.extension.tiktok.settings.preference.LocalProfileCountsPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SettingsRowChecklistPreference;
+import app.morphe.extension.tiktok.settings.preference.SwitchListPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
 /**
@@ -49,7 +57,10 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
     public static boolean isAvailable() {
         return SettingsStatus.foldableSplitViewEnabled
                 || SettingsStatus.amoledDarkModeEnabled
+                || SettingsStatus.liteDarkModeEnabled
                 || SettingsStatus.systemFontEnabled
+                || SettingsStatus.smallerTextSizesEnabled
+                || SettingsStatus.uiScaleEnabled
                 || SettingsStatus.turnOffHapticsEnabled
                 || SettingsStatus.screenTransitionsEnabled
                 || hasAppIconPicker()
@@ -68,6 +79,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.refreshRateEnabled
                 || SettingsStatus.cameraBrightnessEnabled
                 || SettingsStatus.effectDeviceSpoofEnabled
+                || SettingsStatus.gameLiveDeviceEnabled
                 || SettingsStatus.launcherShortcutsEnabled
                 || SettingsStatus.firstLaunchSetupEnabled
                 || SettingsStatus.screenCaptureEnabled
@@ -95,6 +107,37 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.animatedImageCacheEnabled;
     }
 
+    /**
+     * The Account facts lines a reader can leave off, in the sheet's order. Region covers the
+     * account region line too, Gifter points the next level's and total's, and the picture links
+     * all three sizes.
+     */
+    private static List<SwitchListPreference.Item> accountFactsLines(Context context) {
+        List<SwitchListPreference.Item> items = new ArrayList<>();
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Joined"), Settings.ACCOUNT_FACTS_HIDE_JOINED));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Region"), Settings.ACCOUNT_FACTS_HIDE_REGION));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Language"), Settings.ACCOUNT_FACTS_HIDE_LANGUAGE));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Gifter level"),
+                Settings.ACCOUNT_FACTS_HIDE_GIFTER_LEVEL));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Gifter points"),
+                Settings.ACCOUNT_FACTS_HIDE_GIFTER_POINTS));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Posts"), Settings.ACCOUNT_FACTS_HIDE_POSTS));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Liked videos"), Settings.ACCOUNT_FACTS_HIDE_LIKED));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Favorites"), Settings.ACCOUNT_FACTS_HIDE_FAVORITES));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Reposts"), Settings.ACCOUNT_FACTS_HIDE_REPOSTS));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Username last changed"),
+                Settings.ACCOUNT_FACTS_HIDE_USERNAME_CHANGE));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Display name last changed"),
+                Settings.ACCOUNT_FACTS_HIDE_NAME_CHANGE));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Private account"),
+                Settings.ACCOUNT_FACTS_HIDE_PRIVATE));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "SecUID"), Settings.ACCOUNT_FACTS_HIDE_SEC_UID));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Profile picture links"),
+                Settings.ACCOUNT_FACTS_HIDE_PICTURES));
+        items.add(new SwitchListPreference.Item(L10n.t(context, "Profile cover"), Settings.ACCOUNT_FACTS_HIDE_COVER));
+        return items;
+    }
+
     @Override
     public boolean getSettingsStatus() {
         return isAvailable();
@@ -110,10 +153,22 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                     "Split comment minimum width", "Window width needed to enable the layout. Restart TikTok to apply this.",
                     Settings.FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP, "%1$s dp", "%1$s dp"));
         }
-        if (SettingsStatus.amoledDarkModeEnabled || SettingsStatus.systemFontEnabled
+        if (SettingsStatus.amoledDarkModeEnabled || SettingsStatus.liteDarkModeEnabled
+                || SettingsStatus.systemFontEnabled
+                || SettingsStatus.smallerTextSizesEnabled || SettingsStatus.uiScaleEnabled
                 || SettingsStatus.turnOffHapticsEnabled || SettingsStatus.screenTransitionsEnabled
                 || hasAppIconPicker()) {
             addPreference(new SectionHeadingPreference(context, "Appearance"));
+        }
+        if (SettingsStatus.liteDarkModeEnabled) {
+            // TikTok Lite only (#543): the patch is declared for Lite alone.
+            addPreference(new TogglePreference(
+                    context,
+                    "Dark mode",
+                    "Turns on the dark theme TikTok Lite carries but never lets you pick. Restart "
+                            + "TikTok Lite to see the change.",
+                    Settings.LITE_DARK_MODE
+            ));
         }
         if (SettingsStatus.amoledDarkModeEnabled) {
             addPreference(new TogglePreference(
@@ -124,6 +179,24 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                             + "doesn't change. Restart TikTok to see the change.",
                     Settings.AMOLED_DARK_MODE
             ));
+        }
+        if (SettingsStatus.smallerTextSizesEnabled) {
+            // #476: the stops are on TikTok's own page, so this row only says where they are.
+            addPreference(new TogglePreference(
+                    context,
+                    "Smaller text sizes",
+                    "Adds three stops below the smallest size on TikTok's own Text size slider, in "
+                            + "Settings and privacy > Accessibility. Pick one there, then restart "
+                            + "TikTok.",
+                    Settings.SMALLER_TEXT_SIZES
+            ));
+        }
+        if (SettingsStatus.uiScaleEnabled) {
+            addPreference(new app.morphe.extension.tiktok.settings.preference.NumberInputPreference(context,
+                    "UI size",
+                    "Makes TikTok's whole interface smaller, text and buttons alike, so more fits "
+                            + "on screen. 100 leaves it as it is. Restart TikTok to see the change.",
+                    Settings.UI_SCALE_PERCENT, "%1$s%%"));
         }
         if (SettingsStatus.systemFontEnabled) {
             addPreference(new TogglePreference(
@@ -154,7 +227,21 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.IMPORTED_FONT
             ));
             addPreference(ImportedFontPreference.pickRow(context));
+            // Only where the patch put the fonts that come with Hushfeed in TikTok's assets.
+            ImportedFontPreference builtIn = ImportedFontPreference.builtInRow(context);
+            if (builtIn != null) addPreference(builtIn);
             addPreference(ImportedFontPreference.removeRow(context));
+            if (android.os.Build.VERSION.SDK_INT >= EmojiFont.MIN_SDK) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Use an imported emoji font",
+                        "Shows emoji in the font file you import below, whichever font the text "
+                                + "is in. Restart TikTok to see the change.",
+                        Settings.IMPORTED_EMOJI_FONT
+                ));
+                addPreference(ImportedFontPreference.emojiPickRow(context));
+                addPreference(ImportedFontPreference.emojiRemoveRow(context));
+            }
         }
         if (SettingsStatus.turnOffHapticsEnabled) {
             addPreference(new TogglePreference(
@@ -265,16 +352,39 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                             + "account was made. It's read from the account's ID, so very old "
                             + "accounts show nothing.",
                     Settings.SHOW_JOIN_DATE));
+            addPreference(new TogglePreference(context, "Show how many videos a profile has",
+                    "Under the @username on a profile, yours included, show how many videos it "
+                            + "has, as TikTok counts them.",
+                    Settings.SHOW_PROFILE_VIDEO_COUNT));
+            addPreference(new TogglePreference(context, "Show what changed since your last visit",
+                    "Under the @username on a profile, show how its followers, following, likes "
+                            + "and videos changed since you last opened it. The counts are kept on "
+                            + "this phone only.",
+                    Settings.SHOW_PROFILE_CHANGES));
+            addPreference(new TogglePreference(context, "Yellow counts for private lists",
+                    "On a profile that keeps its followers or following list private, that count "
+                            + "shows in yellow, so you can tell it's private before you tap it. Yours too.",
+                    Settings.YELLOW_PRIVATE_LISTS));
             addPreference(new TogglePreference(context, "Local profile counts",
                     "Show chosen counts on your own profile on this phone. Other people see the real counts.",
                     Settings.LOCAL_PROFILE_COUNTS));
             addPreference(new LocalProfileCountsPreference(context));
+            addPreference(new TogglePreference(context, "Local edits on other profiles",
+                    "Adds an Edit on this phone button under the @username on someone else's profile. "
+                            + "Set their follower, following and likes counts, and pick a profile "
+                            + "picture and a cover for them. A cover shows only where TikTok shows a "
+                            + "picture background. It's all kept on this phone, nothing is sent to "
+                            + "TikTok, and Use TikTok's in the editor puts a profile back.",
+                    Settings.LOCAL_OTHER_PROFILES));
             addPreference(new TogglePreference(context, "Local verified badge",
                     "Show a verified badge on your own profile on this phone. Other people see your real status.",
                     Settings.LOCAL_PROFILE_VERIFIED_BADGE));
+            addPreference(CustomBadgePreference.pickRow(context));
+            addPreference(CustomBadgePreference.removeRow(context));
             addPreference(new TogglePreference(context, "Hide your account warning",
                     "Hide the restriction notice on your own profile on this phone. TikTok's restrictions and appeals still apply.",
                     Settings.HIDE_OWN_PROFILE_RESTRICTION_NOTICE));
+            addPreference(new FollowListExportPreference(context));
         }
         if (SettingsStatus.copyIdsEnabled) {
             addPreference(new TogglePreference(
@@ -288,13 +398,36 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Show the value before copying",
+                    "The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share "
+                            + "sheet open a small sheet with the value and a Copy button instead of "
+                            + "copying right away. Account facts opens at the bottom with a Copy button "
+                            + "on every line.",
+                    Settings.COPY_SHEETS
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Account facts on profiles",
                     "A profile's share sheet gets an Account facts button. It shows what TikTok already "
-                            + "sent about the account: when it joined, its region and language, when its "
-                            + "username and display name last changed, whether it's private and whether "
-                            + "its liked videos are public. Nothing extra is fetched.",
+                            + "sent about the account: when it joined, its region and language, its gifter "
+                            + "level and SecUID, how many posts, liked videos, favorites and reposts it has, "
+                            + "when its username and display name last changed, whether it's private and "
+                            + "whether its liked videos are public. Links to its profile picture and cover "
+                            + "come last. Tap a value to copy just that one. Nothing extra is fetched.",
                     Settings.ACCOUNT_FACTS
             ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Account facts in rounded bars",
+                    "Each line on the Account facts sheet sits in a rounded bar of its own, its name "
+                            + "small over its value, so long values are easier to read. Tap a bar to "
+                            + "copy its value.",
+                    Settings.ACCOUNT_FACTS_BARS
+            ));
+            addPreference(new SwitchListPreference(context, "account_facts_hidden_lines",
+                    "Hide lines in Account facts",
+                    "Pick what to leave off the Account facts sheet. The rest stays on it.",
+                    accountFactsLines(context)));
             addPreference(new TogglePreference(
                     context,
                     "Account country on profiles",
@@ -309,6 +442,14 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                             + "A full name typed after an @ opens a search for that name. "
                             + "The rest of the bio still translates on a tap.",
                     Settings.BIO_MENTION_LINKS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Links to other apps in bios",
+                    "A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns "
+                            + "into a pill in that app's color. Tapping it opens that account's public "
+                            + "page in the app or your browser. Nothing is looked up before you tap.",
+                    Settings.BIO_SOCIAL_LINKS
             ));
         }
         if (SettingsStatus.promotionalBannersEnabled) {
@@ -355,6 +496,15 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                         Settings.HIDE_PROFILE_THOUGHTS
                 ));
             }
+            if (SettingsStatus.addBioEnabled || SettingsStatus.profileTipsEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Hide tips on your profile",
+                        "Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. "
+                                + "You can still add a bio from Edit profile.",
+                        Settings.HIDE_ADD_BIO
+                ));
+            }
             if (SettingsStatus.thoughtsSwitchEnabled) {
                 addPreference(new TogglePreference(
                         context,
@@ -379,6 +529,15 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                         "Keep the TikTok Minis entry in the menu your profile's top right button opens, "
                                 + "and hide the row of app icons under it so the menu is shorter.",
                         Settings.HIDE_PROFILE_MENU_MINIS_ICONS
+                ));
+            }
+            if (SettingsStatus.coinPurchasePagesEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Hide coin purchases",
+                        "Close TikTok's Get Coins page and its coin package sheets as they open, so no "
+                                + "coin packages or prices show. Your coins, gifts and Balance stay as they are.",
+                        Settings.HIDE_COIN_PURCHASES
                 ));
             }
         }
@@ -417,7 +576,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         // the store check on Privacy, under a heading of its own.
         if (SettingsStatus.screenCaptureEnabled || SettingsStatus.videoOverlaysEnabled
                 || SettingsStatus.refreshRateEnabled || SettingsStatus.cameraBrightnessEnabled
-                || SettingsStatus.effectDeviceSpoofEnabled
+                || SettingsStatus.effectDeviceSpoofEnabled || SettingsStatus.gameLiveDeviceEnabled
                 || SettingsStatus.launcherShortcutsEnabled || SettingsStatus.firstLaunchSetupEnabled
                 || SettingsStatus.storeIdentityEnabled || SettingsStatus.passkeySignInEnabled
                 || SettingsStatus.appLanguageEnabled || SettingsStatus.remoteConfigFreezeEnabled) {
@@ -488,6 +647,16 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                     .withChoices(EffectDeviceSpoof.listedLabels(), EffectDeviceSpoof.listedModels(),
                             "Type another model"));
         }
+        if (SettingsStatus.gameLiveDeviceEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Report a newer phone to game LIVE",
+                    "TikTok's server picks the qualities a game LIVE can stream in, and some phones get fewer than they can handle. "
+                            + "While you set up a LIVE, this tells the LIVE server you have a Galaxy S25 Ultra. "
+                            + "Sign-in and everything else still see your real phone. A quality your phone can't keep up with may stutter.",
+                    Settings.REPORT_NEWER_PHONE_TO_GAME_LIVE
+            ));
+        }
         if (SettingsStatus.launcherShortcutsEnabled) {
             addPreference(new TogglePreference(
                     context,
@@ -508,6 +677,19 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 Settings.HIDE_SETTINGS_ROW
         ));
         addPreference(new SettingsRowChecklistPreference(context));
+        // Every bundle shows notices of its own (a save, a block's Undo, a reminder), so these stay.
+        addPreference(new TogglePreference(
+                context,
+                "Show notices at the top",
+                "Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",
+                Settings.NOTICES_AT_TOP
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Blur behind notices",
+                "Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.",
+                Settings.NOTICE_BLUR
+        ));
         // Shown from the same start of TikTok's main screen as the settings row, so every bundle has it.
         addPreference(new TogglePreference(
                 context,

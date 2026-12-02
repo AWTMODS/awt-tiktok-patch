@@ -28,6 +28,7 @@ import app.morphe.extension.shared.settings.PausedProcess;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.live.LivePanelTheme;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,10 +62,15 @@ public class AmoledThemeTest {
     @Before public void setUp() {
         AmoledTheme.resetForTests();
         HookStatus.clear();
+        // Every test here runs the switch, which saves the marker, and a setting's value is static.
+        Settings.AMOLED_SWITCH_BUILT_IN.resetToDefault();
+        // The switch patch's registration, as a build with the default option has it.
+        SettingsStatus.amoledDarkModeEnabled = true;
     }
 
     @After public void tearDown() {
         AmoledTheme.resetForTests();
+        SettingsStatus.amoledDarkModeEnabled = false;
         PausedProcess.set(false);
         Settings.AMOLED_DARK_MODE.save(true);
         Utils.setContext(RuntimeEnvironment.getApplication());
@@ -106,6 +112,24 @@ public class AmoledThemeTest {
         assertFalse(AmoledTheme.restoring());
     }
 
+    /** #521: what lets AMOLED dark theme be picked by default later without turning anyone's dark mode black. */
+    @Test public void aBuildWithTheSwitchRemembersThePhoneHadIt() {
+        assertFalse(Settings.amoledSwitchWasBuiltIn());
+        AmoledTheme.setForTests(BLACK, lightRestore());
+        assertTrue(AmoledTheme.on());
+        assertTrue(Settings.amoledSwitchWasBuiltIn());
+    }
+
+    @Test public void aBuildWithoutTheSwitchOrTheThemeRemembersNothing() {
+        SettingsStatus.amoledDarkModeEnabled = false;
+        AmoledTheme.setForTests(BLACK, lightRestore());
+        assertTrue(AmoledTheme.on());
+        SettingsStatus.amoledDarkModeEnabled = true;
+        AmoledTheme.resetForTests();
+        assertTrue(AmoledTheme.on());
+        assertFalse(Settings.amoledSwitchWasBuiltIn());
+    }
+
     @Test public void offPutsTikToksGraysBack() {
         switchOff();
         AmoledTheme.setForTests(BLACK, lightRestore());
@@ -122,6 +146,18 @@ public class AmoledThemeTest {
         int dark = background(stock);
         AmoledTheme.restore(stock);
         assertEquals(dark, background(stock));
+    }
+
+    @Test public void withTheSwitchLeftOutASavedOffIsIgnored() {
+        // Patched with the option off: no hooks put the grays back, so the parts that ask on()
+        // (Compose cards, comment bar, web pages, LIVE panel) stay with the black resources.
+        switchOff();
+        SettingsStatus.amoledDarkModeEnabled = false;
+        AmoledTheme.setForTests(MOCHA, lightRestore());
+        assertTrue(AmoledTheme.on());
+        assertFalse(AmoledTheme.restoring());
+        assertEquals(((long) MOCHA & 0xFFFFFFFFL) << 32, AmoledTheme.composeCard(0xFF1E1E1E00000000L));
+        assertEquals(MOCHA, AmoledTheme.customColor());
     }
 
     @Test public void theAnswerHoldsUntilTheNextStart() {

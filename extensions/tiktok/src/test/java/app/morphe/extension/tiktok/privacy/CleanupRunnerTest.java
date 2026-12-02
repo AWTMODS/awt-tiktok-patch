@@ -31,10 +31,17 @@ public class CleanupRunnerTest {
         /** A list whose removed items keep being listed, as a cached list does. */
         boolean sticky;
         String failOn;
+        /** Items TikTok refuses one by one, marked as about that item alone. */
+        final java.util.Set<String> refusedAlone = new java.util.HashSet<>();
         End failure = End.REFUSED;
         int fetchFailureAt = -1;
         RuntimeException unexpected;
         CleanupRunner.Request last;
+        /** Whether the source has a second way to remove an item refused on its own. */
+        boolean secondWay;
+        /** Items the second way removes; the rest it refuses alone too, or with {@link #againEnd}. */
+        final java.util.Set<String> removableAgain = new java.util.HashSet<>();
+        End againEnd;
 
         Listing(int count) {
             for (int index = 0; index < count; index++) items.add("v" + index);
@@ -55,8 +62,25 @@ public class CleanupRunnerTest {
             requests.add("remove " + id);
             if (unexpected != null) throw unexpected;
             if (id.equals(failOn)) throw new Failure(failure, "removal refused");
+            if (refusedAlone.contains(id)) {
+                throw new Failure(End.REFUSED, "status code 2065 gone", 2065).forThisItemOnly();
+            }
             removed.add(id);
             if (!sticky) items.remove(id);
+        }
+
+        @Override
+        public CleanupRunner.Request again(String id) {
+            if (!secondWay) return null;
+            return () -> {
+                requests.add("again " + id);
+                if (againEnd != null) throw new Failure(againEnd, "second way refused");
+                if (!removableAgain.contains(id)) {
+                    throw new Failure(End.REFUSED, "status code 2065 still gone", 2065).forThisItemOnly();
+                }
+                removed.add(id);
+                items.remove(id);
+            };
         }
 
         @Override
@@ -289,6 +313,104 @@ public class CleanupRunnerTest {
                     listing.requests.get(listing.requests.size() - 1));
             assertEquals(List.of("v4", "v5", "v6", "v7", "v8", "v9"), listing.items.subList(1, 7));
         }
+    }
+
+    @Test public void aRefusalAboutOneItemSkipsItAndTheRunGoesOn() {
+        // #557: a comment on a video that's gone is refused on its own; the rest still go.
+        Listing listing = new Listing(30);
+        listing.refusedAlone.add("v0");
+        listing.refusedAlone.add("v21");
+        List<Integer> counts = new ArrayList<>();
+        CleanupRunner runner = runner(listing, new Clock(), counts);
+
+        assertEquals(End.DONE, runner.run());
+        assertEquals(28, runner.removed());
+        assertEquals(2, runner.skipped());
+        assertEquals(List.of("v0", "v21"), listing.items);
+        assertEquals("status code 2065 gone", runner.lastRefusal());
+        for (String id : List.of("v0", "v21", "v5")) {
+            assertEquals(id + " was asked once", 1,
+                    listing.requests.stream().filter(request -> request.equals("remove " + id)).count());
+        }
+        assertEquals("only removals are counted as they land", 28, counts.size());
+    }
+
+    @Test public void aRefusalAboutOneItemTriesTheSourcesSecondWayAfterAPauseBeforeSkipping() {
+        // #557: comment history deletes a comment on a video you can't see with scenario 5.
+        Listing listing = new Listing(5);
+        listing.refusedAlone.add("v1");
+        listing.refusedAlone.add("v3");
+        listing.secondWay = true;
+        listing.removableAgain.add("v1");
+        Clock clock = new Clock();
+        List<Integer> counts = new ArrayList<>();
+        CleanupRunner runner = runner(listing, clock, counts);
+
+        assertEquals(End.DONE, runner.run());
+        assertEquals(4, runner.removed());
+        assertEquals(1, runner.skipped());
+        assertEquals(List.of("v3"), listing.items);
+        assertEquals("status code 2065 still gone", runner.lastRefusal());
+        List<String> asked = listing.requests.stream().filter(request -> !request.startsWith("fetch")).toList();
+        assertEquals(List.of("remove v0", "remove v1", "again v1", "remove v2", "remove v3", "again v3", "remove v4"),
+                asked);
+        assertEquals("the second way waited like every other request",
+                listing.requests.size() - 1, clock.pauses.size());
+        assertEquals(List.of(1, 2, 3, 4), counts);
+    }
+
+    @Test public void stopDuringThePauseBeforeTheSecondWaySendsNothingMore() {
+        Listing listing = new Listing(5);
+        listing.refusedAlone.add("v1");
+        listing.secondWay = true;
+        listing.removableAgain.add("v1");
+        Clock clock = new Clock();
+        CleanupRunner runner = runner(listing, clock, new ArrayList<>());
+        // Pauses: before remove v0 (1), before remove v1 (2), before the second way for v1 (3).
+        clock.during = pause -> {
+            if (pause == 3) runner.stop();
+        };
+
+        assertEquals(End.STOPPED, runner.run());
+        assertEquals("remove v1", listing.requests.get(listing.requests.size() - 1));
+        assertEquals(0, runner.skipped());
+    }
+
+    @Test public void aSecondWayRefusedForMoreThanTheItemEndsTheRunAsBefore() {
+        for (End end : new End[] {End.REFUSED, End.NETWORK}) {
+            Listing listing = new Listing(5);
+            listing.refusedAlone.add("v1");
+            listing.secondWay = true;
+            listing.againEnd = end;
+            CleanupRunner runner = runner(listing, new Clock(), new ArrayList<>());
+
+            assertEquals(end, runner.run());
+            assertEquals(1, runner.removed());
+            assertEquals("nothing went out after the " + end, "again v1",
+                    listing.requests.get(listing.requests.size() - 1));
+        }
+    }
+
+    @Test public void tenItemsInARowRefusedOneByOneEndTheRunAsRefused() {
+        Listing listing = new Listing(25);
+        for (int index = 0; index < 15; index++) listing.refusedAlone.add("v" + index);
+        CleanupRunner runner = runner(listing, new Clock(), new ArrayList<>());
+
+        assertEquals(End.REFUSED, runner.run());
+        assertEquals(0, runner.removed());
+        assertEquals(CleanupRunner.SKIPS_IN_A_ROW, runner.skipped());
+        assertEquals("nothing went out after the tenth", "remove v9",
+                listing.requests.get(listing.requests.size() - 1));
+    }
+
+    @Test public void aRemovalBetweenSkipsStartsTheRowAgain() {
+        Listing listing = new Listing(40);
+        for (int index = 0; index < 40; index += 2) listing.refusedAlone.add("v" + index);
+        CleanupRunner runner = runner(listing, new Clock(), new ArrayList<>());
+
+        assertEquals(End.DONE, runner.run());
+        assertEquals(20, runner.removed());
+        assertEquals(20, runner.skipped());
     }
 
     @Test public void aRefusedListReadEndsTheRun() {

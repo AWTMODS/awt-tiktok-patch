@@ -47,6 +47,7 @@ private const val TAB_BADGES_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/na
 private const val FEED_REFRESH_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/FeedRefresh;"
 private const val FEED_LOCK_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/wellbeing/FeedLock;"
 private const val START_PAGE_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/StartPage;"
+private const val BACK_EXIT_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/BackExit;"
 private const val FEED_BUTTONS_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/FeedButtons;"
 private const val PROFILE_TAB_WATCH_HISTORY_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/ProfileTabWatchHistory;"
 private const val BOTTOM_TAB_ICONS_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/navigation/BottomTabIcons;"
@@ -100,6 +101,32 @@ internal fun MutableMethod.answerBackWithStartPage() {
     addInstruction(
         back.namedAt,
         "invoke-static/range {v${back.tag} .. v${back.tag}}, $START_PAGE_CLASS_DESCRIPTOR->backPressedOn(Ljava/lang/String;)V",
+    )
+}
+
+/**
+ * Exit with one Back (#489) in TikTok's press-twice-to-quit check: every Back reads as one past
+ * the gap, so the check never quits on its own, and its "Tap again to exit" toast is skipped the
+ * way TikTok skips it for a finishing activity. The start page then leaves from Home. BackExit
+ * hands both answers back untouched while the switch is off.
+ */
+internal fun MutableMethod.leaveOnFirstBack() {
+    val back = backAgain()
+        ?: throw PatchException("Feed tab navigation: TikTok's press-twice-to-quit check no longer reads where it did.")
+    // Latest first, so the earlier indexes still point where they did.
+    addInstructions(
+        back.toastAt,
+        """
+            invoke-static/range {v${back.finishing} .. v${back.finishing}}, $BACK_EXIT_CLASS_DESCRIPTOR->skipAgainToast(I)I
+            move-result v${back.finishing}
+        """,
+    )
+    addInstructions(
+        back.firstBackAt,
+        """
+            invoke-static/range {v${back.compared} .. v${back.compared}}, $BACK_EXIT_CLASS_DESCRIPTOR->pastTheGap(I)I
+            move-result v${back.compared}
+        """,
     )
 }
 
@@ -260,7 +287,7 @@ internal fun MutableMethod.offerBottomTabIcons() {
 @Suppress("unused")
 val feedTabNavigationPatch = bytecodePatch(
     name = "Feed tab navigation",
-    description = "Lets you hide feed and bottom tabs you don't use, put Discover in the " +
+    description = "Lets you hide feed and bottom tabs you don't use, put Discover or Community in the " +
         "bottom bar and Friends in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, " +
         "choose the tab TikTok opens on, stop For You reloading when you tap Home and hold " +
         "Profile to open your Watch history. Starts off, " +
@@ -304,6 +331,15 @@ val feedTabNavigationPatch = bytecodePatch(
         } catch (problem: PatchException) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[Feed tab navigation] Left out the bottom bar height on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // Exit with one Back (#489) answers TikTok's press-twice-to-quit check. Same rule as
+        // above: BackAgainAnchorsTest holds it on a declared build.
+        val backAgain = try {
+            BackAgainFingerprint.method
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[Feed tab navigation] Left out Exit with one Back on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
 
@@ -394,6 +430,24 @@ val feedTabNavigationPatch = bytecodePatch(
                 """,
             )
         }
+        // #558: the kinds of notification picked under Inbox leave the red count, the dot and the
+        // bubble. The tab badge show hands its three numbers through the extension with TikTok's
+        // own counts by notice group, and each of the bubble's slots its count where its four
+        // paths meet. Both sites are found before the bubble's early return moves its indexes;
+        // on a build where either is missing, neither is hooked and the row stays hidden.
+        val badgeShow = InboxTabBadgeShowFingerprint.methodOrNull
+        val badgeSite = badgeShow?.tabBadgeSite()
+        val countMaps = badgeSite?.let { classDefByOrNull(it.manager) }?.let(::noticeCountMaps)
+        val slotSite = InboxNoticeBubbleFingerprint.method.bubbleSlotSite()
+        if (badgeShow != null && badgeSite != null && countMaps != null && slotSite != null) {
+            badgeShow.addInstructions(badgeSite.insertAt, badgeSite.smali(countMaps))
+            InboxNoticeBubbleFingerprint.method.addInstructionsAtControlFlowLabel(slotSite.index, slotSite.smali())
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableBadgeKinds()V",
+            )
+        }
+
         // The bubble over Inbox counting new likes, followers and who's LIVE, which TikTok floats
         // up when it opens (#170). It goes with the badges: its show returns before it starts.
         InboxNoticeBubbleFingerprint.method.apply {
@@ -443,7 +497,7 @@ val feedTabNavigationPatch = bytecodePatch(
             mutableClassDefBy(sites.navHeight.owner).findMutableMethodOf(sites.navHeight.method)
                 .adjustNavHeight(sites.navHeight)
             // TikTok pins each tab's icon to its top and name to its bottom, which meet on a
-            // shorter bar unless both move in.
+            // shorter bar unless both shrink with it, and drift apart on a taller one.
             icon.methods.mutableCopyOf(cellConstructor).holdBarCellContent()
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
@@ -607,6 +661,15 @@ val feedTabNavigationPatch = bytecodePatch(
         // feed is there to keep out of sight. It goes to the start tab instead, and leaves the app
         // from there.
         BackPressFingerprint.method.answerBackWithStartPage()
+        // TikTok asks its press-twice-to-quit check before that handler, so with Exit with one
+        // Back on, the first Back on Home reaches the start page instead of a toast.
+        if (backAgain != null) {
+            backAgain.leaveOnFirstBack()
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableExitWithOneBack()V",
+            )
+        }
 
         // TikTok's feed button row (play and pause, previous, next) shows only while a screen reader
         // with touch exploration runs. Its check answers yes first when the switch is on.

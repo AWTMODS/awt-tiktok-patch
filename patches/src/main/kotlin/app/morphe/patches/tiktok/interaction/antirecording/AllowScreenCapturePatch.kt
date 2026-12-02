@@ -26,6 +26,7 @@ import app.morphe.util.classesCallingMethods
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.findMutableMethodOf
 import app.morphe.util.getReference
+import app.morphe.util.readOnly
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -47,7 +48,7 @@ private val INT_CONSTANTS = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST,
 /**
  * Whether the Window addFlags or setFlags call at [index] could set the secure flag. One whose own
  * block loads its flags as a constant without it can't, so it's left alone and its class isn't
- * rewritten: on 47.8.3 that's 141 of the 267 classes with a Window flag call, and the classes
+ * rewritten: on 47.9.3 that's 141 of the 267 classes with a Window flag call, and the classes
  * rewritten set Simple mode's patching peak (#339). [targets] are the method's branch targets.
  */
 internal fun mayAddSecure(instructions: List<Instruction>, index: Int, targets: Set<Int>): Boolean {
@@ -118,7 +119,8 @@ val allowScreenCapturePatch = bytecodePatch(
         for (callerType in callers) {
             if (callerType.startsWith("Lapp/morphe/extension/")) continue
             val owner = classDefByOrNull(callerType) ?: continue
-            owner.methods.forEach { method ->
+            // Read only, so a caller made mutable earlier doesn't keep a built copy of every body (#497).
+            owner.methods.map(Method::readOnly).forEach { method ->
                 val instructions = method.implementation?.instructions?.toList() ?: return@forEach
                 val targets by lazy { method.branchTargets() }
                 instructions.forEachIndexed { index, instruction ->

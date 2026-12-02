@@ -111,11 +111,11 @@ final class SecurePopupProbe {
     }
 
     /**
-     * Compose's PopupProperties, Density, PopupPositionProvider and PopupLayout as TikTok 47.8.3's
+     * Compose's PopupProperties, Density, PopupPositionProvider and PopupLayout as TikTok 47.9.3's
      * R8 named them.
      */
     private static String[] composeNames() {
-        return new String[]{"X.010u", "X.01nR", "X.010s", "X.01sF"};
+        return new String[]{"X.012n", "X.01oh", "X.012l", "X.01sY"};
     }
 
     private static int dp(Activity activity, int value) {

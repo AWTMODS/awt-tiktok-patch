@@ -33,7 +33,7 @@ class AppCompatibilitiesMatchFixturesTest {
 
     @Test
     fun `the bundle verifier rejects each omitted host and version lookalikes`() {
-        val versions = AppCompatibilities.tiktok().single().targets.map { checkNotNull(it.version) }
+        val versions = AppCompatibilities.declared().flatMap { it.targets }.map { checkNotNull(it.version) }
         BundleVerifier.requireTargetDescription("TikTok " + versions.joinToString(", "))
         for (missing in versions) {
             val others = versions.filter { it != missing }.joinToString(", ")
@@ -64,7 +64,7 @@ class AppCompatibilitiesMatchFixturesTest {
     @Test
     fun `each declared target carries the version code of its vendor build`() {
         val targets = AppCompatibilities.tiktok().single().targets
-        val expected = mapOf("47.8.3" to AppCompatibilities.TIKTOK_4783_VERSION_CODE)
+        val expected = mapOf("48.0.4" to AppCompatibilities.TIKTOK_4804_VERSION_CODE)
         assertEquals("declared versions", expected.keys, targets.map { it.version }.toSet())
         assertEquals("the codes the Play Store patch accepts", expected.values.toSet(), AppCompatibilities.TIKTOK_VERSION_CODES)
         for (target in targets) {

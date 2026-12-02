@@ -10,8 +10,16 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
+import android.content.Context;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.text.Spanned;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.ss.android.ugc.aweme.feed.model.Aweme;
@@ -52,6 +60,7 @@ public class GridViewCountTest {
 
     /** 2025-10-07 15:04:05 UTC. */
     private static final long POSTED = 1_759_849_445L;
+    private static final int BAR_HEIGHT = 150;
 
     public static final class Stats extends AwemeStatistics {
         @Override public long getPlayCount() { return 1000; }
@@ -102,6 +111,7 @@ public class GridViewCountTest {
         Settings.HIDE_GRID_VIEW_COUNT.resetToDefault();
         Settings.VIDEO_LENGTH_ON_GRID.resetToDefault();
         Settings.PUBLISH_DATE_ON_GRID.resetToDefault();
+        Settings.PUBLISH_DATE_GRID_SPOT.resetToDefault();
         Settings.SHOW_ENGAGEMENT_RATE.resetToDefault();
     }
 
@@ -155,6 +165,113 @@ public class GridViewCountTest {
         ProfileGridCount.show(view, "");
         assertEquals("", view.getText().toString());
         assertArrayEquals(new Drawable[4], view.getCompoundDrawablesRelative());
+    }
+
+    /**
+     * #519: with a date or length on a line under the count, Android centered the play icon on
+     * the whole label, between the two lines. It stays on the count's line now.
+     */
+    @Test public void thePlayIconStaysOnTheCountsLineAboveADate() {
+        TextView view = countInBar();
+        Drawable icon = new ColorDrawable(0xFFFFFFFF);
+        icon.setBounds(0, 0, 24, 24);
+        view.setCompoundDrawablePadding(6);
+        view.setCompoundDrawablesRelative(icon, null, null, null);
+        ProfileGridCount.show(view, "1K\nOct 7, 2025");
+        assertNull("no longer centered on the whole label", view.getCompoundDrawablesRelative()[0]);
+        CharSequence shown = view.getText();
+        assertEquals(" 1K\nOct 7, 2025", shown.toString());
+        ImageSpan[] spans = ((Spanned) shown).getSpans(0, shown.length(), ImageSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals("on the first line, before the count", 0, ((Spanned) shown).getSpanStart(spans[0]));
+        assertEquals("TikTok's size plus its gap", new Rect(0, 0, 30, 24), spans[0].getDrawable().getBounds());
+
+        // The next bind has one line: TikTok puts the icon back, and there it stays.
+        view.setCompoundDrawablesRelative(icon, null, null, null);
+        ProfileGridCount.show(view, "1K");
+        assertEquals(icon, view.getCompoundDrawablesRelative()[0]);
+        assertEquals("1K", view.getText().toString());
+    }
+
+    /** Issue #546: above the count, the date takes the length along, and after it the length stays under. */
+    @Test public void theDateCanSitBesideOrAboveTheCountWithTheLength() {
+        Settings.SHOW_ENGAGEMENT_RATE.save(true);
+        Settings.VIDEO_LENGTH_ON_GRID.save(true);
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        String date = AlwaysShowPublishDatePatch.gridDate(new Cell());
+        assertNotNull(date);
+        assertEquals("1K · 4.2%\n" + date + " · 0:42", ProfileGridCount.text("1K", new Cell()));
+        Settings.PUBLISH_DATE_GRID_SPOT.save("beside");
+        assertEquals("1K · 4.2% · " + date + "\n0:42", ProfileGridCount.text("1K", new Cell()));
+        Settings.PUBLISH_DATE_GRID_SPOT.save("above");
+        assertEquals(date + " · 0:42\n1K · 4.2%", ProfileGridCount.text("1K", new Cell()));
+
+        // With nothing on the count's line, the date and length lead as before.
+        Settings.SHOW_ENGAGEMENT_RATE.save(false);
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        assertEquals(date + " · 0:42", ProfileGridCount.text("1K", new Cell()));
+        // The spot follows the grid date only: with it off, the length stays under the count.
+        Settings.HIDE_GRID_VIEW_COUNT.save(false);
+        Settings.PUBLISH_DATE_ON_GRID.save(false);
+        assertEquals("1K\n0:42", ProfileGridCount.text("1K", new Cell()));
+    }
+
+    /** Issue #546: with the date above the count, the play icon goes on the count's line, the last one. */
+    @Test public void thePlayIconFollowsTheCountUnderADateAbove() {
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        Settings.PUBLISH_DATE_GRID_SPOT.save("above");
+        TextView view = countInBar();
+        Drawable icon = new ColorDrawable(0xFFFFFFFF);
+        icon.setBounds(0, 0, 24, 24);
+        view.setCompoundDrawablePadding(6);
+        view.setCompoundDrawablesRelative(icon, null, null, null);
+        ProfileGridCount.show(view, "Oct 7, 2025\n1K");
+        assertNull(view.getCompoundDrawablesRelative()[0]);
+        CharSequence shown = view.getText();
+        assertEquals("Oct 7, 2025\n 1K", shown.toString());
+        ImageSpan[] spans = ((Spanned) shown).getSpans(0, shown.length(), ImageSpan.class);
+        assertEquals(1, spans.length);
+        assertEquals("before the count", "Oct 7, 2025\n".length(), ((Spanned) shown).getSpanStart(spans[0]));
+    }
+
+    /** The count's view inside TikTok's cell: a weighted child of a bar with a fixed height. */
+    private static TextView countInBar() {
+        Context context = RuntimeEnvironment.getApplication();
+        TextView view = new TextView(context);
+        LinearLayout bar = new LinearLayout(context);
+        bar.addView(view, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        new FrameLayout(context).addView(bar,
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, BAR_HEIGHT));
+        return view;
+    }
+
+    private static View barOf(TextView view) {
+        return (View) view.getParent();
+    }
+
+    @Test public void aSecondLineLetsTheBarGrowAndKeepsItsHeightAsTheFloor() {
+        TextView view = countInBar();
+        ProfileGridCount.show(view, "1K\nOct 7, 2025 · 0:42");
+        assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, barOf(view).getLayoutParams().height);
+        assertEquals(BAR_HEIGHT, barOf(view).getMinimumHeight());
+
+        // A recycled cell comes back already grown, and its floor has to survive that.
+        ProfileGridCount.show(view, "1K\n0:42");
+        assertEquals(BAR_HEIGHT, barOf(view).getMinimumHeight());
+    }
+
+    @Test public void aLabelWithoutTheCountCanWrapSoItsBarGrowsToo() {
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        TextView view = countInBar();
+        ProfileGridCount.show(view, "Oct 7, 2025 · 0:42");
+        assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, barOf(view).getLayoutParams().height);
+    }
+
+    @Test public void aPlainCountLeavesTikToksBarAlone() {
+        TextView view = countInBar();
+        ProfileGridCount.show(view, "1K");
+        assertEquals(BAR_HEIGHT, barOf(view).getLayoutParams().height);
+        assertEquals(0, barOf(view).getMinimumHeight());
     }
 
     @Test public void pauseAndAMissingPatchKeepTheCount() {

@@ -9,6 +9,8 @@ import android.app.Application;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -19,6 +21,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.Logger;
@@ -27,6 +30,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.download.LiveRecorder;
 import app.morphe.extension.tiktok.download.LiveRecordingSaver;
+import app.morphe.extension.tiktok.ghostmode.LiveUnseenButton;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
@@ -74,6 +78,12 @@ public final class LiveRecordChip {
      * page to resume is usually one that isn't shown.
      */
     private static final Map<Object, Boolean> PAGES = new WeakHashMap<>();
+    /**
+     * The room pagers those pages sat in (#413). In TikTok's small window no new page resumes, and
+     * the pager drops pages more than one room from the one shown, so after a few arrow taps every
+     * page seen is gone. Its pager still says which room it plays.
+     */
+    private static final Map<Object, Boolean> PAGERS = new WeakHashMap<>();
     /** Clear-screen controllers can be created before their room page resumes. */
     private static final Map<String, Boolean> CLEAR_ROOM_STATES = new HashMap<>();
     private static WeakReference<Object> page = new WeakReference<>(null);
@@ -173,6 +183,33 @@ public final class LiveRecordChip {
         return SettingsStatus.liveControlsEnabled && Settings.RECORD_LIVE.get() && !Setting.isPaused();
     }
 
+    /** True while Record is offered in the menu from holding the middle of a LIVE (#359). */
+    public static boolean inMenu() {
+        return enabled() && buttonsInMenu();
+    }
+
+    /**
+     * Whether LIVE buttons in the long-press menu has the room's buttons in that menu now. A room
+     * Watch LIVEs unseen holds opens with none of TikTok's own widgets, so holding its middle
+     * opens nothing, and there they stay on the video until TikTok enters the room (D#359).
+     */
+    public static boolean buttonsInMenu() {
+        return Settings.LIVE_BUTTONS_IN_MENU.get() && !LiveUnseenButton.roomUnbuilt();
+    }
+
+    /** What Record's row in that menu says, which is what a tap on it will do. */
+    public static String menuLabel() {
+        if (saving) return L10n.t("Saving the recording");
+        if (recorder != null && recorder.recording()) return L10n.t("Stop recording this LIVE");
+        return L10n.t("Record");
+    }
+
+    /** Record's row was tapped: the chip's tap, plus word of a save, which no chip is there to show. */
+    public static void menuTap() {
+        onChipTap();
+        if (saving) Utils.showToastShort(L10n.t("Saving the recording"));
+    }
+
     /** Called as a LIVE room's page begins to resume, with that page. */
     public static void noteRoomFragment(Object fragment) {
         try {
@@ -189,6 +226,7 @@ public final class LiveRecordChip {
             if (!(activityObject instanceof Activity)) return;
             Activity activity = (Activity) activityObject;
             PAGES.put(fragment, Boolean.TRUE);
+            notePager(fragment);
             host = new WeakReference<>(activity);
             hostResumed = true;
             registerCallbacks(activity);
@@ -358,14 +396,16 @@ public final class LiveRecordChip {
     }
 
     private static void showChip(Activity activity) {
+        if (buttonsInMenu()) {
+            removeChip();
+            return;
+        }
         if (chip != null && chip.getContext() == activity && chip.getParent() != null
                 && !drawnAtOtherSize(chip)) return;
         removeChip();
         ViewGroup content = activity.findViewById(android.R.id.content);
         if (content == null) return;
-        TextView view = new TextView(activity);
-        styleChip(view);
-        view.setOnClickListener(clicked -> onChipTap());
+        TextView view = buildChip(activity);
         markStacked(view, STACK_RECORD, dp(activity, TOP_DP), dp(activity, GAP_DP));
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -375,6 +415,25 @@ public final class LiveRecordChip {
         content.addView(view, params);
         chip = view;
         view.post(() -> stayClear(activity));
+    }
+
+    /**
+     * The Record chip: a tap starts or stops a recording, and holding it lists what recordings
+     * are made from, the stream or the screen (#529).
+     */
+    static TextView buildChip(Activity activity) {
+        TextView view = new TextView(activity);
+        styleChip(view);
+        view.setOnClickListener(clicked -> onChipTap());
+        view.setOnLongClickListener(held -> {
+            try {
+                LiveRecordSource.pick(held.getContext());
+            } catch (Throwable failure) {
+                Logger.printException(() -> "Could not list the LIVE recording sources", failure);
+            }
+            return true;
+        });
+        return view;
     }
 
     /** Below the room's top bar, where the chip sits unless something to tap is there. */
@@ -394,12 +453,13 @@ public final class LiveRecordChip {
 
     /**
      * Hushfeed's own buttons over a LIVE room stack top to bottom in this order: the Record chip,
-     * Auto tap, the block button, then Ghost mode's eye.
+     * Auto tap, the block button, Ghost mode's eye, then the room ID and connection line.
      */
     public static final int STACK_RECORD = 1;
     public static final int STACK_AUTO_TAP = 2;
     public static final int STACK_BLOCK = 3;
     public static final int STACK_UNSEEN = 4;
+    public static final int STACK_ROOM_INFO = 5;
 
     /** A stacked button's place in the stack, the top it asks for and the gap it keeps, in pixels. */
     private static final class StackSlot {
@@ -422,15 +482,21 @@ public final class LiveRecordChip {
         view.setTag(new StackSlot(rank, wantedTop, gap));
     }
 
+    /** Whether {@code view} is one of Hushfeed's own buttons in a room's stack. */
+    public static boolean isStacked(View view) {
+        return stackRank(view) > 0;
+    }
+
     private static int stackRank(View view) {
         Object tag = view == null ? null : view.getTag();
         return tag instanceof StackSlot ? ((StackSlot) tag).rank : 0;
     }
 
     /**
-     * Puts every stacked Adrmodtt button in {@code content} in its place in one pass, top of the
-     * stack first: each below the room's own tap targets and below where the shown buttons above it
-     * are going, not where they were last drawn. When each button moved on its own tick against the
+     * Puts every stacked Hushfeed button in {@code content} in its place in one pass, top of the
+     * stack first: each below the room's own tap targets and panels ({@link #collectTapTargets}),
+     * and below where the shown buttons above it are going, not where they were last drawn. When
+     * each button moved on its own tick against the
      * others' last drawn spots, a room opening or the Discover panel sliding in moved them all at
      * once, and they sat on top of each other until later ticks sorted them out. A view a quarter
      * of the screen or bigger is the room's own surface and doesn't count. Main thread only.
@@ -474,15 +540,24 @@ public final class LiveRecordChip {
         collectTapTargets(root, skip, false, area, largest, out);
     }
 
+    /**
+     * With {@code skipStacked}, for the stack, a panel TikTok shows that takes no tap of its own
+     * counts too: a shop room's "LIVE specials" panel on the right isn't clickable, and Auto tap
+     * sat on it (#335). Such a panel counts when it's under a sixteenth of the screen and narrower
+     * than nine tenths of it, so the room's video, a backdrop or a banner across the room doesn't.
+     */
     private static void collectTapTargets(View root, View skip, boolean skipStacked, Rect area, long largest,
             List<Rect> out) {
         if (root == skip || root.getVisibility() != View.VISIBLE || root.getAlpha() == 0f) return;
         if (skipStacked && stackRank(root) > 0) return;
         Rect rect = new Rect();
-        if ((root.isClickable() || root.isLongClickable()) && root.getGlobalVisibleRect(rect)
-                && (long) rect.width() * rect.height() < largest) {
-            rect.offset(-area.left, -area.top);
-            out.add(rect);
+        boolean taps = root.isClickable() || root.isLongClickable();
+        if ((taps || skipStacked && showsSomething(root)) && root.getGlobalVisibleRect(rect)) {
+            long size = (long) rect.width() * rect.height();
+            if (taps ? size < largest : size < largest / 4 && rect.width() * 10L < area.width() * 9L) {
+                rect.offset(-area.left, -area.top);
+                out.add(rect);
+            }
         }
         if (root instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) root;
@@ -490,6 +565,15 @@ public final class LiveRecordChip {
                 collectTapTargets(group.getChildAt(i), skip, skipStacked, area, largest, out);
             }
         }
+    }
+
+    /** Whether {@code view} draws something to read or see: text, a picture or a backdrop. */
+    private static boolean showsSomething(View view) {
+        if (view instanceof TextView && ((TextView) view).getText().length() > 0) return true;
+        if (view instanceof ImageView && ((ImageView) view).getDrawable() != null) return true;
+        Drawable backdrop = view.getBackground();
+        if (backdrop == null || backdrop.getAlpha() == 0) return false;
+        return !(backdrop instanceof ColorDrawable) || Color.alpha(((ColorDrawable) backdrop).getColor()) > 0;
     }
 
     /**
@@ -652,16 +736,26 @@ public final class LiveRecordChip {
     private static void onChipTap() {
         try {
             if (saving || stopRecording()) return;
+            if (enabled() && (host.get() == null || page.get() == null)) {
+                // The small window's Record can outlast the room page it was for (#413).
+                boolean noActivity = host.get() == null;
+                Logger.printInfo(() -> "LIVE record: the button found no LIVE room "
+                        + (noActivity ? "activity" : "page") + " to record");
+                Utils.showToastShort(L10n.t("No stream found to record. Reopen the LIVE."));
+                return;
+            }
             start();
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not use the LIVE record button", failure);
-            boolean stillSaving = LiveRecordingSaver.backgroundSavesFull(failure);
-            if (stillSaving) {
-                Utils.showToastShort(L10n.t("Saving the recording"));
-            } else {
-                Utils.showToastShort(L10n.t("The recording couldn't be saved. Try again."));
-            }
+            cantStart(failure, true);
         }
+    }
+
+    /** #551: says why Record didn't start, in a sentence the toast wrap check measures. */
+    private static void cantStart(Throwable reason, boolean longer) {
+        String text = LiveRecordingSaver.cantStartText(reason);
+        if (longer) Utils.showToastLong(text);
+        else Utils.showToastShort(text);
     }
 
     /** The LIVE room's activity, the one TikTok's picture-in-picture window belongs to. */
@@ -689,13 +783,32 @@ public final class LiveRecordChip {
         try {
             Activity activity = host.get();
             if (!saving && (recorder == null || !recorder.recording()) && nativePip(activity)) {
-                Object playing = currentPipPage(activity);
-                if (playing != null) follow(playing);
+                Object shown = pipRecordPage(activity, currentPipPage(activity), page.get());
+                if (shown == null) {
+                    int pagers = PAGERS.size();
+                    int pages = PAGES.size();
+                    Logger.printInfo(() -> "LIVE record: the window's room wasn't found ("
+                            + pagers + " room pagers, " + pages + " pages seen)");
+                    Utils.showToastShort(L10n.t("No stream found to record. Reopen the LIVE."));
+                    return;
+                }
+                follow(shown);
             }
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not find the LIVE in the window", failure);
         }
         onChipTap();
+    }
+
+    /**
+     * The page the window's Record takes (#413): the one TikTok's pager plays, else the page the
+     * button follows while it's still in the window's activity. A page the arrows left behind is
+     * never recorded, not even before it's collected.
+     */
+    static Object pipRecordPage(Activity activity, Object playing, Object remembered) {
+        if (playing != null) return playing;
+        return remembered != null && Reflect.invoke(remembered, "getActivity") == activity
+                ? remembered : null;
     }
 
     /** Stops a running recording so it's saved; false when none is running. */
@@ -722,6 +835,14 @@ public final class LiveRecordChip {
     }
 
     private static void start() throws Exception {
+        start(false);
+    }
+
+    /**
+     * {@code nextVideo}: the room's stream outgrew its last video (#526) and carries on in a new
+     * one, from the stream again whatever the source setting now says.
+     */
+    private static void start(boolean nextVideo) throws Exception {
         Activity activity = host.get();
         Object fragment = page.get();
         if (activity == null || fragment == null || !enabled()) return;
@@ -732,11 +853,11 @@ public final class LiveRecordChip {
             return;
         }
         Object room = roomOf(fragment);
-        if (LiveRecordSource.screen()) {
+        if (!nextVideo && LiveRecordSource.screen()) {
             startScreen(activity, fragment, room);
             return;
         }
-        LiveRoomStream.Pick pick = LiveRoomStream.fromRoom(room,
+        LiveRoomStream.Pick pick = LiveRoomStream.fromPage(fragment, room,
                 LiveRoomStream.forRecording(Settings.LIVE_RECORD_QUALITY.get(), LiveControls.lastQualityPick()));
         if (pick.target == null) {
             Logger.printInfo(() -> "LIVE record: no stream to record (" + pick.problem + ", room offers [" + pick.offered + "])");
@@ -754,7 +875,9 @@ public final class LiveRecordChip {
         saving = false;
         started.start();
         autoVisit.startedManually(roomKey(room));
-        Utils.showToastShort(L10n.t("Recording this LIVE from now"));
+        Utils.showToastShort(nextVideo
+                ? L10n.t("2 GB reached. Recording goes on in a new video.")
+                : L10n.t("Recording this LIVE from now"));
         refresh();
         scheduleTick();
     }
@@ -805,7 +928,7 @@ public final class LiveRecordChip {
             } catch (Throwable failure) {
                 Logger.printException(() -> "Could not start the screen recording", failure);
                 ScreenCapture.discardUnused();
-                Utils.showToastShort(L10n.t("The recording couldn't be saved. Try again."));
+                cantStart(failure, true);
                 refresh();
             }
         });
@@ -814,9 +937,28 @@ public final class LiveRecordChip {
     /** Capture stopped and its source is durable. Saving can continue without holding the chip. */
     private static void onSourceClosed(LiveRecorder owner) {
         if (recorder != owner) return;
-        streamEnded(owner, owner.sourceEnd());
+        LiveRecorder.End end = owner.sourceEnd();
+        streamEnded(owner, end);
         releaseChip();
+        if (continuesInNewVideo(end, owner.target().transport, enabled(), sameRoom(owner, page.get()))) {
+            try {
+                start(true);
+            } catch (Throwable failure) {
+                Logger.printException(() -> "Could not go on recording the LIVE in a new video", failure);
+            }
+        }
         if (enabled() && Settings.AUTO_RECORD_LIVE.get()) scheduleTick();
+    }
+
+    /**
+     * A stream recording that reached the size of one video goes on in the next while its room is
+     * still in front, so a long LIVE is saved as a few videos instead of stopping (#526). A screen
+     * recording can't: Android asks again before every one.
+     */
+    static boolean continuesInNewVideo(LiveRecorder.End end, LiveRecorder.Transport transport,
+                                       boolean controls, boolean sameRoomInFront) {
+        return end == LiveRecorder.End.SIZE_LIMIT && transport != LiveRecorder.Transport.SCREEN
+                && controls && sameRoomInFront;
     }
 
     private static void streamEnded(LiveRecorder owner, LiveRecorder.End reason) {
@@ -859,6 +1001,19 @@ public final class LiveRecordChip {
             clearScreen = Boolean.TRUE.equals(CLEAR_ROOM_STATES.get(roomKey(roomOf(fragment))));
         }
         page = new WeakReference<>(fragment);
+        notePager(fragment);
+    }
+
+    private static void notePager(Object fragment) {
+        Object pager = pagerOf(fragment);
+        if (pager != null) PAGERS.put(pager, Boolean.TRUE);
+    }
+
+    /** The room pager a room page sits in: its parent, when that reports a current page. */
+    static Object pagerOf(Object fragment) {
+        Object parent = Reflect.invoke(fragment, "getParentFragment");
+        return parent != null && Reflect.method(parent.getClass(), "getCurrentFragment") != null
+                ? parent : null;
     }
 
     /** Stops a running recording because the room is no longer in front. */
@@ -889,14 +1044,18 @@ public final class LiveRecordChip {
     /** A LIVE page's parent is its room pager, which reports the selected, not preloaded, page. */
     private static Object playingFromParent(Object fragment, Activity activity) {
         if (fragment == null || Reflect.invoke(fragment, "getActivity") != activity) return null;
-        Object parent = Reflect.invoke(fragment, "getParentFragment");
-        Object playing = Reflect.invoke(parent, "getCurrentFragment");
+        return playingIn(Reflect.invoke(fragment, "getParentFragment"), activity);
+    }
+
+    private static Object playingIn(Object pager, Activity activity) {
+        Object playing = Reflect.invoke(pager, "getCurrentFragment");
         return playing != null && Reflect.invoke(playing, "getActivity") == activity
                 && roomKey(roomOf(playing)) != null ? playing : null;
     }
 
     /** In PiP the activity's getter can return null, although its child room pager is still active. */
-    private static Object retainedPipPage(Activity activity, Object remembered, Iterable<?> seenPages) {
+    private static Object retainedPipPage(Activity activity, Object remembered, Iterable<?> seenPages,
+                                          Iterable<?> pagers) {
         Object unique = playingFromParent(remembered, activity);
         for (Object candidate : seenPages) {
             Object playing = playingFromParent(candidate, activity);
@@ -906,18 +1065,33 @@ public final class LiveRecordChip {
             if (unique != null && unique != playing) return null;
             unique = playing;
         }
+        if (unique != null) return unique;
+        // Every page seen is gone once the window's arrows move two rooms past them (#413).
+        for (Object pager : pagers) {
+            if (Reflect.invoke(pager, "getActivity") != activity) continue;
+            Object playing = playingIn(pager, activity);
+            if (playing == null) continue;
+            if (unique != null && unique != playing) return null;
+            unique = playing;
+        }
         return unique;
     }
 
     /** Select only the room that TikTok's current pager is actually playing in native PiP. */
     static Object currentPipPage(Activity activity) {
-        return currentPipPage(activity, page.get(), new ArrayList<>(PAGES.keySet()));
+        return currentPipPage(activity, page.get(), new ArrayList<>(PAGES.keySet()),
+                new ArrayList<>(PAGERS.keySet()));
     }
 
     static Object currentPipPage(Activity activity, Object remembered, Iterable<?> seenPages) {
+        return currentPipPage(activity, remembered, seenPages, Collections.emptyList());
+    }
+
+    static Object currentPipPage(Activity activity, Object remembered, Iterable<?> seenPages,
+                                 Iterable<?> pagers) {
         if (activity == null) return null;
         Object selected = Reflect.invoke(activity, "getCurrentFragment");
-        if (selected == null) return retainedPipPage(activity, remembered, seenPages);
+        if (selected == null) return retainedPipPage(activity, remembered, seenPages, pagers);
         if (Reflect.invoke(selected, "getActivity") != activity) return null;
         if (roomKey(roomOf(selected)) != null) return selected;
 
@@ -944,7 +1118,7 @@ public final class LiveRecordChip {
                 // An inaccessible or unknown pager cannot authorize an automatic recording.
             }
         }
-        return playing != null ? playing : retainedPipPage(activity, remembered, seenPages);
+        return playing != null ? playing : retainedPipPage(activity, remembered, seenPages, pagers);
     }
 
     private static boolean nativePip(Activity activity) {
@@ -1010,7 +1184,7 @@ public final class LiveRecordChip {
                         } catch (Throwable failure) {
                             Logger.printException(() -> "Could not automatically record the PiP LIVE", failure);
                             if (LiveRecordingSaver.backgroundSavesFull(failure)) autoVisit.waitForSave();
-                            else Utils.showToastShort(L10n.t("The recording couldn't be saved. Try again."));
+                            else cantStart(failure, false);
                         }
                     }
                 } else {
@@ -1063,7 +1237,7 @@ public final class LiveRecordChip {
                         if (LiveRecordingSaver.backgroundSavesFull(failure)) {
                             autoVisit.waitForSave();
                         } else {
-                            Utils.showToastShort(L10n.t("The recording couldn't be saved. Try again."));
+                            cantStart(failure, true);
                         }
                     }
                 }
@@ -1071,8 +1245,11 @@ public final class LiveRecordChip {
                 refresh();
                 stayClear(activity);
             }
-            // Keep watching while a recording runs or the chip is up; a new resume restarts it.
-            if (recorder != null || (showing && chip != null)) scheduleTick();
+            // Keep watching while a recording runs or the button is offered, on the video or in
+            // the menu; a new resume restarts it.
+            if (recorder != null || (showing && (chip != null || buttonsInMenu()))) {
+                scheduleTick();
+            }
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not check the LIVE room", failure);
         }

@@ -2560,6 +2560,42 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
         }
     }
 
+    /** #507: Latest time waits on two switches and names the one still off, the same way. */
+    @Test public void theLatestTimeRowNamesTheStreakSwitchThatIsActuallyOff() throws Exception {
+        boolean streak = SettingsStatus.autoStreakEnabled;
+        try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            SettingsStatus.autoStreakEnabled = true;
+            Settings.AUTO_STREAK.save(true);
+            Settings.AUTO_STREAK_RANDOM.save(false);
+            TikTokPreferenceFragment page = attachSection(activity, "INBOX");
+            Preference latest = findPreference(page.getPreferenceScreen(), "Latest time");
+            assertNotNull("the Latest time row is not on the page", latest);
+            assertNotNull("the Random time row is not on the page",
+                    findPreference(page.getPreferenceScreen(), "Random time each day"));
+            assertFalse(latest.isEnabled());
+            String randomOff = String.valueOf(latest.getSummary());
+            assertTrue("the row named a switch that is already on: " + randomOff,
+                    randomOff.endsWith("Turn on Random time each day first."));
+
+            Settings.AUTO_STREAK_RANDOM.save(true);
+            Settings.AUTO_STREAK.save(false);
+            refreshAvailability(page);
+            String streakOff = String.valueOf(latest.getSummary());
+            assertTrue("with Random on, the streak switch is the one named: " + streakOff,
+                    streakOff.endsWith("Turn on Keep a streak going first."));
+
+            Settings.AUTO_STREAK.save(true);
+            refreshAvailability(page);
+            assertTrue("both on and the row is still greyed", latest.isEnabled());
+        } finally {
+            Settings.AUTO_STREAK.resetToDefault();
+            Settings.AUTO_STREAK_RANDOM.resetToDefault();
+            SettingsStatus.autoStreakEnabled = streak;
+        }
+    }
+
     /** A row waiting on a text field says what to put in it, not which switch to turn on. */
     @Test public void theYtdlnisRowsSayWhatToPutInTheField() throws Exception {
         try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
@@ -2641,6 +2677,37 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
         } finally {
             Settings.DEFAULT_SPEED_ENABLED.resetToDefault();
             SettingsStatus.playbackSpeedEnabled = speed;
+        }
+    }
+
+    /**
+     * #555: Double tap greys while Double tap by corner is on, since each corner has its own choice
+     * then. Its note said "Turn on Double tap by corner first." over a switch that was already on.
+     */
+    @Test public void aRowGreyedByASwitchBeingOnSaysToTurnItOff() throws Exception {
+        boolean doubleTap = SettingsStatus.doubleTapEnabled;
+        try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            SettingsStatus.doubleTapEnabled = true;
+            Settings.DOUBLE_TAP_SPLIT_ZONES.save(true);
+            TikTokPreferenceFragment page = attachSection(activity, "INTERFACE");
+            Preference plain = findPreference(page.getPreferenceScreen(), "Double tap");
+            Preference corners = findPreference(page.getPreferenceScreen(), "Double tap by corner");
+            assertNotNull("the Double tap row is not on the page", plain);
+            assertNotNull("the Double tap by corner row is not on the page", corners);
+            assertFalse("Double tap stayed live with the corners on", plain.isEnabled());
+            String[] lines = String.valueOf(plain.getSummary()).split("\n");
+            assertEquals("Turn off " + corners.getTitle() + " first.", lines[lines.length - 1]);
+
+            Settings.DOUBLE_TAP_SPLIT_ZONES.save(false);
+            refreshAvailability(page);
+            assertTrue("Double tap stayed greyed with the corners off", plain.isEnabled());
+            String live = String.valueOf(plain.getSummary());
+            assertFalse("the note is still on the row: " + live, live.contains(" first."));
+        } finally {
+            Settings.DOUBLE_TAP_SPLIT_ZONES.resetToDefault();
+            SettingsStatus.doubleTapEnabled = doubleTap;
         }
     }
 

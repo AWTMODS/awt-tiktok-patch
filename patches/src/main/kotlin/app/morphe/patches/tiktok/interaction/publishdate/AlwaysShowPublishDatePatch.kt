@@ -13,9 +13,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patches.tiktok.interaction.downloads.CollectionGridHolderBindFingerprint
+import app.morphe.patches.tiktok.interaction.engagement.ProfileGridHolderBindFingerprint
 import app.morphe.patches.tiktok.interaction.engagement.profileGridCountPatch
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
+import app.morphe.patches.tiktok.misc.settings.isTikTokLite
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.getReference
@@ -45,21 +50,32 @@ private val FORMATTER_CALLS = setOf(
 val alwaysShowPublishDatePatch = bytecodePatch(
     name = "Always show publish date",
     description = "Shows the date a video was posted next to the creator's name, so you can " +
-        "tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. On by " +
+        "tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, chats and search results too. On by " +
         "default. Turn it off in Hushfeed settings > Feed screen.",
     default = true,
 ) {
     category("Feed")
-    // The grid cell's count comes with the grid patch, which Show engagement rate shares.
-    dependsOn(settingsPatch, sharedExtensionPatch, profileGridCountPatch)
+    // The grid cell's count comes with the grid patch, which Show engagement rate shares. Lite's
+    // author row is hooked once for this and Show author region.
+    dependsOn(settingsPatch, sharedExtensionPatch, profileGridCountPatch, liteAuthorRowPatch)
 
-    compatibleWith(*AppCompatibilities.tiktok())
+    compatibleWith(*AppCompatibilities.tiktokAndLite())
 
     execute {
+        if (isTikTokLite(packageMetadata.packageName)) {
+            showPublishDateOnLite()
+            return@execute
+        }
+
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
             "invoke-static {}, " +
                 "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableAlwaysShowPublishDate()V",
+        )
+        // TikTok Lite has none of the grid hooks below, so the grid rows are offered only here.
+        SettingsStatusLoadFingerprint.method.addInstruction(
+            0,
+            "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enablePublishDateGrids()V",
         )
 
         VideoAuthorInfoStateFingerprint.method.apply {
@@ -68,6 +84,9 @@ val alwaysShowPublishDatePatch = bytecodePatch(
             // The empty check's result is false on this path, so it holds the video while the
             // hook runs and gets its false back after.
             val site = postTimeSite()
+            // Write grid dates the way TikTok does (#546): the extension's stub gets the call
+            // this row makes for its own date text. Read before the hook below adds a call.
+            fillTikTokDateStub(tikTokDateWriter())
             addInstructions(
                 site.insertAt,
                 """
@@ -80,12 +99,74 @@ val alwaysShowPublishDatePatch = bytecodePatch(
             )
             showPostTimeForMainFeeds()
         }
+        // Use this date format everywhere (#536): a search result card's date and a chat's date
+        // headers. Comments get it through Show commenter handle and region's time hook.
+        SettingsStatusLoadFingerprint.method.addInstruction(
+            0,
+            "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enablePublishDateEverywhere()V",
+        )
+        SearchCardDateFingerprint.method.hookSearchCardDate()
+        ChatDateFingerprint.method.hookChatDate { classDefByOrNull(it) }
         hookGridSortOn(packageMetadata.versionName)
+        // Round the corners on profile grids (#487): each cell's root view as its holder binds.
+        ProfileGridHolderBindFingerprint.method.hookGridCorners(ProfileGridHolderBindFingerprint.originalMethod) {
+            classDefByOrNull(it)?.superclass
+        }
+        // Remember saved videos (#516): the same bind, with the post, for a gone video's tile.
+        ProfileGridHolderBindFingerprint.method.hookSavedVideoTile(ProfileGridHolderBindFingerprint.originalMethod) {
+            classDefByOrNull(it)?.superclass
+        }
+        // A Favorites collection folder's posts, which have a holder of their own. Advanced
+        // downloads may have hooked this bind already, so the hook reads it as it is now.
+        CollectionGridHolderBindFingerprint.method.hookCollectionGridCorners {
+            classDefByOrNull(it)?.superclass
+        }
     }
 }
 
 private fun Instruction.calls(owner: String, name: String) =
     getReference<MethodReference>()?.let { it.definingClass == owner && it.name == name } == true
+
+private val DATE_WRITER_PARAMETERS = listOf("J", "Landroid/content/Context;")
+
+/**
+ * The static writer the creator's row hands its post time in milliseconds and the app to, for
+ * TikTok's date text: "2d ago" for a recent video, "10-07" or "2024-10-07" for an older one
+ * (#546). It's the row's one static call of that shape, and its name is obfuscated.
+ */
+internal fun Method.tikTokDateWriter(): MethodReference {
+    val instructions = implementation?.instructions?.toList()
+        ?: throw PatchException("$WHAT: the author row has no code.")
+    val writers = instructions.filter {
+        it.opcode == Opcode.INVOKE_STATIC || it.opcode == Opcode.INVOKE_STATIC_RANGE
+    }.mapNotNull { call ->
+        call.getReference<MethodReference>()?.takeIf {
+            it.returnType == "Ljava/lang/String;" &&
+                it.parameterTypes.map(CharSequence::toString) == DATE_WRITER_PARAMETERS
+        }
+    }.distinctBy { "${it.definingClass}->${it.name}" }
+    return writers.singleOrNull()
+        ?: throw PatchException("$WHAT: expected one (long, Context) date writer in the author row, found ${writers.size}.")
+}
+
+/**
+ * Writes the extension's tiktokDate stub as a straight call to TikTok's [writer]. What the stub
+ * did before is left behind as unreachable code.
+ */
+private fun fillTikTokDateStub(writer: MethodReference) {
+    val stub = mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR).methods.singleOrNull {
+        it.name == "tiktokDate" && it.returnType == "Ljava/lang/String;" &&
+            it.parameterTypes.map(CharSequence::toString) == DATE_WRITER_PARAMETERS
+    } ?: throw PatchException("$WHAT: the extension has no tiktokDate to fill in.")
+    stub.addInstructions(
+        0,
+        """
+            invoke-static { p0, p1, p2 }, ${writer.definingClass}->${writer.name}(JLandroid/content/Context;)Ljava/lang/String;
+            move-result-object p0
+            return-object p0
+        """,
+    )
+}
 
 private fun Instruction.writes(register: Int): Boolean {
     if (!opcode.setsRegister()) return false
@@ -141,7 +222,7 @@ private fun writersOf(
  * helper there and 47.0.3 builds the row text inline, so the anchor is the check, not what follows.
  *
  * The hook asks the method's VideoItemParams for its video again, which is the item the time was
- * read from: 47.8.3 reads the time twice and the second read's long lands on the item's register.
+ * read from: 47.9.3 reads the time twice and the second read's long lands on the item's register.
  * So the parameter must never be written, the item must come from its getAweme(), every path into
  * the hook has to come through the read, and nothing may jump straight to the hooked instruction,
  * which would skip it.

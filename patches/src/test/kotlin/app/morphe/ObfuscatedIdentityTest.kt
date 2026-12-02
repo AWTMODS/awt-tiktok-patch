@@ -12,7 +12,7 @@ import org.junit.Test
  * <p>The ROADMAP's first gate for this was a grep for `LX/xxxx;` class names, and it missed
  * nearly everything of the same kind: method and field names passed as strings (`"LIZ"`,
  * `"LJFF"`), short member names compared by `name ==`, prefixes (`startsWith("LX/")`), merged
- * lambda groups (`LY/...;`), Java binary names (`X.0GSw`) and shortened resource entry names
+ * lambda groups (`LY/...;`), Java binary names (`X.0FRs`) and shortened resource entry names
  * (`o1k`, `a3y`, `kzj`). Each of them is right on 46.2.3 and means something else, or nothing,
  * on the next build, and a patch that applies with one of them in it can do nothing or do the
  * wrong thing without a word.
@@ -28,12 +28,21 @@ class ObfuscatedIdentityTest {
     @Test
     fun `java binary class names are inventoried as exact tokens`() {
         assertEquals(
-            setOf("X.0Lud"),
-            identitiesIn("""Class.forName("X.0Lud")""", extensionTree = true),
+            setOf("X.195L"),
+            identitiesIn("""Class.forName("X.195L")""", extensionTree = true),
         )
         assertTrue(
             identitiesIn("""Class.forName("LX.0Lze")""", extensionTree = true).isEmpty(),
         )
+    }
+
+    @Test
+    fun `a date format's month pattern is not a member name`() {
+        assertTrue(
+            identitiesIn("""SimpleDateFormat monthName = new SimpleDateFormat("LLLL", locale);""", extensionTree = true)
+                .isEmpty(),
+        )
+        assertEquals(setOf("LLLL"), identitiesIn("""method.name == "LLLL"""", extensionTree = true))
     }
 
     @Test
@@ -133,7 +142,7 @@ class ObfuscatedIdentityTest {
         val names = mutableSetOf<String>()
         OBFUSCATED_TYPE.findAll(line).forEach { names.add(it.value) }
         JAVA_BINARY_TYPE.findAll(line).forEach { names.add(it.value) }
-        MEMBER_LITERAL.findAll(line).forEach { names.add(it.groupValues[1]) }
+        MEMBER_LITERAL.findAll(DATE_PATTERN.replace(line, "")).forEach { names.add(it.groupValues[1]) }
         PREFIX_LITERAL.findAll(line).forEach { names.add(it.groupValues[1]) }
         SHORT_MEMBER_COMPARED.findAll(line).forEach { names.add(it.groupValues[1]) }
         SHORT_RESOURCE.findAll(line).forEach { names.add(it.groupValues[1]) }
@@ -149,14 +158,20 @@ class ObfuscatedIdentityTest {
         /** A whole name of the shape [MEMBER_LITERAL] finds: `LIZ`, `LJFF`, `LL`. */
         val MEMBER_NAME = Regex("""L[IJLZF]{1,19}""")
 
-        /** A class R8 named for one build: `LX/0tqe;`, or a merged lambda group `LY/...;`. */
+        /** A class R8 named for one build: `LX/1LbS;`, or a merged lambda group `LY/...;`. */
         val OBFUSCATED_TYPE = Regex("""L[XY]/[0-9A-Za-z_$]+;""")
 
-        /** The Java binary spelling of an R8 class name: `X.0GSw`. */
+        /** The Java binary spelling of an R8 class name: `X.0FRs`. */
         val JAVA_BINARY_TYPE = Regex("""(?<![0-9A-Za-z_$])X\.[0-9A-Za-z]{4}(?![0-9A-Za-z_$])""")
 
         /** A member name of the shape R8 gives TikTok's: `"LIZ"`, `"LJFF"`, `"LLJJIJIIJIL"`. */
         val MEMBER_LITERAL = Regex(""""(L[IJLZF]{1,19})"""")
+
+        /**
+         * A date format's pattern, where `"LLLL"` is the stand-alone month name and nobody's member:
+         * `new SimpleDateFormat("LLLL", locale)`.
+         */
+        val DATE_PATTERN = Regex("""SimpleDateFormat\(\s*"[^"]*"""")
 
         /** A prefix standing in for such names: `"LX/"`, `Lkotlin/jvm/internal/AwS...`. */
         val PREFIX_LITERAL = Regex(""""(LX/|LY/|Lkotlin/jvm/internal/A[A-Za-z]{1,3}S)""")
@@ -178,9 +193,10 @@ class ObfuscatedIdentityTest {
 
         /**
          * Names that match a shape above and are nobody's invention: framework and interface
-         * members compared by name, the resource types handed to a lookup, file extensions and
-         * codec names.
+         * members compared by name, the resource types handed to a lookup, file extensions,
+         * codec names, and the word for monetization TikTok's own gate keys are written with
+         * (`m10n_coupon_for_pii_show`), which PaidGates matches.
          */
-        val REAL_NAMES = setOf("get", "put", "run", "key", "id", "raw", "mp3", "mp4", "m4a", "m4v", "jpg", "png", "h264")
+        val REAL_NAMES = setOf("get", "put", "run", "key", "id", "raw", "mp3", "mp4", "m4a", "m4v", "jpg", "png", "h264", "m10n")
     }
 }

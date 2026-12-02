@@ -6,14 +6,18 @@ package app.morphe.extension.tiktok.ghostmode;
 
 import android.app.Activity;
 import android.app.Application;
+import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -23,11 +27,16 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.blockauthor.OverlayGlyphDrawable;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
+import app.morphe.extension.tiktok.live.LiveAutoTap;
 import app.morphe.extension.tiktok.live.LiveRecordChip;
 import app.morphe.extension.tiktok.settings.L10n;
+import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.preference.SettingsUi;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -35,8 +44,10 @@ import java.util.WeakHashMap;
 /**
  * The eye in a LIVE room while Watch LIVEs unseen is on (#420). Crossed out, the host can't see
  * you: the room's enter was held back. A tap lets this host see you, by sending the enter that
- * was held when the room opened, and the eye opens. It stays open for that room until TikTok is
- * closed.
+ * was held when the room opened, and the eye opens. It stays open for the rest of that visit.
+ * Leaving the room, or tapping the open eye, crosses it out again, so the next visit is hidden
+ * (#491). With `Double tap to let the host see you` on, no eye is drawn and a double tap in the
+ * room does what its tap did (D#359).
  *
  * <p>The room's page tells this class it is resuming, the hook the Record chip and the block
  * button use. The pager resumes the next room right after the one being watched, so the room is
@@ -61,6 +72,8 @@ public final class LiveUnseenButton {
     private static WeakReference<Activity> host = new WeakReference<>(null);
     private static WeakReference<TextView> buttonReference = new WeakReference<>(null);
     private static WeakReference<Application> followed = new WeakReference<>(null);
+    /** The last window whose touches the double tap reads (D#359); an older one only passes them on. */
+    private static WeakReference<Window> watchedWindow = new WeakReference<>(null);
     private static boolean ticking;
     private static boolean revealing;
     /** Whether the button on screen draws the open eye, so a tick redraws it only on a change. */
@@ -97,11 +110,15 @@ public final class LiveUnseenButton {
         followed = new WeakReference<>(application);
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityPaused(Activity paused) {
-                if (paused == host.get()) removeButton();
+                if (paused == host.get()) {
+                    removeButton();
+                    LiveUnseenRoomBar.paused(paused);
+                }
             }
 
             @Override public void onActivityResumed(Activity resumed) {
                 if (resumed == host.get()) {
+                    LiveUnseenRoomBar.resumed(resumed);
                     refresh(resumed);
                     scheduleTick();
                 }
@@ -110,6 +127,7 @@ public final class LiveUnseenButton {
             @Override public void onActivityDestroyed(Activity destroyed) {
                 if (destroyed == host.get()) {
                     removeButton();
+                    LiveUnseenRoomBar.remove();
                     host = new WeakReference<>(null);
                 }
             }
@@ -134,6 +152,7 @@ public final class LiveUnseenButton {
             Activity activity = host.get();
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 removeButton();
+                LiveUnseenRoomBar.remove();
                 return;
             }
             refresh(activity);
@@ -147,11 +166,69 @@ public final class LiveUnseenButton {
         return LiveUnseen.enabled() && !Setting.isPaused();
     }
 
-    /** Shows, hides or redraws the eye for the room open in {@code activity}. */
+    /**
+     * True while the eye is a row of the menu from holding the middle of a LIVE instead of a
+     * button on the video (D#359), with LIVE buttons in the long-press menu on.
+     */
+    public static boolean inMenu() {
+        return enabled() && LiveRecordChip.buttonsInMenu();
+    }
+
+    /**
+     * Whether the room in front is one Watch LIVEs unseen holds, which TikTok opened without its
+     * chat, its host bar or the menu from holding the middle (D#359).
+     */
+    public static boolean roomUnbuilt() {
+        Activity activity = host.get();
+        return activity != null && LiveUnseen.unbuilt(roomInFront(activity));
+    }
+
+    /** Whether the host of the room in front can see you, for the eye drawn on the menu row. */
+    public static boolean menuRevealed() {
+        Activity activity = host.get();
+        return activity != null && LiveUnseen.revealed(roomInFront(activity));
+    }
+
+    /** What the eye's row in that menu says, which is what a tap on it will do. */
+    public static String menuLabel() {
+        Activity activity = host.get();
+        return menuLabel(activity == null ? null : roomInFront(activity));
+    }
+
+    static String menuLabel(String room) {
+        if (revealing) return L10n.t("Letting the host see you");
+        return LiveUnseen.revealed(room) ? L10n.t("Hide from the host next time") : L10n.t("Let the host see you");
+    }
+
+    /** The eye's row was tapped: the same as a tap on the eye, which isn't on the video now. */
+    public static void menuTap() {
+        Activity activity = host.get();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            Utils.showToastShort(L10n.t("Couldn't tell which LIVE this is. Open it again."));
+            return;
+        }
+        onTapped(activity);
+    }
+
+    /** True while a double tap in a LIVE lets its host see you and no eye covers the video (D#359). */
+    static boolean doubleTapInstead() {
+        return enabled() && Settings.GHOST_LIVE_DOUBLE_TAP.get();
+    }
+
+    /**
+     * Shows, hides or redraws the eye for the room open in {@code activity}, and the held room's
+     * host and viewers beside it (#554).
+     */
     static void refresh(Activity activity) {
         if (activity == null) return;
-        boolean wanted = enabled() && !activity.isFinishing() && !activity.isDestroyed()
-                && !FeedVisibility.isFeedWindow(activity) && !inPictureInPicture(activity);
+        LiveUnseenRoomBar.refresh(activity, pageInFront(activity));
+        boolean room = !activity.isFinishing() && !activity.isDestroyed() && !FeedVisibility.isFeedWindow(activity);
+        if (room && doubleTapInstead()) watchTaps(activity);
+        // In the long-press menu, the eye is a row there and nothing covers the stream (D#359).
+        // A held room has no such menu, so there the eye stays: it's the only way out of the hold,
+        // unless a double tap is.
+        boolean wanted = enabled() && !doubleTapInstead() && !LiveRecordChip.buttonsInMenu()
+                && room && !inPictureInPicture(activity);
         if (!wanted) {
             removeButton();
             return;
@@ -221,6 +298,84 @@ public final class LiveUnseenButton {
         }
     }
 
+    /**
+     * Wraps the window's callback once so its touches reach {@link #touched} first (D#359). It
+     * takes nothing, and once the switch is off or the window belongs to another room's activity
+     * it only passes touches on.
+     */
+    private static void watchTaps(Activity activity) {
+        Window window = activity.getWindow();
+        if (window == null || watchedWindow.get() == window) return;
+        Window.Callback inner = window.getCallback();
+        if (inner == null) return;
+        ViewConfiguration config = ViewConfiguration.get(activity);
+        DoubleTapWatch taps = new DoubleTapWatch(config.getScaledTouchSlop(), config.getScaledDoubleTapSlop());
+        WeakReference<Activity> owner = new WeakReference<>(activity);
+        InvocationHandler watcher = (proxy, method, args) -> {
+            if (args != null && args.length == 1 && args[0] instanceof MotionEvent
+                    && "dispatchTouchEvent".equals(method.getName())) {
+                touched(owner.get(), taps, (MotionEvent) args[0]);
+            }
+            try {
+                return method.invoke(inner, args);
+            } catch (InvocationTargetException wrapped) {
+                throw wrapped.getCause() != null ? wrapped.getCause() : wrapped;
+            }
+        };
+        window.setCallback((Window.Callback) Proxy.newProxyInstance(
+                Window.Callback.class.getClassLoader(), new Class<?>[]{Window.Callback.class}, watcher));
+        watchedWindow = new WeakReference<>(window);
+    }
+
+    /** One touch in a watched window: a double tap there lets the host see you. */
+    static void touched(Activity activity, DoubleTapWatch taps, MotionEvent event) {
+        try {
+            // Auto tap's own taps go through this window too, and a run of them isn't you.
+            if (activity == null || activity != host.get() || LiveAutoTap.isInjecting() || !doubleTapInstead()) {
+                taps.skipGesture();
+                return;
+            }
+            int action = event.getActionMasked();
+            boolean doubled = taps.feed(action, event.getX(), event.getY(), event.getEventTime());
+            // A tap on Record, Auto tap or the block button is a tap on that button.
+            if (action == MotionEvent.ACTION_DOWN && onOwnButton(activity, event.getX(), event.getY())) {
+                taps.skipGesture();
+                return;
+            }
+            if (doubled) HANDLER.post(() -> doubleTapped(activity));
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not read a tap for Ghost mode's LIVE double tap", failure);
+        }
+    }
+
+    /**
+     * A double tap in a LIVE: the host of the room in front sees you, as the eye's tap did. Once
+     * they can, a double tap is TikTok's own again (its likes), so it changes nothing here, and
+     * leaving the room hides the next visit as always (#491).
+     */
+    static void doubleTapped(Activity activity) {
+        if (activity == null || activity != host.get() || revealing || !doubleTapInstead()) return;
+        String room = roomInFront(activity);
+        if (room == null || LiveUnseen.revealed(room)) return;
+        activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        onTapped(activity);
+    }
+
+    /** Whether ({@code x}, {@code y}) in the window lands on one of Hushfeed's buttons in the room. */
+    private static boolean onOwnButton(Activity activity, float x, float y) {
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        if (content == null) return false;
+        Rect area = new Rect();
+        for (int i = 0; i < content.getChildCount(); i++) {
+            View child = content.getChildAt(i);
+            if (LiveRecordChip.isStacked(child) && child.isShown() && child.getGlobalVisibleRect(area)
+                    && area.contains((int) x, (int) y)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void onTapped(Activity activity) {
         if (revealing) return;
         Object page = pageInFront(activity);
@@ -230,7 +385,11 @@ public final class LiveUnseenButton {
             return;
         }
         if (LiveUnseen.revealed(room)) {
-            Utils.showToastShort(L10n.t("The host can already see you in this LIVE"));
+            // Tapped again (#491): the host saw this visit, so the next one is hidden.
+            LiveUnseen.hideAgain(room);
+            TextView button = buttonReference.get();
+            if (button != null) draw(button, false);
+            Utils.showToastShort(L10n.t("The host won't see you next time you open it"));
             return;
         }
         revealing = true;
@@ -269,6 +428,10 @@ public final class LiveUnseenButton {
 
     /** The room page with the most of itself on screen, or the only page known. */
     static Object pageInFront(Activity activity) {
+        // The small window pauses the room's activity and its pages with it, so there the page in
+        // front is the one it shows, resumed or not. Asking for a resumed page found none, and the
+        // held room's line left the window with it (#554).
+        boolean small = inPictureInPicture(activity);
         Object best = null;
         Object only = null;
         int pages = 0;
@@ -277,14 +440,34 @@ public final class LiveUnseenButton {
             if (fragment == null || Reflect.invoke(fragment, "getActivity") != activity) continue;
             pages++;
             only = fragment;
-            int shown = LiveRecordChip.heightOnScreen(fragment);
+            int shown = small ? shownInWindow(fragment) : LiveRecordChip.heightOnScreen(fragment);
             if (shown > bestHeight) {
                 best = fragment;
                 bestHeight = shown;
             }
         }
-        if (best == null && pages == 1 && !Boolean.FALSE.equals(Reflect.invoke(only, "isResumed"))) best = only;
+        if (best == null && pages == 1 && (small || !Boolean.FALSE.equals(Reflect.invoke(only, "isResumed")))) {
+            best = only;
+        }
         return best;
+    }
+
+    /**
+     * How much of a room page the small window shows, in pixels: LiveRecordChip.heightOnScreen
+     * without its resumed check. At least half of the page, which only one page of the pager is.
+     */
+    private static int shownInWindow(Object fragment) {
+        if (Boolean.TRUE.equals(Reflect.invoke(fragment, "isRemoving"))
+                || Boolean.TRUE.equals(Reflect.invoke(fragment, "isDetached"))
+                || Boolean.TRUE.equals(Reflect.invoke(fragment, "isHidden"))) {
+            return 0;
+        }
+        Object view = Reflect.invoke(fragment, "getView");
+        if (!(view instanceof View) || !((View) view).isShown()) return 0;
+        Rect rect = new Rect();
+        if (!((View) view).getGlobalVisibleRect(rect)) return 0;
+        int height = ((View) view).getHeight();
+        return height > 0 && rect.height() * 2 >= height ? rect.height() : 0;
     }
 
     static void resetForTests() {
@@ -292,7 +475,9 @@ public final class LiveUnseenButton {
         ticking = false;
         PAGES.clear();
         removeButton();
+        LiveUnseenRoomBar.resetForTests();
         host = new WeakReference<>(null);
+        watchedWindow = new WeakReference<>(null);
         revealing = false;
     }
 }

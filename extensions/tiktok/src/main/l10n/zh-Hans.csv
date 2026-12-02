@@ -150,7 +150,6 @@ A message is already on its way,一条消息已经在路上
 A name of your own under this tab's icon. Leave it empty to keep TikTok's.,此选项卡图标下有你自己的名称。将其留空以保留 TikTok.
 A port is a whole number from 1 to 65535,端口是 1 到 65535 之间的整数
 A press on Share under a video copies its link instead of opening the share sheet. Press Share again right after to open the sheet.,按视频下的“共享”会复制其链接，而不是打开共享表。之后再次按“共享”即可打开工作表.
-"A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, when its username and display name last changed, whether it's private and whether its liked videos are public. Nothing extra is fetched.",个人资料的共享表有一个账号事实按钮。它显示 TikTok 已发送的有关该账号的内容：加入时间、地区和语言、用户名和显示名称上次更改时间、是否是私人的以及其喜欢的视频是否是公开的。没有获取任何额外的内容.
 "A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.",屏幕的布局被记录。导出诊断报告以发送它，或点击以记录另一个报告.
 "A small label on the feed shows the minutes or videos left of today's budget, whichever is closer to running out.",信息流上的一个小标签显示了今天预算剩余的分钟或视频，以接近耗尽的为准.
 A tap on Home or on the For You tab while For You is showing no longer reloads it. The video you're on stays.,当“为你推荐”显示时，点击“主页”或“为你推荐”选项卡不再重新加载它。你正在观看的视频将保留.
@@ -238,7 +237,7 @@ And one more save,还有一个保存
 "Android stops telling TikTok a VPN is on, and the VPN's tunnel is left out of the network list. TikTok can still see the VPN's IP address. Leave this off if you need a feature that checks for a VPN.",Android 停止告诉 TikTok VPN 已打开，并且 VPN 的隧道被排除在网络列表之外。 TikTok 仍然可以看到 VPN 的 IP 地址。如果你需要检查 VPN 的功能，请保留此选项.
 Animated sticker format,动画贴纸格式
 Save box for chat stickers,聊天贴纸的保存框
-Tapping a sticker someone sent you in a chat opens a box with Save media. Turn this off to skip it.,点按聊天中别人发来的贴纸会打开一个带有保存媒体的框。关闭此项即可跳过.
+Tapping a sticker someone sent you in a chat opens a box with Save media. Holding one of TikTok's own stickers in a chat puts Save media in its menu too. Turn this off to skip both.,点按聊天中别人发来的贴纸会打开一个带有保存媒体的框。在聊天中长按 TikTok 自带的贴纸，它的菜单里也会出现保存媒体。关闭此项即可同时跳过两者.
 "Animated stickers and GIFs decode each frame as it's shown instead of a few ahead, so they use a little less memory. Applies to the next ones that load.",动画贴纸和 GIF 在显示时解码每一帧，而不是前面的几帧，因此它们使用的内存较少。适用于下一个加载的内容.
 App,应用程序
 App AB,应用程序AB
@@ -293,6 +292,8 @@ Block the advertising ID,屏蔽广告ID
 Block this commenter,屏蔽该评论者
 Block this creator,阻止该创作者
 Block this sound,阻止此声音
+Block sound,阻止声音
+Unblock sound,取消阻止声音
 Blocked,被阻止
 Blocked %1$s,已屏蔽 %1$s
 Blocked %1$s. Unblock,已阻止 %1$s。解锁
@@ -300,6 +301,8 @@ Blocked account,账号被冻结
 Blocked accounts,账号被冻结
 Blocked and hidden creators,被屏蔽和隐藏的创作者
 Blocked caption words,屏蔽的标题文字
+Only show videos with these words,只显示含有这些词的视频
+"For You only. Separate words or phrases with commas, like #recipe, cooking. A video stays only when its caption or hashtags match one, with the same rules as Blocked caption words. A batch with no match keeps one video so the feed keeps moving. Leave it empty to show everything.","仅限为你。用逗号分隔词语或短语，例如 #recipe, cooking。只有标题或话题标签匹配其中之一的视频才会保留，规则与屏蔽的标题文字相同。没有任何匹配的一批视频会保留一个，让推荐流继续加载。留空则显示全部."
 Blocked comment words,被屏蔽的评论词
 Blocked creators,被屏蔽的创作者
 Blocked sound ids,被阻止的声音 ID
@@ -331,6 +334,7 @@ Caption text size,标题文字大小
 Captions,字幕
 "Captions, gestures and on-screen controls",字幕、手势和屏幕控制
 Capture crash reports locally,本地捕获崩溃报告
+Free memory early,提前释放内存
 Capture the feed,捕获信息流
 Changes in Adrmodtt %1$s,Adrmodtt %1$s 的变化
 Changes to %1$s at %2$s,更改为 %1$s（位于 %2$s）
@@ -338,7 +342,8 @@ Check for already-saved videos,检查已保存的视频
 Choose %1$d to %2$d videos. Values outside this range use the nearest valid limit. Restart TikTok to apply this.,选择 %1$d 到 %2$d 视频。超出此范围的值使用最接近的有效限值。重新启动 TikTok 以应用此操作.
 Choose a backup file. Your current settings are kept for Undo.,选择一个备份文件。你当前的设置将保留以供撤消.
 "Pick a folder on internal storage, not an SD card",请选择内部存储中的文件夹，不要选 SD 卡
-Choose a preset to fill the SIM details.,选择一个预设来填充 SIM 卡详细信息.
+"Tick one preset to fill the SIM details, or several to use a different one each time TikTok starts.",勾选一个预设来填充 SIM 卡详细信息，或勾选多个，在每次 TikTok 启动时使用不同的预设.
+"A different preset each time TikTok starts, in this order: %1$s",每次 TikTok 启动时使用不同的预设，按此顺序：%1$s
 Choose a subfolder under %1$s.,选择 %1$s 下的子文件夹.
 Choose counts for this signed-in account. Leave a field empty to use TikTok's count. Zero shows zero. Choices stay on this phone.,选择此登录账号的计数。将字段留空以使用 TikTok 的计数。零表示零。选择保留在这款手机上.
 Choose what reaches your feed,选择哪些内容进入你的信息流
@@ -359,6 +364,8 @@ Clear preset,清除预设
 "Clear screen hides a LIVE's chat, gifts and buttons so only the stream shows. TikTok puts it in the menu of only some rooms. This adds it to the others.",清晰的屏幕隐藏了 LIVE 的聊天、礼物和按钮，因此只有流显示。 TikTok 仅将其放入某些房间的菜单中。这将其添加到其他内容中.
 Keep clear screen in the next LIVE,在下一个 LIVE 中保持清屏
 "A LIVE you swipe to comes back with its chat, gifts and buttons showing. This keeps clear screen on from room to room until you turn it off.",滑到下一个 LIVE 时，聊天、礼物和按钮会重新显示。此设置会让清屏在各个房间之间保持开启，直到你关闭它.
+Hide LIVE chat,隐藏 LIVE 聊天
+Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.,隐藏在 LIVE 画面上滚动的聊天消息。评论框和直播间的按钮会保留.
 Offer full screen in more LIVEs,在更多 LIVE 中提供全屏
 TikTok shows its full screen button only in LIVEs streamed from a computer or a shared screen. This shows it in every other LIVE with a wide video.,TikTok 只在从电脑或共享屏幕直播的 LIVE 中显示全屏按钮。开启后，其他画面为横屏的 LIVE 也会显示它.
 Clear search,清除搜索
@@ -535,6 +542,7 @@ Bottom left double tap,左下角双击
 Bottom right double tap,右下角双击
 "Download lists the qualities this video comes in, with the size TikTok gives for each, and saves the one you pick. The quality above stays as it is for the next save.",下载列出了该视频的质量，以及每个视频的大小 TikTok 给出的大小，并保存你选择的一个。上述质量在下次保存时保持不变.
 Download original photos,下载原始照片
+Download speed,下载速度
 Downloads,下载
 "Drag to move, release to place",拖动即可移动，松开即可放置
 Drag up or down along the left or right edge of a video to change what that edge strip is set to below. By default that's the screen brightness on the left and the volume on the right. Swiping anywhere else still scrolls the feed.,沿着视频的左边缘或右边缘向上或向下拖动以更改边缘条在下方的设置。默认情况下，左侧是屏幕亮度，右侧是音量。在其他地方滑动仍然会滚动信息流.
@@ -618,6 +626,17 @@ Filter the list,过滤列表
 Filter: %1$s,过滤器：%1$s
 "Filters, translation and copy options",过滤器、翻译和复制选项
 Find the sound on YouTube Music,在 YouTube Music 上查找声音
+Identify the song with Shazam,用 Shazam 识别歌曲
+This video has no sound to identify,这个视频没有可识别的声音
+Still looking up the song,仍在查找歌曲
+Looking up the song,正在查找歌曲
+Shazam didn't recognize this song,Shazam 没有识别出这首歌
+This sound is too quiet to identify,这段声音太小，无法识别
+Shazam is busy. Try again later.,Shazam 正忙。请稍后再试.
+The song couldn't be looked up. Try again.,无法查找这首歌。请重试.
+%1$s by %2$s,%2$s 的《%1$s》
+Song copied,已复制歌曲
+YouTube Music,YouTube Music
 First caller,第一个来电者
 First rejection:,第一次拒绝:
 Fit the video to the screen,让视频适合屏幕
@@ -630,7 +649,6 @@ Followers,追随者
 Likes,获赞
 Following,正在关注
 Follows you,跟着你
-"For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to a quarter, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.",对于OLED屏幕。 5 秒没有触摸后，视频上的按钮、标题和选项卡会变暗四分之一，你的下一次触摸会将它们恢复。 Shift 还会每 2 分钟将信息流上的所有内容移动几个像素.
 For You,为你
 "For You, Following and the other feed tabs stay behind a calm panel and won't swipe. Messages, profiles and search work as usual, a link to one video still opens that video, and the app opens on Inbox instead of the feed.",对于你来说，关注和其他信息流选项卡保留在平静的面板后面并且不会滑动。消息、个人资料和搜索照常工作，指向一个视频的链接仍然会打开该视频，并且应用程序会在收件箱而不是信息流中打开.
 Forced %1$d of %2$d gates,已强制 %2$d 个门中的 %1$d 个
@@ -727,6 +745,7 @@ Hide every direct message conversation. Leaves the Inbox empty apart from whatev
 "Hide feed videos with place badges, even when they aren't paid ads. To keep the video and hide only its badge, use Hide location labels in Feed screen.",隐藏带有地点徽章的信息流视频，即使它们不是付费广告。要保留视频并仅隐藏其徽章，请使用“信息流”屏幕中的“隐藏位置标签”.
 "Hide floating promotion badges, coins, and timer banners on the feed.",隐藏动态上的浮动促销徽章、硬币和计时器横幅.
 Hide floating promotions,隐藏浮动促销
+Hide from the host next time,下次对主播隐身
 Hide gaming LIVEs,隐藏游戏直播
 Hide inserted cards,隐藏插入的卡片
 Hide location labels,隐藏位置标签
@@ -737,6 +756,7 @@ Hide new follower notifications,隐藏新关注者通知
 Hide new followers,隐藏新关注者
 Hide online status,隐藏在线状态
 Hide paid partnerships,隐藏付费合作伙伴关系
+Hide parts of the room line,隐藏直播间信息行的部分内容
 Hide people and options by name,按姓名隐藏人员和选项
 Hide photo posts,隐藏照片帖子
 Hide photo posts from the feed.,隐藏信息流中的照片帖子.
@@ -747,8 +767,6 @@ Don't open a reply under each comment. View replies still shows all of them.,不
 Hide playlist videos,隐藏播放列表视频
 Hide subscriber-only videos,隐藏仅限订阅者的视频
 Hide profile shortcuts,隐藏个人资料快捷方式
-Hide profile tabs,隐藏个人资料标签页
-"Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos. One tab always stays. Restart TikTok to apply this.",选择要在个人资料视频上方的标签栏中隐藏的标签页，例如转发或喜欢的视频。始终保留一个标签页。重新启动 TikTok 以应用此操作.
 Private videos,私密视频
 Reposts,转发
 Favorites,收藏
@@ -776,13 +794,15 @@ Hide stories,隐藏故事
 Hide stories from the feed.,隐藏信息流中的故事.
 Hide stories tray,隐藏故事托盘
 Hide suggested accounts,隐藏建议账号
-Hide suggested replies,隐藏建议的回复
 Hide suggestions on the search page,隐藏搜索页面上的建议
 Hide surveys,隐藏调查
 Hide tabs TikTok adds later unless you allow them.,隐藏选项卡 TikTok 稍后添加，除非你允许.
 "Hide the ""Search this image"" prompt shown over videos. The feed search button and suggestions above comments are separate settings.",隐藏视频上显示的“搜索此图片”提示。信息流搜索按钮和评论上方的建议是单独的设置.
 Hide the Add friends button at the top of your profile. The menu button stays where it is.,隐藏个人资料顶部的“添加朋友”按钮。菜单按钮保持在原来的位置.
 Hide Balance in the profile menu,在个人资料菜单中隐藏余额
+Hide coin purchases,隐藏金币购买
+Hide coin purchases closed this page,“隐藏金币购买”已关闭此页面
+"Close TikTok's Get Coins page and its coin package sheets as they open, so no coin packages or prices show. Your coins, gifts and Balance stay as they are.",在 TikTok 的“获取金币”页面和金币套餐面板打开时立即关闭它们，这样就不会显示任何金币套餐或价格。你的金币、礼物和余额保持不变.
 Hide Balance from the menu your profile's top right button opens. Your coins and gifts stay as they are.,从个人资料右上角按钮打开的菜单中隐藏“余额”。你的金币和礼物保持不变.
 "Hide the Check sources banner TikTok puts on videos it marks as unverified, and the warnings it shows when you share one.",隐藏 TikTok 在其标记为未经验证的视频上放置的“检查来源”横幅，以及在你共享视频时显示的警告.
 "Hide the Check your sources banner TikTok puts across the top of some videos, and the prompt it shows when you share one.",隐藏某些视频顶部的“检查来源”横幅 TikTok 以及共享视频时显示的提示.
@@ -986,6 +1006,7 @@ Last change put back. The Feature Gate Lab rules were for another TikTok version
 Last original value,最后原始值
 Last recording: %1$d gates.,最后记录：%1$d 门.
 Last recording: 1 gate.,最后记录：1 个门.
+Latency,延迟
 Later,后来
 Layout,布局
 "Layout, search, profile and system",布局、搜索、配置文件和系统
@@ -1064,6 +1085,8 @@ Keep the For You feed on your real SIM,让“为你”使用真实 SIM 卡
 Users,用户
 Videos,视频
 "With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.",更改 SIM 卡后，TikTok 可能会反复显示你已经看过的视频。打开此项即可避免。贴纸搜索和 TikTok 的其他部分仍会看到上面的 SIM 卡，而“为你”会按你手机自己的 SIM 卡国家和运营商请求视频。你的 IP 地址和账号历史仍会起作用.
+Use the preset for TikTok's servers,TikTok 服务器也使用预设
+"TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.",TikTok 服务器会按告知它们的 SIM 卡决定你看到哪个国家/地区的 TikTok。Hushfeed 会告诉它们你的真实 SIM 卡，让图片在你所在的地方正常加载，但在 TikTok 被封锁或受限的国家/地区除外。如果你的地区改不过来或无法发布，请打开此项。这样在没有 VPN 时图片可能无法加载.
 Match text stickers too,也匹配文字贴纸
 Matches the rule: %1$s,匹配规则：%1$s
 Maximum,最大
@@ -1168,7 +1191,6 @@ Not requested in this process yet,在此过程中尚未请求
 Not saved yet,尚未保存
 Not seen,没见过
 Not seen yet,还没见过
-Not sent,未发送
 "Nothing has been checked yet, so there's nothing to report.",尚未检查任何内容，因此没有任何可报告的内容.
 "Nothing has been looked up yet. Use the app for a moment, then come back.",还没有查到什么。使用该应用程序一会儿，然后再回来.
 Nothing hidden.,没有什么隐藏的.
@@ -1303,6 +1325,7 @@ Pick the buttons to take off the column. The rest stay where they are.,选择按
 "Pick the popups to stop. The list holds the ones TikTok has tried to show on this phone, so a popup appears here after its first showing. CAPTCHA, verification, sign-in, age, ban and legal consent screens are never listed or blocked.",选择弹出窗口以停止。该列表包含 TikTok 尝试在此手机上显示的内容，因此在首次显示后，此处会出现一个弹出窗口。验证码、验证、登录、年龄、禁令和法律同意屏幕永远不会列出或阻止.
 "Pick the shortcuts to remove from the row under a profile's bio, such as TikTok Studio or Your orders. Restart TikTok to apply this.",选择要从个人资料简介下的行中删除的快捷方式，例如 TikTok Studio 或你的订单。重新启动 TikTok 以应用此操作.
 Pick videos to save from profile grids,从个人资料网格中选择要保存的视频
+Pick what to leave off the small line with the room ID and your connection. The rest stays on it.,选择要从显示直播间 ID 和你的连接的那行小字里去掉的内容。其余的保留.
 "Picked %1$s. Save, then tap Pick all for more.",已选 %1$s 个，请先保存，再点“选择全部”继续.
 Picked videos,精选视频
 Picks the older H.264 video format when TikTok also offers a newer one (HEVC or ByteVC2). It helps phones that stutter or run hot. Videos without an H.264 version still play.,当 TikTok 还提供较新的视频格式（HEVC 或 ByteVC2）时，选择较旧的 H.264 视频格式。它可以帮助那些卡顿或发热的手机。没有 H.264 版本的视频仍然可以播放.
@@ -1325,6 +1348,7 @@ Popular,热门
 Popups,弹出窗口
 Post age,后期年龄
 Post dates in the feed,在信息流中发布日期
+Posts,帖子
 Post every video as if you'd turned on TikTok's own HD upload on the post page. A clip TikTok doesn't count as high quality posts as before.,发布每个视频就好像你在帖子页面上打开了 TikTok 自己的高清上传一样。剪辑 TikTok 不像以前那样算作高质量帖子.
 Hide the AI Cast button,隐藏 AI Cast 按钮
 Takes TikTok's AI Cast button off the camera's side toolbar. Open the camera again to see the change.,从相机侧边工具栏移除 TikTok 的 AI Cast 按钮。重新打开相机即可看到变化.
@@ -1455,6 +1479,7 @@ Reviewed presets for TikTok %1$s,已审核 TikTok %1$s 的预设
 Right away,马上
 Right column,右栏
 Right edge strip,右边缘条
+Room ID,直播间 ID
 Rows,行数
 SIM country preset,SIM 卡国家/地区预设
 SOCKS5,袜子5
@@ -1523,6 +1548,7 @@ Saved videos put back,保存的视频放回
 "Saved, override off",已保存，覆盖关闭
 Saved. Restart TikTok to apply this.,已保存。重新启动 TikTok 以应用此操作.
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.,在此手机上保存 TikTok 的最新崩溃报告，以便将其纳入诊断报告中.
+Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.,当 TikTok 的内存接近 Android 关闭主屏幕、动态从头开始的界限时，请 TikTok 先清理缓存.
 "Saves subtitle (SRT) files with the video. They go to Movies on Android 11 and newer, Download on Android 10, and your video folder on older versions. On Android 11 and newer with Save details on, the video moves to Download or Documents and the subtitles stay in Movies.",与视频一起保存字幕 (SRT) 文件。他们会在 Android 11 及更高版本上转到“电影”，在 Android 10 上转到“下载”，在旧版本上会转到你的视频文件夹。在 Android 11 及更高版本上，如果打开“保存详细信息”，视频将移至“下载”或“文档”，而字幕仍保留在“电影”中.
 "Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Adrmodtt.",将标题、创建者、链接和发布日期保存在视频旁边的文本文件中，图片帖子的原图则共用一个文件。在 Android 10 及更高版本上，它们会进入同一文件夹名称下的“下载”或“文档”。适用于 Adrmodtt 进行的保存.
 Couldn't write the details file. Save the post again.,详情文件未能写入，请重新保存该帖子.
@@ -1571,6 +1597,9 @@ See-through bottom bar,透明底栏
 See-through status bar,透视状态栏
 Seek bar on video stories,在视频故事中搜索栏
 Seek by,寻找依据
+Seek back / forward,后退 / 快进
+Double tap seeks by,双击跳转时长
+How far a double tap on the left or right third moves the video. A double tap in the middle still likes it.,双击左侧或右侧三分之一区域时视频跳转的距离。双击中间仍会点赞.
 Seek from the edges,从边缘拖动
 Seen,见过
 Seen this session,看过这个会话
@@ -1664,6 +1693,10 @@ Show search in LIVE,在 LIVE 中显示搜索
 Show the Not interested button,显示不感兴趣按钮
 Show the block button on videos,在视频上显示阻止按钮
 Show the block sound button,显示阻止声音按钮
+Show Block sound on sound pages,在声音页面显示阻止声音
+"Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.",在声音页面（点视频上旋转的唱片打开的页面）的保存下方添加阻止声音按钮。会跳过所有使用该声音的视频.
+Hide sound page buttons,隐藏声音页面的按钮
+"Hide Jam Sound and Use sound at the bottom of a sound's page, the one the spinning record on a video opens.",隐藏声音页面底部的 Jam Sound 和“使用声音”按钮，也就是点视频上旋转的唱片打开的页面.
 Show the country a commenter's account is set to after the comment's time. Comments from accounts TikTok sends no country for stay as they are.,显示评论者的账号在评论时间后设置的国家/地区。来自账号 TikTok 的评论不会按原样发送居住国家/地区.
 Show the country a video was posted from next to the creator's name.,在创作者姓名旁边显示视频发布的国家/地区.
 Show the country as a flag,将国家显示为国旗
@@ -1694,7 +1727,7 @@ How much of the video shows through the glass pill on the main feed. Most see-th
 Slide across the tabs,在选项卡上滑动
 "On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.",在主信息流上，手指沿选项卡滑动，透镜会跟着手指移动。松开手指就会打开那个选项卡。点按和长按照常使用。需要当前选项卡上的玻璃透镜.
 Liquid glass when held,按住时呈现液态玻璃
-"On the main feed, hold a finger on the tabs and the glass lens swells, then wobbles back when you let go. With Blur the video behind the bar on Android 13 and up, the video under it bends harder and splits into color at its edge. Needs Glass lens on the current tab.",在主信息流上，手指按住选项卡，玻璃透镜会鼓起，松开后晃动着恢复原状。在 Android 13 及以上版本开启模糊栏后面的视频时，透镜下的视频会弯曲得更明显，边缘还会分出彩色光。需要当前选项卡上的玻璃透镜.
+"On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.",在主信息流上，手指按住选项卡，玻璃透镜会滑到手指下并鼓起，下面的选项卡会变大，松开后它们晃动着恢复原状。在 Android 13 及以上版本，选项卡会在透镜边缘弯曲并分出彩色光，开启模糊栏后面的视频时，视频也会这样。需要当前选项卡上的玻璃透镜.
 Haptics on the tabs,选项卡触感反馈
 "On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger. Needs Glass lens on the current tab.",在主信息流上，玻璃透镜每经过一个选项卡就轻震一下，无论是点按后滑动还是在手指下滑动。需要当前选项卡上的玻璃透镜.
 Haptic style,触感样式
@@ -1767,6 +1800,8 @@ Custom hold speed,自定义按住速度
 Enter one speed from %1$s to %2$s,输入一个从 %1$s 到 %2$s 的速度
 Slide to change the hold speed,滑动更改按住时的速度
 Hold speed bubble style,按住速度气泡样式
+Hold speed bubble size,按住速度气泡大小
+"How big the bubble is drawn, from %1$d to %2$d. 100 is the normal size, which already grows with your phone's font size.",气泡绘制的大小，范围为 %1$d 到 %2$d。100 为正常大小，它本身已会随手机的字体大小变大.
 Pill,胶囊
 Circle,圆形
 Pill is the wide bubble with a row of dots under the speed. Circle is a small round dial with a notch for each speed around its edge.,胶囊是速度下方带一排圆点的宽气泡。圆形是一个小圆盘，边缘为每个速度标有刻度.
@@ -1991,7 +2026,10 @@ The profile picture couldn't be saved. Try again.,无法保存个人资料图片
 The quality choice is still open,品质选择依然开放
 Couldn't read an interrupted change. Check your settings.,无法读取中断的更改。请检查你的设置.
 The recording couldn't be saved. Try again.,录音无法保存。再试一次.
+An earlier recording is waiting. Retry or delete it.,之前的录音还在等待。请重试或删除.
+The recording couldn't start. Try again.,录音无法开始。再试一次.
 Size limit reached. Recording saved to %1$s,已达大小上限，录制已保存到 %1$s
+2 GB reached. Recording goes on in a new video.,已达 2 GB，录制将在新视频中继续.
 The report couldn't be saved. Try again.,无法保存报告。再试一次.
 The request timed out. The list may be incomplete.,请求超时。该列表可能不完整.
 The row of story avatars across the top of the Inbox goes. Stories still play from the feed and from profiles.,收件箱顶部的一排故事头像出现了。故事仍然通过信息流和个人资料播放.
@@ -2055,6 +2093,9 @@ This video is already saved,该视频已保存
 This sound is already saved,该声音已保存
 Already saved. Open TikTok to save another copy.,已保存。打开 TikTok 可再保存一份副本.
 No full file for this video. Try again later.,此视频没有完整文件，请稍后再试.
+Subscriber-only posts can't be saved,无法保存仅限订阅者的帖子
+Copy-protected videos can't be saved,无法保存受复制保护的视频
+Not saved. The file wasn't a playable video.,未保存。该文件不是可播放的视频.
 This video's sound has no title to look for,该视频的声音没有可查找的标题
 Can't retry those photos. Save the post again.,无法重试这些照片，请再次保存该帖子.
 Thumbs down blocks the commenter,大拇指朝下屏蔽评论者
@@ -2107,7 +2148,6 @@ TikTok's messages didn't start in time. It tries again at %1$s.,TikTok 的消息
 TikTok's own name,TikTok 自己的名字
 TikTok's own value,TikTok 自身的值
 TikTok's size,TikTok 的大小
-TikTok's suggested reply cells and their intro banner stop showing in a chat. Messages you type or receive are untouched.,TikTok 的建议回复单元格及其介绍横幅停止在聊天中显示。你输入或接收的消息不会受到影响.
 TikTok's total: %1$s. Filtered accounts: %2$s.,TikTok 总计：%1$s。过滤的账号：%2$s.
 Timed logging stopped,定时记录已停止
 Times you can open the feed anyway,你无论如何都可以打开信息流的次数
@@ -2145,6 +2185,7 @@ Turn off push notifications,关闭推送通知
 Turn off screen transitions,关闭屏幕过渡
 Turn off swipe to reply,关闭滑动回复功能
 Turn off the timer (TikTok closes at %1$s),关闭计时器（TikTok 在 %1$s 关闭）
+Turn off %1$s first.,首先关闭 %1$s.
 Turn on %1$s first.,首先打开 %1$s.
 Turn on Keep a streak going first,首先打开“保持连胜”
 Turn on overrides,打开覆盖
@@ -2346,10 +2387,11 @@ Most viewed first,播放最多的在前
 Least viewed first,播放最少的在前
 Most liked first,点赞最多的在前
 Least liked first,点赞最少的在前
-"Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to 300 videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.",对个人资料或喜欢网格排序，置顶视频仍排在最前。选择排序后，网格会自动继续加载，最多 300 个视频，让排序覆盖的不只是第一屏。网格顶部角落的按钮可直接更改排序.
+"Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to %1$s videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.",对个人资料或喜欢网格排序，置顶视频仍排在最前。选择排序后，网格会自动继续加载，最多 %1$s 个视频，让排序覆盖的不只是第一屏。网格顶部角落的按钮可直接更改排序.
+Tap to see the order now,点击以立即查看顺序
 Sort loaded videos on Liked grids,对“喜欢”网格中已加载的视频排序
 Sort loaded videos on sound pages,对声音页中已加载的视频排序
-"Sorts the videos on a sound's page the same way, loading up to 300 of them while an order is on.",以同样方式对声音页面上的视频排序，选定顺序时最多加载 300 个视频.
+"Sorts the videos on a sound's page the same way, loading up to %1$s of them while an order is on.",以同样方式对声音页面上的视频排序，选定顺序时最多加载 %1$s 个视频.
 Same as profile grids,与个人资料网格相同
 Sort this grid,排序此网格
 Blur the video behind the bar,模糊栏后面的视频
@@ -2357,7 +2399,7 @@ Blur the video behind the bar,模糊栏后面的视频
 LIVE recording source,LIVE 录制来源
 Stream only,仅直播流
 Screen,屏幕
-"Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records.",仅直播流会像以前一样保存直播间自己的视频。屏幕会录下手机观看时显示的内容，TikTok 有麦克风权限时还会带上应用播放的声音。安卓每次都会请你允许录屏，录制时也会显示它自己的提示.
+"Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.","仅直播流会像以前一样保存直播间自己的视频。屏幕会录下手机观看时显示的内容，TikTok 有麦克风权限时还会带上应用播放的声音。安卓每次都会请你允许录屏，录制时也会显示它自己的提示。录屏的清晰度与你正在观看的画质相同。在 LIVE 中长按记录按钮即可更改."
 Recording this LIVE's screen,正在录制此直播的屏幕
 Tap Stop or leave the room to save it.,点按停止或离开直播间即可保存.
 Screen recording wasn't allowed,未允许录屏
@@ -2386,7 +2428,7 @@ Manage posts,管理作品
 Content preferences,内容偏好
 Notifications,通知
 Time and well-being,时间与健康
-Family Pairing,家庭安全模式
+Family Pairing,家庭模式
 Sign up,注册
 Account,账号
 Security & permissions,安全与权限
@@ -2397,8 +2439,6 @@ QR code,二维码
 Share profile,分享主页
 TikTok Plus,TikTok Plus
 Invite friends,邀请好友
-Inbox mode,收件箱模式
-Audience controls,观众控制
 Background audio,后台播放音频
 Display,显示
 Commercial content library,商业内容库
@@ -2410,7 +2450,6 @@ Shake to report,摇一摇反馈
 Free up space,释放空间
 Data Saver,流量节省
 Free data,免流量
-Live wallpaper,动态壁纸
 Check for updates,检查更新
 Lite mode,轻量模式
 TikTok Beta,TikTok Beta
@@ -2424,6 +2463,16 @@ Policy updates,政策更新
 What's new on TikTok,TikTok 新功能
 Switch account,切换账号
 Log out,退出登录
+Mentions,提及
+Direct messages,私信
+Reuse of content,复用内容
+Display profile when sharing links,分享链接时显示个人资料
+Following list,关注列表
+Viewers,访客
+Inbox & Messaging,收件箱与消息
+Audience control,观众控制
+Wallpaper,壁纸
+Help Center,帮助中心
 Open the search page,打开搜索页面
 Search didn't open. Restart TikTok and try again.,搜索未打开。请重启 TikTok 后重试.
 Fold the search into a button,将搜索收起为按钮
@@ -2434,7 +2483,6 @@ autoplay auto play,自动播放
 picture in picture PiP,画中画 PiP
 search suggestions,搜索建议
 AI chat,AI 聊天
-AI Tako,AI Tako
 save photos,保存照片
 download button,下载按钮 下载
 "It's in %1$s, under %2$s. Tap to go there.",在%1$s的%2$s中。点击前往.
@@ -2457,6 +2505,18 @@ Leave after no touch,无触摸时离开
 "Zero switches this off. After that many minutes with no touch on the screen, the video stops and TikTok goes to the background, for when you fall asleep watching. Any touch starts the wait over.",零将其关闭。屏幕在这么多分钟内没有被触摸时，视频会停止，TikTok 会转到后台，适合看着看着睡着的时候。任何触摸都会重新开始等待.
 Left TikTok after no touch,因无触摸已离开 TikTok
 Show when an account was made,显示账号的创建时间
+Show how many videos a profile has,显示个人资料的视频数量
+"Under the @username on a profile, yours included, show how many videos it has, as TikTok counts them.",在个人资料的@用户名下，显示 TikTok 统计的视频数量，你自己的个人资料也会显示.
+Show what changed since your last visit,显示自上次访问以来的变化
+"Under the @username on a profile, show how its followers, following, likes and videos changed since you last opened it. The counts are kept on this phone only.",在个人资料的 @用户名下方，显示其粉丝、关注、获赞和视频自你上次打开以来的变化。这些数字只保存在这台手机上.
+Since %1$s: %2$s,自 %1$s 以来：%2$s
+No changes since %1$s,自 %1$s 以来没有变化
+"%1$s, %2$s",%1$s，%2$s
+%1$s follower,%1$s 粉丝
+%1$s followers,%1$s 粉丝
+%1$s following,%1$s 关注
+%1$s like,%1$s 获赞
+%1$s likes,%1$s 获赞
 "Under the @username on someone else's profile, show the month and year the account was made. It's read from the account's ID, so very old accounts show nothing.",在别人个人资料的@用户名下方显示该账号创建的年月。这是从账号 ID 中读出的，所以很老的账号不显示任何内容.
 Joined %s,%s加入
 Keep unsent messages,保留已撤回的消息
@@ -2560,7 +2620,7 @@ Use this phone's own IDs,使用这部手机自己的 ID
 "Wipes TikTok's data once, on the next start, and goes back to this phone's real Android ID and advertising ID. You'll be signed out and lose your drafts.","在下次启动时清除一次 TikTok 的数据,并换回这部手机真实的 Android ID 和广告 ID. 你会退出登录并丢失草稿."
 TikTok goes back to this phone's IDs after the restart. Tap again to cancel.,重启后 TikTok 会换回这部手机的 ID. 再次点按可取消.
 "On a one-photo post, Download video makes an MP4 with the post's sound and no TikTok logo or end card. On a post with several photos, Download asks if you want the originals or one video. A photo story saves as a video too.",在一张照片帖子中，下载视频会生成带有帖子声音的 MP4，但没有 TikTok 徽标或结束卡。在包含多张照片的帖子中，“下载”会询问你是否想要原件或一个视频。照片故事也会保存为视频.
-How long each photo stays on screen in a video made from a photo post. A story's video runs as long as the story does.,由照片帖子制作的视频中每张照片在屏幕上停留的时间。故事的视频时长与故事相同.
+How long each photo stays on screen in a video made from a photo post. A post with just one photo runs as long as its sound. A story's video runs as long as the story does.,由照片帖子制作的视频中每张照片在屏幕上停留的时间。只有一张照片的帖子，视频时长与其声音相同。故事的视频时长与故事相同.
 Stop loading,停止加载
 Recording files deleted,录制文件已删除
 Hide story views,隐藏故事观看
@@ -2578,7 +2638,7 @@ Read receipts shown,已显示已读回执
 Compact long-press menu everywhere,处处使用紧凑的长按菜单
 "A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.",长按视频时，推荐页也会打开 TikTok 的小分享面板，与创作者主页的视频相同。它的优先级高于上面两个完整菜单开关。需要将“长按”设为 TikTok 默认.
 Hide streak pop-ups,隐藏连续互动弹窗
-Stop the streak alerts that slide in over TikTok and the streak messages and tips it adds to your chats.,停止在 TikTok 上方滑入的连续互动提醒，以及它加入聊天的连续互动消息和提示.
+"Stop the streak alerts that slide in over TikTok, the Streak Pet invite in your Inbox, and the streak messages and tips it adds to your chats.",停止在 TikTok 上方滑入的连续互动提醒、收件箱里的 Streak Pet 邀请，以及它加入聊天的连续互动消息和提示.
 Long press on For You opens my watch history,长按“为你推荐”打开我的观看历史
 Instead of these settings. The list has a button that brings you back here.,代替这些设置。列表里有一个按钮可以带你回到这里.
 Long press on Profile opens my watch history,长按“个人主页”打开我的观看历史
@@ -2594,6 +2654,7 @@ Auto tap,自动点击
 Start tapping this LIVE,开始点击此 LIVE
 Stop tapping this LIVE,停止点击此 LIVE
 Auto tap stopped,自动点击已停止
+Auto tap stopped. No safe spot to tap.,自动点击已停止。没有可安全点击的位置.
 Clean up your account,清理你的账号
 Remove all reposts,移除所有转发
 Removes every repost from your account one after another.,逐一删除你账号中的所有转发.
@@ -2613,6 +2674,18 @@ Remove selected comments,删除所选评论
 Pick comments from your comment history to delete.,从你的评论记录中挑选要删除的评论.
 Removing all comments in %1$d,%1$d 秒后删除所有评论
 Removing the picked comments in %1$d,%1$d 秒后删除所选评论
+Unfollow accounts that don't follow you back,取消关注没有回关你的账号
+"Checks your followers first and says how many it found, then unfollows them one after another. Accounts that follow you back stay.",先检查你的粉丝并告诉你找到多少个，然后逐个取消关注。回关你的账号会保留.
+Checking who you follow: %1$d,正在检查你关注的人：%1$d
+Checking your followers: %1$d,正在检查你的粉丝：%1$d
+Everyone you follow follows you back,你关注的人都回关了你
+Couldn't check who follows you back. Try again.,无法检查谁回关了你。请重试.
+Accounts to unfollow: %1$d. Starting in %2$d,要取消关注的账号：%1$d。%2$d 秒后开始
+Unfollowed: %1$d,已取消关注：%1$d
+Done. %1$d unfollowed.,完成。已取消关注 %1$d 个.
+Stopped. %1$d unfollowed.,已停止。已取消关注 %1$d 个.
+TikTok refused. %1$d unfollowed.,TikTok 拒绝了。已取消关注 %1$d 个.
+Network error. %1$d unfollowed.,网络错误。已取消关注 %1$d 个.
 Comments removed: %1$d,已删除评论：%1$d
 TikTok refused to list your comments,TikTok 拒绝列出你的评论
 Couldn't load your comments. Try again.,无法加载你的评论。请重试.
@@ -2624,6 +2697,10 @@ Done. %1$d removed.,完成。已移除 %1$d 项.
 Stopped. %1$d removed.,已停止。已移除 %1$d 项.
 TikTok refused. %1$d removed.,TikTok 拒绝了请求。已移除 %1$d 项.
 Network error. %1$d removed.,网络错误。已移除 %1$d 项.
+"Done. %1$d removed, %2$d skipped.",完成。已移除 %1$d 项，跳过 %2$d 项.
+"Stopped. %1$d removed, %2$d skipped.",已停止。已移除 %1$d 项，跳过 %2$d 项.
+"TikTok refused. %1$d removed, %2$d skipped.",TikTok 拒绝了请求。已移除 %1$d 项，跳过 %2$d 项.
+"Network error. %1$d removed, %2$d skipped.",网络错误。已移除 %1$d 项，跳过 %2$d 项.
 Not available on this TikTok version,此 TikTok 版本不支持
 Sign in to TikTok first,请先登录 TikTok
 A removal is already running,已有移除任务在进行
@@ -2661,7 +2738,9 @@ Close with Back or a tap outside,按返回键或点按外部即可关闭
 dialog popup greeting,对话框 弹窗 问候
 Don't show again,不再显示
 Stop the blink under the bar,消除底栏下的闪烁
+Pages under the bar,页面延伸到底栏下
 "If the feed's video blinks as you swipe with See-through bottom bar on, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery. Needs See-through bottom bar.",如果开启透明底栏后滑动时视频闪烁，此项会把视频直接绘制在 TikTok 内，而不是单独的图层上。可能会稍微多耗一点电。需要透明底栏.
+"Lets Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs. Needs See-through bottom bar.",让首页的社区网格和其他停在标签上方的页面延伸到透明底栏下面，透过底栏显示出来，而不是黑色或白色的色带。最后一行仍可滚动到标签上方。需要透明底栏.
 Bend the video at the edges,在边缘折射视频
 "The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer. Needs Blur the video behind the bar and Android 13 and up.",玻璃条的边缘会像真玻璃的边沿一样折射后面模糊的视频，颜色也会更鲜艳一些。需要模糊栏后面的视频和 Android 13 及以上版本.
 Hide On this day,隐藏那年今日 (On this day)
@@ -2691,6 +2770,8 @@ Show the controls,显示控件
 Hide Send to new group,隐藏“发送到新群组”
 Hides the button that turns the people you picked into a new group chat. Send separately stays.,隐藏把你选中的人建成新群聊的按钮。“分别发送”会保留.
 AMOLED dark mode,AMOLED 深色模式
+Dark mode,深色模式
+Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.,开启 TikTok Lite 自带但从不让你选择的深色主题。重新启动 TikTok Lite 即可看到变化.
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.",用打补丁时选择的颜色填充深色模式，除非选了别的颜色，否则为纯黑。关闭后使用 TikTok 自己的深灰色。浅色模式不变。重新启动 TikTok 以查看更改.
 Check for Adrmodtt updates,检查 Adrmodtt 更新
 "Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a card when it is. The request carries your Adrmodtt version and nothing else.",每天打开 TikTok 时最多向 GitHub 询问一次是否有更新的 Adrmodtt，有的话显示一张卡片。请求中只带有你的 Adrmodtt 版本.
@@ -2719,6 +2800,7 @@ Taller,更高
 Friends in the top tabs,顶部标签显示“朋友”
 "Friends moves up to the tabs at the top of the feed, next to Following, and Discover takes its spot in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.",“朋友”会移到信息流顶部的标签，位于“关注”旁边，“发现”则占据它在底部栏的位置，和 TikTok 在部分国家的布局一样。你的地区和信息流保持不变.
 Pin more chats,置顶更多聊天
+Ping,Ping 值
 "Lifts the app's limit on pinned chats in the Inbox, usually 5, so you can pin more.",取消应用对收件箱置顶聊天的数量限制，通常为 5 个，让你可以置顶更多.
 Hide voice comments,隐藏语音评论
 Hide comments made of a voice recording instead of words.,隐藏由语音录音而不是文字组成的评论.
@@ -2775,6 +2857,8 @@ Cover the whole window without cropping anything. The video gets a little taller
 Sort loaded videos on Favorites grids,对“收藏”网格中已加载的视频排序
 Show the country and date under the caption,在说明文字下方显示国家和日期
 Moves the country and the post date off the creator's row onto a line of their own below the caption.,将国家和发布日期从创作者那一行移到说明文字下方单独的一行.
+Previous LIVE,上一个LIVE
+Next LIVE,下一个LIVE
 Previous video,上一个视频
 Next video,下一个视频
 Sort loaded videos in collections,对收藏夹中已加载的视频排序
@@ -2802,10 +2886,51 @@ Crop and stretch to fill the screen,裁剪并拉伸以填满屏幕
 "Cover the whole window with half the crop of Fill and half the stretch of Stretch, so neither is easy to spot. A video far from the screen's shape keeps TikTok's size.",以“填满”一半的裁剪和“拉伸”一半的拉伸铺满整个窗口，两者都不易察觉。形状与屏幕相差太大的视频保持 TikTok 的尺寸.
 Watch LIVEs unseen,隐身观看 LIVE
 You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let that host see you. Needs Ghost mode on.,你不会出现在你打开的 LIVE 的观众列表中。在 LIVE 中点按眼睛图标，让主播看到你。需要开启幽灵模式.
+Double tap to let the host see you,双击让主播看到你
+"No eye on the video. Double tap a LIVE to let that host see you, and the next LIVE you open hides you again. Needs Watch LIVEs unseen on.",视频上不显示眼睛图标。双击 LIVE 即可让主播看到你，你打开的下一个 LIVE 会再次隐藏你。需要开启隐身观看 LIVE.
+Keep likes on this phone,在这部手机上保留点赞
+"A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it and it isn't on your profile. Needs Ghost mode on.",你给视频的点赞只留在这部手机上。心形会变红，但 TikTok 不会收到，所以创作者永远看不到，你的主页上也没有。需要开启幽灵模式.
+My likes on this phone,我在这部手机上的点赞
+Find and reopen the videos you liked only on this phone,查找并重新打开你只在这部手机上点赞的视频
+Videos you like on this phone show up here,你在这部手机上点赞的视频会显示在这里
+Likes cleared,点赞已清除
+Export followers and following,导出粉丝和关注列表
+"Saves the accounts that follow you, or the ones you follow, as a CSV, JSON or plain text file in Download/Hushfeed. They're read at about the pace of scrolling the list, up to %1$s at a time.",将关注你的帐户或你关注的帐户保存为 CSV、JSON 或纯文本文件，存放在 Download/Hushfeed 中。读取速度大约与滑动浏览列表相当，每次最多 %1$s 个.
+Plain text,纯文本
+A list is already being read,已经在读取一个列表
+Reading your followers (%1$s),正在读取你的粉丝 (%1$s)
+Reading who you follow (%1$s),正在读取你关注的人 (%1$s)
+Couldn't read the list. Try again in a moment.,无法读取列表。请稍后再试.
+Stopped before anyone was read,在读取到任何人之前已停止
+Nobody follows this account yet,还没有人关注这个帐户
+This account doesn't follow anyone yet,这个帐户还没有关注任何人
+The file couldn't be saved. Try again.,无法保存文件。请重试.
+Saved one account to %2$s,已将 1 个帐户保存到 %2$s
+Saved %1$s accounts to %2$s,已将 %1$s 个帐户保存到 %2$s
+"It stopped before the end of the list, so the file is partial.",在列表结束前已停止，所以文件不完整.
+"TikTok stopped answering before the end of the list, so the file is partial.",TikTok 在列表结束前停止了响应，所以文件不完整.
+Only the first %1$s are in the file.,文件中只有前 %1$s 个.
+Save your likes from a TikTok data export,从 TikTok 数据导出中保存你的点赞
+"Pick the export TikTok sends from Settings and privacy > Account > Download your data, in JSON format. The videos it lists as liked or favorited are saved like picked videos, up to %1$s at a time.",选择 TikTok 从“设置和隐私 > 帐户 > 下载你的数据”发来的 JSON 格式导出。其中列为已点赞或已收藏的视频会像挑选的视频一样保存，每次最多 %1$s 个.
+Reading the data export,正在读取数据导出
+Liked videos (%1$s),点赞的视频 (%1$s)
+Favorites (%1$s),收藏 (%1$s)
+That export lists no liked or favorited videos,该导出中没有点赞或收藏的视频
+Couldn't start saving. Try again in a moment.,无法开始保存。请稍后再试.
+You've already saved every one of these videos here,这些视频你都已经在这里保存过了
+Saving one video,正在保存 1 个视频
+Saving %1$s videos,正在保存 %1$s 个视频
+One you saved before is left out,已跳过 1 个你之前保存过的视频
+%1$s you saved before are left out,已跳过 %1$s 个你之前保存过的视频
+Choose the file again after this run to save the other %1$s,这次保存完后再选一次该文件，即可保存其余 %1$s 个
+That file is larger than %1$s MB. Choose the JSON file from the export.,该文件大于 %1$s MB。请选择导出中的 JSON 文件.
+That isn't a TikTok data export in JSON format. Choose user_data_tiktok.json or the zip it came in.,这不是 JSON 格式的 TikTok 数据导出。请选择 user_data_tiktok.json 或包含它的 zip 文件.
+One isn't on TikTok anymore,有 1 个已不在 TikTok 上
+%1$s aren't on TikTok anymore,有 %1$s 个已不在 TikTok 上
 The host can see you,主播能看到你
 Let the host see you,让主播看到你
 Couldn't tell which LIVE this is. Open it again.,无法判断这是哪个 LIVE。请再打开一次.
-The host can already see you in this LIVE,主播已经能在这个 LIVE 中看到你
+The host won't see you next time you open it,下次你打开时主播就不会看到你
 Letting the host see you,正在让主播看到你
 The host can see you now,主播现在能看到你
 The host sees you next time you open it,下次你打开时主播就会看到你
@@ -2843,6 +2968,7 @@ Save episodes,保存剧集
 Pick episodes to save,选择要保存的剧集
 Episode %1$s,第 %1$s 集
 Preview only,仅预览
+Locked,已锁定
 Loading episodes,正在加载剧集
 Couldn't load the episodes. Try again.,无法加载剧集。请重试.
 Pick at least one episode,请至少选择一集
@@ -2857,3 +2983,270 @@ Hide the Widget circle,隐藏小组件 (Widget) 圆圈
 The Widget circle at the end of the stories tray goes. TikTok's home screen widget still works.,故事托盘末尾的小组件 (Widget) 圆圈会消失。TikTok 的主屏幕小组件仍可正常使用.
 Hide view counts on profile grids,在个人资料网格上隐藏观看次数
 "Takes the view count and its play icon off each video on profile grids. Dates, lengths and the engagement rate you turned on move up in its place.",从个人资料网格上的每个视频移除观看次数及其播放图标。你开启的日期、时长和互动率会上移到它的位置.
+Video bitrate limit,视频码率上限
+%1$s Mb/s,%1$s Mb/s
+"A video heavier than this plays a lighter version. If none fits, it plays its lightest one.",超过此值的视频会播放较轻的版本。如果都不符合，就播放最轻的版本.
+Use an imported emoji font,使用导入的表情字体
+"Shows emoji in the font file you import below, whichever font the text is in. Restart TikTok to see the change.",无论文字使用哪种字体，都用你在下面导入的字体文件显示表情。重启 TikTok 即可看到变化.
+Import an emoji font file,导入表情字体文件
+Remove the imported emoji font,删除导入的表情字体
+No emoji font is imported,没有导入表情字体
+%1$s is imported. Turn on Use an imported emoji font to see it.,%1$s 已导入。打开“使用导入的表情字体”即可查看它.
+Write the month as a word,用文字写月份
+"Writes TikTok's date by the creator's name with the month's name, like Oct 12. Day before month makes it 12 Oct.",将创作者名字旁的 TikTok 日期写成月份名称，如 Oct 12。开启日在月前后则为 12 Oct.
+"Fade the name, date and caption",淡化名称、日期和说明文字
+"Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.",以此级别在视频上显示创作者名称、日期、说明文字和音乐行，它们仍可点按。为 100 时跟随淡入淡出视频控件。为 0 时隐藏.
+LIVE buttons in the long-press menu,长按菜单中的 LIVE 按钮
+Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.,将记录和自动点击按钮以及幽灵模式的眼睛从视频上移到长按 LIVE 中间时出现的菜单中.
+Auto tap started,自动点击已开始
+Hide stories from accounts you don't follow,隐藏你未关注账号的故事
+Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.,你未关注账号的故事会离开故事托盘。你关注账号的故事会保留.
+Hide the people you may know tag,隐藏“你可能认识的人”标签
+Hide the small tag next to the creator's name that says you may know them. The video stays.,隐藏创作者名字旁边说你可能认识对方的小标签。视频会保留.
+Report a newer phone to game LIVE,向游戏 LIVE 报告更新的手机
+"TikTok's server picks the qualities a game LIVE can stream in, and some phones get fewer than they can handle. While you set up a LIVE, this tells the LIVE server you have a Galaxy S25 Ultra. Sign-in and everything else still see your real phone. A quality your phone can't keep up with may stutter.",游戏 LIVE 可用哪些画质直播由 TikTok 服务器决定，部分手机拿到的比它能承受的少。在你设置 LIVE 时，此设置会告诉 LIVE 服务器你使用的是 Galaxy S25 Ultra。登录和其他一切仍会看到你的真实手机。手机跟不上的画质可能会卡顿.
+Keep suggestions on profiles,在个人主页保留推荐
+"The Suggested accounts row under a profile's Follow button still shows, so you can find similar accounts after you follow someone.",个人主页关注按钮下的推荐账号一栏会继续显示，方便你关注某人后找到相似的账号.
+Sort pinned videos with the rest,置顶视频与其他视频一起排序
+"Pinned videos take their place in the order instead of staying at the top, so Newest first puts them at the date they were posted.",置顶视频按所选顺序排在相应位置，而不是留在最前面，所以「最新的在前」会按发布日期放置它们.
+Hide or reorder profile tabs,隐藏或重新排列个人资料标签页
+"Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos, and use the arrows to put the rest in your order. One tab always stays. Restart TikTok to apply this.",选择要在个人资料视频上方的标签栏中隐藏的标签页，例如转发或喜欢的视频，并用箭头把其余标签页排成你想要的顺序。始终保留一个标签页。重新启动 TikTok 以应用此操作.
+Hide tips on your profile,隐藏你主页上的提示
+Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. You can still add a bio from Edit profile.,隐藏你自己主页上的添加简介提示，以及 TikTok 指向各处的提示气泡。你仍然可以在编辑主页中添加简介.
+Show the picture before saving,保存前先查看图片
+"With the long press save on, holding a profile picture opens it full screen at full size, with a Save button under it.",开启长按保存后，按住个人资料图片会以原尺寸全屏打开它，下方有一个保存按钮.
+The profile picture couldn't be loaded. Try again.,无法加载个人资料图片。再试一次.
+Share any comment,分享任意评论
+Share a comment or send it in a chat even when TikTok says it can't be shared.,即使 TikTok 说某条评论不能分享，也可以分享它或在聊天中发送.
+Always show the expand button in comments,始终显示评论中的展开按钮
+Puts the button that stretches the comments over the whole screen on every video. TikTok only gives it to some accounts. Hide the expand button in comments wins if both are on.,在每个视频的评论里都放上把评论拉满整个屏幕的按钮。TikTok 只给部分账号这个按钮。两个开关都打开时，以“隐藏评论中的展开按钮”为准.
+Remember expanded comments,记住展开的评论
+"Once you stretch the comments over the whole screen with the expand button, they open that way on the next videos too, until you shrink them again.",用展开按钮把评论拉满整个屏幕后，接下来的视频也会这样打开评论，直到你再把它缩回去.
+Keep the video full size under comments,评论打开时保持视频原大小
+"The video keeps its size when you open the comments, and the comments cover its lower part instead of pushing it up into a smaller box.",打开评论时视频保持原来的大小，评论盖住视频的下半部分，而不是把视频推到上方的小框里.
+Round the corners on profile grids,个人资料网格显示圆角
+"Gives each video on profile grids rounded corners, on your own profile and on Liked and Favorites too.",让个人资料网格中每个视频的边角变圆，你自己的主页以及喜欢和收藏里也一样.
+Gifter level,送礼等级
+SecUID,SecUID
+Unknown (TikTok didn't send it),未知 (TikTok 未发送)
+Show the room ID and your connection,显示直播间 ID 和你的连接
+Show the room line,显示直播间信息行
+"Adds a small line to LIVE rooms with the room's ID and how your own connection to the stream is doing, as TikTok's player measures it: ping, latency and download speed. Tap the line to shrink it to a dot, and tap the dot to bring it back. Hold the line to copy the room ID.",在直播间加一行小字，显示直播间 ID 以及你自己到直播流的连接状况，数据来自 TikTok 播放器自己的测量：Ping 值、延迟和下载速度。点按这一行可把它缩成一个小点，点按小点可恢复。长按这一行可复制直播间 ID.
+Room ID %1$s,直播间 ID %1$s
+Ping %1$s ms,Ping %1$s 毫秒
+Latency %1$s s,延迟 %1$s 秒
+Room ID copied,已复制直播间 ID
+LIVE room ID,直播间 ID
+Hide playable games,隐藏可玩的游戏
+Hide the mini games you can play right in the For You feed.,隐藏可以直接在“为你推荐”信息流里玩的小游戏.
+Playable games,可玩的游戏
+Hide the pause icon,隐藏暂停图标
+"A tap still pauses and plays the video, but the big play icon doesn't show over it.",轻点仍会暂停和播放视频，但视频上不会显示大的播放图标.
+Exit with one Back,按一次返回即退出
+"Back on Home leaves TikTok right away, with no ""Tap again to exit"" message. From another tab, Back still takes you to Home first, or to the tab Open TikTok on picks.",在首页按返回会立即离开 TikTok，不再显示“再按一次退出”。在其他标签页，按返回仍会先回到首页，或回到“打开 TikTok 于”所选的标签页.
+LIVE profile card background,LIVE 个人资料卡背景
+"Colors the card a tap on a name opens in a LIVE room. Chips, buttons and boxes on it keep their own colors, and while a color is picked the card skips Dark LIVE panels.",为在 LIVE 直播间点按名字时打开的卡片上色。卡片上的标签、按钮和方框保留各自的颜色，选了颜色后这张卡片不再使用深色 LIVE 面板.
+LIVE profile card text,LIVE 个人资料卡文字
+"Colors the text drawn on the card itself. Automatic picks white or black, whichever stands out from the card.",为卡片本身上的文字上色。“自动”会选白色或黑色，哪种在卡片上更醒目就用哪种.
+Hide rows on LIVE profile cards,隐藏 LIVE 个人资料卡上的行
+Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.,选择要从 LIVE 直播间点按名字时打开的卡片上去掉的行。其余的保持原位.
+Upcoming LIVE events,即将开始的 LIVE 活动
+Products in the LIVE,LIVE 中的商品
+Shop rating,店铺评分
+Group chat,群聊
+Bulletin board,公告板
+Gift gallery,礼物展馆
+Festival honors,节日荣誉
+Smaller text sizes,更小的文字大小
+"Adds three stops below the smallest size on TikTok's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart TikTok.",在 TikTok 自带的“文字大小”滑块（“设置与隐私 > 辅助功能”）上，在最小字号之下再加三档。在那里选一档，然后重启 TikTok.
+UI size,界面大小
+"Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change.",把 TikTok 的整个界面缩小，文字和按钮一起变小，屏幕上能放下更多内容。100 表示保持原样。重新启动 TikTok 以查看更改.
+Show how long a LIVE has been on,显示 LIVE 已开播多久
+"Adds a small line to LIVE rooms with how long the host has been live, counted from when the room started. With the room ID on too, it goes under that. Tap the line to shrink it to a dot.",在直播间加一行小字，显示主播已经直播了多久，从直播间开始时算起。如果也开着直播间 ID，这一行在它下面。点按这一行可把它缩成一个小点.
+LIVE for %1$s,已直播 %1$s
+%1$s watching,%1$s 人在看
+Open %1$s's profile,打开 %1$s 的主页
+Show exact LIVE battle scores,显示准确的 LIVE PK 分数
+"In a LIVE battle, TikTok caps the big scores viewers see while the host sees the whole number. This shows the whole score in the battle bar and the co-host windows.",在 LIVE PK 中，TikTok 会限制观众看到的高分，而主播能看到完整数字。开启后，PK 进度条和连麦窗口都会显示完整分数.
+Start LIVEs at,LIVE 起始画质
+The quality you picked last,你上次选的画质
+"A LIVE room opens at this quality until you pick another one, and that pick carries to the next rooms until TikTok closes. A room whose stream doesn't have it opens at TikTok's choice.",直播间会以这个画质打开，直到你选别的画质，之后这个选择会沿用到后面的直播间，直到 TikTok 关闭。直播流没有这个画质的直播间会以 TikTok 的选择打开.
+Skip promo lines,跳过推广字幕行
+"Skips the part of a video where a caption line has a word from Promo words, like a casino or promo code plug, and shows Undo. It reads the video's own captions, so a video without any plays as usual.",某行字幕含有“推广词”里的词时（例如赌场或优惠码广告），跳过视频的这一段，并显示撤消。它读取视频自带的字幕，所以没有字幕的视频照常播放.
+Promo words,推广词
+"Separate words or phrases with commas, like casino, promo code. Capital letters don't matter, and ""a"" & ""b"" or ""a"" !& ""b"" work as they do for Blocked caption words.","用逗号分隔词语或短语，例如 casino, promo code。不区分大小写，""a"" & ""b"" 或 ""a"" !& ""b"" 的用法与“屏蔽的标题文字”相同."
+Skipped a promo line,已跳过一行推广内容
+Country and date text size,国家和日期文字大小
+"Use 0 to match the post date's size, or %1$d to %2$d. Sizes only the line under the caption and keeps Android's font scaling.",设为 0 则与发布日期大小相同，或设为 %1$d 到 %2$d。只调整说明文字下方那一行，并保留 Android 的字体缩放.
+Post date's size,发布日期大小
+Country and date opacity,国家和日期不透明度
+"How solid the line under the caption is drawn, from 10 to 100. Lower lets more of the video show through.",说明文字下方那一行的不透明程度，从 10 到 100。数值越低，视频透出越多.
+Shadow under the country and date,国家和日期下方的阴影
+Draws a dark shadow under the line's letters so it stays readable on bright videos.,在这一行文字下方绘制深色阴影，让它在明亮的视频上也清晰可读.
+Tap brings the controls back,点按恢复控件
+"A tap shows the hidden controls again instead of pausing the video. They hide again after the delay, or after %1$d seconds if the delay is shorter.",点按会重新显示隐藏的控件，而不是暂停视频。控件会在延迟后再次隐藏，如果延迟更短，则在 %1$d 秒后隐藏.
+"For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to the level below, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.",适用于 OLED 屏幕。5 秒没有触摸后，视频上的按钮、标题和选项卡会变暗到下方设置的程度，你的下一次触摸会将它们恢复。Shift 还会每 2 分钟将信息流上的所有内容移动几个像素.
+Burn-in guard dim level,老化防护变暗程度
+"How solid the buttons, caption and tabs are while dimmed, from %1$d to %2$d. Lower dims them more.",变暗时按钮、标题和选项卡的不透明程度，从 %1$d 到 %2$d。数值越低越暗.
+Fade the controls out,淡出控件
+"The buttons, caption and tabs fade away instead of vanishing at once, and a touch during the fade brings them back. With Android's animations turned off they still vanish at once.",按钮、标题和选项卡会逐渐淡出，而不是一下子消失，淡出时触摸屏幕会让它们恢复。关闭 Android 动画时，它们仍会立即消失.
+Date instead of age,显示日期而非时长
+"Recent videos show the date they were posted by the creator's name, like 10-12, in place of an age like 2d ago. Day before month and Write the month as a word change it the same way.",新视频在创作者名字旁显示发布日期，如 10-12，而不是像 2天前 这样的时长。日在月前 和 用文字写月份 也会以同样方式改变它.
+Use this date format everywhere,在所有地方使用此日期格式
+"Writes the dates on comments, the date headers in chats and the dates on search results the way the three rows above write the date by the creator's name.",评论的日期、聊天中的日期标题和搜索结果中的日期，都按上面三行写创作者名字旁日期的方式来写.
+Keep your place in chats,保持聊天中的位置
+A chat you've scrolled up in stays where you were when you come back from a video or send a reply. Sending a regular message or tapping the down arrow still takes you to the newest.,在聊天中向上滚动后，从视频返回或发送回复时会停留在原处。发送普通消息或点按向下箭头仍会跳到最新消息.
+Fill wide videos too,宽视频也铺满
+"With the switch above on, landscape and square videos are cropped to cover the screen too, so only their middle shows. Off, they stay whole.",开启上面的开关后，横向和方形视频也会被裁剪以铺满屏幕，只显示中间部分。关闭时，它们保持完整.
+Random time each day,每天随机时间
+"Sends at a different time each day, somewhere between When to send and Latest time.",每天在不同时间发送，介于何时发送和最晚时间之间.
+Latest time,最晚时间
+"The end of the random window. If it's earlier than When to send, the window runs past midnight.",随机时间段的结束时间。如果早于何时发送，时间段会跨过午夜.
+Jump to a date on Favorites grids,在“收藏”网格中跳到某个日期
+"Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.",在“收藏”网格的顶角添加一个按钮，让你收藏的视频从你选择的年份或月份开始，这样无需滑过较新的收藏就能加载较早的收藏。在那里选择“最新的收藏”即可返回.
+Newest saves,最新的收藏
+Pick a built-in font,选择内置字体
+Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.,从 Hushfeed 自带的 %1$s 种字体中选择一种。每种字体都以其自身样式显示.
+Built-in fonts,内置字体
+Delete,删除
+Delete your picked posts,删除你选中的帖子
+"Adds a trash button to the picking bar while every picked post is your own. It counts down from 5 so you can stop it, then deletes them from your account one at a time. A deleted post can't be brought back.",当选中的帖子全都是你自己的时，在选择栏中添加垃圾桶按钮。它会从 5 开始倒计时，让你可以停止，然后从你的账号中逐个删除。删除的帖子无法恢复.
+Posts to delete: %1$d. Starting in %2$d,要删除的帖子：%1$d。%2$d 秒后开始
+Posts deleted: %1$d of %2$d,已删除帖子：%1$d / %2$d
+Swipe LIVEs in your Following row's order,按“正在关注”行的顺序滑动 LIVE
+"After a LIVE you open from the row at the top of Following, swiping takes you through the row's other LIVEs in the order they sit there, starting with the next one. TikTok's own picks come after them.",从“正在关注”顶部的行打开 LIVE 后，滑动会按该行中的顺序依次进入其他 LIVE，从下一个开始。TikTok 自己推荐的内容排在它们之后.
+Remember saved videos,记住收藏的视频
+"Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.",网格加载“收藏”中的视频时，把每个视频的封面、创作者、文案和发布日期保存在这部手机上。如果某个视频之后被删除或设为私密，它的格子会显示保存的封面和创作者，而不是灰色方块，轻点可查看其余内容。之前已经消失的视频无法恢复.
+Unavailable saved videos,不可用的收藏视频
+See the saved videos that went away after Hushfeed remembered them,查看在 Hushfeed 记住之后消失的收藏视频
+Saved videos that go away show up here,消失的收藏视频会显示在这里
+Unavailable saved videos cleared,不可用的收藏视频已清除
+Unavailable saved video,不可用的收藏视频
+Posted %1$s,发布于 %1$s
+Remembered %1$s,记住于 %1$s
+Unavailable since %1$s,自 %1$s 起不可用
+Corner size on profile grids,个人资料网格的圆角大小
+"How round the corners are, in dp. TikTok's own cards use about 8.",圆角有多圆，单位为 dp。TikTok 自己的卡片大约是 8.
+Gap between videos on profile grids,个人资料网格的视频间距
+"Adds space between the videos on profile grids, on top of TikTok's own thin line. Use 0 for TikTok's spacing.",在个人资料网格的视频之间加上间距，叠加在 TikTok 自带的细线之上。用 0 保留 TikTok 的间距.
+Gifter points,送礼积分
+Gifter points for the next level,下一等级的送礼积分
+Gifter points in total,送礼积分总计
+Profile picture (small),个人资料图片 (小)
+Profile picture (medium),个人资料图片 (中)
+Profile picture (large),个人资料图片 (大)
+Profile cover,个人资料封面
+Account facts in rounded bars,用圆角条显示账号事实
+"Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.",账号事实窗口中的每一行都放在单独的圆角条里，名称以小字显示在值的上方，长的值更容易看清。点按某个条即可复制它的值.
+Hide lines in Account facts,隐藏账号事实中的行
+Pick what to leave off the Account facts sheet. The rest stays on it.,选择要从账号事实窗口中去掉的内容。其余的保留.
+Profile picture links,头像链接
+Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.,所有行都已隐藏。在 Hushfeed 设置的“隐藏账号事实中的行”里取消勾选一些项目.
+Show the value before copying,复制前先显示内容
+"The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.",分享面板上的“复制昵称”“复制用户名”“复制用户 ID”和“复制视频 ID”按钮会先打开一个显示内容和“复制”按钮的小窗口，而不是直接复制。账号事实会在屏幕底部打开，每一行都有“复制”按钮.
+Display name,昵称
+Username,用户名
+User ID,用户 ID
+Video ID,视频 ID
+Copy all,全部复制
+Copied to the clipboard,已复制到剪贴板
+"A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, its gifter level and SecUID, how many posts, liked videos, favorites and reposts it has, when its username and display name last changed, whether it's private and whether its liked videos are public. Links to its profile picture and cover come last. Tap a value to copy just that one. Nothing extra is fetched.",个人资料的共享表有一个账号事实按钮。它显示 TikTok 已发送的有关该账号的内容：加入时间、地区和语言、送礼等级和 SecUID、帖子、喜欢的视频、收藏和转发的数量、用户名和显示名称上次更改时间、是否是私人的以及其喜欢的视频是否是公开的。头像和封面的链接在最后。点按某个值即可只复制它。没有获取任何额外的内容.
+Yellow counts for private lists,私密列表的数字显示为黄色
+"On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.",如果某个主页把粉丝或关注列表设为私密，对应的数字会显示为黄色，点开之前你就能知道它是私密的。你自己的主页也一样.
+Links to other apps in bios,简介中指向其他应用的链接
+"A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns into a pill in that app's color. Tapping it opens that account's public page in the app or your browser. Nothing is looked up before you tap.",简介里写在 IG、Snap、YT、X、Twitch、Threads 或 FB 后面的用户名会变成该应用颜色的胶囊按钮。点按后会在该应用或浏览器中打开这个账号的公开页面。点按之前不会查询任何内容.
+Badge picture,徽章图片
+Remove the badge picture,移除徽章图片
+Pick a picture to show in place of the blue check while Local verified badge is on. It's kept on this phone only and nobody else sees it.,选择一张图片，在开启本地验证徽章时代替蓝色对勾显示。图片只保存在这部手机上，别人看不到.
+Reading the picture,正在读取图片
+"Deletes the picture, and the blue check comes back.",删除图片后，蓝色对勾会恢复.
+No badge picture is kept,没有保存徽章图片
+Badge picture saved. Open your profile to see it.,徽章图片已保存。打开你的个人主页即可看到.
+Badge picture saved. Turn on Local verified badge to see it.,徽章图片已保存。开启本地验证徽章即可看到.
+Couldn't save the picture in TikTok's storage. Free up some space and try again.,无法把图片保存到 TikTok 的存储空间。请腾出一些空间后再试.
+That picture is larger than %1$s MB. Choose a smaller one.,这张图片超过 %1$s MB。请选一张更小的.
+"That file isn't a picture this phone can open. Choose a PNG, JPEG or WebP.",这个文件不是这部手机能打开的图片。请选择 PNG、JPEG 或 WebP.
+Badge picture removed. Your profile shows the blue check again.,徽章图片已移除。你的个人主页会重新显示蓝色对勾.
+Couldn't remove the badge picture. Try again.,无法移除徽章图片。请再试一次.
+Keep the letters after the flag,在国旗后保留字母
+"Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.",在国旗旁显示国家的两个字母，即使不认识这面国旗，也能知道它来自哪里.
+Write grid dates the way TikTok does,按 TikTok 的方式写网格日期
+"Profile grids show the date the way TikTok writes it by the creator's name, like 2d ago or 10-12, in place of Oct 12. Day before month, Write the month as a word and Date instead of age change it the same way.",个人资料网格按 TikTok 在创作者名字旁的写法显示日期，如 2天前 或 10-12，而不是 Oct 12。日在月前、用文字写月份 和 显示日期而非时长 也会以同样方式改变它.
+Where the date goes on grids,网格上日期的位置
+Under the view count,在观看次数下方
+After the view count,在观看次数后面
+Above the view count,在观看次数上方
+Above the view count takes the video length along with the date.,选择在观看次数上方时，视频时长会和日期一起移过去.
+Show notices at the top,在顶部显示通知
+"Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",把 Hushfeed 的通知（比如保存完成或屏蔽作者后的“撤消”）放在状态栏正下方，而不是标签栏上方。向左或向右滑动通知即可关闭.
+Blur behind notices,模糊通知后面的视频
+Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,模糊 Hushfeed 通知后面的视频，让它们看起来像磨砂玻璃。需要 Android 12 及以上版本。不在视频上时，它们保持普通的深色外观.
+Glass sheets and menus,玻璃面板和菜单
+"Draws the comment sheet, the share sheet, a video's long-press menu, the profile's side menu and Hushfeed's own windows as glass in their own color, with a thin bright edge. On Android 12 and up what's behind them is blurred. Glass opacity and Pill corners set how solid and how round they are. A LIVE room's own panels stay as they are.",把评论面板、分享面板、视频长按菜单、个人主页侧边菜单以及 Hushfeed 自己的窗口显示为各自颜色的玻璃，并带有一圈细细的亮边。在 Android 12 及以上版本，它们后面的内容会被模糊。玻璃不透明度和药丸圆角决定它们有多不透明、有多圆。LIVE 直播间自己的面板保持原样.
+Local edits on other profiles,在别人的主页上做本机修改
+"Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. A cover shows only where TikTok shows a picture background. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.",在别人主页的 @用户名 下方加一个“在本机编辑”按钮。可以设置对方的粉丝、关注和获赞数，并为该账号挑选头像和封面。封面只在 TikTok 显示图片背景的地方出现。所有内容都只保存在这部手机上，不会发送给 TikTok，编辑器里的“用 TikTok 的”可以让这个主页恢复原样.
+Edit on this phone,在本机编辑
+"Leave a field empty to show TikTok's count. Only this phone shows these, and nothing is sent to TikTok.",某一项留空即显示 TikTok 的数字。只有这部手机会显示这些值，不会向 TikTok 发送任何内容.
+Pick a profile picture,选择头像
+Pick a cover,选择封面
+Use TikTok's,用 TikTok 的
+Picture saved on this phone,图片已保存在本机
+Couldn't use that picture. Pick another.,无法使用这张图片，请换一张.
+Saved. Open the profile again.,已保存。请重新打开主页.
+Reset to TikTok's. Open the profile again.,已恢复 TikTok 的数值。请重新打开主页.
+Animated text,动态文字
+Gradient,渐变
+Rainbow,彩虹
+"Moves colors along the row titles in these settings and along your name and @username at the top of your profile. When the phone's animations are off, the colors hold still.",让颜色在这些设置的行标题上流动，也在你个人主页顶部的名字和 @username 上流动。手机的动画关闭时，颜色保持静止.
+"Moves colors along the row titles in these settings. When the phone's animations are off, the colors hold still.",让颜色在这些设置的行标题上流动。手机的动画关闭时，颜色保持静止.
+Save whole profile in the share sheet,分享面板中的保存整个个人资料
+"Adds Save whole profile when you share someone's profile. It scrolls their grid at a person's pace to load posts, then saves the profile picture, the cover, a details file and the posts in one folder named for the account, in Download. Anything that opens over the profile, like a CAPTCHA, stops it.",分享别人的个人资料时添加“保存整个个人资料”。它会以正常人的速度滚动网格来加载帖子，然后把头像、封面、详情文件和帖子保存到 Download 中以该帐户命名的一个文件夹里。任何在个人资料上方打开的内容（例如 CAPTCHA）都会让它停止.
+Posts in a whole profile save,保存整个个人资料时的帖子数
+"How many posts to save, counted from the top of the profile grid, up to %1$s. With 0 it saves only the picture, the cover and the details file.",要保存多少条帖子，从个人资料网格顶部算起，最多 %1$s 条。设为 0 时只保存头像、封面和详情文件.
+%1$s post,%1$s 条帖子
+%1$s posts,%1$s 条帖子
+Whole profile video quality,保存整个个人资料时的视频质量
+Same as Video download quality,与“视频下载质量”相同
+Save whole profile,保存整个个人资料
+Loading the profile's posts,正在加载该个人资料的帖子
+Close the share sheet and try again,请关闭分享面板后重试
+A profile is already being saved,已经在保存一个个人资料
+Stopped. Something opened over the profile.,已停止。有内容在个人资料上方打开.
+Stopped because you left the profile,已停止，因为你离开了个人资料
+The profile couldn't be saved. Try again.,无法保存个人资料。请重试.
+Saved the profile to %1$s,已将个人资料保存到 %1$s
+TikTok stopped loading more posts,TikTok 已停止加载更多帖子
+TikTok showed no posts to save,TikTok 没有显示可保存的帖子
+Whole profile,整个个人资料
+Export button on Followers and Following,“追随者”和“正在关注”列表中的导出按钮
+"Adds an Export button to anyone's Followers and Following lists. It scrolls the list at a person's pace to load more accounts, then saves each one's username, name, user ID and follow status in Download/Hushfeed. A private list stays private, and anything that opens over the list, like a CAPTCHA, stops it.",在任何人的“追随者”和“正在关注”列表中添加导出按钮。它会以正常人的速度滚动列表来加载更多帐户，然后把每个帐户的用户名、名字、用户 ID 和关注状态保存到 Download/Hushfeed。私密列表仍然保持私密，任何在列表上方打开的内容（例如 CAPTCHA）都会让它停止.
+Accounts in a list export,导出列表时的帐户数
+"How many accounts to save, counted from the top of the list, up to %1$s. With 0 it saves only the accounts already loaded.",要保存多少个帐户，从列表顶部算起，最多 %1$s 个。设为 0 时只保存已经加载的帐户.
+%1$s account,%1$s 个帐户
+%1$s accounts,%1$s 个帐户
+List export file type,导出列表的文件类型
+CSV,CSV
+JSON,JSON
+No accounts are showing in this list,此列表中没有显示任何帐户
+Loading more of the list,正在加载更多列表内容
+Stopped. Something opened over the list.,已停止。有内容在列表上方打开.
+Stopped because you left the list,已停止，因为你离开了列表
+Stopped. TikTok asked for a check.,已停止。TikTok 要求进行验证.
+Stopped. TikTok showed an error.,已停止。TikTok 显示了错误.
+Community in the bottom bar,底部栏显示“社区”
+"Community leaves the tabs at the top of the feed and gets a button in the bottom bar, with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it takes the place of Friends or Discover there.",“社区”会离开信息流顶部的标签，在底部栏获得一个按钮，使用 TikTok 自己的图标。TikTok 只允许它放在第二个位置，所以它会在那里占据“朋友”或“发现”的位置.
+Leave out of the Inbox badge,不计入收件箱角标
+Pick which notifications the Inbox badge and the bubble over it don't count. They still show in your Inbox. This applies the next time a count comes in.,选择收件箱角标和上方气泡不计入的通知。它们仍会显示在收件箱中。下次收到计数时生效.
+System and other notices,系统及其他通知
+Keep out of the Inbox,不在收件箱中显示
+"Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.",选择永不在收件箱中显示的通知。它们的行会从收件箱中移除，活动页面会在除其自身标签页外的所有列表中隐藏它们，收件箱角标也不再计入它们.
+Hold saves with,长按时的保存方式
+Same as Download,与“下载”相同
+Your other app,你的另一个应用
+"Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.",你的另一个应用就是在“发送链接到另一个应用程序”中设置的那个。选 Hushfeed 时，即使设置了它，长按也会在这里保存。选“你的另一个应用”时，只有长按会把链接发到那里，其他保存都留在这里.
+Save sound,保存声音
+Save sound button in the share sheet,分享菜单中的“保存声音”按钮
+"Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.",分享视频时，在“下载”旁边添加“保存声音”，让你只保存它的声音。它使用在“声音格式”中选择的格式，在 Android 10 及更高版本上，它会保存到 Music 中与你的视频同名的文件夹里.
+This video has no sound to save,该视频没有可保存的声音
+Best quality for Offline videos,离线视频最佳画质
+Saves offline videos in the sharpest quality TikTok has instead of the lighter one it usually picks. Each video takes more storage. Videos you already saved stay as they are.,以 TikTok 提供的最清晰画质保存离线视频，而不是它通常选用的较低画质。每个视频会占用更多存储空间。你已保存的视频保持不变.

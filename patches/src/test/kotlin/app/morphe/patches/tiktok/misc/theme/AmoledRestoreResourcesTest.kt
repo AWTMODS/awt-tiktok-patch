@@ -33,6 +33,15 @@ class AmoledRestoreResourcesTest {
     @get:Rule val temporary = TemporaryFolder()
 
     @Test
+    fun `the switch is patched in unless its option is turned off`() {
+        // On by default, so a build patched as before keeps AMOLED dark mode in Hushfeed settings.
+        val option = amoledThemePatch.options["inAppSwitch"]
+        assertEquals(true, option.default)
+        assertEquals(false, option.required)
+        assertTrue(option.description!!.contains("32-bit"))
+    }
+
+    @Test
     fun `the restorable attributes are the surfaces and every item naming a repainted color`() {
         val styles = parse(
             """
@@ -170,7 +179,7 @@ class AmoledRestoreResourcesTest {
 
             val palette = darkBackgroundColors(version)
             assertTrue("$version: every surface is restorable", restorable.containsAll(surfaceStyleItems(version)))
-            assertTrue("$version: the dark app themes' palette items, $restorable", "g5h" in restorable && "g66" in restorable)
+            assertTrue("$version: the dark app themes' palette items, $restorable", "g7r" in restorable && "g8f" in restorable)
 
             assertTrue("$version: attrs moved", before.attrNames.filter { (id, name) -> after.attrNames[id] != name }.isEmpty())
             assertTrue("$version: colors moved", before.colorNames.filter { (id, name) -> after.colorNames[id] != name }.isEmpty())

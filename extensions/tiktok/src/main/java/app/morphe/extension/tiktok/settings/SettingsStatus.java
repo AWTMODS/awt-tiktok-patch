@@ -22,6 +22,8 @@ public class SettingsStatus {
     public static void enableSubtitleTools() { subtitleToolsEnabled = true; }
     public static boolean captionsAvailableEnabled;
     public static void enableCaptionsAvailable() { captionsAvailableEnabled = true; }
+    public static boolean promoSkipEnabled;
+    public static void enablePromoSkip() { promoSkipEnabled = true; }
     public static boolean screenCaptureEnabled;
     public static void enableScreenCapture() { screenCaptureEnabled = true; }
     // Volatile because FeatureGateLearnMode reads it before taking its monitor, on TikTok's own
@@ -97,12 +99,17 @@ public class SettingsStatus {
     public static boolean externalBrowserEnabled = false;
     public static boolean alwaysShowPublishDateEnabled = false;
     public static boolean systemFontEnabled = false;
+    public static boolean smallerTextSizesEnabled = false;
+    public static boolean uiScaleEnabled = false;
     public static boolean turnOffHapticsEnabled = false;
     public static boolean amoledDarkModeEnabled = false;
+    public static boolean liteDarkModeEnabled = false;
     public static boolean screenTransitionsEnabled = false;
     public static boolean appIconPickerEnabled = false;
     public static boolean diagnosticsEnabled = false;
     public static boolean blockAuthorEnabled = false;
+    public static boolean soundPageBlockEnabled = false;
+    public static boolean hideSoundPageButtonsEnabled = false;
     public static boolean authorRegionEnabled = false;
     public static boolean sensitiveWarningsEnabled = false;
     /** Skip content warnings found Aweme's risk model getter, so the unverified notices switch works. */
@@ -129,10 +136,12 @@ public class SettingsStatus {
     public static boolean messageSearchRebuildEnabled = false;
     public static boolean pinMoreChatsEnabled = false;
     public static boolean messageTimesEnabled = false;
+    public static boolean keepChatPlaceEnabled = false;
     public static boolean videoFitEnabled = false;
     public static boolean refreshRateEnabled = false;
     public static boolean cameraBrightnessEnabled = false;
     public static boolean effectDeviceSpoofEnabled = false;
+    public static boolean gameLiveDeviceEnabled = false;
     public static boolean launcherShortcutsEnabled = false;
     public static boolean firstLaunchSetupEnabled = false;
     public static boolean duetStitchEnabled = false;
@@ -240,12 +249,31 @@ public class SettingsStatus {
         feedFilterEnabled = true;
     }
 
+    /**
+     * Feed filter hooked TikTok past the feed's items: search results and tabs, the Friends and
+     * Following feeds, the offline videos list, the filtered count, and what's drawn around a
+     * video (the search strip, the playlist bar, the event badge). TikTok Lite's Feed filter
+     * (#48) only filters the feed's items, so its pages leave those rows out.
+     */
+    public static boolean fullFeedFilterEnabled = false;
+
+    public static void enableFullFeedFilter() {
+        fullFeedFilterEnabled = true;
+    }
+
     public static void enableLiveFeedFilter() {
         liveFeedFilterEnabled = true;
     }
 
     public static void enableFeedNavigation() {
         feedNavigationEnabled = true;
+    }
+
+    /** Feed tab navigation found TikTok's press-twice-to-quit check and hooked it (#489). */
+    public static boolean exitWithOneBackEnabled = false;
+
+    public static void enableExitWithOneBack() {
+        exitWithOneBackEnabled = true;
     }
 
     public static void enableCommentTranslation() {
@@ -339,6 +367,13 @@ public class SettingsStatus {
         offlineWatchedDeleteEnabled = true;
     }
 
+    /** Custom offline videos limit found the offline gear trims on this build and hooked them (#563). */
+    public static boolean offlineBestQualityEnabled = false;
+
+    public static void enableOfflineBestQuality() {
+        offlineBestQualityEnabled = true;
+    }
+
     public static void enableSimSpoof() {
         simSpoofEnabled = true;
     }
@@ -367,6 +402,13 @@ public class SettingsStatus {
 
     public static void enableBottomTabLabels() {
         bottomTabLabelsEnabled = true;
+    }
+
+    /** Feed tab navigation found the Inbox badge's count show and the bubble's slots on this build (#558). */
+    public static boolean badgeKindsEnabled = false;
+
+    public static void enableBadgeKinds() {
+        badgeKindsEnabled = true;
     }
 
     public static boolean bottomTabIconsEnabled = false;
@@ -514,12 +556,24 @@ public class SettingsStatus {
         systemFontEnabled = true;
     }
 
+    public static void enableSmallerTextSizes() {
+        smallerTextSizesEnabled = true;
+    }
+
+    public static void enableUiScale() {
+        uiScaleEnabled = true;
+    }
+
     public static void enableTurnOffHaptics() {
         turnOffHapticsEnabled = true;
     }
 
     public static void enableAmoledDarkMode() {
         amoledDarkModeEnabled = true;
+    }
+
+    public static void enableLiteDarkMode() {
+        liteDarkModeEnabled = true;
     }
 
     public static void enableScreenTransitions() {
@@ -532,6 +586,23 @@ public class SettingsStatus {
 
     public static void enableAlwaysShowPublishDate() {
         alwaysShowPublishDateEnabled = true;
+    }
+
+    /** Always show publish date hooked TikTok's profile grids. TikTok Lite's are its own (#502). */
+    public static boolean publishDateGridsEnabled = false;
+
+    public static void enablePublishDateGrids() {
+        publishDateGridsEnabled = true;
+    }
+
+    /**
+     * Always show publish date hooked TikTok's chat date headers and search result cards, the
+     * places Use this date format everywhere reaches (#536). TikTok Lite has neither.
+     */
+    public static boolean publishDateEverywhereEnabled = false;
+
+    public static void enablePublishDateEverywhere() {
+        publishDateEverywhereEnabled = true;
     }
 
     public static void enableDiagnostics() {
@@ -554,8 +625,26 @@ public class SettingsStatus {
         authorRegionEnabled = true;
     }
 
+    /**
+     * Show author region decorates TikTok's own row and caption. TikTok Lite (#502) only adds the
+     * country after the date, so the caption line and handle options stay off its page.
+     */
+    public static boolean authorRegionFullRowEnabled = false;
+
+    public static void enableAuthorRegionFullRow() {
+        authorRegionFullRowEnabled = true;
+    }
+
     public static void enableBlockAuthor() {
         blockAuthorEnabled = true;
+    }
+
+    public static void enableSoundPageBlock() {
+        soundPageBlockEnabled = true;
+    }
+
+    public static void enableHideSoundPageButtons() {
+        hideSoundPageButtonsEnabled = true;
     }
 
     public static void enableHideSuggestedAccounts() {
@@ -596,6 +685,10 @@ public class SettingsStatus {
 
     public static void enableEffectDeviceSpoof() {
         effectDeviceSpoofEnabled = true;
+    }
+
+    public static void enableGameLiveDevice() {
+        gameLiveDeviceEnabled = true;
     }
 
     public static void enableLauncherShortcuts() {
@@ -652,6 +745,11 @@ public class SettingsStatus {
         messageTimesEnabled = true;
     }
 
+    /** The chat list's move to its newest message was found and hooked (#503). */
+    public static void enableKeepChatPlace() {
+        keepChatPlaceEnabled = true;
+    }
+
     public static void enableCommentTools() {
         commentToolsEnabled = true;
     }
@@ -674,6 +772,20 @@ public class SettingsStatus {
 
     public static void enableGhostMode() {
         ghostModeEnabled = true;
+    }
+
+    /** Ghost mode held LIVE room enters (#420). TikTok Lite has no LIVE room to hold them in. */
+    public static boolean ghostModeLiveViewsEnabled = false;
+
+    public static void enableGhostModeLiveViews() {
+        ghostModeLiveViewsEnabled = true;
+    }
+
+    /** Ghost mode answers likes on the phone. TikTok Lite has no network lancet to answer them in. */
+    public static boolean ghostModeLocalLikesEnabled = false;
+
+    public static void enableGhostModeLocalLikes() {
+        ghostModeLocalLikesEnabled = true;
     }
 
     public static void enableDisableTelemetry() {
@@ -757,6 +869,13 @@ public class SettingsStatus {
         likedJumpEnabled = true;
     }
 
+    /** The Favorites list request and the grid fragment's refresh were found, so a Favorites grid can jump to a date (#508). */
+    public static boolean favoritesJumpEnabled = false;
+
+    public static void enableFavoritesJump() {
+        favoritesJumpEnabled = true;
+    }
+
     /** The detail page grid adapter hands over its label, so a sound's page can be sorted (#180). */
     public static boolean soundGridSortEnabled = false;
 
@@ -796,6 +915,20 @@ public class SettingsStatus {
 
     public static void enableFootnotes() {
         footnotesEnabled = true;
+    }
+
+    /** Hide video overlays found the people you may know tag's gate and hooked it (#462). */
+    public static boolean mayKnowTagEnabled = false;
+
+    public static void enableMayKnowTag() {
+        mayKnowTagEnabled = true;
+    }
+
+    /** Hide video overlays found both play button classes' pause icon fade and hooked them (#489). */
+    public static boolean pauseIconEnabled = false;
+
+    public static void enablePauseIcon() {
+        pauseIconEnabled = true;
     }
 
     /** Hide video overlays found the Following tab's LIVE and stories row toggle and hooked it (#262). */
@@ -848,6 +981,13 @@ public class SettingsStatus {
         inboxSuggestedLivesEnabled = true;
     }
 
+    /** Hide inbox items found the stories tray's story cell on this build and hooked its bind. */
+    public static boolean inboxSuggestedStoriesEnabled = false;
+
+    public static void enableInboxSuggestedStories() {
+        inboxSuggestedStoriesEnabled = true;
+    }
+
     /** Hide inbox items found the stories tray's Widget cell on this build and hooked its bind. */
     public static boolean inboxWidgetGuideEnabled = false;
 
@@ -862,6 +1002,20 @@ public class SettingsStatus {
         profileThoughtsEnabled = true;
     }
 
+    /** Hide profile shortcuts found where your profile's header shows its Add bio prompt, and hooked it. */
+    public static boolean addBioEnabled = false;
+
+    public static void enableAddBio() {
+        addBioEnabled = true;
+    }
+
+    /** Hide profile shortcuts hooked TikTok's tip bubbles, so Hide tips on your profile covers them too (#546). */
+    public static boolean profileTipsEnabled = false;
+
+    public static void enableProfileTips() {
+        profileTipsEnabled = true;
+    }
+
     /** Hide profile shortcuts found TikTok's two Thoughts gates on this build and put the switch in front. */
     public static boolean thoughtsSwitchEnabled = false;
 
@@ -874,6 +1028,13 @@ public class SettingsStatus {
 
     public static void enableProfileMenuCells() {
         profileMenuCellsEnabled = true;
+    }
+
+    /** Hide profile shortcuts hooked the Get Coins web page and the pay SDK's recharge page (#565). */
+    public static boolean coinPurchasePagesEnabled = false;
+
+    public static void enableCoinPurchasePages() {
+        coinPurchasePagesEnabled = true;
     }
 
     /** Hide profile shortcuts found the profile pager's tab list and TikTok's tab names, and hooked them. */
@@ -984,6 +1145,10 @@ public class SettingsStatus {
     public static void enableSpotifyLoginFix() { spotifyLoginFixEnabled = true; }
     public static boolean runBesideStoreAppEnabled = false;
     public static void enableRunBesideStoreApp() { runBesideStoreAppEnabled = true; }
+    public static boolean tabletRotationEnabled = false;
+    public static void enableTabletRotation() { tabletRotationEnabled = true; }
+    public static boolean oppoPushFixEnabled = false;
+    public static void enableOppoPushFix() { oppoPushFixEnabled = true; }
     public static boolean commentPublishDiagnosticsEnabled = false;
     public static void enableCommentPublishDiagnostics() { commentPublishDiagnosticsEnabled = true; }
     public static boolean commentSendFixEnabled = false;

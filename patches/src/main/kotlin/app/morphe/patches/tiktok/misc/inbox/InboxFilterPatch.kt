@@ -6,6 +6,7 @@
  */
 package app.morphe.patches.tiktok.misc.inbox
 
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.Fingerprint
 import app.morphe.util.addInstruction
@@ -65,10 +66,11 @@ internal fun MutableMethod.installInboxLayoutFilter() {
 val inboxFilterPatch = bytecodePatch(
     name = "Hide inbox items",
     description = "Lets you hide Inbox rows you don't use, like message requests, TikTok Shop, " +
-        "the stories row and the On this day memory in it, plus call buttons and suggested replies in chats. Each has its own " +
-        "switch. Also offers search in loaded Activity notifications and TikTok's Main, Requests, " +
+        "the stories row and the On this day memory in it, plus call buttons and sticker suggestions in chats. Each has its own " +
+        "switch, and kinds of notification you pick, like LIVE or system notices, can stay out of the Inbox. Also offers search in loaded Activity notifications and TikTok's Main, Requests, " +
         "Unread and Starred tabs on any account, a way to rebuild message search, room to pin " +
-        "more than 5 chats and the time under each chat message. Starts off. " +
+        "more than 5 chats, the time under each chat message and a way to keep your place in a " +
+        "chat you scrolled up in. Starts off. " +
         "Turn it on in Hushfeed settings > Inbox.",
 ) {
     category("Inbox")
@@ -83,6 +85,7 @@ val inboxFilterPatch = bytecodePatch(
         val gestureRegister = chatGestureRegister(gestures)
         val notificationBinds = listOf(InboxNotificationNormalBind.method, InboxNotificationPayloadBind.method)
         val notificationVm = InboxNotificationVmGetter.method
+        val activityPage = NotificationPageHandlerFingerprint.method
         val loadedPublication = loadedInboxPublicationSeams()
         val loadedRequests = loadedInboxRequestSeams()
         // The group chat banner's update is required on a declared build, where
@@ -108,6 +111,13 @@ val inboxFilterPatch = bytecodePatch(
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[$PATCH_NAME] Left out the suggested LIVEs switch on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        val storyBind = try {
+            StoryInboxBindFingerprint.method
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the suggested stories switch on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
         val widgetGuide = try {
@@ -149,6 +159,19 @@ val inboxFilterPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out Show message times on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // Keep your place in chats, held the same way by KeepChatPlaceAnchorsTest.
+        val chatPlace = try {
+            val hook = chatScrollHook(
+                PATCH_NAME,
+                ChatScrollDecisionFingerprint.method,
+                ChatScrollDecisionFingerprint.classDef,
+            )
+            hook to chatEventNames(PATCH_NAME, hook.eventType, ChatEventFingerprints.mapValues { it.value.classDef })
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Keep your place in chats on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         val binding = InboxRowBindingFingerprint.method
         check(binding.implementation!!.instructions.any { instruction ->
             instruction.getReference<FieldReference>()?.let {
@@ -165,6 +188,8 @@ val inboxFilterPatch = bytecodePatch(
         loadedRequests.install()
         binding.addInstruction(0,
             "invoke-static/range {p0 .. p2}, $EXTENSION_CLASS_DESCRIPTOR->onRowBound(Ljava/lang/Object;ILjava/lang/Object;)V")
+        // Keep out of the Inbox (#558): rows go through onRowBound, the Activity page's notices here.
+        activityPage.keepKindsOutBeforePage()
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
             "invoke-static {}, " +
@@ -182,8 +207,6 @@ val inboxFilterPatch = bytecodePatch(
         )
         ChatTitleBarRightBindFingerprint.method.hideCallButtonsAtBind()
         ChatStickerBannerEnabledFingerprint.method.hideInboxWidget("shouldShowChatStickerBanner")
-        ChatSuggestedReplyEnabledFingerprint.method.hideInboxWidget("shouldShowChatAiReplies")
-        ChatSmartReplyIntroEnabledFingerprint.method.hideInboxWidget("shouldShowChatAiReplies")
         gestures.skipChatGestures(gestureRegister)
 
         // The group chat prompt at the top of the Inbox. Returning before the update leaves the
@@ -211,6 +234,14 @@ val inboxFilterPatch = bytecodePatch(
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableInboxSuggestedLives()V",
+            )
+        }
+        // Stories from accounts the viewer doesn't follow, in the same tray (#462).
+        if (storyBind != null) {
+            storyBind.reportInboxStoryBind(PATCH_NAME)
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableInboxSuggestedStories()V",
             )
         }
         if (widgetGuide != null) {
@@ -257,6 +288,18 @@ val inboxFilterPatch = bytecodePatch(
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableMessageTimes()V",
+            )
+        }
+
+        // TikTok's move to the newest message, which a chat scrolled up in can keep from (#503).
+        if (chatPlace != null) {
+            val (hook, events) = chatPlace
+            ChatScrollDecisionFingerprint.method.keepChatPlace(hook)
+            // The extension tells the events apart by getName(), which 48.0.2 no longer has.
+            events.filter { it.add }.forEach { mutableClassDefBy(it.type).methods.add(chatEventNameMethod(it)) }
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableKeepChatPlace()V",
             )
         }
     }

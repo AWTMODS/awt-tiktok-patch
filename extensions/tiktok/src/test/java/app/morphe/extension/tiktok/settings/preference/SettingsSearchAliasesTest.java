@@ -76,8 +76,14 @@ public class SettingsSearchAliasesTest {
         assertFinds(search, "search suggestions", "Hide suggestions on the search page");
         assertFinds(search, "search suggestions", "Hide search suggestions above comments");
         assertFinds(search, "ai", "Hide the Tako chat");
-        assertFinds(search, "ai", "Hide suggested replies");
         assertFinds(search, "save photos", "Download original photos");
+    }
+
+    /** The preset row had no key, and search skips keyless rows, so its own title found nothing. */
+    @Test public void theSimPresetRowIsFoundByItsTitle() throws Exception {
+        TikTokPreferenceFragment search = attachSearch();
+        assertFinds(search, "SIM country preset", "SIM country preset");
+        assertFinds(search, "preset", "SIM country preset");
     }
 
     @Test public void anUnselectedChoiceFindsItsRowOnceAndOpensTheChoices() throws Exception {

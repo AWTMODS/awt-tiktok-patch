@@ -12,12 +12,14 @@ import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -160,9 +162,9 @@ class RailHoldHookTest {
     }
 
     /** 0BJ9's shape: the log, the login check, the offer, and Unit loaded and returned mid-method. */
-    private fun favoritesMenu(unitRegister: Int = 0) = method("LX/0CEH;", "invoke", listOf(), "Ljava/lang/Object;", 8, """
+    private fun favoritesMenu(unitRegister: Int = 0) = method("LX/0AMk;", "invoke", listOf(), "Ljava/lang/Object;", 8, """
         const-string v0, "$FAVORITES_MENU_EVENT"
-        invoke-static {}, LX/03H1;->LJFF()Ljava/lang/Object;
+        invoke-static {}, LX/0X9f;->LJFF()Ljava/lang/Object;
         move-result-object v1
         if-eqz v1, :unit
         const-string/jumbo v0, "$FAVORITES_MENU_KEY"
@@ -202,7 +204,7 @@ class RailHoldHookTest {
 
     @Test
     fun `a Favorites offer with no register of its own to spare is refused`() {
-        val bare = method("LX/0CEH;", "invoke", listOf(), "Ljava/lang/Object;", 1, """
+        val bare = method("LX/0AMk;", "invoke", listOf(), "Ljava/lang/Object;", 1, """
             sget-object p0, Lkotlin/Unit;->LIZ:Lkotlin/Unit;
             return-object p0
         """)
@@ -210,9 +212,9 @@ class RailHoldHookTest {
     }
 
     /** 47.0.3's hold listener, cut down: the check on a press, and the post dropped in two places. */
-    private fun holdTouch(drops: Boolean = true) = method("LX/0HKY;", "onTouch", listOf(view, "Landroid/view/MotionEvent;"), "Z", 11, """
+    private fun holdTouch(drops: Boolean = true) = method("LX/0AS9;", "onTouch", listOf(view, "Landroid/view/MotionEvent;"), "Z", 11, """
         const/4 v5, 0x0
-        iget-object v4, p0, LX/0HKY;->LLJL:$EDGE_SPEEDUP_ABILITY
+        iget-object v4, p0, LX/0AS9;->LLJL:$EDGE_SPEEDUP_ABILITY
         invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
         move-result v2
         if-nez v2, :later
@@ -221,10 +223,10 @@ class RailHoldHookTest {
         move-result v0
         return v0
         :later
-        iget-object v1, p0, LX/0HKY;->LL:Landroid/os/Handler;
-        iget-object v0, p0, LX/0HKY;->LLJLL:Ljava/lang/Runnable;
+        iget-object v1, p0, LX/0AS9;->LL:Landroid/os/Handler;
+        iget-object v0, p0, LX/0AS9;->LLJLL:Ljava/lang/Runnable;
         ${if (drops) "invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V" else "invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z"}
-        iget-object v3, p0, LX/0HKY;->LL:Landroid/os/Handler;
+        iget-object v3, p0, LX/0AS9;->LL:Landroid/os/Handler;
         ${if (drops) "invoke-virtual {v3, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V" else "nop"}
         return v5
     """)
@@ -261,8 +263,8 @@ class RailHoldHookTest {
     @Test
     fun `each of Share's long presses goes through the extension with TikTok's view and listener`() {
         val method = method(VIDEO_SHARE_ASSEM, "onViewCreated", listOf(view), "V", 4, """
-            new-instance v0, LX/0B6W;
-            invoke-direct {v0, p0}, LX/0B6W;-><init>($VIDEO_SHARE_ASSEM)V
+            new-instance v0, LX/08mL;
+            invoke-direct {v0, p0}, LX/08mL;-><init>($VIDEO_SHARE_ASSEM)V
             invoke-virtual {p1, v0}, $view->setOnLongClickListener($onLongClick)V
             const v1, 0x7f0c0000
             invoke-virtual {p1, v1}, $view->findViewById(I)$view
@@ -291,5 +293,164 @@ class RailHoldHookTest {
     fun `a view setup with no long press is refused`() {
         val method = method(VIDEO_SHARE_ASSEM, "onViewCreated", listOf(view), "V", 2, "return-void")
         assertThrows(PatchException::class.java) { method.routeLongClicks("setShareLongClick") }
+    }
+
+    private val function2 = "Lkotlin/jvm/functions/Function2;"
+
+    /**
+     * 47.9.3's Favorites listener as a press lands, cut down: the icon check unboxed into v5, so a
+     * register slip shows, then the long press's post.
+     */
+    private fun favoritesTouch(checks: Int = 1) = method("LX/0BGj;", "onTouch", listOf(view, "Landroid/view/MotionEvent;"), "Z", 13, """
+        const/4 v8, 0x0
+        invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
+        move-result v1
+        if-nez v1, :done
+        iget-object v0, p0, LX/0BGj;->check:$function2
+        if-eqz v0, :post
+        ${"""
+        invoke-interface {v0, p1, p2}, $function2->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        move-result-object v6
+        check-cast v6, Ljava/lang/Boolean;
+        invoke-virtual {v6}, Ljava/lang/Boolean;->booleanValue()Z
+        move-result v5
+        if-nez v5, :post
+        """.repeat(checks)}
+        goto :done
+        :post
+        iget-object v2, p0, LX/0BGj;->timer:Ljava/lang/Runnable;
+        :done
+        return v8
+    """)
+
+    @Test
+    fun `Favorites' icon check goes through the extension in its own register`() {
+        val method = favoritesTouch()
+        val before = method.implementation!!.instructions.toList()
+        val kept = branches(before)
+        val moveAt = before.indexOfFirst { it.opcode == Opcode.MOVE_RESULT && (it as OneRegisterInstruction).registerA == 5 }
+
+        method.letFavoritesPressAnywhere()
+
+        val after = method.implementation!!.instructions.toList()
+        assertEquals(before.size + 2, after.size)
+        val call = after[moveAt + 1]
+        assertEquals(Opcode.INVOKE_STATIC_RANGE, call.opcode)
+        assertExtensionCall(call, "favoritesPressCounts", listOf("I"), "Z")
+        assertEquals(5, (call as RegisterRangeInstruction).startRegister)
+        assertEquals(1, call.registerCount)
+        assertEquals(Opcode.MOVE_RESULT, after[moveAt + 2].opcode)
+        assertEquals(5, (after[moveAt + 2] as OneRegisterInstruction).registerA)
+        assertSame("TikTok's branch on the answer comes next", before[moveAt + 1], after[moveAt + 3])
+        (0..moveAt).forEach { assertSame(before[it], after[it]) }
+        assertBranchesKept(kept, after)
+    }
+
+    @Test
+    fun `a Favorites listener with no icon check, or two, is refused`() {
+        assertThrows(PatchException::class.java) { favoritesTouch(checks = 0).letFavoritesPressAnywhere() }
+        assertThrows(PatchException::class.java) { favoritesTouch(checks = 2).letFavoritesPressAnywhere() }
+    }
+
+    private val onTouch = "Landroid/view/View\$OnTouchListener;"
+    private val onClick = "Landroid/view/View\$OnClickListener;"
+
+    /**
+     * 47.9.3's Favorites bind (A4), cut down: the touch listener taken off the button in v5, then
+     * signed in the touch listener with the long press, signed out only the plain click, given
+     * the button from v4 so a register slip shows.
+     */
+    private fun favoritesBind(clears: Int = 1, plainClicks: Int = 1, jumpOntoClick: Boolean = false): MutableMethod {
+        val clear = """
+            const/4 v0, 0x0
+            invoke-virtual {v5, v0}, $view->setOnTouchListener($onTouch)V
+        """
+        val build = """
+            new-instance v0, LX/0Dgw;
+            invoke-direct {v0, p0}, LX/0Dgw;-><init>($VIDEO_FAVORITE_ASSEM)V
+        """
+        val click = "invoke-static {v0, v4}, LX/00i2;->W7($onClick$view)V\n"
+        val plain = (1..plainClicks).joinToString("") { build + (if (it == 1 && jumpOntoClick) ":click\n" else "") + click }
+        return method(VIDEO_FAVORITE_ASSEM, "A4", listOf("Ljava/lang/Object;"), "V", 8, """
+            const/4 v1, 0x1
+            invoke-virtual {p0}, $VIDEO_FAVORITE_ASSEM->getContentView()$view
+            move-result-object v5
+            ${clear.repeat(clears)}
+            invoke-virtual {p0}, $VIDEO_FAVORITE_ASSEM->getContext()Landroid/content/Context;
+            invoke-virtual {p0}, $VIDEO_FAVORITE_ASSEM->isLogin()Z
+            move-result v0
+            if-eqz v0, :plain
+            new-instance v3, Lqua/a;
+            invoke-direct {v3}, Lqua/a;-><init>()V
+            invoke-virtual {v5, v3}, $view->setOnTouchListener($onTouch)V
+            ${if (jumpOntoClick) "goto :click" else "goto :done"}
+            :plain
+            move-object v4, v5
+            ${plain.ifEmpty { "nop" }}
+            :done
+            const-string v2, "$FAVORITES_BIND_LABEL"
+            return-void
+        """)
+    }
+
+    @Test
+    fun `Favorites' bind hands the button to the extension after the clear and before the plain click`() {
+        val method = favoritesBind()
+        val before = method.implementation!!.instructions.toList()
+        val kept = branches(before)
+        val clearAt = before.indexOfFirst { it.setsTouch() }
+        val plainAt = before.indexOfFirst { it.getReference<MethodReference>()?.name == "W7" }
+
+        method.giveFavoritesItsOwnHold()
+
+        val after = method.implementation!!.instructions.toList()
+        assertEquals(before.size + 2, after.size)
+        assertSame(before[clearAt], after[clearAt])
+        val bound = after[clearAt + 1]
+        assertEquals(Opcode.INVOKE_STATIC_RANGE, bound.opcode)
+        assertExtensionCall(bound, "favoritesBound", listOf(view), "V")
+        assertEquals("the button TikTok cleared", 5, (bound as RegisterRangeInstruction).startRegister)
+        assertEquals(1, bound.registerCount)
+        val clickAt = after.indexOfFirst { it === before[plainAt] }
+        val clickOnly = after[clickAt - 1]
+        assertEquals(Opcode.INVOKE_STATIC_RANGE, clickOnly.opcode)
+        assertExtensionCall(clickOnly, "favoritesClickOnly", listOf(view), "V")
+        assertEquals("the button TikTok gives the click", 4, (clickOnly as RegisterRangeInstruction).startRegister)
+        assertEquals(1, clickOnly.registerCount)
+        assertSame("the listener's build comes right before", before[plainAt - 1], after[clickAt - 2])
+        // Signed out reaches the click-only call; signed in, with TikTok's own long press, jumps past it.
+        val signedOut = after.indexOfFirst { it.opcode == Opcode.IF_EQZ }
+        assertTrue(after.targetOf(signedOut) < clickAt - 1)
+        val signedIn = after.indexOfFirst { it.opcode == Opcode.GOTO }
+        assertTrue(after.targetOf(signedIn) > clickAt)
+        assertEquals(before, after.filter { it.getReference<MethodReference>()?.definingClass != RAIL_HOLD_EXTENSION })
+        assertBranchesKept(kept, after)
+    }
+
+    @Test
+    fun `a Favorites bind that clears twice, gives no plain click or two, or jumps onto it is refused`() {
+        assertThrows(PatchException::class.java) { favoritesBind(clears = 2).giveFavoritesItsOwnHold() }
+        assertThrows(PatchException::class.java) { favoritesBind(clears = 0).giveFavoritesItsOwnHold() }
+        assertThrows(PatchException::class.java) { favoritesBind(plainClicks = 0).giveFavoritesItsOwnHold() }
+        assertThrows(PatchException::class.java) { favoritesBind(plainClicks = 2).giveFavoritesItsOwnHold() }
+        assertThrows(PatchException::class.java) { favoritesBind(jumpOntoClick = true).giveFavoritesItsOwnHold() }
+    }
+
+    private fun classDef(type: String, interfaces: List<String>, methods: List<ImmutableMethod> = emptyList()) =
+        ImmutableClassDef(type, AccessFlags.PUBLIC.value, "Ljava/lang/Object;", interfaces, null, null, null, methods)
+
+    @Test
+    fun `the Favorites timer leads to the one touch listener it was built for`() {
+        val listener = classDef("LX/0BGj;", listOf("Landroid/view/View\$OnTouchListener;"))
+        val menu = classDef("LX/0BFo;", listOf("Lkotlin/jvm/functions/Function0;"))
+        val constructor = ImmutableMethod(
+            "LX/0BGV;", "<init>", listOf(listener.type, menu.type).map { ImmutableMethodParameter(it, null, null) }, "V",
+            AccessFlags.PUBLIC.value or AccessFlags.CONSTRUCTOR.value, null, null, null,
+        )
+        val timer = classDef("LX/0BGV;", listOf("Ljava/lang/Runnable;"), listOf(constructor))
+        val types = listOf(listener, menu).associateBy { it.type }
+
+        assertEquals("LX/0BGj;", favoritesTouchListenerType(timer) { types[it] })
+        assertThrows(PatchException::class.java) { favoritesTouchListenerType(timer) { null } }
     }
 }

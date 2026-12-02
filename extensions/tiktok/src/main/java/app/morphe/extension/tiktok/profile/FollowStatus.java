@@ -18,7 +18,9 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -33,6 +35,7 @@ import app.morphe.extension.tiktok.publishdate.AlwaysShowPublishDatePatch;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.preference.AnimatedText;
 
 /**
  * Says on a profile whether it follows you, and marks the accounts in a follow list that you
@@ -49,6 +52,8 @@ import app.morphe.extension.tiktok.settings.SettingsStatus;
  * <p>The same header label can also say the month the account was made ("Joined Jan 2020"). The
  * profile response doesn't send that, but the account's ID carries it in its top 32 bits, the way
  * a post ID carries its posting time.
+ *
+ * <p>A second label under that one says what changed since the last visit ({@link ProfileChanges}).
  */
 public final class FollowStatus {
     static final int FOLLOWING = 1;
@@ -57,11 +62,18 @@ public final class FollowStatus {
     static final String NOT_FOLLOWING_BACK = "Doesn't follow you back";
     static final String JOINED = "Joined %s";
     /** Marks the label views this class adds, so a rebind finds and reuses them. */
-    static final String LABEL_TAG = "adrmodtt_follow_status";
+    static final String LABEL_TAG = "hushfeed_follow_status";
+    /** Marks the second header label, the one that says what changed since the last visit. */
+    static final String CHANGES_TAG = "hushfeed_profile_changes";
+    /** Marks the Edit on this phone button of Local edits on other profiles (#549), last of them all. */
+    static final String EDIT_TAG = "hushfeed_local_profile_edit";
     private static final int MAX_CLIMB = 4;
     private static final String USER_CLASS = "com.ss.android.ugc.aweme.profile.model.User";
 
     private static final Map<Class<?>, Field> USER_FIELDS = new ConcurrentHashMap<>();
+    /** The @username a header label was last placed under, and its profile, for a late count. */
+    private static volatile WeakReference<TextView> lastHandle;
+    private static volatile String lastHandleUid;
 
     private FollowStatus() {
     }
@@ -70,10 +82,11 @@ public final class FollowStatus {
         return SettingsStatus.followStatusEnabled && Settings.SHOW_FOLLOW_STATUS.get();
     }
 
-    /** A profile header gets a label while either of its two switches is on. */
+    /** A profile header gets a label while any of its four switches, or Local edits on other profiles, is on. */
     static boolean headerEnabled() {
-        return SettingsStatus.followStatusEnabled
-                && (Settings.SHOW_FOLLOW_STATUS.get() || Settings.SHOW_JOIN_DATE.get());
+        return SettingsStatus.followStatusEnabled && (Settings.SHOW_FOLLOW_STATUS.get()
+                || Settings.SHOW_JOIN_DATE.get() || Settings.SHOW_PROFILE_CHANGES.get()
+                || Settings.SHOW_PROFILE_VIDEO_COUNT.get() || Settings.LOCAL_OTHER_PROFILES.get());
     }
 
     /**
@@ -95,10 +108,26 @@ public final class FollowStatus {
      */
     @Nullable
     static String headerText(Context context, @Nullable String label, @Nullable String month) {
-        String follow = label == null ? null : L10n.t(context, label);
-        String joined = month == null ? null : L10n.f(context, JOINED, month);
-        if (follow == null) return joined;
-        return joined == null ? follow : follow + " · " + joined;
+        return headerText(context, label, month, null);
+    }
+
+    /** As above, with how many videos the profile has last ("22 videos"), or none for null (#519). */
+    @Nullable
+    static String headerText(Context context, @Nullable String label, @Nullable String month,
+                             @Nullable Integer videos) {
+        StringBuilder text = new StringBuilder();
+        if (label != null) text.append(L10n.t(context, label));
+        if (month != null) append(text, L10n.f(context, JOINED, month));
+        if (videos != null && videos >= 0) {
+            String count = NumberFormat.getIntegerInstance(Locale.getDefault()).format(videos);
+            append(text, L10n.quantity(context, videos, "%1$s video", "%1$s videos", count));
+        }
+        return text.length() == 0 ? null : text.toString();
+    }
+
+    private static void append(StringBuilder text, String part) {
+        if (text.length() > 0) text.append(" · ");
+        text.append(part);
     }
 
     /** The header label for a relation, or null when there is nothing to say. */
@@ -126,6 +155,7 @@ public final class FollowStatus {
     public static void onHeaderText(View view, Object commonInfo) {
         try {
             if (!(view instanceof TextView)) return;
+            animateOwnName((TextView) view, commonInfo);
             if (!headerEnabled()) {
                 hideLabels(view);
                 return;
@@ -142,12 +172,26 @@ public final class FollowStatus {
                     asInteger(Reflect.property(relation, "getFollowerStatus", "followerStatus")));
             String month = own || !Settings.SHOW_JOIN_DATE.get() ? null
                     : joinMonth(uid, System.currentTimeMillis(), Locale.getDefault(), TimeZone.getDefault());
+            Object statics = Reflect.property(commonInfo, "getUserStaticsInfo", "userStaticsInfo");
+            Integer videos = asInteger(Reflect.property(statics, "getAwemeCount", "awemeCount"));
+            if (videos != null && ProfileChanges.enabled()) {
+                ProfileChanges.observe(uid, ProfileChanges.Metric.VIDEOS, videos);
+            }
+            // TikTok's own count of the account's videos, on any profile, yours included (#519).
+            Integer videoCount = Settings.SHOW_PROFILE_VIDEO_COUNT.get() ? videos : null;
+            boolean editable = !own && LocalOtherProfiles.enabled() && LocalOtherProfiles.otherAccount(uid);
             TextView text = (TextView) view;
             // The item sets its text after this call returns, so read it once the bind is done.
             text.post(() -> {
                 try {
                     if (isHandle(text.getText(), username)) {
-                        place(text, headerText(text.getContext(), label, month), null);
+                        place(text, headerText(text.getContext(), label, month, videoCount), null);
+                        lastHandle = new WeakReference<>(text);
+                        lastHandleUid = uid;
+                        place(text, ProfileChanges.line(text.getContext(), uid), null, CHANGES_TAG);
+                        TextView edit = place(text, editable ? L10n.t(text.getContext(),
+                                LocalOtherProfileEditor.EDIT) : null, null, EDIT_TAG);
+                        if (edit != null) LocalOtherProfileEditor.dress(edit, uid, username);
                     }
                 } catch (Throwable error) {
                     Logger.printException(() -> "Follow status: could not label the profile header", error);
@@ -155,6 +199,56 @@ public final class FollowStatus {
             });
         } catch (Throwable error) {
             Logger.printException(() -> "Follow status: could not read the profile header", error);
+        }
+    }
+
+    /**
+     * Animated text (#549): your own name and @username at the top of your profile, read once
+     * the item has its text. Another text in the same item, or someone else's profile bound to
+     * it, gives the colors back. It's worked out while Off too: TikTok binds the header once and
+     * keeps it, so the text has to be known already for a later pick to reach it.
+     */
+    private static void animateOwnName(TextView text, @Nullable Object commonInfo) {
+        Object profile = commonInfo == null ? null
+                : Reflect.property(commonInfo, "getUserProfileInfo", "userProfileInfo");
+        boolean own = isSignedInUser(Reflect.string(profile, "getUid", "uid"));
+        String username = Reflect.string(profile, "getUsername", "username");
+        String nickname = Reflect.string(profile, "getNickname", "nickname");
+        text.post(() -> {
+            try {
+                if (own && isHandle(text.getText(), username)) {
+                    AnimatedText.wearChosen(text, "profile username");
+                } else if (own && nickname != null && !nickname.trim().isEmpty()
+                        && shown(text.getText()).equals(nickname.trim())) {
+                    AnimatedText.wearChosen(text, "profile name");
+                } else {
+                    AnimatedText.takeOff(text);
+                }
+            } catch (Throwable error) {
+                Logger.printException(() -> "Animated text: could not color the profile name", error);
+            }
+        });
+    }
+
+    /**
+     * A count arrived after the header was labelled (the relation bar binds on its own), so the
+     * changes line under that profile's @username is worked out again. Never throws.
+     */
+    static void refreshChanges(String uid) {
+        try {
+            WeakReference<TextView> reference = lastHandle;
+            TextView anchor = reference == null ? null : reference.get();
+            if (anchor == null || uid == null || !uid.equals(lastHandleUid) || !anchor.isAttachedToWindow()) return;
+            anchor.post(() -> {
+                try {
+                    if (!uid.equals(lastHandleUid)) return;
+                    place(anchor, ProfileChanges.line(anchor.getContext(), uid), null, CHANGES_TAG);
+                } catch (Throwable error) {
+                    Logger.printException(() -> "Profile changes: could not update the profile header", error);
+                }
+            });
+        } catch (Throwable error) {
+            Logger.printException(() -> "Profile changes: could not reach the profile header", error);
         }
     }
 
@@ -251,7 +345,7 @@ public final class FollowStatus {
     private static TextView findText(View view, @Nullable String value, boolean handle) {
         if (value == null || value.isEmpty()) return null;
         if (view instanceof TextView) {
-            if (LABEL_TAG.equals(view.getTag())) return null;
+            if (isOurs(view)) return null;
             CharSequence text = ((TextView) view).getText();
             boolean match = handle ? isHandle(text, value) : shown(text).equals(value.trim());
             return match && view.getVisibility() == View.VISIBLE ? (TextView) view : null;
@@ -273,6 +367,16 @@ public final class FollowStatus {
      * next bind can find it again. {@code label} is already in the phone's language; null hides it.
      */
     static void place(TextView anchor, @Nullable String label, @Nullable View limit) {
+        place(anchor, label, limit, LABEL_TAG);
+    }
+
+    /**
+     * As above, for the label marked {@code tag}. The changes line only goes below the row, under
+     * the follow label when there is one, since a whole sentence beside the @username won't fit.
+     */
+    @Nullable
+    static TextView place(TextView anchor, @Nullable String label, @Nullable View limit, String tag) {
+        boolean changes = CHANGES_TAG.equals(tag), edit = EDIT_TAG.equals(tag);
         View child = anchor;
         LinearLayout row = null;
         View rowChild = null;
@@ -281,8 +385,10 @@ public final class FollowStatus {
             if (parent instanceof LinearLayout) {
                 LinearLayout layout = (LinearLayout) parent;
                 if (layout.getOrientation() == LinearLayout.VERTICAL) {
-                    show(layout, child, anchor, label, true);
-                    return;
+                    // The changes line goes under the follow label, the edit button under both.
+                    TextView before = edit && labelIn(layout, CHANGES_TAG) != null ? labelIn(layout, CHANGES_TAG)
+                            : changes || edit ? labelIn(layout, LABEL_TAG) : null;
+                    return show(layout, before != null ? before : child, anchor, label, true, tag);
                 }
                 if (row == null) {
                     row = layout;
@@ -293,19 +399,21 @@ public final class FollowStatus {
             child = (View) parent;
             parent = parent.getParent();
         }
-        if (row != null) show(row, rowChild, anchor, label, false);
+        return row != null && !changes && !edit ? show(row, rowChild, anchor, label, false, tag) : null;
     }
 
-    private static void show(LinearLayout layout, View after, TextView anchor, @Nullable String label,
-                             boolean below) {
-        TextView view = labelIn(layout);
+    /** The label shown, or null when {@code label} is null and any old one was hidden. */
+    @Nullable
+    private static TextView show(LinearLayout layout, View after, TextView anchor, @Nullable String label,
+                                 boolean below, String tag) {
+        TextView view = labelIn(layout, tag);
         if (label == null) {
             if (view != null) view.setVisibility(View.GONE);
-            return;
+            return null;
         }
         if (view == null) {
             view = new TextView(anchor.getContext());
-            view.setTag(LABEL_TAG);
+            view.setTag(tag);
             view.setSingleLine(true);
             view.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
@@ -329,6 +437,7 @@ public final class FollowStatus {
         view.setTypeface(anchor.getTypeface());
         view.setText(label);
         view.setVisibility(View.VISIBLE);
+        return view;
     }
 
     private static int gravityOf(View child) {
@@ -338,12 +447,17 @@ public final class FollowStatus {
     }
 
     @Nullable
-    private static TextView labelIn(ViewGroup layout) {
+    private static TextView labelIn(ViewGroup layout, String tag) {
         for (int index = 0; index < layout.getChildCount(); index++) {
             View child = layout.getChildAt(index);
-            if (child instanceof TextView && LABEL_TAG.equals(child.getTag())) return (TextView) child;
+            if (child instanceof TextView && tag.equals(child.getTag())) return (TextView) child;
         }
         return null;
+    }
+
+    private static boolean isOurs(View view) {
+        Object tag = view.getTag();
+        return LABEL_TAG.equals(tag) || CHANGES_TAG.equals(tag) || EDIT_TAG.equals(tag);
     }
 
     /** Hides every label of ours near a header item, as a switch turned off asks. */
@@ -357,7 +471,7 @@ public final class FollowStatus {
 
     private static void hideLabels(View root, View origin) {
         if (root instanceof TextView) {
-            if (root != origin && LABEL_TAG.equals(root.getTag())) root.setVisibility(View.GONE);
+            if (root != origin && isOurs(root)) root.setVisibility(View.GONE);
             return;
         }
         if (!(root instanceof ViewGroup)) return;

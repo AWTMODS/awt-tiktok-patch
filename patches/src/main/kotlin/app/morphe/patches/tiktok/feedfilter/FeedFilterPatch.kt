@@ -16,14 +16,18 @@ import app.morphe.util.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.util.removeFlags
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.misc.extension.MainActivityOnCreateFingerprint
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.navigation.MainNewIntentFingerprint
 import app.morphe.patches.tiktok.misc.navigation.writes
+import app.morphe.patches.tiktok.misc.optimizer.isBranchTarget
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
+import app.morphe.patches.tiktok.misc.settings.isTikTokLite
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.patches.tiktok.privacy.invokeSitesOf
@@ -88,13 +92,24 @@ val feedFilterPatch = bytecodePatch(
         sharedExtensionPatch,
     )
 
-    compatibleWith(*AppCompatibilities.tiktok())
+    compatibleWith(*AppCompatibilities.tiktokAndLite())
 
     execute {
-        // Enables the feed filter extension after settings were loaded.
+        if (isTikTokLite(packageMetadata.packageName)) {
+            filterLiteFeed()
+            return@execute
+        }
+
+        // Enables the feed filter extension after settings were loaded, and the rows for what only
+        // this branch hooks: search, Friends, Following, offline videos, the count and the views
+        // around a video. TikTok Lite's branch above filters the feed's items only (#48).
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
             "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableFeedFilter()V",
+        )
+        SettingsStatusLoadFingerprint.method.addInstruction(
+            0,
+            "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableFullFeedFilter()V",
         )
 
         // Show how many were filtered: the label follows the main activity from its creation and
@@ -334,7 +349,7 @@ val feedFilterPatch = bytecodePatch(
         // The same handler fills the LIVE rows outside the feed: the Following tab's row of
         // creators who are LIVE, the Inbox's LIVE line and the feed behind it, a push's room
         // (#212). The provider (p0) names which with its request type, through the getter the
-        // handler (on 47.8.3 the provider method it calls) uses right after loading
+        // handler (on 47.9.3 the provider method it calls) uses right after loading
         // following_window_live_cell_loadmore to compare the two, so the filter gets the type as
         // well and leaves those rows to the block list. At index 0 no local holds anything yet,
         // so v1 and v2 carry the arguments into reach.
@@ -492,6 +507,7 @@ val feedFilterPatch = bytecodePatch(
                         "Cache normalizer and CacheLoadResult toString use different result contracts",
                     )
                 }
+                mutableClassDefBy(cacheResultType).letOtherClassesWrite(cachePayloadField)
                 cacheNormalizer.filterNormalizedCacheDelivery(cachePayloadField, cachedAwemeField)
             }
             legacyCacheChain != null -> {
@@ -522,7 +538,8 @@ val feedFilterPatch = bytecodePatch(
         // The golden cache method, the offline cache method and the orchestrator that runs them
         // both. The golden hit-cache step is a method of its own with one store, and the two parse
         // stores sit in an orchestrator that calls the golden and the offline method in turn, five
-        // stores in all. (Up to 47.0.3 the golden method ran the cold start itself.)
+        // stores in all. (Up to 47.0.3 the golden method ran the cold start itself. 47.9.2 moved
+        // one of the orchestrator's stores into a static helper it calls.)
         val golden = ColdStartGoldenCacheFingerprint.method
         val offline = ColdStartOfflineCacheFingerprint.method
         val orchestrators = findColdStartOrchestrators(golden, offline)
@@ -532,7 +549,15 @@ val feedFilterPatch = bytecodePatch(
                     "where one orchestrator was expected",
             )
         }
-        val coldStartMethods = (listOf(golden, offline) + orchestrators).distinctBy { method ->
+        // A store R8 outlined out of the orchestrator is filtered where it now sits. Each helper is
+        // read before it is made mutable, since the orchestrator calls dozens of static flags.
+        val outlinedStores = coldStartHelperCalls(orchestrators.single(), golden, offline).mapNotNull { call ->
+            val owner = classDefByOrNull(call.definingClass) ?: return@mapNotNull null
+            val helper = owner.methods.firstOrNull { it.coldStartCall() == call.coldStartCall() }
+            if (helper == null || helper.countColdStartFeedItemListStores() == 0) return@mapNotNull null
+            mutableClassDefBy(call.definingClass).findMutableMethodOf(call)
+        }
+        val coldStartMethods = (listOf(golden, offline) + orchestrators + outlinedStores).distinctBy { method ->
             "${method.definingClass}->${method.name}${method.parameterTypes}${method.returnType}"
         }
         coldStartMethods.forEach { method ->
@@ -623,6 +648,15 @@ val feedFilterPatch = bytecodePatch(
             "const/4 p1, 0x0",
         )
 
+        // The Tako icon in the home top bar (PR #475, inxomnyaa's hook point). The assem draws no
+        // view of its own: its onCreate adds a callback to TikTok's A/B config manager (the
+        // listener list "FetchAB/ConfigManager" walks after every fetch), and that callback's
+        // onAfterDataSave is what puts the icon up. Asked right after the super call, so the
+        // assem's lifecycle still starts and the callback is never added; onDestroy's remove of a
+        // callback that was never added does nothing. Required on a declared build.
+        val takoTopIcon = if (declaredBuild) TakoTopIconCreateFingerprint.method else TakoTopIconCreateFingerprint.methodOrNull
+        takoTopIcon?.hideTakoTopIconAfterSuper(required = declaredBuild)
+
         // The "Ask" strip under the caption is a slot component bound per video, and it is not
         // the floating button the two hooks above cover (issue #6). Asked at the top of its bind:
         // with the switch on the slot's view is hidden and the bind never fills it.
@@ -704,7 +738,7 @@ val feedFilterPatch = bytecodePatch(
         }
 
         // The view model swaps the served list in only when it holds as many tabs as TikTok's own
-        // default list, and otherwise keeps the default with every tab on it (47.8.3), so the
+        // default list, and otherwise keeps the default with every tab on it (47.9.3), so the
         // same tabs go from the default at each of its fills. The source list is filtered before
         // the clear-and-add-all, so the fallback the setup hands on is the filtered one too.
         SearchDefaultTabsFillFingerprint.method.apply {
@@ -1058,11 +1092,28 @@ val feedFilterPatch = bytecodePatch(
 
         // An empty list is the app's own "no card to ask for", so the Lemon8 promo is never
         // requested and never arrives. Remove feed ads also drops it from the list if it came
-        // another way.
-        Lemon8CardRequestFingerprint.method.requireLocals("Feed filter", 1)
-        Lemon8CardRequestFingerprint.method.guardAtEntry(
+        // another way. TikTok 48.0.2 has no Lemon8 card handler left (LemonServiceImpl answers
+        // null for it), so the card is never asked for there and there's nothing to guard.
+        Lemon8CardRequestFingerprint.methodOrNull?.let { method ->
+            method.requireLocals("Feed filter", 1)
+            method.guardAtEntry(
+                "Feed filter",
+                "invoke-static {}, $CARD_FILTERS_CLASS_DESCRIPTOR->shouldSkipLemon8PromoRequest()Z",
+                """
+                    new-instance v0, Ljava/util/ArrayList;
+                    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+                    return-object v0
+                """,
+            )
+        }
+
+        // The full-screen people you may know card (#478) is asked for the same way, in a round
+        // of its own. An empty list is what its builder answers with TikTok's experiment off, so
+        // the card is never requested; Hide inserted cards also drops it from the list.
+        RecUserBigCardRequestFingerprint.method.requireLocals("Feed filter", 1)
+        RecUserBigCardRequestFingerprint.method.guardAtEntry(
             "Feed filter",
-            "invoke-static {}, $CARD_FILTERS_CLASS_DESCRIPTOR->shouldSkipLemon8PromoRequest()Z",
+            "invoke-static {}, $CARD_FILTERS_CLASS_DESCRIPTOR->shouldSkipRecUserBigCardRequest()Z",
             """
                 new-instance v0, Ljava/util/ArrayList;
                 invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -1200,25 +1251,32 @@ internal fun MutableMethod.raiseFollowFeedFirstReadCount() {
 /**
  * Latest first on Following (#226): on a cold start TikTok restores the Following list it saved
  * last run and shows that list's first post as the first video, then loads the fresh list under
- * it, so the saved post played first and the newest posts were sorted below it. While the switch
- * is on the extension answers true and the hook hands the restore a null cache, which is the path
- * TikTok takes when nothing was saved: it logs "no_cache" and the fresh read fills the feed.
+ * it, so the saved post played first and the newest posts were sorted below it. The hook passes
+ * the cache TikTok just read through the extension, which answers null while the switch is on. That
+ * is the path TikTok takes when nothing was saved: it logs "no_cache" and the fresh read fills the
+ * feed. Straight line and in the cache's own register, since refreshList has no spare one to trust.
  */
 internal fun MutableMethod.skipSavedFollowingFirstVideo() {
-    requireLocals("Following saved first video", 1)
-    if (parameterTypes.firstOrNull()?.toString() != FOLLOWING_CACHE_DESCRIPTOR) {
-        throw PatchException("Following saved first video: $name does not take the saved cache first")
+    val instructions = implementationOrPatchException("Following saved first video").instructions.toList()
+    val reads = instructions.indices.filter { index ->
+        instructions[index].opcode == Opcode.INVOKE_STATIC &&
+            instructions[index].getReference<MethodReference>()?.let {
+                it.returnType == FOLLOWING_CACHE_DESCRIPTOR && it.parameterTypes.isEmpty()
+            } == true &&
+            instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT
     }
-    addInstructionsWithLabels(
-        0,
+    val read = reads.singleOrNull()
+        ?: throw PatchException("Following saved first video: $name reads the saved cache ${reads.size} times, expected once")
+    val cache = (instructions[read + 1] as OneRegisterInstruction).registerA
+    if (cache > 15) throw PatchException("Following saved first video: the cache's register v$cache doesn't fit the hook")
+    if (isBranchTarget(read + 2)) throw PatchException("Following saved first video: something lands right after the cache read")
+    addInstructions(
+        read + 2,
         """
-            invoke-static {}, $FOLLOWING_LATEST_FIRST_CLASS_DESCRIPTOR->skipSavedFirstVideo()Z
-            move-result v0
-            if-eqz v0, :morphe_keep_saved_following
-            const/4 v0, 0x0
-            move-object/from16 p1, v0
+            invoke-static { v$cache }, $FOLLOWING_LATEST_FIRST_CLASS_DESCRIPTOR->restoredCache(Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object v$cache
+            check-cast v$cache, $FOLLOWING_CACHE_DESCRIPTOR
         """,
-        ExternalLabel("morphe_keep_saved_following", getInstruction(0)),
     )
 }
 
@@ -1351,6 +1409,36 @@ private fun Instruction.readsProfileAdList(): Boolean =
  * build and one with no return to hook go without the hook: a [PatchException] when [required],
  * the method left as it is otherwise.
  */
+/**
+ * Leaves `TakoTopIconAssem.onCreate` right after its super call when the extension answers true,
+ * so the config callback that puts the home top bar's Tako icon up is never added. The answer
+ * goes to v0, which no verified body can read before writing at that point. A build whose
+ * onCreate no longer opens with the super call, has a try block, or has no local for the answer
+ * goes without the hook: a [PatchException] when [required], the method left as it is otherwise.
+ */
+internal fun MutableMethod.hideTakoTopIconAfterSuper(required: Boolean) {
+    fun skip(why: String) {
+        if (required) throw PatchException("Feed filter: TakoTopIconAssem.onCreate $why")
+    }
+    val code = implementation ?: return skip("has no implementation")
+    val instructions = code.instructions.toList()
+    if (instructions.size < 2 || instructions.first().opcode != Opcode.INVOKE_SUPER) {
+        return skip("no longer opens with its super call")
+    }
+    if (code.tryBlocks.isNotEmpty()) return skip("has a try block")
+    if (code.registerCount - numberOfParameterRegisters < 1) return skip("has no local for the answer")
+    addInstructionsWithLabels(
+        1,
+        """
+            invoke-static {}, $TAKO_AI_FILTER_CLASS_DESCRIPTOR->shouldHideTopIcon()Z
+            move-result v0
+            if-eqz v0, :morphe_keep_tako_top_icon
+            return-void
+        """,
+        ExternalLabel("morphe_keep_tako_top_icon", getInstruction(1)),
+    )
+}
+
 internal fun MutableMethod.hideTakoSugCardAtReturns(required: Boolean) {
     fun skip(why: String) {
         if (required) throw PatchException("Feed filter: SearchTakoSugCardAssem.onViewCreated $why")
@@ -1436,6 +1524,16 @@ internal fun MutableMethod.filterDramaFeedOnConstruct() {
 }
 
 /**
+ * Lets the cache normalizer null the result's payload. The normalizer is a different class from
+ * the result, and 47.8.3 declares the payload field final, so ART threw IllegalAccessError at
+ * that write ("Final field ... cannot be written to") wherever it checked the class at run time,
+ * seconds after launch (#472).
+ */
+internal fun MutableClass.letOtherClassesWrite(field: FieldReference) {
+    fields.single { it.name == field.name && it.type == field.type }.removeFlags(AccessFlags.FINAL)
+}
+
+/**
  * Filters the result before the rebuilt cache stack forwards it to any callback.
  *
  * The host's one local is v0 and its only parameter is p0. A rejected payload becomes null,
@@ -1504,7 +1602,7 @@ private fun MutableMethod.filterChainedCacheDelivery(
     // The block used to do its work in the payload's own register, so both labels it re-enters
     // at were reached with a boolean sitting in a register the native path holds a reference in.
     // On 46.2.3 the instruction at each label writes that register before anything reads it
-    // (index 6 and index 8 of LX/0jNU;->LIZ), so nothing was actually wrong; the block no longer
+    // (index 6 and index 8 of LX/0jAg;->LIZ), so nothing was actually wrong; the block no longer
     // depends on the host doing that. A register of its own also leaves the payload read the
     // patcher branched on exactly as the host wrote it.
     val scratchRegister = getFreeRegisterProvider(

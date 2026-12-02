@@ -48,12 +48,12 @@ public class DramaEpisodesTest {
         DramaEpisodes.resetForTests();
     }
 
-    /** One episode as TikTok lists it: the post with its paid struct, and its place in the drama. */
+    /** One episode as TikTok lists it: the post with its paid struct and video, and its place in the drama. */
     private static JSONObject item(String id, int seq, boolean preview) throws Exception {
         JSONObject paid = new JSONObject().put("paid_collection_id", 7431100L)
                 .put("is_partial_preview", preview).put("episode_num", String.valueOf(seq));
-        return new JSONObject().put("seq_id", seq)
-                .put("aweme", new JSONObject().put("aweme_id", id).put("paid_content_info", paid));
+        return new JSONObject().put("seq_id", seq).put("aweme", new JSONObject().put("aweme_id", id)
+                .put("paid_content_info", paid).put("video", video(0)));
     }
 
     private static String reply(int page, boolean hasNext, JSONObject... items) throws Exception {
@@ -68,9 +68,10 @@ public class DramaEpisodesTest {
     @Test public void aPageReadsEachEpisodesPostNumberAndPreviewFlag() throws Exception {
         JSONObject intro = item("100", 0, false).put("is_intro", true);
         JSONObject locked = item("103", 3, true);
-        // A locked episode can come with the whole episode next to its preview.
-        JSONObject unlockedCopy = item("104", 4, true);
-        unlockedCopy.put("full_paid_videos_for_partial_preview", new JSONObject().put("aweme_id", "104")
+        // A locked episode can come with the whole paid episode next to its preview, which is
+        // what TikTok sells, so it's never the one listed (#527).
+        JSONObject paidCopy = item("104", 4, true);
+        paidCopy.put("full_paid_videos_for_partial_preview", new JSONObject().put("aweme_id", "904")
                 .put("paid_content_info", new JSONObject().put("is_partial_preview", false)));
         JSONObject unnumbered = new JSONObject().put("aweme", new JSONObject().put("aweme_id", "105")
                 .put("paid_content_info", new JSONObject().put("episode_num", "9")));
@@ -78,7 +79,7 @@ public class DramaEpisodesTest {
         JSONObject noPost = new JSONObject().put("seq_id", 7);
 
         DramaEpisodes.Page page = DramaEpisodes.page(reply(2, true, intro, item("101", 1, false), locked,
-                unlockedCopy, unnumbered, rowOnly, noPost), DramaEpisodes.readerForTests);
+                paidCopy, unnumbered, rowOnly, noPost), DramaEpisodes.readerForTests);
 
         assertTrue(page.hasNext);
         assertEquals(2, page.page);
@@ -89,11 +90,32 @@ public class DramaEpisodesTest {
         assertEquals("post 101", first.post);
         assertEquals(1, first.number);
         assertFalse(first.preview);
+        assertFalse(first.locked);
+        assertTrue("a row sent with no video is locked", page.episodes.get(4).locked);
         assertTrue("a locked episode is marked a preview", page.episodes.get(1).preview);
-        assertFalse("the whole episode is used when TikTok sends it", page.episodes.get(2).preview);
+        assertEquals("the paid copy was listed in place of the preview", "post 104", page.episodes.get(2).post);
+        assertTrue(page.episodes.get(2).preview);
         assertEquals(4, page.episodes.get(2).number);
         assertEquals("episode_num stands in for a missing seq_id", 9, page.episodes.get(3).number);
         assertEquals("the row stands in for both", 6, page.episodes.get(4).number);
+    }
+
+    @Test public void aLockedEpisodeWithAnEmptyWholeEpisodeSlotIsListedFromItsPost() throws Exception {
+        // #463: on a drama the account hasn't bought, episodes past the free ones came with a
+        // whole-episode slot holding no post, and the picker stopped at the last free episode.
+        JSONObject emptySlot = item("113", 13, true).put("full_paid_videos_for_partial_preview", new JSONObject());
+        JSONObject slotWithoutId = item("114", 14, true).put("full_paid_videos_for_partial_preview",
+                new JSONObject().put("paid_content_info", new JSONObject().put("is_partial_preview", false)));
+
+        DramaEpisodes.Page page = DramaEpisodes.page(reply(1, true, item("112", 12, false), emptySlot,
+                slotWithoutId), DramaEpisodes.readerForTests);
+
+        List<String> ids = new ArrayList<>();
+        for (DramaEpisodes.Episode episode : page.episodes) ids.add(episode.id);
+        assertEquals(List.of("112", "113", "114"), ids);
+        assertTrue("a locked episode read from its listed post is a preview", page.episodes.get(1).preview);
+        assertEquals(14, page.episodes.get(2).number);
+        assertTrue(page.episodes.get(2).preview);
     }
 
     @Test public void aRefusalOrNoReplyThrows() throws Exception {
@@ -142,6 +164,35 @@ public class DramaEpisodesTest {
         assertEquals("2", asked.get(1).get("requested_page"));
     }
 
+    /** #463: TikTok's list now starts at page 1, and page 0 is empty but says more follow. */
+    @Test public void anEmptyPageZeroThatSaysMoreFollowIsSteppedOver() throws Exception {
+        replies.put("0", reply(0, true));
+        replies.put("1", reply(1, true, item("41", 1, false)));
+        replies.put("2", reply(2, false, item("42", 2, false)));
+
+        List<DramaEpisodes.Episode> episodes = DramaEpisodes.load(1L);
+
+        assertEquals(2, episodes.size());
+        assertEquals("41", episodes.get(0).id);
+        assertEquals(3, asked.size());
+        assertEquals("1", asked.get(1).get("requested_page"));
+        assertEquals("2", asked.get(2).get("requested_page"));
+    }
+
+    @Test public void aSecondEmptyPageEndsTheList() throws Exception {
+        replies.put("0", reply(0, true));
+        replies.put("1", reply(1, true));
+        replies.put("2", reply(2, false, item("51", 1, false)));
+        assertTrue(DramaEpisodes.load(1L).isEmpty());
+        assertEquals("an empty drama isn't asked thirty times", 2, asked.size());
+    }
+
+    @Test public void anEmptyFirstPageWithNothingMoreIsAnEmptyList() throws Exception {
+        replies.put("0", reply(0, false));
+        assertTrue(DramaEpisodes.load(1L).isEmpty());
+        assertEquals(1, asked.size());
+    }
+
     @Test public void aPageWithNothingNewEndsTheList() throws Exception {
         replies.put("0", reply(0, true, item("31", 1, false)));
         replies.put("1", reply(1, true, item("31", 1, false)));
@@ -159,6 +210,70 @@ public class DramaEpisodesTest {
         }
         replies.put("0", reply(0, true, item("41", 1, false)));
         assertEquals(1, DramaEpisodes.load(1L).size());
+    }
+
+    /** A post's video with one address in its play address and one in each rendition given. */
+    private static JSONObject video(int renditions) throws Exception {
+        JSONArray rates = new JSONArray();
+        for (int i = 0; i < renditions; i++) {
+            rates.put(new JSONObject().put("play_addr", new JSONObject()
+                    .put("url_list", new JSONArray().put("https://v16m.example/" + i + ".mp4"))));
+        }
+        return new JSONObject().put("bit_rate", rates).put("play_addr", new JSONObject()
+                .put("url_list", new JSONArray().put("https://v16m.example/play.mp4")));
+    }
+
+    /**
+     * #463, #527: past the episodes the account can watch, TikTok lists the rest with no video.
+     * Those are locked, and loading the list never asks for one of them another way.
+     */
+    @Test public void anEpisodeListedWithoutItsVideoIsLocked() throws Exception {
+        JSONObject bare = item("114", 14, false);
+        bare.getJSONObject("aweme").remove("video");
+        JSONObject emptyVideo = item("115", 15, false);
+        emptyVideo.getJSONObject("aweme").put("video", new JSONObject().put("play_addr", new JSONObject()));
+        replies.put("0", reply(0, true));
+        replies.put("1", reply(1, false, item("113", 13, false), bare, emptyVideo));
+
+        List<DramaEpisodes.Episode> episodes = DramaEpisodes.load(7431100L);
+
+        assertEquals(3, episodes.size());
+        assertFalse("an episode sent with its video", episodes.get(0).locked);
+        assertTrue("an episode sent with no video", episodes.get(1).locked);
+        assertFalse(episodes.get(1).preview);
+        assertTrue("an episode sent with an empty video", episodes.get(2).locked);
+        assertEquals("only the list's own pages were asked for", 2, asked.size());
+    }
+
+    /** Any post by id, for a data export's likes: a missing post is null, a failed ask throws. */
+    @Test public void anyPostIsAskedForByIdAndAMissingOneIsTellableFromAFailedAsk() throws Exception {
+        List<Map<String, String>> asked = new ArrayList<>();
+        DramaEpisodes.sourceForTests = (path, query) -> {
+            assertEquals(DramaEpisodes.DETAIL_PATH, path);
+            asked.add(query);
+            return new JSONObject().put("status_code", 0)
+                    .put("aweme_detail", new JSONObject().put("aweme_id", query.get("aweme_id"))).toString();
+        };
+        assertEquals("a photo post has no video and still comes back", "post 21", DramaEpisodes.post("21"));
+        assertEquals("21", asked.get(0).get("aweme_id"));
+
+        DramaEpisodes.sourceForTests = (path, query) -> new JSONObject().put("status_code", 0)
+                .put("filter_detail", new JSONObject().put("aweme_id", "22")).toString();
+        assertNull("TikTok sent no post: deleted or private", DramaEpisodes.post("22"));
+
+        DramaEpisodes.sourceForTests = (path, query) -> new JSONObject().put("status_code", 2483).toString();
+        assertThrows(IOException.class, () -> DramaEpisodes.post("23"));
+        DramaEpisodes.sourceForTests = (path, query) -> null;
+        assertThrows(IOException.class, () -> DramaEpisodes.post("24"));
+    }
+
+    @Test public void aPostsAddressesAreCountedAcrossItsPlayAddressAndRenditions() throws Exception {
+        assertEquals(3, DramaEpisodes.addresses(new JSONObject().put("video", video(2))));
+        assertEquals(1, DramaEpisodes.addresses(new JSONObject().put("video", video(0))));
+        assertEquals("the list's copy of an episode past the free ones", 0,
+                DramaEpisodes.addresses(new JSONObject().put("video", new JSONObject().put("cover", "x"))));
+        assertEquals(0, DramaEpisodes.addresses(new JSONObject().put("aweme_id", "1")));
+        assertEquals(0, DramaEpisodes.addresses(null));
     }
 
     @Test public void theDramaIdAndNameComeFromThePostsPaidStruct() {

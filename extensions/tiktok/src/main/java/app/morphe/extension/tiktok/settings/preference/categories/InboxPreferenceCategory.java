@@ -7,16 +7,20 @@
 package app.morphe.extension.tiktok.settings.preference.categories;
 
 import android.content.Context;
+import android.preference.Preference;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.inbox.AutoStreak;
+import app.morphe.extension.tiktok.inbox.InboxKinds;
 import app.morphe.extension.tiktok.inbox.KeepUnsent;
+import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreference;
 import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
@@ -36,6 +40,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.hideInboxStoriesEnabled
                 || SettingsStatus.inboxOnThisDayEnabled
                 || SettingsStatus.inboxSuggestedLivesEnabled
+                || SettingsStatus.inboxSuggestedStoriesEnabled
                 || SettingsStatus.inboxWidgetGuideEnabled
                 || SettingsStatus.chatDeclutterEnabled
                 || SettingsStatus.expandActivityListEnabled
@@ -47,7 +52,8 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.autoStreakEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
-                || SettingsStatus.receivedDmTranslationPreviewEnabled;
+                || SettingsStatus.receivedDmTranslationPreviewEnabled
+                || SettingsStatus.badgeKindsEnabled;
     }
 
     @Override
@@ -76,6 +82,13 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     "Preview a translation of your draft before sending it.",
                     Settings.DM_TRANSLATION_PREVIEW));
         }
+        if (SettingsStatus.badgeKindsEnabled) {
+            addPreference(new NoticeKindChecklistPreference(context, "badge_kind_checklist",
+                    "Leave out of the Inbox badge",
+                    "Pick which notifications the Inbox badge and the bubble over it don't count. They still "
+                            + "show in your Inbox. This applies the next time a count comes in.",
+                    Settings.BADGE_HIDDEN_KINDS, NoticeKinds.BADGE_KINDS));
+        }
         if (SettingsStatus.inboxFilterEnabled) {
             addPreference(new TogglePreference(context, "Search loaded activity",
                     "Search Activity notifications already loaded on this screen. Loading more pauses while you search.",
@@ -95,6 +108,12 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 addPreference(new RebuildMessageSearchPreference(context));
             }
             addPreference(new SectionHeadingPreference(context, "Rows"));
+            addPreference(new NoticeKindChecklistPreference(context, "inbox_kind_checklist",
+                    "Keep out of the Inbox",
+                    "Pick which notifications never show in your Inbox. Their rows leave the Inbox, the "
+                            + "Activity page leaves them out of every list but their own tab, and the Inbox "
+                            + "badge stops counting them.",
+                    Settings.INBOX_HIDDEN_KINDS, InboxKinds.OFFERED));
             addPreference(new TogglePreference(
                     context,
                     "Hide new followers",
@@ -202,6 +221,14 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     Settings.HIDE_INBOX_SUGGESTED_LIVES
             ));
         }
+        if (SettingsStatus.inboxSuggestedStoriesEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide stories from accounts you don't follow",
+                    "Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.",
+                    Settings.HIDE_INBOX_SUGGESTED_STORIES
+            ));
+        }
         if (SettingsStatus.inboxWidgetGuideEnabled) {
             addPreference(new TogglePreference(
                     context,
@@ -218,6 +245,14 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 Settings.HIDE_INBOX_SUGGESTED_ACCOUNTS
         ));
         }
+        if (SettingsStatus.hideSuggestedAccountsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep suggestions on profiles",
+                    "The Suggested accounts row under a profile's Follow button still shows, so you can find similar accounts after you follow someone.",
+                    Settings.KEEP_PROFILE_SUGGESTED_ACCOUNTS
+            ));
+        }
         if (SettingsStatus.chatDeclutterEnabled) {
             addPreference(new SectionHeadingPreference(context, "In a chat"));
             addPreference(new TogglePreference(
@@ -233,13 +268,6 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     "The sticker suggestion banner stops showing in a chat. Your own stickers "
                             + "are still in the sticker picker.",
                     Settings.HIDE_CHAT_STICKER_BANNER
-            ));
-            addPreference(new TogglePreference(
-                    context,
-                    "Hide suggested replies",
-                    "TikTok's suggested reply cells and their intro banner stop showing in a "
-                            + "chat. Messages you type or receive are untouched.",
-                    Settings.HIDE_CHAT_AI_REPLIES
             ));
             addPreference(new TogglePreference(
                     context,
@@ -262,6 +290,16 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                         "Puts the time each message was sent under it in a chat. TikTok's own "
                                 + "timestamps stay where they are.",
                         Settings.SHOW_MESSAGE_TIMES
+                ));
+            }
+            if (SettingsStatus.keepChatPlaceEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Keep your place in chats",
+                        "A chat you've scrolled up in stays where you were when you come back "
+                                + "from a video or send a reply. Sending a regular message or "
+                                + "tapping the down arrow still takes you to the newest.",
+                        Settings.KEEP_CHAT_PLACE
                 ));
             }
         }
@@ -310,8 +348,9 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
             addPreference(new TogglePreference(
                     context,
                     "Hide streak pop-ups",
-                    "Stop the streak alerts that slide in over TikTok and the streak "
-                            + "messages and tips it adds to your chats.",
+                    "Stop the streak alerts that slide in over TikTok, the Streak Pet "
+                            + "invite in your Inbox, and the streak messages and tips it "
+                            + "adds to your chats.",
                     Settings.HIDE_STREAK_POPUPS
             ));
         }
@@ -391,20 +430,40 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         });
         addPreference(who);
 
+        // A moved time makes one already past today wait for tomorrow.
+        Preference.OnPreferenceChangeListener timeMoved = (preference, value) -> {
+            Utils.runOnMainThread(() -> {
+                AutoStreak.settingsChanged(context, true);
+                refresh.run();
+            });
+            return true;
+        };
         ClockTimePreference when = new ClockTimePreference(
                 context,
                 "When to send",
                 "The time of day the message goes out.",
                 Settings.AUTO_STREAK_MINUTE
         );
-        when.setOnPreferenceChangeListener((preference, value) -> {
-            Utils.runOnMainThread(() -> {
-                AutoStreak.settingsChanged(context, true);
-                refresh.run();
-            });
-            return true;
-        });
+        when.setOnPreferenceChangeListener(timeMoved);
         addPreference(when);
+
+        TogglePreference random = new TogglePreference(
+                context,
+                "Random time each day",
+                "Sends at a different time each day, somewhere between When to send and Latest time.",
+                Settings.AUTO_STREAK_RANDOM
+        );
+        random.setOnPreferenceChangeListener(timeMoved);
+        addPreference(random);
+
+        ClockTimePreference latest = new ClockTimePreference(
+                context,
+                "Latest time",
+                "The end of the random window. If it's earlier than When to send, the window runs past midnight.",
+                Settings.AUTO_STREAK_LATEST_MINUTE
+        );
+        latest.setOnPreferenceChangeListener(timeMoved);
+        addPreference(latest);
 
         addPreference(new InputTextPreference(
                 context,

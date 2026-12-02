@@ -6,11 +6,13 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.graphics.Color;
 import android.graphics.Rect;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import app.morphe.extension.tiktok.download.LiveRecorder;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -23,6 +25,7 @@ import org.robolectric.annotation.Config;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -181,6 +184,70 @@ public class LiveRecordChipTest {
         pager.current = next;
         old.detach();
         assertEquals(next, LiveRecordChip.currentPipPage(activity, old, Arrays.asList(old, next)));
+    }
+
+    /** What androidx does to a page its pager drops: no activity and no parent any more. */
+    private static void destroy(PipRoomPage page) {
+        page.detach();
+        page.parent = null;
+    }
+
+    /**
+     * #413: in the window no new room page resumes, and the pager drops pages more than a room
+     * from the one shown, so after a few arrow taps every page seen was gone and Record found none.
+     */
+    @Test public void pipFindsTheRoomTheArrowsReachedPastEveryPageSeen() {
+        PipNullGetterActivity activity = Robolectric.buildActivity(PipNullGetterActivity.class).setup().get();
+        PipRoomPager pager = new PipRoomPager(activity);
+        PipRoomPage seen = new PipRoomPage(activity, "seen");
+        seen.parent = pager;
+        assertEquals(pager, LiveRecordChip.pagerOf(seen));
+        PipRoomPage twoOn = new PipRoomPage(activity, "two rooms on");
+        twoOn.parent = pager;
+        pager.current = twoOn;
+        destroy(seen);
+        List<PipRoomPage> resumed = Arrays.asList(seen);
+        assertNull("no page seen leads to the pager any more", LiveRecordChip.currentPipPage(activity, seen, resumed));
+        assertEquals(twoOn, LiveRecordChip.currentPipPage(activity, seen, resumed, Arrays.asList(pager)));
+        pager.current = null;
+        assertNull(LiveRecordChip.currentPipPage(activity, seen, resumed, Arrays.asList(pager)));
+    }
+
+    @Test public void pipNeverTakesARoomFromAnotherActivitysPagerOrGuessesBetweenPagers() {
+        PipNullGetterActivity activity = Robolectric.buildActivity(PipNullGetterActivity.class).setup().get();
+        Activity closed = Robolectric.buildActivity(Activity.class).setup().get();
+        PipRoomPager old = new PipRoomPager(closed);
+        old.current = new PipRoomPage(closed, "old");
+        assertNull(LiveRecordChip.currentPipPage(activity, null, Collections.emptyList(), Arrays.asList(old)));
+        PipRoomPager first = new PipRoomPager(activity);
+        first.current = new PipRoomPage(activity, "first");
+        PipRoomPager second = new PipRoomPager(activity);
+        second.current = new PipRoomPage(activity, "second");
+        assertNull(LiveRecordChip.currentPipPage(activity, null, Collections.emptyList(), Arrays.asList(first, second)));
+        assertEquals(first.current, LiveRecordChip.currentPipPage(activity, null, Collections.emptyList(),
+                Arrays.asList(first, old)));
+    }
+
+    @Test public void onlyAParentThatReportsACurrentPageIsARoomPager() {
+        PipNullGetterActivity activity = Robolectric.buildActivity(PipNullGetterActivity.class).setup().get();
+        PipRoomPage page = new PipRoomPage(activity, "room");
+        assertNull(LiveRecordChip.pagerOf(page));
+        page.parent = new Object();
+        assertNull(LiveRecordChip.pagerOf(page));
+        assertNull(LiveRecordChip.pagerOf(null));
+    }
+
+    /** #413: a page the arrows left behind is never recorded, not even before it's collected. */
+    @Test public void theWindowsRecordNeverTakesAPageTheArrowsLeftBehind() {
+        PipNullGetterActivity activity = Robolectric.buildActivity(PipNullGetterActivity.class).setup().get();
+        PipRoomPage playing = new PipRoomPage(activity, "playing");
+        PipRoomPage remembered = new PipRoomPage(activity, "remembered");
+        assertEquals(playing, LiveRecordChip.pipRecordPage(activity, playing, remembered));
+        assertEquals("still in the window's activity", remembered,
+                LiveRecordChip.pipRecordPage(activity, null, remembered));
+        destroy(remembered);
+        assertNull(LiveRecordChip.pipRecordPage(activity, null, remembered));
+        assertNull(LiveRecordChip.pipRecordPage(activity, null, null));
     }
 
     @Test public void pipNeverGuessesBetweenTwoIndependentActiveRoomPagers() {
@@ -401,6 +468,28 @@ public class LiveRecordChipTest {
         }
     }
 
+    @Test public void aStreamThatFillsOneVideoGoesOnInANewOneWhileItsRoomIsInFront() {
+        // #526: a three hour LIVE at a high quality is more than one video's size limit holds.
+        assertTrue(LiveRecordChip.continuesInNewVideo(LiveRecorder.End.SIZE_LIMIT,
+                LiveRecorder.Transport.FLV, true, true));
+        assertTrue(LiveRecordChip.continuesInNewVideo(LiveRecorder.End.SIZE_LIMIT,
+                LiveRecorder.Transport.HLS, true, true));
+        assertFalse("Android asks again before every screen recording",
+                LiveRecordChip.continuesInNewVideo(LiveRecorder.End.SIZE_LIMIT,
+                        LiveRecorder.Transport.SCREEN, true, true));
+        assertFalse("LIVE controls were turned off",
+                LiveRecordChip.continuesInNewVideo(LiveRecorder.End.SIZE_LIMIT,
+                        LiveRecorder.Transport.FLV, false, true));
+        assertFalse("another room is in front",
+                LiveRecordChip.continuesInNewVideo(LiveRecorder.End.SIZE_LIMIT,
+                        LiveRecorder.Transport.FLV, true, false));
+        for (LiveRecorder.End end : LiveRecorder.End.values()) {
+            if (end == LiveRecorder.End.SIZE_LIMIT) continue;
+            assertFalse("a recording that ended with " + end + " stays ended",
+                    LiveRecordChip.continuesInNewVideo(end, LiveRecorder.Transport.FLV, true, true));
+        }
+    }
+
     @Test public void aStaleFailureCannotRestartTheWrongRoomOrBlockANewOne() {
         LiveRecordChip.AutoRecordVisit visit = new LiveRecordChip.AutoRecordVisit();
         assertFalse(visit.observe("first", true, false, 100));
@@ -559,5 +648,58 @@ public class LiveRecordChipTest {
         List<Rect> forAutoTapFingers = new ArrayList<>();
         LiveRecordChip.tapTargets(content, null, area, (long) area.width() * area.height() / 4, forAutoTapFingers);
         assertEquals(3, forAutoTapFingers.size());
+    }
+
+    /**
+     * #335: a shop room's "LIVE specials" panel on the right takes no tap, and Auto tap sat on it.
+     * A panel that shows something counts for the stack. An empty view, a banner across the room
+     * and the room's video don't, and Auto tap's fingers still go only by what takes a tap.
+     */
+    @Test public void theStackKeepsClearOfAPanelThatTakesNoTap() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        FrameLayout content = new FrameLayout(activity);
+        View video = new View(activity);
+        video.setBackgroundColor(Color.BLACK);
+        content.addView(video, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout panel = new FrameLayout(activity);
+        panel.setBackgroundColor(0x99000000);
+        TextView title = new TextView(activity);
+        title.setText("LIVE specials");
+        panel.addView(title, new FrameLayout.LayoutParams(120, 25));
+        FrameLayout.LayoutParams panelAt = new FrameLayout.LayoutParams(120, 50, Gravity.TOP | Gravity.END);
+        panelAt.topMargin = 30;
+        content.addView(panel, panelAt);
+        View spacer = new View(activity);
+        FrameLayout.LayoutParams spacerAt = new FrameLayout.LayoutParams(100, 40, Gravity.TOP | Gravity.END);
+        spacerAt.topMargin = 140;
+        content.addView(spacer, spacerAt);
+        TextView banner = new TextView(activity);
+        banner.setText("Black Friday");
+        FrameLayout.LayoutParams bannerAt = new FrameLayout.LayoutParams(320, 30);
+        bannerAt.topMargin = 150;
+        content.addView(banner, bannerAt);
+        View autoTap = stackedButton(activity, content, LiveRecordChip.STACK_AUTO_TAP, 60, 40);
+        View block = stackedButton(activity, content, LiveRecordChip.STACK_BLOCK, 40, 90);
+        activity.setContentView(content, new ViewGroup.LayoutParams(320, 470));
+        content.measure(View.MeasureSpec.makeMeasureSpec(320, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(470, View.MeasureSpec.EXACTLY));
+        content.layout(0, 0, 320, 470);
+        Rect area = new Rect();
+        assertTrue(content.getGlobalVisibleRect(area));
+
+        LiveRecordChip.restack(content);
+        assertEquals("Auto tap goes below the panel", 90, top(autoTap));
+        assertEquals("the spacer and the banner don't move the block button", 140, top(block));
+
+        panel.setVisibility(View.GONE);
+        LiveRecordChip.restack(content);
+        assertEquals(40, top(autoTap));
+        assertEquals(90, top(block));
+
+        panel.setVisibility(View.VISIBLE);
+        List<Rect> forAutoTapFingers = new ArrayList<>();
+        LiveRecordChip.tapTargets(content, null, area, (long) area.width() * area.height() / 4, forAutoTapFingers);
+        assertEquals("the two buttons only", 2, forAutoTapFingers.size());
     }
 }

@@ -3,6 +3,7 @@
     "Advanced downloads": [
       "DOWNLOAD_BUTTON",
       "HOLD_SAVE_TO_DOWNLOAD",
+      "HOLD_SAVE_WITH",
       "DOWNLOAD_BUTTON_POSITION",
       "DOWNLOAD_VIDEO_QUALITY",
       "DOWNLOAD_VIDEO_CODEC",
@@ -16,6 +17,7 @@
       "DOWNLOAD_WATERMARK_FALLBACK",
       "DOWNLOAD_COVER",
       "SAVE_COVER_BUTTON",
+      "SAVE_SOUND_BUTTON",
       "SAVE_EPISODES_BUTTON",
       "DOWNLOAD_WITHOUT_SOUND",
       "DOWNLOAD_PROGRESS",
@@ -31,10 +33,18 @@
       "YTDLNIS_DOWNLOAD_TYPE",
       "YTDLNIS_BACKGROUND",
       "SAVE_PROFILE_PICTURE",
+      "PROFILE_PICTURE_VIEWER",
       "SAVE_STORY",
       "SAVE_STORY_FROM_SHARE",
       "SAVE_STORY_PICK",
       "PICK_GRID_VIDEOS",
+      "DELETE_PICKED_POSTS",
+      "SAVE_WHOLE_PROFILE",
+      "WHOLE_PROFILE_POSTS",
+      "WHOLE_PROFILE_QUALITY",
+      "FOLLOW_LIST_EXPORT_BUTTON",
+      "FOLLOW_LIST_EXPORT_COUNT",
+      "FOLLOW_LIST_EXPORT_FORMAT",
       "DOWNLOAD_VIDEO_PATH",
       "DOWNLOAD_PHOTO_PATH",
       "DOWNLOAD_VIDEO_FILENAME_TEMPLATE",
@@ -56,15 +66,26 @@
       "PUBLISH_DATE_TIME_ZONE",
       "PUBLISH_DATE_SHORT_DATE",
       "PUBLISH_DATE_DAY_FIRST",
+      "PUBLISH_DATE_MONTH_NAME",
+      "PUBLISH_DATE_INSTEAD_OF_AGE",
+      "PUBLISH_DATE_EVERYWHERE",
       "PUBLISH_DATE_ON_GRID",
+      "PUBLISH_DATE_GRID_LIKE_TIKTOK",
+      "PUBLISH_DATE_GRID_SPOT",
       "VIDEO_LENGTH_ON_GRID",
       "HIDE_GRID_VIEW_COUNT",
+      "ROUNDED_GRID_CORNERS",
+      "GRID_CORNER_RADIUS",
+      "GRID_GAP",
       "PROFILE_GRID_SORT",
+      "SORT_PINNED_WITH_REST",
       "LIKED_GRID_SORT",
       "FAVORITES_GRID_SORT",
       "COLLECTION_GRID_SORT",
       "SOUND_GRID_SORT",
       "LIKED_JUMP_TO_DATE",
+      "FAVORITES_JUMP_TO_DATE",
+      "REMEMBER_SAVED_VIDEOS",
       "GRID_SEARCH",
       "GRID_POSITION_CONTROLS"
     ],
@@ -113,6 +134,9 @@
       "BLOCK_SOUND_BUTTON_POSITION",
       "VIDEO_BUTTON_SIZE",
       "VIDEO_BUTTONS_OVER_RAIL"
+    ],
+    "Block sound on sound pages": [
+      "SOUND_PAGE_BLOCK_BUTTON"
     ],
     "Block contact list access": [
       "BLOCK_CONTACT_LIST"
@@ -165,6 +189,10 @@
       "COMPACT_COMMENT_HEADER",
       "HIDE_COMMENT_CLOSE_BUTTON",
       "HIDE_COMMENT_EXPAND_BUTTON",
+      "SHOW_COMMENT_EXPAND_BUTTON",
+      "REMEMBER_COMMENTS_EXPANDED",
+      "KEEP_VIDEO_SIZE_UNDER_COMMENTS",
+      "SHARE_ANY_COMMENT",
       "LARGER_COMMENT_LIKE_TARGET"
     ],
     "Confirm feed interactions": [
@@ -176,9 +204,27 @@
     ],
     "Copy bio and IDs": [
       "COPY_IDS",
+      "COPY_SHEETS",
       "ACCOUNT_FACTS",
+      "ACCOUNT_FACTS_BARS",
+      "ACCOUNT_FACTS_HIDE_JOINED",
+      "ACCOUNT_FACTS_HIDE_REGION",
+      "ACCOUNT_FACTS_HIDE_LANGUAGE",
+      "ACCOUNT_FACTS_HIDE_GIFTER_LEVEL",
+      "ACCOUNT_FACTS_HIDE_GIFTER_POINTS",
+      "ACCOUNT_FACTS_HIDE_POSTS",
+      "ACCOUNT_FACTS_HIDE_LIKED",
+      "ACCOUNT_FACTS_HIDE_FAVORITES",
+      "ACCOUNT_FACTS_HIDE_REPOSTS",
+      "ACCOUNT_FACTS_HIDE_USERNAME_CHANGE",
+      "ACCOUNT_FACTS_HIDE_NAME_CHANGE",
+      "ACCOUNT_FACTS_HIDE_PRIVATE",
+      "ACCOUNT_FACTS_HIDE_SEC_UID",
+      "ACCOUNT_FACTS_HIDE_PICTURES",
+      "ACCOUNT_FACTS_HIDE_COVER",
       "COUNTRY_ON_PROFILES",
-      "BIO_MENTION_LINKS"
+      "BIO_MENTION_LINKS",
+      "BIO_SOCIAL_LINKS"
     ],
     "Copy comments without username": [
       "COPY_COMMENTS_WITHOUT_USERNAME"
@@ -187,7 +233,11 @@
       "CUSTOM_OFFLINE_VIDEOS",
       "CUSTOM_OFFLINE_VIDEO_LIMIT",
       "DELETE_WATCHED_OFFLINE_VIDEOS",
-      "KEEP_OFFLINE_VIDEOS"
+      "KEEP_OFFLINE_VIDEOS",
+      "OFFLINE_BEST_QUALITY"
+    ],
+    "Dark mode": [
+      "LITE_DARK_MODE"
     ],
     "Device privacy guard": [
       "BLOCK_CLIPBOARD_READS",
@@ -199,6 +249,7 @@
       "DEBUG",
       "DEBUG_LOG_FILTERS",
       "CAPTURE_JAVA_CRASHES",
+      "FREE_MEMORY_EARLY",
       "DEBUG_STACKTRACE",
       "DEBUG_TOAST_ON_ERROR"
     ],
@@ -214,6 +265,7 @@
     "Double-tap controls": [
       "DOUBLE_TAP_SPLIT_ZONES",
       "DOUBLE_TAP_ACTION",
+      "DOUBLE_TAP_SEEK_SECONDS",
       "DOUBLE_TAP_TOP_LEFT_ACTION",
       "DOUBLE_TAP_TOP_RIGHT_ACTION",
       "DOUBLE_TAP_BOTTOM_LEFT_ACTION",
@@ -246,6 +298,7 @@
     "Feed filter": [
       "BLOCKED_CAPTION_WORDS",
       "BLOCKED_WORDS_IN_STICKERS",
+      "KEPT_CAPTION_WORDS",
       "BLOCKED_CREATORS",
       "LOCAL_HIDDEN_CREATORS",
       "CREATOR_FILTER_EXCEPTIONS",
@@ -295,6 +348,7 @@
       "HIDE_INSERTED_CARDS",
       "HIDE_PLAYLIST_VIDEOS",
       "HIDE_SUBSCRIBER_ONLY",
+      "HIDE_PLAYABLE_GAMES",
       "LIVE_FEED_FILTER",
       "LIVE_HIDE_GAMING",
       "LIVE_HIDE_SHOPPING",
@@ -314,9 +368,11 @@
       "BOTTOM_NAVIGATION_BLOCK_NEW_TABS",
       "DISCOVER_BOTTOM_TAB",
       "FRIENDS_TOP_TAB",
+      "COMMUNITY_BOTTOM_TAB",
       "BOTTOM_TAB_ICON_STYLE",
       "BOTTOM_BAR_HEIGHT",
       "HIDE_TAB_BADGES",
+      "BADGE_HIDDEN_KINDS",
       "HIDE_BOTTOM_TAB_LABELS",
       "BOTTOM_TAB_NAME_HOME",
       "BOTTOM_TAB_NAME_FRIENDS",
@@ -332,6 +388,7 @@
       "INBOX_TAB_FLIPS_READ_RECEIPTS",
       "SEARCH_INSTEAD_OF_HOME",
       "START_PAGE",
+      "EXIT_WITH_ONE_BACK",
       "SHOW_FEED_BUTTONS",
       "HIDE_TAKO_AI",
       "SHARED_VIDEO_ALONE",
@@ -347,6 +404,7 @@
       "FIT_VIDEO_TO_SCREEN",
       "FIT_FILLS_TALL_SCREEN",
       "FILL_VIDEO_TO_SCREEN",
+      "FILL_WIDE_VIDEOS",
       "STRETCH_VIDEO_TO_SCREEN",
       "BLEND_VIDEO_TO_SCREEN",
       "KEEP_MIDDLE_VIDEO_TO_SCREEN"
@@ -364,7 +422,9 @@
       "GHOST_HIDE_STORY_VIEWS",
       "GHOST_HIDE_PROFILE_VISITS",
       "GHOST_HIDE_TYPING",
-      "GHOST_HIDE_LIVE_VIEWS"
+      "GHOST_HIDE_LIVE_VIEWS",
+      "GHOST_LIVE_DOUBLE_TAP",
+      "GHOST_LOCAL_LIKES"
     ],
     "Group likes per comment": [
       "BUNDLE_ACTIVITY_LIKES"
@@ -408,6 +468,7 @@
       "HIDE_INBOX_STORIES",
       "HIDE_INBOX_ON_THIS_DAY",
       "HIDE_INBOX_SUGGESTED_LIVES",
+      "HIDE_INBOX_SUGGESTED_STORIES",
       "HIDE_INBOX_WIDGET_GUIDE",
       "HIDE_INBOX_NEW_FOLLOWERS",
       "HIDE_INBOX_ACTIVITY",
@@ -425,24 +486,28 @@
       "HIDE_INBOX_GROUP_CHAT_BANNER",
       "HIDE_CHAT_CALL_BUTTONS",
       "HIDE_CHAT_STICKER_BANNER",
-      "HIDE_CHAT_AI_REPLIES",
       "TURN_OFF_CHAT_DOUBLE_TAP",
       "TURN_OFF_CHAT_SWIPE_REPLY",
       "HIDE_INBOX_CUSTOM_TITLES",
+      "INBOX_HIDDEN_KINDS",
       "SHOW_INBOX_FILTERS",
       "PIN_MORE_CHATS",
-      "SHOW_MESSAGE_TIMES"
+      "SHOW_MESSAGE_TIMES",
+      "KEEP_CHAT_PLACE"
     ],
     "Hide inbox stories": [
       "HIDE_INBOX_STORIES"
     ],
     "Hide profile shortcuts": [
       "HIDE_PROFILE_MENU_BALANCE",
+      "HIDE_COIN_PURCHASES",
       "HIDE_PROFILE_MENU_MINIS_ICONS",
       "HIDDEN_PROFILE_SHORTCUTS",
       "PROFILE_SHORTCUT_PICKS",
       "PROFILE_TAB_PICKS",
+      "PROFILE_TAB_ORDER",
       "HIDE_PROFILE_THOUGHTS",
+      "HIDE_ADD_BIO",
       "ENABLE_THOUGHTS"
     ],
     "Hide search suggestions": [
@@ -450,8 +515,12 @@
       "HIDE_SEARCH_SUGGESTIONS",
       "DISCOVER_SEARCH_BAR_ONLY"
     ],
+    "Hide sound page buttons": [
+      "HIDE_SOUND_PAGE_BUTTONS"
+    ],
     "Hide suggested accounts": [
-      "HIDE_INBOX_SUGGESTED_ACCOUNTS"
+      "HIDE_INBOX_SUGGESTED_ACCOUNTS",
+      "KEEP_PROFILE_SUGGESTED_ACCOUNTS"
     ],
     "Hide the launcher shortcuts": [
       "HIDE_LAUNCHER_SHORTCUTS"
@@ -466,6 +535,8 @@
       "HIDE_FEED_ACTION_BAR",
       "HIDE_FEED_SURVEYS",
       "HIDE_FOOTNOTES",
+      "HIDE_MAY_KNOW_TAG",
+      "HIDE_PAUSE_ICON",
       "HIDE_FOLLOWING_LIVE_ROW",
       "GLASS_STORIES_PILL",
       "HIDE_FOLLOWING_ALL_BUTTON",
@@ -474,6 +545,7 @@
       "HIDE_DETAIL_COMMENT_BAR",
       "HIDE_CLEAR_DISPLAY_CONTROLS",
       "KEEP_CLEAR_DISPLAY_SEEK_BAR",
+      "FADE_CAPTION_OPACITY",
       "FADE_CONTROLS_OPACITY",
       "FADE_IN_CLEAR_DISPLAY",
       "INVISIBLE_CONTROLS_BUTTON",
@@ -481,9 +553,11 @@
       "INVISIBLE_CONTROLS_KEEP_CAPTION",
       "SEE_THROUGH_BOTTOM_BAR",
       "SEE_THROUGH_VIDEO_IN_WINDOW",
+      "PAGES_UNDER_BOTTOM_BAR",
       "FLOATING_BOTTOM_BAR",
       "LIQUID_GLASS_BOTTOM_BAR",
       "GLASS_TAB_LENS",
+      "GLASS_SHEETS",
       "GLASS_VIDEO_BLUR",
       "GLASS_REFRACTION",
       "GLASS_BLUR_STRENGTH",
@@ -497,6 +571,7 @@
       "SEE_THROUGH_STATUS_BAR",
       "STATUS_BAR_SHADE",
       "BURN_IN_GUARD",
+      "BURN_IN_GUARD_LEVEL",
       "HIDE_SHARE_GUIDE",
       "HIDE_RAIL_FOLLOW",
       "HIDE_RAIL_LIKE",
@@ -535,6 +610,8 @@
       "AUTO_STREAK",
       "AUTO_STREAK_RECIPIENT",
       "AUTO_STREAK_MINUTE",
+      "AUTO_STREAK_RANDOM",
+      "AUTO_STREAK_LATEST_MINUTE",
       "AUTO_STREAK_MESSAGE"
     ],
     "Keep playing in the background": [
@@ -569,18 +646,39 @@
       "HIDE_LIVE_SERVICE_PLUS",
       "HIDE_LIVE_AI_SUMMARY",
       "SHOW_EXACT_LIVE_VIEWERS",
+      "SHOW_EXACT_BATTLE_SCORES",
+      "LIVE_ROOM_INFO",
+      "HIDE_LIVE_ROOM_ID",
+      "HIDE_LIVE_PING",
+      "HIDE_LIVE_LATENCY",
+      "HIDE_LIVE_DOWNLOAD_SPEED",
+      "LIVE_RUNNING_TIME",
+      "LIVE_FOLLOWING_ROW_ORDER",
       "OFFER_LIVE_QUALITY",
       "REMEMBER_LIVE_QUALITY",
+      "LIVE_START_QUALITY",
       "OFFER_LIVE_CLEAR_SCREEN",
       "KEEP_LIVE_CLEAR_SCREEN",
+      "HIDE_LIVE_CHAT",
       "OFFER_LIVE_FULL_SCREEN",
       "DARK_LIVE_PANELS",
+      "LIVE_CARD_BACKGROUND",
+      "LIVE_CARD_TEXT",
+      "HIDE_LIVE_CARD_EVENTS",
+      "HIDE_LIVE_CARD_PRODUCTS",
+      "HIDE_LIVE_CARD_SHOP",
+      "HIDE_LIVE_CARD_SHOP_RATING",
+      "HIDE_LIVE_CARD_GROUP_CHAT",
+      "HIDE_LIVE_CARD_BULLETIN_BOARD",
+      "HIDE_LIVE_CARD_GIFT_GALLERY",
+      "HIDE_LIVE_CARD_FEST_HONORS",
       "RECORD_LIVE",
       "AUTO_RECORD_LIVE",
       "LIVE_RECORD_QUALITY",
       "LIVE_RECORD_SOURCE",
       "LIVE_AUTO_TAP",
       "LIVE_AUTO_TAP_RATE",
+      "LIVE_BUTTONS_IN_MENU",
       "LIVE_BUTTON_SIZE",
       "LIVE_AUDIO_ONLY",
       "LIVE_NAME_ALERTS",
@@ -598,6 +696,7 @@
       "RAIL_HOLD_SHARE",
       "RAIL_HOLD_FAVORITES",
       "HOLD_SAVE_TO_DOWNLOAD",
+      "HOLD_SAVE_WITH",
       "LONG_PRESS_FULL_MENU_ON_PROFILES",
       "LONG_PRESS_FULL_MENU_IN_SEARCH",
       "LONG_PRESS_COMPACT_MENU",
@@ -658,7 +757,8 @@
     ],
     "Playback quality": [
       "PLAYBACK_QUALITY",
-      "PLAYBACK_QUALITY_METERED"
+      "PLAYBACK_QUALITY_METERED",
+      "PLAYBACK_BITRATE_LIMIT"
     ],
     "Playback speed": [
       "REMEMBER_SPEED",
@@ -670,6 +770,7 @@
       "HOLD_SPEED_SLIDE",
       "HOLD_SPEED_HUD_STYLE",
       "HOLD_SPEED_SLIDE_AXIS",
+      "HOLD_SPEED_HUD_SIZE",
       "HIDE_SPEED_TOASTS",
       "REMEMBERED_SPEED"
     ],
@@ -688,12 +789,15 @@
       "SIM_SPOOF_TIME_ZONE",
       "SIMSPOOF_MCCMNC",
       "SIMSPOOF_OP_NAME",
+      "SIM_SPOOF_PRESETS",
       "SIM_SPOOF_FEED_REAL",
       "LIVE_FEED_COUNTRIES"
     ],
     "Remember clear display": [
       "AUTOMATIC_CLEAR_DISPLAY",
       "AUTOMATIC_CLEAR_DISPLAY_DELAY",
+      "TAP_SHOWS_CLEARED_CONTROLS",
+      "CLEAR_DISPLAY_FADE_OUT",
       "REMEMBER_CLEAR_DISPLAY_ON_SCROLL",
       "CLEAR_DISPLAY"
     ],
@@ -708,6 +812,9 @@
     "Report a newer phone to effects": [
       "REPORT_NEWER_PHONE_TO_EFFECTS",
       "EFFECT_PHONE_MODEL"
+    ],
+    "Report a newer phone to game LIVE": [
+      "REPORT_NEWER_PHONE_TO_GAME_LIVE"
     ],
     "Resource and battery governor": [
       "BLOCK_MOTION_SENSORS",
@@ -725,6 +832,7 @@
       "MORPHE_LANGUAGE",
       "HUSHFEED_LANGUAGE",
       "SETTINGS_THEME",
+      "ANIMATED_TEXT",
       "SHOW_MENU_ICONS",
       "HIDE_SETTINGS_ROW",
       "SETTINGS_ROW_PICKS",
@@ -733,7 +841,9 @@
       "STARTUP_MESSAGE_TITLE",
       "STARTUP_MESSAGE_TEXT",
       "STARTUP_MESSAGE_DISMISSIBLE",
-      "CHECK_FOR_UPDATES"
+      "CHECK_FOR_UPDATES",
+      "NOTICES_AT_TOP",
+      "NOTICE_BLUR"
     ],
     "Share sheet tools": [
       "HIDE_SHARE_CHANNELS",
@@ -750,11 +860,16 @@
     "Show author region": [
       "SHOW_AUTHOR_REGION",
       "REGION_AS_FLAG",
+      "REGION_FLAG_WITH_CODE",
       "COUNTRY_DATE_UNDER_CAPTION",
+      "COUNTRY_DATE_TEXT_SIZE",
+      "COUNTRY_DATE_OPACITY",
+      "COUNTRY_DATE_SHADOW",
       "SHOW_AUTHOR_HANDLE"
     ],
     "Show commenter handle and region": [
       "REGION_AS_FLAG",
+      "REGION_FLAG_WITH_CODE",
       "SHOW_COMMENTER_HANDLE",
       "SHOW_COMMENTER_REGION",
       "COLOR_COMMENTER_NAMES"
@@ -768,10 +883,15 @@
     "Show follow status": [
       "SHOW_FOLLOW_STATUS",
       "SHOW_JOIN_DATE",
+      "SHOW_PROFILE_VIDEO_COUNT",
+      "SHOW_PROFILE_CHANGES",
+      "YELLOW_PRIVATE_LISTS",
       "LOCAL_PROFILE_COUNTS",
+      "LOCAL_OTHER_PROFILES",
       "LOCAL_PROFILE_VERIFIED_BADGE",
       "HIDE_OWN_PROFILE_RESTRICTION_NOTICE",
-      "LOCAL_PROFILE_COUNT_VALUES"
+      "LOCAL_PROFILE_COUNT_VALUES",
+      "LOCAL_OTHER_PROFILE_VALUES"
     ],
     "Show LIVE search": [
       "ENABLE_LIVE_SEARCH"
@@ -793,7 +913,9 @@
       "SIM_SPOOF_ISO",
       "SIMSPOOF_MCCMNC",
       "SIMSPOOF_OP_NAME",
-      "SIM_SPOOF_FEED_REAL"
+      "SIM_SPOOF_PRESETS",
+      "SIM_SPOOF_FEED_REAL",
+      "SIM_SPOOF_KEEP_NETWORK"
     ],
     "Skip content warnings": [
       "HIDE_SENSITIVE_WARNINGS",
@@ -851,7 +973,9 @@
       "KEEP_CAPTIONS_CLEAR_DISPLAY",
       "CAPTION_CLEAR_DISPLAY_OFFSET",
       "CAPTION_CLEAR_DISPLAY_SPOT",
-      "KEEP_CAPTIONS_AVAILABLE"
+      "KEEP_CAPTIONS_AVAILABLE",
+      "SKIP_PROMO_LINES",
+      "SKIP_PROMO_WORDS"
     ],
     "Swipe-left controls": [
       "SWIPE_LEFT_ACTION"
@@ -878,7 +1002,15 @@
     "Use system font": [
       "SYSTEM_FONT",
       "SYSTEM_EMOJI",
-      "IMPORTED_FONT"
+      "IMPORTED_FONT",
+      "IMPORTED_EMOJI_FONT"
+    ],
+    "Smaller text sizes": [
+      "SMALLER_TEXT_SIZES",
+      "SMALLER_TEXT_SIZE_LEVEL"
+    ],
+    "UI scale": [
+      "UI_SCALE_PERCENT"
     ],
     "Account cleanup": [
       "TAP_TO_REMOVE"
@@ -891,10 +1023,13 @@
     "LAUNCHER_SHORTCUTS_REMOVED": "Runtime state or legacy migration data; not a configurable feature default.",
     "REMOTE_CONFIG_STAMP": "Runtime state or legacy migration data; not a configurable feature default.",
     "AUTO_STREAK_STATE": "Runtime state or legacy migration data; not a configurable feature default.",
+    "AMOLED_SWITCH_BUILT_IN": "Runtime state or legacy migration data; not a configurable feature default.",
+    "LIVE_ROOM_INFO_COLLAPSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "FEED_NAVIGATION_OBSERVED_TABS": "Runtime state or legacy migration data; not a configurable feature default.",
     "BOTTOM_NAVIGATION_OBSERVED_TABS": "Runtime state or legacy migration data; not a configurable feature default.",
     "COMMENT_TRANSLATE_BUTTON_TURNED_ON": "Runtime state or legacy migration data; not a configurable feature default.",
     "COMMENT_TRANSLATION_TURNED_OFF": "Runtime state or legacy migration data; not a configurable feature default.",
+    "COMMENTS_LEFT_EXPANDED": "Runtime state or legacy migration data; not a configurable feature default.",
     "DOWNLOAD_PATH": "Runtime state or legacy migration data; not a configurable feature default.",
     "DOWNLOAD_PATHS_MIGRATED": "Runtime state or legacy migration data; not a configurable feature default.",
     "SESSION_BUDGET_PENDING": "Runtime state or legacy migration data; not a configurable feature default.",

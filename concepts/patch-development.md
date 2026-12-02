@@ -1,14 +1,14 @@
 # App and patch development map
 
-This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-11-17. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
+This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-11-29. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
 
 ## What Adrmodtt ships
 
 Adrmodtt is a Morphe patch bundle, not a TikTok APK. Morphe Manager takes a TikTok APK chosen by the user, applies the selected patches, and signs the result with the user's existing key. The patch definitions and the runtime code they inject live in separate Gradle modules.
 
-Source snapshot: version 0.83.0, 151 patch entries. Those come from gradle.properties and patches-list.json.
+Source snapshot: version 0.86.0, 159 patch entries. Those come from gradle.properties and patches-list.json.
 
-Published bundle: version 0.83.0, 151 patches. Those come from patches-bundle.json and the release it names.
+Published bundle: version 0.86.0, 159 patches. Those come from patches-bundle.json and the release it names.
 
 The source runs ahead of the published bundle until the next release ships. The index moves only after a new bundle is published and verified, which is the release sequence described in CONTRIBUTING.md. Do not hand-edit the index to make the two match.
 
@@ -20,8 +20,8 @@ Keep every Unreleased bullet under a `###` group. The release cutter preserves t
 | --- | --- |
 | App | Global TikTok |
 | Package | com.zhiliaoapp.musically |
-| Supported version | 47.8.3 |
-| Version code | 2024708030 |
+| Supported version | 48.0.4 |
+| Version code | 2024800040 |
 | APK signer SHA-256 | 9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba |
 | Extension minimum Android API | 23 |
 
@@ -90,16 +90,16 @@ The Morphe Gradle plugin and the default extension namespace are configured in s
 
 The runtime code is grouped by feature under extensions/tiktok/src/main/java/app/morphe/extension/tiktok/. Current package folders are accountmanagement, blockauthor, captions, capture, cleardisplay, comment, commentsort, diagnostics, download, externalbrowser, favorites, featurecontrols, featuregatelab, feed, feedfilter, foldable, follow, font, ghostmode, inbox, interaction, live, misc, navigation, network, notinterested, offline, playback, popups, privacy, profile, publishdate, repost, search, seekbar, seen, settings, share, speed, spoof, storage, telemetry, theme, translation, upload, and wellbeing. Search the generated patch catalog by display name first, then follow its dependencies into the Kotlin and Java sources.
 
-The current catalog's 151 patches are grouped as follows:
+The current catalog's 159 patches are grouped as follows:
 
 | Manager category | Patches |
 | --- | ---: |
 | Comments | 16 |
 | Downloads | 5 |
-| Feed | 20 |
-| Inbox | 11 |
-| Interaction | 18 |
-| Interface | 10 |
+| Feed | 21 |
+| Inbox | 12 |
+| Interaction | 19 |
+| Interface | 15 |
 | Performance | 11 |
 | Playback | 22 |
 | Privacy | 17 |
@@ -212,6 +212,24 @@ Treat a target update as a new reverse-engineering pass. TikTok can reuse short 
 4. Review resource optimizer inventories, language-pack files, and resource IDs against the new APK. Keep the path and digest checks version-specific.
 5. Set ADRMODTT_FIXTURE_DIR to the reviewed APKs, run the patch and runtime tests, then apply the complete patch set with scripts/verify-all-patches.ps1 and the Morphe desktop CLI. Tests do not invoke the patcher, so passing tests alone is not target approval.
 6. Run the [patch audit](#patch-audit) on a phone with the full catalog applied, fix what fails, and commit the new results file next to the old one. Then update the README target details, changelog, generated catalog, and release facts as one reviewed target move.
+
+### Retarget
+
+`scripts/retarget/retarget.ps1` does the mechanical part of a target move. It renames the old build's obfuscated classes and members to the new build's, swaps the version name, code and constants, renames the view names the extension looks up on the phone, and brings `obfuscated-identities.txt` up to date. Start it from a clean tree under pwsh 7:
+
+```
+scripts/retarget/retarget.ps1 -OldFixture <old fixture folder> -NewFixture <new fixture folder>
+```
+
+Each folder holds that build's universal APK and its .apkm, and `-OldFixture` defaults to HUSHFEED_FIXTURE_DIR. The version numbers come from the APKs. The desktop jar comes from HUSHFEED_DESKTOP_JAR or `-DesktopJar`, aapt2 from the SDK, and the reports go to `-WorkDir` (a temp folder unless you name one).
+
+The tracer, `Propagate.java`, starts from the classes that keep their names plus any `-Seeds` pairs ("old new", one per line). It lines up their methods by shape and lets the references in matched bodies vote on what every obfuscated class, member and resource id became. It holds about 3.5 GB while it runs.
+
+Read the reports before you build. In `rename.txt`, `U` lines are classes the tracer couldn't pair. Find those by hand and rerun from a reset tree with `-Extra <pairs file>` (add `-ReuseTrace` to skip the tracer). `M` lines are member references it left alone. `R` lines named the old build and were moved anyway, so check that each still reads right. `swap.txt` lists its history lines (`H`, things like "47.9.1 added a field") and leaves them as they were. `viewmap.txt` renames a view name only when every vote for its id agreed. Its `unmapped` lines are the rest, and each one is still the old build's name under the new build's prefix. Run `RuntimeViewIdAnchorsTest` against the new fixture: a broken line names the id its owner and tell pick on the new build, and that's usually the name to use. When TikTok reordered the owner's ids, move the tell too. `git checkout -- .` undoes a whole pass.
+
+Then build the bundle and run the command the script prints last. That's `verify-all-patches.ps1`, which runs the CLI with `--continue-on-error`, so one run lists every patch the new build broke.
+
+The work folder also feeds the smaller lookups. `viewmap.py <workdir> <names file>` maps view names, `resmap.py <workdir> <name>...` maps a resource name of any type, `ownerids.py` lists the resource ids a class loads on both builds, and `optprofiles.py <repo> <new fixture folder>` checks the resource optimizer's file digests (`--write` moves the ones whose bytes changed).
 
 ## Verification layers
 

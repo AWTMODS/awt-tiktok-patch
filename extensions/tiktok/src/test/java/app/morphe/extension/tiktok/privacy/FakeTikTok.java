@@ -89,6 +89,25 @@ final class FakeTikTok {
         Object removeInvalid(@Field("cursor") long cursor);
     }
 
+    /**
+     * The service a post's own Delete goes through, answering with a future as TikTok's
+     * ListenableFuture does. The longer variant beside it is the one Explore sends.
+     */
+    public interface FeedActionApi {
+        @Get("/aweme/v1/aweme/delete/")
+        Object deleteItem(@Query("aweme_id") String awemeId);
+
+        @Get("/aweme/v1/aweme/delete/")
+        Object deleteItemOfType(@Query("aweme_id") String awemeId, @Query("delete_type") int type);
+    }
+
+    /** A future that already holds {@code value}, the way an answered request's does. */
+    static java.util.concurrent.Future<Object> future(Object value) {
+        java.util.concurrent.FutureTask<Object> task = new java.util.concurrent.FutureTask<>(() -> value);
+        task.run();
+        return task;
+    }
+
     /** What a fake service answers a request with, by method name and named arguments. */
     interface Answer {
         Object answer(String method, Map<String, Object> arguments) throws Throwable;
@@ -125,16 +144,58 @@ final class FakeTikTok {
         }
     }
 
-    /** A Retrofit-like call: execute() answers the response. */
+    /** A Retrofit-like call: execute() answers the response, or throws what the request failed with. */
     public static final class Call {
         private final Object response;
+        private final RuntimeException failure;
 
         Call(Object response) {
+            this(response, null);
+        }
+
+        Call(Object response, RuntimeException failure) {
             this.response = response;
+            this.failure = failure;
         }
 
         public Object execute() {
+            if (failure != null) throw failure;
             return response;
+        }
+    }
+
+    /** What TikTok's network layer throws when the server raises a captcha for a request. */
+    public static final class BdTuringCaptchaException extends RuntimeException {
+        BdTuringCaptchaException() {
+            super("captcha");
+        }
+    }
+
+    /** What TikTok's network layer throws for a server answer with an error code. */
+    public static final class ApiServerException extends RuntimeException {
+        private final int errorCode;
+
+        ApiServerException(int errorCode) {
+            super("server error " + errorCode);
+            this.errorCode = errorCode;
+        }
+
+        public int getErrorCode() {
+            return errorCode;
+        }
+    }
+
+    /** What TikTok's network layer throws for an HTTP status other than 200. */
+    public static final class HttpResponseException extends RuntimeException {
+        private final int statusCode;
+
+        HttpResponseException(int statusCode) {
+            super("HTTP " + statusCode);
+            this.statusCode = statusCode;
+        }
+
+        public int getStatusCode() {
+            return statusCode;
         }
     }
 
@@ -189,6 +250,13 @@ final class FakeTikTok {
         public Call doPost(int maxLength, String url, Map<String, String> query, Map<String, String> fields,
                 List<Object> headers, Object extraInfo) {
             account.log("doPost " + url + " " + fields);
+            if ("/aweme/v1/commit/follow/user/".equals(url)) return new Call(new RenamedResponse(account.unfollow(fields)));
+            Object answer = account.commentDeleteAnswers.get(fields.get("cid"));
+            if (answer instanceof RuntimeException) return new Call(null, (RuntimeException) answer);
+            if (answer != null) return new Call(new RenamedResponse(answer));
+            if (account.commentsOnVideosYouCantSee.contains(fields.get("cid")) && !"5".equals(fields.get("scenario"))) {
+                return new Call(new RenamedResponse("{\"status_code\":2065,\"status_msg\":\"This video is private\"}"));
+            }
             return new Call(new RenamedResponse(account.deleteComment(url, fields)));
         }
     }
@@ -308,13 +376,30 @@ final class FakeTikTok {
         final List<String> likes = new ArrayList<>();
         final List<String> favorites = new ArrayList<>();
         final List<String> unavailable = new ArrayList<>();
+        /** Your own posts, which a post's Delete takes off the account. */
+        final List<String> posts = new ArrayList<>();
         /** Your comments, newest first, as the comment history lists them. */
         final List<String> comments = new ArrayList<>();
+        /** The accounts you follow, by the id an unfollow names them with. */
+        final List<String> following = new ArrayList<>();
+        /** The follow status the unfollow answers with; 0 is the unfollow taking. */
+        volatile int followStatusAfterUnfollow;
         final List<String> requests = new ArrayList<>();
         volatile String refuse;
         volatile boolean refuseUnavailable;
         /** The status code the comment history answers with; zero lists. */
         volatile int commentHistoryStatus;
+        /**
+         * What deleting a comment answers instead of deleting it, by cid: a JSON body as text, or
+         * an exception the request throws. The comment stays on the account.
+         */
+        final Map<String, Object> commentDeleteAnswers = new java.util.concurrent.ConcurrentHashMap<>();
+        /**
+         * Comments on videos you can't see anymore, by cid. TikTok refuses a plain delete of one
+         * and takes the one its comment panel sends from the comment history, with scenario 5
+         * (48.0.2 CommentDeleteVM.aa3 when isNoPermissionVideoFromCommentHistory).
+         */
+        final java.util.Set<String> commentsOnVideosYouCantSee = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
         Account withReposts(int count) {
             for (int index = 0; index < count; index++) reposts.add("r" + index);
@@ -336,8 +421,18 @@ final class FakeTikTok {
             return this;
         }
 
+        Account following(String... ids) {
+            for (String id : ids) following.add(id);
+            return this;
+        }
+
         Account withComments(int count) {
             for (int index = 0; index < count; index++) comments.add("c" + index);
+            return this;
+        }
+
+        Account withPosts(int count) {
+            for (int index = 0; index < count; index++) posts.add("p" + index);
             return this;
         }
 
@@ -373,6 +468,14 @@ final class FakeTikTok {
                     + "\"illegal_comment_list\":[{\"cid\":\"taken-down\",\"text\":\"gone\"}],"
                     + "\"offset\":" + (offset + count) + ",\"has_more\":"
                     + (offset + count < comments.size() ? 1 : 0) + "}";
+        }
+
+        /** TikTok's unfollow: the account named by its secure id, or its plain id when it has none. */
+        String unfollow(Map<String, String> fields) {
+            if (!"0".equals(fields.get("type"))) throw new AssertionError("not an unfollow: " + fields);
+            String who = fields.containsKey("sec_user_id") ? fields.get("sec_user_id") : fields.get("user_id");
+            Status status = remove(following, who);
+            return "{\"status_code\":" + status.status_code + ",\"follow_status\":" + followStatusAfterUnfollow + "}";
         }
 
         String deleteComment(String url, Map<String, String> fields) {
@@ -430,6 +533,22 @@ final class FakeTikTok {
                     unavailable.clear();
                 }
                 return single(new Status(0));
+            });
+        }
+
+        /** What a post's Delete fails with instead of answering, as a failed future does. */
+        volatile Exception postFailure;
+
+        @Override
+        public Object posts() {
+            return service(FeedActionApi.class, requests, (method, arguments) -> {
+                Exception failure = postFailure;
+                if (failure == null) return future(remove(posts, (String) arguments.get("aweme_id")));
+                java.util.concurrent.FutureTask<Object> failed = new java.util.concurrent.FutureTask<>(() -> {
+                    throw failure;
+                });
+                failed.run();
+                return failed;
             });
         }
 

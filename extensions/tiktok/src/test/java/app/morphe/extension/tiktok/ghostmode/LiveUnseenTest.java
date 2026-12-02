@@ -303,7 +303,7 @@ public class LiveUnseenTest {
     }
 
     /** Stands in for TikTok's reasons a LIVE room page leaves, by their real names. */
-    enum Leave { ENTER_FAILED, USER_CLOSE_CLICK, PLAYER_ERROR }
+    enum Leave { ENTER_FAILED, USER_CLOSE_CLICK, PLAYER_ERROR, JUMP_TO_OTHER }
 
     /** Stands in for TikTok's LIVE room page: the room it shows. */
     public static final class Page {
@@ -356,6 +356,243 @@ public class LiveUnseenTest {
         assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
         assertTrue(LiveUnseen.keepRoom(new Object(), Leave.ENTER_FAILED));
         assertTrue(LiveUnseen.keepRoom(null, Leave.ENTER_FAILED));
+    }
+
+    @Test public void leavingARoomTheEyeOpenedHidesYouFromItAgainNextTime() throws Exception {
+        on();
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        assertEquals(LiveUnseen.Reveal.SENT, reveal(ROOM));
+        LiveUnseen.holdEnter(new Interceptor(ENTER), "chain");
+
+        assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.USER_CLOSE_CLICK));
+        assertFalse("the visit is over", LiveUnseen.revealed(ROOM));
+        assertTrue(LiveUnseen.hiding(ROOM));
+        assertThrows("opening it again is hidden (#491)", IOException.class,
+                () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+    }
+
+    @Test public void aRealFailedEnterLeavingTheRoomEndsTheVisitToo() throws Exception {
+        on();
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        assertEquals(LiveUnseen.Reveal.SENT, reveal(ROOM));
+        assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.ENTER_FAILED));
+        assertFalse(LiveUnseen.revealed(ROOM));
+    }
+
+    @Test public void aRevealWaitingForTheNextOpenOutlastsTheLeaveBeforeIt() throws Exception {
+        on();
+        assertEquals(LiveUnseen.Reveal.NEXT_TIME, reveal(ROOM));
+        assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.USER_CLOSE_CLICK));
+        assertTrue("seen next time, as the eye said", LiveUnseen.revealed(ROOM));
+        LiveUnseen.holdEnter(new Interceptor(ENTER), "chain");
+
+        assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.JUMP_TO_OTHER));
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+    }
+
+    @Test public void leavingAnotherRoomOrAnUnreadablePageChangesNothing() throws Exception {
+        on();
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        assertEquals(LiveUnseen.Reveal.SENT, reveal(ROOM));
+        assertFalse(LiveUnseen.keepRoom(new Page("7570000000000000001"), Leave.USER_CLOSE_CLICK));
+        assertFalse(LiveUnseen.keepRoom(new Object(), Leave.USER_CLOSE_CLICK));
+        assertFalse(LiveUnseen.keepRoom(null, Leave.USER_CLOSE_CLICK));
+        assertFalse("not a reason TikTok gives", LiveUnseen.keepRoom(new Page(ROOM), "USER_CLOSE_CLICK"));
+        assertTrue(LiveUnseen.revealed(ROOM));
+    }
+
+    @Test public void theEyeTappedAgainHidesTheNextVisit() throws Exception {
+        on();
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        assertEquals(LiveUnseen.Reveal.SENT, reveal(ROOM));
+        LiveUnseen.hideAgain(ROOM);
+        assertTrue(LiveUnseen.hiding(ROOM));
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        LiveUnseen.hideAgain(null);
+    }
+
+    /** D#359: in the long-press menu, the eye's row says what a tap on it will do in that room. */
+    @Test public void theEyesMenuRowSaysWhatATapWillDo() throws Exception {
+        on();
+        assertEquals("Let the host see you", LiveUnseenButton.menuLabel(ROOM));
+        reveal(ROOM);
+        assertEquals("Hide from the host next time", LiveUnseenButton.menuLabel(ROOM));
+        LiveUnseen.hideAgain(ROOM);
+        assertEquals("Let the host see you", LiveUnseenButton.menuLabel(ROOM));
+    }
+
+    /** A LIVE room's page as the eye reads it: its activity, its room, and resumed. */
+    public static final class RoomPage {
+        final Room room = new Room();
+        private final android.app.Activity activity;
+
+        RoomPage(android.app.Activity activity, String id) {
+            this.activity = activity;
+            room.idStr = id;
+        }
+
+        public android.app.Activity getActivity() {
+            return activity;
+        }
+
+        public boolean isResumed() {
+            return true;
+        }
+    }
+
+    /**
+     * D#359: with LIVE buttons in the long-press menu on, the eye leaves the video for that menu,
+     * but only once TikTok has entered the room. A room whose enter is held opens with none of
+     * TikTok's widgets, and holding its middle opens nothing, so there the eye stays on the video.
+     * It's the only way out of the hold. Record and Auto tap stay with it.
+     */
+    @Test public void theEyeStaysOnAHeldRoomUntilTikTokEntersIt() throws Exception {
+        on();
+        Settings.LIVE_BUTTONS_IN_MENU.save(true);
+        android.app.Activity activity = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().get();
+        android.view.ViewGroup content = activity.findViewById(android.R.id.content);
+        try {
+            int before = content.getChildCount();
+            assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+            LiveUnseenButton.noteRoomFragment(new RoomPage(activity, ROOM));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertTrue(LiveUnseenButton.roomUnbuilt());
+            assertFalse(LiveUnseenButton.inMenu());
+            assertFalse("Record and Auto tap stay on the video too",
+                    app.morphe.extension.tiktok.live.LiveRecordChip.buttonsInMenu());
+            assertEquals("held, the eye is on the video", before + 1, content.getChildCount());
+
+            // Sent as it was, the held enter builds nothing, so the room still has no menu.
+            assertEquals(LiveUnseen.Reveal.SENT, reveal(ROOM));
+            LiveUnseenButton.refresh(activity);
+            assertFalse(LiveUnseenButton.inMenu());
+            assertEquals(before + 1, content.getChildCount());
+
+            // TikTok's own enter for the room goes out, and the room gets its widgets.
+            LiveUnseen.holdEnter(new Interceptor(ENTER), "chain");
+            assertFalse(LiveUnseenButton.roomUnbuilt());
+            assertTrue(LiveUnseenButton.inMenu());
+            LiveUnseenButton.refresh(activity);
+            assertEquals("the eye is in the menu instead", before, content.getChildCount());
+
+            Settings.LIVE_BUTTONS_IN_MENU.save(false);
+            assertFalse(LiveUnseenButton.inMenu());
+            LiveUnseenButton.refresh(activity);
+            assertEquals("the switch off puts it back", before + 1, content.getChildCount());
+
+            // Leaving ends the visit, and the next one is held again.
+            assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.USER_CLOSE_CLICK));
+            assertTrue(LiveUnseen.unbuilt(ROOM));
+            Settings.GHOST_HIDE_LIVE_VIEWS.save(false);
+            assertFalse("no hold without Watch LIVEs unseen", LiveUnseen.unbuilt(ROOM));
+            Settings.LIVE_BUTTONS_IN_MENU.save(true);
+            assertFalse("no eye without Watch LIVEs unseen", LiveUnseenButton.inMenu());
+        } finally {
+            Settings.LIVE_BUTTONS_IN_MENU.resetToDefault();
+            LiveUnseenButton.resetForTests();
+            activity.finish();
+        }
+    }
+
+    @Test public void aRoomEnteredWithTheSwitchOffStaysBuiltWhenTheSwitchGoesOnInsideIt() throws Exception {
+        Settings.GHOST_MODE.save(true);
+        // Watch LIVEs unseen off: TikTok's own enter goes out and builds the room's menu.
+        LiveUnseen.holdEnter(new Interceptor(ENTER), "chain");
+        assertEquals(0, LiveUnseen.heldForTests());
+        Settings.GHOST_HIDE_LIVE_VIEWS.save(true);
+        assertFalse("turned on inside the room, it still has its menu", LiveUnseen.unbuilt(ROOM));
+
+        // Leaving ends the visit, and the next one is held as usual.
+        assertFalse(LiveUnseen.keepRoom(new Page(ROOM), Leave.USER_CLOSE_CLICK));
+        assertTrue(LiveUnseen.unbuilt(ROOM));
+        assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+        assertTrue(LiveUnseen.unbuilt(ROOM));
+    }
+
+    /** Sends a tap at ({@code x}, {@code y}) through the window's callback, as a finger's would arrive. */
+    private static void tapWindow(android.app.Activity activity, float x, float y, long at) {
+        android.view.Window.Callback callback = activity.getWindow().getCallback();
+        android.view.MotionEvent down = android.view.MotionEvent.obtain(at, at, android.view.MotionEvent.ACTION_DOWN, x, y, 0);
+        android.view.MotionEvent up = android.view.MotionEvent.obtain(at, at + 50, android.view.MotionEvent.ACTION_UP, x, y, 0);
+        callback.dispatchTouchEvent(down);
+        callback.dispatchTouchEvent(up);
+        down.recycle();
+        up.recycle();
+    }
+
+    /** Idles the main thread until a reveal has reported back, which it does with a toast. */
+    private static void waitForRevealToast() throws InterruptedException {
+        for (int i = 0; i < 200 && ShadowToast.getTextOfLatestToast() == null; i++) {
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            if (ShadowToast.getTextOfLatestToast() == null) Thread.sleep(10);
+        }
+    }
+
+    /**
+     * D#359: with `Double tap to let the host see you` on, no eye covers the LIVE, and a double tap
+     * in the room lets its host see you, as the eye's tap did. Once they can, a double tap is
+     * TikTok's own like again. A double tap on one of Hushfeed's buttons is a tap on that button,
+     * and with the switch off the eye is back.
+     */
+    @Test public void aDoubleTapLetsTheHostSeeYouWithNoEyeOnTheVideo() throws Exception {
+        on();
+        Settings.GHOST_LIVE_DOUBLE_TAP.save(true);
+        android.app.Activity activity = org.robolectric.Robolectric.buildActivity(android.app.Activity.class).setup().get();
+        android.view.ViewGroup content = activity.findViewById(android.R.id.content);
+        RoomPage page = new RoomPage(activity, ROOM);
+        try {
+            int before = content.getChildCount();
+            assertThrows(IOException.class, () -> LiveUnseen.holdEnter(new Interceptor(ENTER), "chain"));
+            LiveUnseenButton.noteRoomFragment(page);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertTrue("the room is held", LiveUnseenButton.roomUnbuilt());
+            assertEquals("no eye on the video", before, content.getChildCount());
+
+            // A tap on Hushfeed's own button in the room, twice, is that button's.
+            android.view.View record = new android.view.View(activity);
+            app.morphe.extension.tiktok.live.LiveRecordChip.markStacked(record, 1, 0, 0);
+            content.addView(record, new android.widget.FrameLayout.LayoutParams(200, 200, android.view.Gravity.TOP | android.view.Gravity.START));
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            android.graphics.Rect area = new android.graphics.Rect();
+            assertTrue("the stand-in button is on screen", record.getGlobalVisibleRect(area));
+            long at = SystemClock.uptimeMillis();
+            tapWindow(activity, area.centerX(), area.centerY(), at);
+            tapWindow(activity, area.centerX(), area.centerY(), at + 150);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertFalse("a double tap on a button lets no one see you", LiveUnseen.revealed(ROOM));
+            content.removeView(record);
+
+            // One tap is a tap.
+            float x = content.getWidth() / 2f;
+            float y = content.getHeight() / 2f;
+            tapWindow(activity, x, y, at + 2000);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertFalse("one tap lets no one see you", LiveUnseen.revealed(ROOM));
+
+            // Two are the eye's tap.
+            ShadowToast.reset();
+            tapWindow(activity, x, y, at + 2150);
+            waitForRevealToast();
+            assertTrue("a double tap lets the host see you", LiveUnseen.revealed(ROOM));
+            assertEquals("The host can see you now", ShadowToast.getTextOfLatestToast());
+
+            // Now it's TikTok's double tap, a like, and the host still sees you.
+            ShadowToast.reset();
+            tapWindow(activity, x, y, at + 4000);
+            tapWindow(activity, x, y, at + 4150);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertTrue(LiveUnseen.revealed(ROOM));
+            assertNull("nothing to say about a like", ShadowToast.getTextOfLatestToast());
+
+            Settings.GHOST_LIVE_DOUBLE_TAP.save(false);
+            LiveUnseenButton.refresh(activity);
+            assertEquals("the switch off puts the eye back", before + 1, content.getChildCount());
+        } finally {
+            Settings.GHOST_LIVE_DOUBLE_TAP.resetToDefault();
+            LiveUnseen.hideAgain(ROOM);
+            LiveUnseenButton.resetForTests();
+            activity.finish();
+        }
     }
 
     @Test public void noRoomReadsAsNoRoom() {

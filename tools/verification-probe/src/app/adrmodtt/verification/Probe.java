@@ -87,6 +87,59 @@ public final class Probe extends Instrumentation {
 
     private static volatile boolean started;
 
+    /** The msgtap action's interceptor on TikTok's message service, and what it counted. */
+    private static volatile Object messageTap;
+    private static final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>
+            MESSAGE_COUNTS = new java.util.concurrent.ConcurrentHashMap<>();
+    /** msgtap -e self: an account id whose appearance in a message counts as self:<method>. */
+    private static volatile long tapSelf;
+
+    /**
+     * Whether the value, or a field up to depth levels down, holds the id as a long or its
+     * digits (msgtap -e self, #513: does a held room's message name your own account).
+     */
+    private static boolean mentions(Object value, long id, int depth,
+            java.util.IdentityHashMap<Object, Boolean> seen) {
+        if (value == null) return false;
+        if (value instanceof Long) return (Long) value == id;
+        if (value instanceof String) return value.equals(Long.toString(id));
+        if (depth == 0 || value instanceof Number || value instanceof Boolean
+                || value instanceof Character || value instanceof Enum
+                || seen.put(value, Boolean.TRUE) != null) return false;
+        if (value instanceof Iterable) {
+            int items = 0;
+            for (Object item : (Iterable<?>) value) {
+                if (items++ > 200) break;
+                if (mentions(item, id, depth - 1, seen)) return true;
+            }
+            return false;
+        }
+        Class<?> type = value.getClass();
+        if (type.isArray() || type.getName().startsWith("java.") || type.getName().startsWith("android.")) return false;
+        for (Class<?> c = type; c != null && c != Object.class; c = c.getSuperclass()) {
+            for (Field field : c.getDeclaredFields()) {
+                if (java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
+                try {
+                    field.setAccessible(true);
+                    if (field.getType() == long.class) {
+                        if (field.getLong(value) == id) return true;
+                    } else if (!field.getType().isPrimitive() && mentions(field.get(value), id, depth - 1, seen)) {
+                        return true;
+                    }
+                } catch (ReflectiveOperationException | RuntimeException unreadable) {
+                    // A field the runtime won't open says nothing either way; the next one might.
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The msgstate action's event listener on one message channel, what it counted and the last failure. */
+    private static volatile Object channelEvents;
+    private static volatile String channelFailure;
+    private static final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>
+            EVENT_COUNTS = new java.util.concurrent.ConcurrentHashMap<>();
+
     @Override
     public Application newApplication(ClassLoader loader, String className, Context context)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
@@ -464,6 +517,22 @@ public final class Probe extends Instrumentation {
                         // missing one need different fixes.
                         if ("not-a-tiktok-video-url".equals(link)) link += " " + copiedLinkShape();
                         Log.i(TAG, "ok video-link " + link);
+                        break;
+                    }
+                    case "repost-request": {
+                        // TikTok hides Repost on your own posts. Whether its server takes one is
+                        // what the button hik0w's module adds depends on, so this sends TikTok's
+                        // own request (UpvoteApi, tiktok/v1/upvote/publish) for one video id, or
+                        // value=delete takes it back (tiktok/v1/upvote/delete). The answer comes
+                        // as a second line, since the call can't run on the main thread.
+                        final String item = intent.getStringExtra("key");
+                        final boolean delete = "delete".equals(intent.getStringExtra("value"));
+                        if (item == null || !item.matches("\\d{6,25}")) {
+                            Log.i(TAG, "error repost-request needs key=<video id>");
+                            break;
+                        }
+                        new Thread(() -> Log.i(TAG, repostRequest(loader, item, delete)), "probe-repost").start();
+                        Log.i(TAG, "ok repost-request sending " + (delete ? "delete " : "publish ") + item);
                         break;
                     }
                     case "clear-test-clipboard": {
@@ -1190,6 +1259,303 @@ public final class Probe extends Instrumentation {
                         Log.i(TAG, "ok collect sent aid=" + aid + " on=" + on + " via " + call.getName());
                         break;
                     }
+                    case "favgrid": {
+                        // Every list the grid hook last handed a grid (#516): per video its id,
+                        // what its status marks (deleted, private, in review), and which details
+                        // it still carries as counts and yes or no, never the text. Says whether a
+                        // saved video that's gone still comes with a cover, a creator or a caption.
+                        Class<?> sort = loader.loadClass("app.morphe.extension.tiktok.feed.GridSort");
+                        Field handedField = sort.getDeclaredField("HANDED");
+                        handedField.setAccessible(true);
+                        Field tabsField = sort.getDeclaredField("TABS");
+                        tabsField.setAccessible(true);
+                        // Copies, read on the main thread the hook writes them on.
+                        java.util.Map<?, ?> handed =
+                                new java.util.IdentityHashMap<>((java.util.Map<?, ?>) handedField.get(null));
+                        java.util.Map<?, ?> tabs =
+                                new java.util.IdentityHashMap<>((java.util.Map<?, ?>) tabsField.get(null));
+                        // -e gone <id> stands in for TikTok answering that one saved video can't
+                        // be played any more, and -e back <id> for one that plays again: the
+                        // video's own mark is set and its list goes through the memory's hook as
+                        // a freshly loaded one, the way a reload hands it over. A test account
+                        // can't make someone else's video go away, and its own deleted post
+                        // leaves Favorites instead of turning grey.
+                        String gone = intent.getStringExtra("gone");
+                        String back = intent.getStringExtra("back");
+                        if (gone != null || back != null) {
+                            String wanted = gone != null ? gone : back;
+                            Method listIn = loader.loadClass("app.morphe.extension.tiktok.feed.SavedVideoMemory")
+                                    .getDeclaredMethod("listIn", Object.class, List.class, boolean.class);
+                            listIn.setAccessible(true);
+                            int marked = 0;
+                            for (java.util.Map.Entry<?, ?> entry : handed.entrySet()) {
+                                if (!(entry.getValue() instanceof List)) continue;
+                                List<?> list = (List<?>) entry.getValue();
+                                for (Object aweme : list) {
+                                    if (!wanted.equals(String.valueOf(optional(aweme, "getAid")))) continue;
+                                    Field canPlay = null;
+                                    for (Class<?> type = aweme.getClass(); type != null && canPlay == null;
+                                            type = type.getSuperclass()) {
+                                        try {
+                                            canPlay = type.getDeclaredField("canPlay");
+                                        } catch (NoSuchFieldException absent) {
+                                            canPlay = null;
+                                        }
+                                    }
+                                    if (canPlay == null) throw new IllegalStateException("no canPlay field");
+                                    canPlay.setAccessible(true);
+                                    if (canPlay.getType() == boolean.class) canPlay.setBoolean(aweme, gone == null);
+                                    else canPlay.set(aweme, gone == null);
+                                    listIn.invoke(null, entry.getKey(), list, true);
+                                    marked++;
+                                }
+                            }
+                            Log.i(TAG, "favgrid marked canPlay=" + (gone == null) + " lists=" + marked);
+                        }
+                        int most = 60;
+                        String only = intent.getStringExtra("tab");
+                        for (java.util.Map.Entry<?, ?> entry : handed.entrySet()) {
+                            Object tab = tabs.get(entry.getKey());
+                            if (only != null && !only.equals(String.valueOf(tab))) continue;
+                            List<?> list = entry.getValue() instanceof List ? (List<?>) entry.getValue() : null;
+                            Log.i(TAG, "favgrid list tab=" + tab + " adapter=" + entry.getKey().getClass().getName()
+                                    + " size=" + (list == null ? -1 : list.size()));
+                            if (list == null) continue;
+                            for (Object aweme : list) {
+                                if (most-- <= 0) break;
+                                Object status = optional(aweme, "getStatus");
+                                StringBuilder marks = new StringBuilder();
+                                if (status != null) {
+                                    for (Field field : status.getClass().getDeclaredFields()) {
+                                        if (java.lang.reflect.Modifier.isStatic(field.getModifiers())) continue;
+                                        field.setAccessible(true);
+                                        Object value = field.get(status);
+                                        if (Boolean.TRUE.equals(value)
+                                                || value instanceof Integer && (Integer) value != 0) {
+                                            marks.append(' ').append(field.getName()).append('=').append(value);
+                                        }
+                                    }
+                                }
+                                Object author = optional(aweme, "getAuthor");
+                                Object video = optional(aweme, "getVideo");
+                                Object cover = optional(video, "getCover");
+                                Object urls = optional(cover, "getUrlList");
+                                Object desc = optional(aweme, "getDesc");
+                                Log.i(TAG, "favgrid aid=" + optional(aweme, "getAid")
+                                        + " type=" + optional(aweme, "getAwemeType")
+                                        + " status=" + (status == null ? "null" : "[" + marks.toString().trim() + "]")
+                                        + " canPlay=" + optional(aweme, "isCanPlay")
+                                        + " author=" + (author == null ? "null" : blank(optional(author, "getUniqueId")) ? "nohandle" : "handle")
+                                        + " desc=" + (desc == null ? "null" : String.valueOf(desc).length())
+                                        + " created=" + optional(aweme, "getCreateTime")
+                                        + " video=" + (video == null ? "null" : "yes")
+                                        + " cover=" + (urls instanceof List ? ((List<?>) urls).size() + "urls" : String.valueOf(cover == null ? "null" : "nourls")));
+                            }
+                        }
+                        Log.i(TAG, "ok favgrid lists=" + handed.size());
+                        break;
+                    }
+                    case "msgtap": {
+                        // Every LIVE message TikTok's message channels parse, counted by its method
+                        // name (#513). Every channel passes each message to the message service's
+                        // interceptors (47.9.3: X.0J3q -> MessageService.notifyOnMessage), so one
+                        // interceptor there sees them all. -e mode start adds it and clears the
+                        // counts, -e mode report logs them (-e stop true also removes it). The
+                        // service comes from TikTok's service lookup, -e lookup (48.0.2: X.04v9)
+                        // and -e method (LIZJ). Names only, no message content.
+                        Class<?> serviceType = loader.loadClass("com.bytedance.android.message.IMessageService");
+                        Class<?> interceptorType = loader.loadClass("com.ss.ugc.live.sdk.message.interfaces.IInterceptor");
+                        java.lang.reflect.Method methodName = loader.loadClass("com.ss.ugc.live.sdk.message.data.IMessage")
+                                .getMethod("getMethodName");
+                        String lookup = intent.getStringExtra("lookup");
+                        String lookupMethod = intent.getStringExtra("method");
+                        Object service = loader.loadClass(lookup == null ? "X.04va" : lookup)
+                                .getMethod(lookupMethod == null ? "LIZJ" : lookupMethod, Class.class)
+                                .invoke(null, serviceType);
+                        if (service == null) throw new IllegalStateException("no message service");
+                        String mode = required(intent, "mode");
+                        if ("start".equals(mode)) {
+                            if (messageTap != null) {
+                                serviceType.getMethod("removeMessageInterceptor", interceptorType).invoke(service, messageTap);
+                            }
+                            MESSAGE_COUNTS.clear();
+                            String self = intent.getStringExtra("self");
+                            tapSelf = self == null ? 0 : Long.parseLong(self);
+                            messageTap =java.lang.reflect.Proxy.newProxyInstance(loader, new Class<?>[]{interceptorType},
+                                    (proxy, method, a) -> {
+                                        switch (method.getName()) {
+                                            case "onMessage":
+                                                Object name = a == null || a[0] == null ? null : methodName.invoke(a[0]);
+                                                MESSAGE_COUNTS.computeIfAbsent(String.valueOf(name),
+                                                        k -> new java.util.concurrent.atomic.AtomicInteger()).incrementAndGet();
+                                                if (tapSelf != 0 && a[0] != null
+                                                        && mentions(a[0], tapSelf, 5, new java.util.IdentityHashMap<>())) {
+                                                    MESSAGE_COUNTS.computeIfAbsent("self:" + name,
+                                                            k -> new java.util.concurrent.atomic.AtomicInteger()).incrementAndGet();
+                                                }
+                                                return false;
+                                            case "hashCode": return System.identityHashCode(proxy);
+                                            case "equals": return a != null && proxy == a[0];
+                                            default: return "hushfeed message tap";
+                                        }
+                                    });
+                            serviceType.getMethod("addMessageInterceptor", interceptorType).invoke(service, messageTap);
+                            Log.i(TAG, "ok msgtap started");
+                        } else {
+                            java.util.List<java.util.Map.Entry<String, java.util.concurrent.atomic.AtomicInteger>> counts =
+                                    new java.util.ArrayList<>(MESSAGE_COUNTS.entrySet());
+                            counts.sort((x, y) -> y.getValue().get() - x.getValue().get());
+                            int total = 0;
+                            StringBuilder out = new StringBuilder();
+                            for (java.util.Map.Entry<String, java.util.concurrent.atomic.AtomicInteger> entry : counts) {
+                                total += entry.getValue().get();
+                                out.append(' ').append(entry.getKey()).append('=').append(entry.getValue().get());
+                            }
+                            if (Boolean.parseBoolean(intent.getStringExtra("stop")) && messageTap != null) {
+                                serviceType.getMethod("removeMessageInterceptor", interceptorType).invoke(service, messageTap);
+                                messageTap = null;
+                            }
+                            Log.i(TAG, "ok msgtap total=" + total + (messageTap == null ? " (stopped)" : "") + out);
+                        }
+                        break;
+                    }
+                    case "roompost": {
+                        // Posts the room page in front's own room to the page's RoomChannel, the
+                        // way a room enter's success does (48.0.2: X.0LHV.LJ, DataChannel.D10), to
+                        // see what binds from it in a room whose enter Ghost mode held (#513).
+                        // -e field names the page's DataChannel field (47.9.3: S), -e post its
+                        // posting method (D10).
+                        Class<?> owner = loader.loadClass("app.morphe.extension.tiktok.live.LiveRecordChip");
+                        Field held = owner.getDeclaredField("page");
+                        held.setAccessible(true);
+                        Object fragment = ((java.lang.ref.Reference<?>) held.get(null)).get();
+                        if (fragment == null) throw new IllegalStateException("no room page held");
+                        Method roomOf = owner.getDeclaredMethod("roomOf", Object.class);
+                        roomOf.setAccessible(true);
+                        Object room = roomOf.invoke(null, fragment);
+                        if (room == null) throw new IllegalStateException("no room on the page");
+                        String fieldName = intent.getStringExtra("field");
+                        String postName = intent.getStringExtra("post");
+                        Object channel = fieldValue(fragment, fieldName == null ? "S" : fieldName);
+                        if (channel == null) throw new IllegalStateException("no data channel on the page");
+                        Class<?> roomChannel = loader.loadClass("com.bytedance.android.livesdk.dataChannel.RoomChannel");
+                        channel.getClass().getMethod(postName == null ? "D10" : postName, Class.class, Object.class)
+                                .invoke(channel, roomChannel, room);
+                        Object ownerUser = room.getClass().getMethod("getOwner").invoke(room);
+                        Object nickname = ownerUser == null ? null : optional(ownerUser, "getNickName");
+                        Log.i(TAG, "ok roompost owner=" + (ownerUser != null)
+                                + " nickname=" + (nickname == null ? "none" : "set/" + String.valueOf(nickname).length()));
+                        break;
+                    }
+                    case "msgstate": {
+                        // The message channel in the room page in front (#513): its fields one
+                        // level down (need-message flag, state machine, kind) and whether it is the
+                        // SDK's current channel. It sits in the page's DataChannel (47.9.3: field
+                        // S) under the channel key (X.0LLU), read with -e get (Cm0). -e call
+                        // needMessage or startMessage calls that on it first.
+                        // -e source current reads the SDK's current channel instead, with no room
+                        // page needed (a feed LIVE preview's, say).
+                        Class<?> owner = loader.loadClass("app.morphe.extension.tiktok.live.LiveRecordChip");
+                        boolean fromCurrent = "current".equals(intent.getStringExtra("source"));
+                        Object fragment = null;
+                        Object manager;
+                        if (fromCurrent) {
+                            Field slot = loader.loadClass("X.0K6r").getDeclaredField("LIZIZ");
+                            slot.setAccessible(true);
+                            manager = slot.get(null);
+                        } else {
+                            Field held = owner.getDeclaredField("page");
+                            held.setAccessible(true);
+                            fragment = ((java.lang.ref.Reference<?>) held.get(null)).get();
+                            if (fragment == null) throw new IllegalStateException("no room page held");
+                            Object channel = fieldValue(fragment, "S");
+                            if (channel == null) throw new IllegalStateException("no data channel on the page");
+                            String key = intent.getStringExtra("key");
+                            String getter = intent.getStringExtra("get");
+                            manager = channel.getClass().getMethod(getter == null ? "Cm0" : getter, Class.class)
+                                    .invoke(channel, loader.loadClass(key == null ? "X.0LLU" : key));
+                        }
+                        if (manager == null) {
+                            Log.i(TAG, "ok msgstate no channel on the page");
+                            break;
+                        }
+                        // -e events start adds a listener for the channel's events (fetch started,
+                        // succeeded or failed, socket connected, messages queued) and clears the
+                        // counts; -e events report logs them with the last failure's class and
+                        // message, cut short.
+                        String events = intent.getStringExtra("events");
+                        if ("start".equals(events)) {
+                            Class<?> listenerType = loader.loadClass("com.ss.ugc.live.sdk.message.interfaces.EventListener");
+                            if (channelEvents != null) {
+                                try {
+                                    manager.getClass().getMethod("removeEventListener", listenerType).invoke(manager, channelEvents);
+                                } catch (ReflectiveOperationException gone) {
+                                    // another channel's listener; nothing to take off this one
+                                }
+                            }
+                            EVENT_COUNTS.clear();
+                            channelFailure = null;
+                            channelEvents = java.lang.reflect.Proxy.newProxyInstance(loader, new Class<?>[]{listenerType},
+                                    (proxy, method, a) -> {
+                                        switch (method.getName()) {
+                                            case "hashCode": return System.identityHashCode(proxy);
+                                            case "equals": return a != null && proxy == a[0];
+                                            case "toString": return "hushfeed channel events";
+                                            default:
+                                                EVENT_COUNTS.computeIfAbsent(method.getName(),
+                                                        k -> new java.util.concurrent.atomic.AtomicInteger()).incrementAndGet();
+                                                if (a != null && a.length == 1 && a[0] instanceof Throwable) {
+                                                    Throwable failure = (Throwable) a[0];
+                                                    String text = String.valueOf(failure.getMessage());
+                                                    channelFailure = method.getName() + " " + failure.getClass().getName() + ": "
+                                                            + (text.length() > 160 ? text.substring(0, 160) : text);
+                                                }
+                                                return null;
+                                        }
+                                    });
+                            manager.getClass().getMethod("addEventListener", listenerType).invoke(manager, channelEvents);
+                        } else if ("report".equals(events)) {
+                            StringBuilder counted = new StringBuilder();
+                            for (java.util.Map.Entry<String, java.util.concurrent.atomic.AtomicInteger> entry : EVENT_COUNTS.entrySet()) {
+                                counted.append(' ').append(entry.getKey()).append('=').append(entry.getValue().get());
+                            }
+                            Log.i(TAG, "ok msgstate events" + counted + " wsConnected="
+                                    + manager.getClass().getMethod("isWsConnected").invoke(manager)
+                                    + (channelFailure == null ? "" : " failure=" + channelFailure));
+                        }
+                        String call = intent.getStringExtra("call");
+                        if (call != null) manager.getClass().getMethod(call).invoke(manager);
+                        // The SDK's current channel and its room (48.0.2: X.0K6c.LIZIZ and LIZ), what
+                        // the chat's own start asks for by room id (MessageService.get(J)).
+                        Class<?> builder = loader.loadClass("X.0K6r");
+                        Field current = builder.getDeclaredField("LIZIZ");
+                        current.setAccessible(true);
+                        Field currentRoom = builder.getDeclaredField("LIZ");
+                        currentRoom.setAccessible(true);
+                        Method roomOf = owner.getDeclaredMethod("roomOf", Object.class);
+                        roomOf.setAccessible(true);
+                        Object room = fragment == null ? null : roomOf.invoke(null, fragment);
+                        Object roomId = room == null ? null : room.getClass().getMethod("getId").invoke(room);
+                        Object configuration = manager.getClass().getMethod("getMessageConfiguration").invoke(manager);
+                        Object scene = configuration == null ? null : fieldValue(configuration, "LIZ");
+                        Log.i(TAG, "ok msgstate " + manager.getClass().getName()
+                                + (call == null ? "" : " called=" + call)
+                                + " current=" + (current.get(null) == manager)
+                                + " currentRoomIsThis=" + (roomId != null && roomId.equals(currentRoom.get(null)))
+                                + " kind=" + (scene == null ? null : fieldValue(scene, "LJIILIIL"))
+                                + describe(manager, 2));
+                        // The channel's core (48.0.2: X.0KDe in field LIZ) and its state machine
+                        // (LJIIJ, X.0KEY), one line each.
+                        Object core = fieldValue(manager, "LIZ");
+                        if (core != null) {
+                            Log.i(TAG, "ok msgstate core " + core.getClass().getName() + describe(core, 0));
+                            Object machine = fieldValue(core, "LJIIJ");
+                            if (machine != null) {
+                                Log.i(TAG, "ok msgstate machine " + machine.getClass().getName() + describe(machine, 1));
+                            }
+                        }
+                        break;
+                    }
                     case "textviews": {
                         // Every shown TextView on screen, id or not, with its class chain, place,
                         // size and text length. The caption renderer's text view may carry no id
@@ -1212,7 +1578,7 @@ public final class Probe extends Instrumentation {
                     }
                     case "layouts": {
                         // Every shown, on-screen view that draws a Layout of its own rather than
-                        // being a TextView (TikTok's X.0BrA draws captions and descriptions this
+                        // being a TextView (TikTok's X.0A0T draws captions and descriptions this
                         // way), with its class, place, size, text size in px and the layout's
                         // lines and width. How the caption size was shown to stay off the other
                         // text; the text itself never leaves the phone.
@@ -1267,13 +1633,13 @@ public final class Probe extends Instrumentation {
                     case "profileviewgates": {
                         // What TikTok 47.0.3 checks before it reports a profile view
                         // (ProfilePlatformViewModel.a73 before ProfileViewerApiService.reportView),
-                        // read in this process: the feature gate X.0mZX.LIZ(), the under-16 flag,
+                        // read in this process: the feature gate X.0oaq.LIZ(), the under-16 flag,
                         // the viewer's "profile_view_history" privacy value (1 reports), the
-                        // cooldown flag X.0k5V and the follower cap it replaces. Names are this
+                        // cooldown flag X.0lHW and the follower cap it replaces. Names are this
                         // build's; each read says what it found or why it could not.
                         StringBuilder out = new StringBuilder();
                         String[][] reads = {
-                                {"featureGate", "X.0mZX", "LIZ"},
+                                {"featureGate", "X.0oaq", "LIZ"},
                         };
                         for (String[] read : reads) {
                             try {
@@ -1284,7 +1650,7 @@ public final class Probe extends Instrumentation {
                             }
                         }
                         try {
-                            Object feature = loader.loadClass("X.07TX").getMethod("LIZIZ").invoke(null);
+                            Object feature = loader.loadClass("X.05fQ").getMethod("LIZIZ").invoke(null);
                             out.append(" under16=").append(feature.getClass().getMethod("LIZIZ").invoke(feature));
                         } catch (Throwable failure) {
                             out.append(" under16=?(").append(failure.getClass().getSimpleName()).append(')');
@@ -1306,16 +1672,16 @@ public final class Probe extends Instrumentation {
                             out.append(" privacy=?(").append(failure.getClass().getSimpleName()).append(": ").append(failure.getMessage()).append(')');
                         }
                         try {
-                            Object lazy = loader.loadClass("X.0jdf").getField("LIZ").get(null);
+                            Object lazy = loader.loadClass("X.0j61").getField("LIZ").get(null);
                             out.append(" cooldownFlag=").append(lazy.getClass().getMethod("getValue").invoke(lazy));
                         } catch (Throwable failure) {
                             out.append(" cooldownFlag=?(").append(failure.getClass().getSimpleName()).append(')');
                         }
                         try {
-                            Object lazy = loader.loadClass("X.0jFl").getField("LIZIZ").get(null);
+                            Object lazy = loader.loadClass("X.0rLe").getField("LIZIZ").get(null);
                             Object config = lazy.getClass().getMethod("getValue").invoke(lazy);
                             Object cap = config == null ? null : config.getClass().getField("enabledMaxFollowers").get(config);
-                            Object me = loader.loadClass("X.02zR").getMethod("LIZ").invoke(null);
+                            Object me = loader.loadClass("X.0DqM").getMethod("LIZ").invoke(null);
                             Object followers = me == null ? null : me.getClass().getField("historyMaxFollowerCount").get(me);
                             out.append(" followerCap=").append(cap == null ? "5000 (default)" : cap).append(" myHistoryMaxFollowers=").append(followers);
                         } catch (Throwable failure) {
@@ -1325,16 +1691,16 @@ public final class Probe extends Instrumentation {
                         break;
                     }
                     case "thoughtgates": {
-                        // What TikTok 47.8.3 answers for the redesigned Thoughts (#186), read in
-                        // this process: whether the SocialThought plugin is in (X.0Cnl.LIZ), the
-                        // redesign gate (X.0ILj.LIZ), its raw enable_thought_redesign_consumption
-                        // value (the lazy X.0ILj.LIZIZ), and need_story_notes (X.0ILl.LIZIZ). That
+                        // What TikTok 47.9.3 answers for the redesigned Thoughts (#186), read in
+                        // this process: whether the SocialThought plugin is in (X.0E6n.LIZ), the
+                        // redesign gate (X.0JNA.LIZ), its raw enable_thought_redesign_consumption
+                        // value (the lazy X.0JNA.LIZIZ), and need_story_notes (X.0JNF.LIZIZ). That
                         // value comes from an AB store the Feature Gate recorder does not hook.
                         StringBuilder out = new StringBuilder();
                         String[][] reads = {
-                                {"plugin", "X.0Cnl", "LIZ"},
-                                {"redesignGate", "X.0ILj", "LIZ"},
-                                {"needStoryNotes", "X.0ILl", "LIZIZ"},
+                                {"plugin", "X.0E6n", "LIZ"},
+                                {"redesignGate", "X.0JNA", "LIZ"},
+                                {"needStoryNotes", "X.0JNF", "LIZIZ"},
                         };
                         for (String[] read : reads) {
                             try {
@@ -1345,7 +1711,7 @@ public final class Probe extends Instrumentation {
                             }
                         }
                         try {
-                            Field field = loader.loadClass("X.0ILj").getDeclaredField("LIZIZ");
+                            Field field = loader.loadClass("X.0JNA").getDeclaredField("LIZIZ");
                             field.setAccessible(true);
                             Object lazy = field.get(null);
                             out.append(" redesignValue=").append(lazy.getClass().getMethod("getValue").invoke(lazy));
@@ -1356,17 +1722,17 @@ public final class Probe extends Instrumentation {
                         break;
                     }
                     case "commenttranslategates": {
-                        // Which comment translation manager TikTok 47.8.3 gives a comment row (#383).
-                        // BaseCommentCell swaps the observer-based X.0H5l for X.16ac when
-                        // X.0H5i.LIZ() holds: X.07nk.LIZ() (its lazy flag, unless X.07nY.LIZ()), or
-                        // comment_auto_translation_consumer_style (the lazy X.0H5i.LIZ) equal to 3
-                        // with X.07no.LIZIZ().
+                        // Which comment translation manager TikTok 47.9.3 gives a comment row (#383).
+                        // BaseCommentCell swaps the observer-based X.0F0P for X.0q4s when
+                        // X.0IcZ.LIZ() holds: X.06z3.LIZ() (its lazy flag, unless X.07En.LIZ()), or
+                        // comment_auto_translation_consumer_style (the lazy X.0IcZ.LIZ) equal to 3
+                        // with X.07o6.LIZIZ().
                         StringBuilder out = new StringBuilder();
                         String[][] reads = {
-                                {"swapsManager", "X.0H5i", "LIZ"},
-                                {"autoTranslateGate", "X.07nk", "LIZ"},
-                                {"autoTranslateVeto", "X.07nY", "LIZ"},
-                                {"consumerStyleGate", "X.07no", "LIZIZ"},
+                                {"swapsManager", "X.0IcZ", "LIZ"},
+                                {"autoTranslateGate", "X.06z3", "LIZ"},
+                                {"autoTranslateVeto", "X.07En", "LIZ"},
+                                {"consumerStyleGate", "X.07o6", "LIZIZ"},
                         };
                         for (String[] read : reads) {
                             try {
@@ -1376,7 +1742,7 @@ public final class Probe extends Instrumentation {
                                 out.append(' ').append(read[0]).append("=?(").append(failure.getClass().getSimpleName()).append(')');
                             }
                         }
-                        String[][] lazies = {{"consumerStyle", "X.0H5i"}, {"autoTranslateFlag", "X.07nk"}};
+                        String[][] lazies = {{"consumerStyle", "X.0IcZ"}, {"autoTranslateFlag", "X.06z3"}};
                         for (String[] lazy : lazies) {
                             try {
                                 Field field = loader.loadClass(lazy[1]).getDeclaredField("LIZ");
@@ -1391,10 +1757,10 @@ public final class Probe extends Instrumentation {
                         break;
                     }
                     case "commentrows": {
-                        // Every comment row laid out in TikTok 47.8.3's comment lists (#383): the
-                        // class of the row's translation manager (BaseCommentCell.LLLFZ, an X.0H5E,
-                        // then its X.0H5k LJI), whether the row's comment is a picture with no text,
-                        // and for the observer manager X.0H5l whether the comment it listens for
+                        // Every comment row laid out in TikTok 47.9.3's comment lists (#383): the
+                        // class of the row's translation manager (BaseCommentCell.LLLFZ, an X.0IcE,
+                        // then its X.0Icb LJI), whether the row's comment is a picture with no text,
+                        // and for the observer manager X.0F0P whether the comment it listens for
                         // (LLJJIJIL) is the one the row shows (O6). Ids are shown as short hashes.
                         // The probe answers on the main thread, so the rows are read as laid out.
                         StringBuilder out = new StringBuilder();
@@ -1436,8 +1802,8 @@ public final class Probe extends Instrumentation {
                                             out.append(" state=null");
                                             continue;
                                         }
-                                        // onItemViewCreated only builds the X.0H5l when X.0H5E.LJII() is false;
-                                        // otherwise it wires X.0HaG (LJIIIIZZ) and the X.16ai translator.
+                                        // onItemViewCreated only builds the X.0F0P when X.0IcE.LJII() is false;
+                                        // otherwise it wires X.0Iie (LJIIIIZZ) and the X.17yr translator.
                                         for (String gate : new String[] {"LJII", "LJI"}) {
                                             Method read = state.getClass().getDeclaredMethod(gate);
                                             read.setAccessible(true);
@@ -1453,7 +1819,7 @@ public final class Probe extends Instrumentation {
                                         managerField.setAccessible(true);
                                         Object manager = managerField.get(state);
                                         out.append(" manager=").append(manager == null ? "null" : manager.getClass().getName());
-                                        if (manager != null && manager.getClass().getName().equals("X.0H5l")) {
+                                        if (manager != null && manager.getClass().getName().equals("X.0F0P")) {
                                             Field heard = manager.getClass().getDeclaredField("LLJJIJIL");
                                             heard.setAccessible(true);
                                             Object comment = heard.get(manager);
@@ -1461,9 +1827,9 @@ public final class Probe extends Instrumentation {
                                             out.append(" hears=").append(heardCid == null ? "none" : "<id " + (heardCid.hashCode() & 0xffff) + ">");
                                             if (heardCid != null) {
                                                 // Whether the manager is still among the observers of that
-                                                // comment's updates (X.0H5m.LIZIZ(cid), a NextLiveData that
+                                                // comment's updates (X.0Icd.LIZIZ(cid), a NextLiveData that
                                                 // keys nextObserverMap by the observer it was given).
-                                                Object updates = loader.loadClass("X.0H5m").getMethod("LIZIZ", String.class).invoke(null, heardCid);
+                                                Object updates = loader.loadClass("X.0Icd").getMethod("LIZIZ", String.class).invoke(null, heardCid);
                                                 Field observers = null;
                                                 for (Class<?> type = updates.getClass(); type != null && observers == null; type = type.getSuperclass()) {
                                                     try {
@@ -2474,11 +2840,11 @@ public final class Probe extends Instrumentation {
                                 .getMethod("getActivity").invoke(null);
                         if (activity == null) throw new IllegalStateException("no current activity");
                         android.content.res.Resources resources = activity.getResources();
-                        // 47.7.2 names them dng and dnn (47.6.3 had dn7 and dnd, 47.5.3 dln and dlu): -e strip dn7 -e text dnd.
+                        // 47.9.3 names them dt6 and dtc (47.7.2 dng and dnn, 47.6.3 dn7 and dnd, 47.5.3 dln and dlu): -e strip dng -e text dnn.
                         String stripName = intent.getStringExtra("strip");
                         String textName = intent.getStringExtra("text");
-                        if (stripName == null) stripName = "dng";
-                        if (textName == null) textName = "dnn";
+                        if (stripName == null) stripName = "dt6";
+                        if (textName == null) textName = "dtc";
                         int strip = resources.getIdentifier(stripName, "id", activity.getPackageName());
                         int text = resources.getIdentifier(textName, "id", activity.getPackageName());
                         StringBuilder out = new StringBuilder();
@@ -2712,7 +3078,7 @@ public final class Probe extends Instrumentation {
                         if (activity == null) throw new IllegalStateException("no current activity");
                         android.content.res.Resources resources = activity.getResources();
                         java.util.Map<Integer, String> wanted = new java.util.HashMap<>();
-                        // The 47.8.3 names: lkj rail column, bs2 anchor, lk8 search bar, g_2 like button.
+                        // The 47.9.3 names: lkj rail column, bs2 anchor, lk8 search bar, g_2 like button.
                         for (String name : new String[]{"lkj", "desc", "bs2", "lk8", "videomusiccoverblock", "g_2"}) {
                             int id = resources.getIdentifier(name, "id", activity.getPackageName());
                             if (id != 0) wanted.put(id, name);
@@ -2841,9 +3207,16 @@ public final class Probe extends Instrumentation {
                         Method clearNow = loader.loadClass("app.morphe.extension.tiktok.cleardisplay.RememberClearDisplayPatch")
                                 .getMethod("isClearDisplayNow");
                         android.content.res.Resources resources = activity.getResources();
-                        int strip = resources.getIdentifier("dng", "id", activity.getPackageName());
-                        int drawn = resources.getIdentifier("dnn", "id", activity.getPackageName());
+                        // 47.9.3's strip dt6 holds the laid-out text dtc (GONE) and dtd, the view that
+                        // draws it, which is the one that shows a cue: -e strip and -e drawn override.
+                        String stripId = intent.getStringExtra("strip");
+                        String drawnId = intent.getStringExtra("drawn");
+                        int strip = resources.getIdentifier(stripId == null ? "dt6" : stripId, "id", activity.getPackageName());
+                        int drawn = resources.getIdentifier(drawnId == null ? "dtd" : drawnId, "id", activity.getPackageName());
                         int[] counts = new int[9];
+                        // When each first showed, in ms from the start: cleared, strip, line, cue.
+                        // A swipe sent right after the broadcast times the next video's first caption.
+                        long[] first = {-1, -1, -1, -1};
                         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
                         long start = android.os.SystemClock.uptimeMillis();
                         main.post(new Runnable() {
@@ -2868,6 +3241,11 @@ public final class Probe extends Instrumentation {
                                     if (cleared && lineShown) counts[6]++;
                                     if (cleared && cue) counts[7]++;
                                     if (!cleared && lineShown) counts[8]++;
+                                    long at = android.os.SystemClock.uptimeMillis() - start;
+                                    boolean[] seen = {cleared, stripDrawn, lineShown, cue};
+                                    for (int i = 0; i < seen.length; i++) {
+                                        if (seen[i] && first[i] < 0) first[i] = at;
+                                    }
                                 } catch (Exception error) {
                                     Log.e(TAG, "failed captionwatch", error);
                                     return;
@@ -2880,6 +3258,8 @@ public final class Probe extends Instrumentation {
                                         + " strip=" + counts[2] + " line=" + counts[3] + " cue=" + counts[4]
                                         + " clearedStrip=" + counts[5] + " clearedLine=" + counts[6]
                                         + " clearedCue=" + counts[7] + " lineWithControls=" + counts[8]
+                                        + " firstCleared=" + first[0] + " firstStrip=" + first[1]
+                                        + " firstLine=" + first[2] + " firstCue=" + first[3]
                                         + (strip == 0 || drawn == 0 ? " dln/dlu=missing" : ""));
                             }
                         });
@@ -2947,7 +3327,7 @@ public final class Probe extends Instrumentation {
                     case "antirecord": {
                         // TikTok's own LIVE anti-recording controller on the foreground window, for
                         // Allow screenshots without a LIVE room whose server asks for a secure screen.
-                        // -e class names it (47.8.3: X.0K4T, the class logging "AntiScreenRecordController"),
+                        // -e class names it (48.0.2: X.0Jo1, the class logging "AntiScreenRecordController"),
                         // -e method its one-boolean switch (LIZ), -e on true or false. On, TikTok's own
                         // Window.setFlags(FLAG_SECURE) runs, the call the patch rewrites; off clears it.
                         android.app.Activity activity = (android.app.Activity) loader.loadClass(UTILS)
@@ -3033,14 +3413,14 @@ public final class Probe extends Instrumentation {
                                     .append(" attached=").append(attached == null ? "none" : attached.hashCode());
                         }
                         // The container each MainFragment's view builder kept (MainFragment.Pb() on
-                        // 47.8.3), registered or not: when the container check says no, the builder
+                        // 47.9.3), registered or not: when the container check says no, the builder
                         // gets back a plain view holder that never reaches the registry.
                         java.util.ArrayDeque<Object> managers = new java.util.ArrayDeque<>();
                         Object top = callNoArg(current, "getSupportFragmentManager");
                         if (top != null && !"?".equals(top)) managers.add(top);
                         while (!managers.isEmpty()) {
                             Object manager = managers.poll();
-                            // getFragments() is renamed on 47.8.3.
+                            // getFragments() is renamed on 47.9.3.
                             Object fragments = callNoArg(manager, "getFragments");
                             if (!(fragments instanceof java.util.List)) fragments = callNoArg(manager, "LJJLIIIJLJLI");
                             if (!(fragments instanceof java.util.List)) continue;
@@ -3175,7 +3555,9 @@ public final class Probe extends Instrumentation {
                         Object fileName = importedFont.getMethod("name", Context.class).invoke(null, app);
                         Field knownField = importedFont.getDeclaredField("known");
                         knownField.setAccessible(true);
-                        boolean knownBefore = knownField.getBoolean(null);
+                        // known is each font's own field since the emoji font got its own
+                        // ImportedFont; the text one is the font this action reports.
+                        boolean knownBefore = knownField.getBoolean(importedFont.getField("TEXT").get(null));
                         android.graphics.Typeface face = (android.graphics.Typeface)
                                 importedFont.getMethod("typeface").invoke(null);
                         Method decide = loader.loadClass("app.morphe.extension.tiktok.font.SystemFont")
@@ -3352,7 +3734,7 @@ public final class Probe extends Instrumentation {
                     }
                     case "countformat": {
                         // One of TikTok's static count formatters run with a count the check
-                        // picks, and the text it wrote: -e class X.0GGS -e method LIZIZ -e count
+                        // picks, and the text it wrote: -e class X.0EMw -e method LIZIZ -e count
                         // 123456. One that takes (long) gets just the count, one that takes
                         // (Aweme, long) the video on screen as well. A check can read what Show
                         // exact counts makes of a big count whatever the feed serves. The class
@@ -3400,12 +3782,12 @@ public final class Probe extends Instrumentation {
                         // Without it set to dark, TikTok stays light whatever the phone's night
                         // mode is (seen on the S22, 2026-10-16). Read through TikTok's own store
                         // factory, the static (int, Context, String) -> SharedPreferences method
-                        // TikTok reads it with (-e store X.038y -e method LIZJ on 47.8.3), since
+                        // TikTok reads it with (-e store X.0BGa -e method LIZJ on 48.0.2), since
                         // that one may route the store to Keva rather than a plain file; its
                         // sibling LIZIZ skips that. -e set N writes N, which the next start applies;
                         // -e set unset removes it.
                         String storeClass = intent.getStringExtra("store");
-                        if (storeClass == null) storeClass = "X.038y";
+                        if (storeClass == null) storeClass = "X.0BGp";
                         String storeMethod = intent.getStringExtra("method");
                         if (storeMethod == null) storeMethod = "LIZJ";
                         Method factory = loader.loadClass(storeClass)
@@ -4360,7 +4742,7 @@ public final class Probe extends Instrumentation {
                         // current activity, so a hook at the top of that constructor runs as it does
                         // in the app, and lays it over the middle of the screen for a screenshot. For
                         // a view TikTok only shows on a trigger the test account doesn't get (#362's
-                        // gift guide bubble: -e class X.0gHU on 47.8.3). -e text fills its empty
+                        // gift guide bubble: -e class X.0i9I on 47.9.3). -e text fills its empty
                         // TextViews; the context the view ended up with and each TextView's color go
                         // to the log. -e remove true takes it off again.
                         android.app.Activity activity = resumedActivity("addview", loader);
@@ -4377,9 +4759,9 @@ public final class Probe extends Instrumentation {
                         Class<?> type = loader.loadClass(required(intent, "class"));
                         android.view.View view = (android.view.View) type
                                 .getConstructor(android.content.Context.class).newInstance(activity);
-                        // -e layout 0x7f0d2e90 then inflates that layout from the view's own
+                        // -e layout 0x7f0d2eb8 then inflates that layout from the view's own
                         // context into it, the way TikTok fills the view later (#362's DM-creator
-                        // tip: the tip's text layout goes into X.0XZJ from X.0XZJ's context).
+                        // tip: the tip's text layout goes into X.0Vzc from X.0Vzc's context).
                         String layout = intent.getStringExtra("layout");
                         if (layout != null && view instanceof android.view.ViewGroup) {
                             android.view.LayoutInflater.from(view.getContext())
@@ -4481,6 +4863,74 @@ public final class Probe extends Instrumentation {
                         boolean handled = clickable.performClick();
                         Log.i(TAG, "ok click " + idName(clickable, resources) + " at " + where[0] + ',' + where[1]
                                 + " size " + clickable.getWidth() + 'x' + clickable.getHeight() + " handled=" + handled);
+                        break;
+                    }
+                    case "a11y": {
+                        // What a screen reader is handed for one shown view (-e find <id name>): the
+                        // node TikTok's and Hushfeed's accessibility delegates build for the view, its
+                        // nearest clickable ancestor and every clickable view inside it, with each
+                        // action's label. TalkBack reads a click action's label as "Double-tap to
+                        // <label>", so this checks a renamed click without turning TalkBack on.
+                        String find = intent.getStringExtra("find");
+                        if (find == null) throw new IllegalArgumentException("-e find is required");
+                        android.content.res.Resources resources = app.getResources();
+                        List<android.view.View> matches = new ArrayList<>();
+                        java.util.ArrayDeque<android.view.View> queue = new java.util.ArrayDeque<>(windowRoots());
+                        while (!queue.isEmpty()) {
+                            android.view.View view = queue.removeFirst();
+                            if (!view.isShown()) continue;
+                            android.graphics.Rect onScreen = new android.graphics.Rect();
+                            if (find.equals(idName(view, resources)) && view.getGlobalVisibleRect(onScreen)
+                                    && !onScreen.isEmpty()) {
+                                matches.add(view);
+                            }
+                            if (view instanceof android.view.ViewGroup) {
+                                android.view.ViewGroup group = (android.view.ViewGroup) view;
+                                for (int i = 0; i < group.getChildCount(); i++) queue.add(group.getChildAt(i));
+                            }
+                        }
+                        if (matches.isEmpty()) throw new IllegalStateException("no shown view matches");
+                        StringBuilder out = new StringBuilder();
+                        for (android.view.View match : matches) {
+                            int[] where = new int[2];
+                            match.getLocationOnScreen(where);
+                            out.append("\nmatch at=").append(where[0]).append(',').append(where[1]);
+                            List<android.view.View> nodes = new ArrayList<>();
+                            android.view.View up = match;
+                            while (up != null && !up.isClickable()) {
+                                up = up.getParent() instanceof android.view.View ? (android.view.View) up.getParent() : null;
+                            }
+                            if (up != null && up != match) nodes.add(up);
+                            java.util.ArrayDeque<android.view.View> inside = new java.util.ArrayDeque<>();
+                            inside.add(match);
+                            while (!inside.isEmpty()) {
+                                android.view.View view = inside.removeFirst();
+                                if (view == match || view.isClickable()) nodes.add(view);
+                                if (view instanceof android.view.ViewGroup) {
+                                    android.view.ViewGroup group = (android.view.ViewGroup) view;
+                                    for (int i = 0; i < group.getChildCount(); i++) inside.add(group.getChildAt(i));
+                                }
+                            }
+                            for (android.view.View view : nodes) {
+                                android.view.accessibility.AccessibilityNodeInfo info = view.createAccessibilityNodeInfo();
+                                android.view.View.AccessibilityDelegate delegate = view.getAccessibilityDelegate();
+                                out.append("\n  ").append(idName(view, resources))
+                                        .append(" is=").append(view.getClass().getSimpleName())
+                                        .append(" clickable=").append(view.isClickable())
+                                        .append(" desc=\"").append(info.getContentDescription())
+                                        .append("\" text=\"").append(info.getText())
+                                        .append("\" delegate=").append(delegate == null ? "none" : delegate.getClass().getName())
+                                        .append(" actions=[");
+                                for (android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction labelled : info.getActionList()) {
+                                    out.append(labelled.getId());
+                                    if (labelled.getLabel() != null) out.append(":\"").append(labelled.getLabel()).append('"');
+                                    out.append(' ');
+                                }
+                                out.append(']');
+                                info.recycle();
+                            }
+                        }
+                        Log.i(TAG, "ok a11y" + out);
                         break;
                     }
                     case "edittext": {
@@ -5650,7 +6100,7 @@ public final class Probe extends Instrumentation {
                     lines.add(answers.toString());
                 }
                 try {
-                    lines.add(" class gate 06Rv.LIZ=" + loader.loadClass("X.06Rf").getMethod("LIZ").invoke(null));
+                    lines.add(" class gate 06Rv.LIZ=" + loader.loadClass("X.03Ci").getMethod("LIZ").invoke(null));
                 } catch (ReflectiveOperationException | RuntimeException unreadable) {
                     lines.add(" class gate unreadable " + unreadable);
                 }
@@ -5718,7 +6168,7 @@ public final class Probe extends Instrumentation {
                 long started = android.os.SystemClock.uptimeMillis();
                 // The page panel builds its visibility component only while this experiment is on.
                 try {
-                    Method sequenceOn = loader.loadClass("X.07vy").getDeclaredMethod("LIZ");
+                    Method sequenceOn = loader.loadClass("X.06N6").getDeclaredMethod("LIZ");
                     sequenceOn.setAccessible(true);
                     lines.add("generic feed sequence " + sequenceOn.invoke(null));
                 } catch (ReflectiveOperationException | RuntimeException unreadable) {
@@ -5726,7 +6176,7 @@ public final class Probe extends Instrumentation {
                 }
                 java.util.List<Object> panels = new java.util.ArrayList<>();
                 try {
-                    Method panelOf = loader.loadClass("X.08q5").getDeclaredMethod("LIZJ", fragmentType);
+                    Method panelOf = loader.loadClass("X.06Bu").getDeclaredMethod("LIZJ", fragmentType);
                     panelOf.setAccessible(true);
                     for (Object root : roots) {
                         if (!fragmentType.isInstance(root)) continue;
@@ -5984,6 +6434,36 @@ public final class Probe extends Instrumentation {
          * objects by handle, opened this many levels down. Classes from java and android, and
          * fragments, views and contexts, whose fields hold what the user sees, are not opened.
          */
+        /**
+         * TikTok's repost request through its own UpvoteApi, blocking on the answer. Its
+         * Observable's {@code LJ()} is blockingFirst on 48.0.4 (subscribe, then wait).
+         */
+        private static String repostRequest(ClassLoader loader, String item, boolean delete) {
+            String kind = delete ? "delete" : "publish";
+            try {
+                Class<?> api = Class.forName("com.ss.android.ugc.aweme.upvote.api.UpvoteApi", true, loader);
+                Object instance = api.getField("LIZIZ").get(null);
+                Object observable;
+                if (delete) {
+                    observable = api.getMethod("deleteUpvote", String.class, Integer.class, String.class, String.class)
+                            .invoke(instance, item, null, null, null);
+                } else {
+                    observable = api.getMethod("publishUpvote", String.class, String.class, Boolean.class,
+                                    String.class, String.class, String.class, Long.class, Integer.class,
+                                    String.class, String.class, Boolean.class)
+                            .invoke(instance, item, null, Boolean.FALSE, null, null, null, null, null, null, null,
+                                    Boolean.FALSE);
+                }
+                Object answer = observable.getClass().getMethod("LJ").invoke(observable);
+                return "ok repost-request " + kind + " " + item + " answered "
+                        + (answer == null ? "null" : answer.getClass().getName() + describe(answer, 0));
+            } catch (java.lang.reflect.InvocationTargetException failure) {
+                return "ok repost-request " + kind + " " + item + " threw " + failure.getCause();
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                return "error repost-request " + kind + " " + failure;
+            }
+        }
+
         private static String describe(Object target, int depth) {
             StringBuilder out = new StringBuilder();
             for (Class<?> c = target.getClass(); c != null && !c.getName().startsWith("java.")
@@ -6222,7 +6702,7 @@ public final class Probe extends Instrumentation {
         private static String hoxNode(Object node) throws ReflectiveOperationException {
             if (node == null) return " none";
             Class<?> nodeType = node.getClass();
-            while (nodeType != null && !nodeType.getName().equals("X.06H5")) nodeType = nodeType.getSuperclass();
+            while (nodeType != null && !nodeType.getName().equals("X.03Az")) nodeType = nodeType.getSuperclass();
             if (nodeType == null) return " " + ref(node) + " not a node";
             Field listenersField = nodeType.getDeclaredField("LLJJIJIIJIL");
             Field containerField = nodeType.getDeclaredField("LL");
@@ -6233,7 +6713,7 @@ public final class Probe extends Instrumentation {
             Object container = containerField.get(node);
             out.append(" container ").append(ref(container));
             Class<?> containerType = container == null ? null : container.getClass();
-            while (containerType != null && !containerType.getName().equals("X.06MG")) containerType = containerType.getSuperclass();
+            while (containerType != null && !containerType.getName().equals("X.03B5")) containerType = containerType.getSuperclass();
             if (containerType == null) return out.toString();
             Field shown = containerType.getDeclaredField("LLJJJJJIL");
             Field index = containerType.getDeclaredField("LLJJJ");
@@ -6268,14 +6748,14 @@ public final class Probe extends Instrumentation {
         }
 
         /**
-         * Each of a feed fragment's fields holding TikTok's older list panel (X.05f1), with that
+         * Each of a feed fragment's fields holding TikTok's older list panel (X.04m1), with that
          * panel's visible hint. The page's node show sets it and its node hide clears it, and the
          * list's players follow it, so a page left hidden shows here as false.
          */
         private String listPanelHints(Object fragment) {
             StringBuilder out = new StringBuilder();
             try {
-                Class<?> panelType = loader.loadClass("X.05f1");
+                Class<?> panelType = loader.loadClass("X.04m1");
                 Field hint = panelType.getDeclaredField("mUserVisibleHint");
                 hint.setAccessible(true);
                 for (Class<?> c = fragment.getClass(); c != null && !c.getName().startsWith("androidx."); c = c.getSuperclass()) {
@@ -7382,9 +7862,9 @@ public final class Probe extends Instrumentation {
                 Class<?> register = loader.loadClass("com.ss.android.deviceregister.DeviceRegisterManager");
                 Log.i(TAG, "ok idreset before" + registeredIds(context, appLog, register));
                 if (readOnly) return;
-                // 47.8.3's reset callback: LIZ() when the timeout runs out, LIZIZ(installInfo)
+                // 47.9.3's reset callback: LIZ() when the timeout runs out, LIZIZ(installInfo)
                 // when new install info arrives.
-                Class<?> callbackType = loader.loadClass("X.09GK");
+                Class<?> callbackType = loader.loadClass("X.1YsQ");
                 final java.util.concurrent.CountDownLatch answered = new java.util.concurrent.CountDownLatch(1);
                 final String[] outcome = {"no answer"};
                 Object callback = java.lang.reflect.Proxy.newProxyInstance(loader, new Class<?>[]{callbackType},

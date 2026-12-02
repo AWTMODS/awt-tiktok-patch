@@ -56,7 +56,7 @@ internal val WAKE_LOCK_CALLS = mapOf(
  * kept its name; the method did not, so it is found by the call it makes. Nothing else on
  * MessageShowHandler calls notify, and its parameters are checked below before the message
  * is read out of p1. Block suggested video notifications reroutes that call through its filter,
- * and either patch can run first, so the rerouted call counts too. Since TikTok 47.8.3 it answers
+ * and either patch can run first, so the rerouted call counts too. Since TikTok 47.9.3 it answers
  * whether it posted (LJIJJLI there), and false is its own answer when there's no notification.
  */
 internal object PushNotifyFingerprint : Fingerprint(
@@ -180,6 +180,7 @@ val notificationControlsPatch = bytecodePatch(
             "invoke-static {}, $EXTENSION->hideStreakPopups()Z",
             "return-void",
         )
+        DmCommonBannerUpdateFingerprint.method.dismissStreakBanners("Notification controls")
 
         // Turn off push notifications. TikTok's push setup is one startup task, so a guard at its
         // entry keeps the push service from starting for a launch with the switch on, and the

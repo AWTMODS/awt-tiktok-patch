@@ -25,6 +25,8 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 internal const val LOCAL_COUNTS = "Lapp/morphe/extension/tiktok/profile/LocalProfileCounts;"
+internal const val PROFILE_CHANGES = "Lapp/morphe/extension/tiktok/profile/ProfileChanges;"
+internal const val PRIVATE_LISTS = "Lapp/morphe/extension/tiktok/profile/PrivateLists;"
 internal const val RELATION_COMPONENT = "Lcom/ss/android/ugc/profile/platform/business/header/business/info/business/relationinfo/base/RelationInfoBaseUIComponent;"
 internal const val RELATION_DATA = "Lcom/ss/android/ugc/profile/platform/business/header/business/info/business/relationinfo/data/RelationData;"
 internal const val PROFILE_PROTOCOL = "Lcom/ss/android/ugc/profile/platform/standard/protocol/ProfilePlatformProtocol;"
@@ -148,14 +150,36 @@ internal fun profileCountBridge(owner: String, getter: Method, formatter: Method
         invoke-static { p1, v2, p3 }, ${formatter.descriptor()}
         move-result-object v1
     """
-    val finish = if (legacy) "invoke-virtual { p1, v0 }, $TEXT_VIEW->setText($TEXT)V\nreturn-void" else "return-object v0"
-    bridge.addInstructionsWithLabels(0, """
-        $original
+    // Every path, native or local, ends here with the text in v0: Yellow counts for private lists
+    // colors it when the count's own RelationData says its list is private (#549).
+    val tint = """
+        invoke-static { p0, v0 }, $PRIVATE_LISTS->tint(Ljava/lang/Object;$TEXT)$TEXT
+        move-result-object v0
+    """
+    val finish = tint + if (legacy) "invoke-virtual { p1, v0 }, $TEXT_VIEW->setText($TEXT)V\nreturn-void" else "return-object v0"
+    // The newer layout hands over the real number, so Show what changed since your last visit
+    // keeps it first; only Local profile counts goes on to swap the text.
+    val gate = if (legacy) """
         invoke-static {}, $LOCAL_COUNTS->enabled()Z
         move-result v1
         if-eqz v1, :native_count
         ${uidRead(getter)}
         $component
+    """ else """
+        invoke-static {}, $LOCAL_COUNTS->enabled()Z
+        move-result v1
+        invoke-static {}, $PROFILE_CHANGES->enabled()Z
+        move-result v2
+        or-int/2addr v2, v1
+        if-eqz v2, :native_count
+        ${uidRead(getter)}
+        $component
+        invoke-static { v3, v4, p2 }, $PROFILE_CHANGES->count($STRING$STRING$NUMBER)V
+        if-eqz v1, :native_count
+    """
+    bridge.addInstructionsWithLabels(0, """
+        $original
+        $gate
         invoke-static { v3, v4 }, $LOCAL_COUNTS->override($STRING$STRING)$NUMBER
         move-result-object v2
         if-eqz v2, :native_count

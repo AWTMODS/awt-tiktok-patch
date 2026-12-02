@@ -83,6 +83,8 @@ public final class LivePanelTheme {
     private static final Map<Class<?>, Integer> PANEL_TYPES = new ConcurrentHashMap<>();
     /** Set while a stock panel asks TikTok's own provider answer for its overlay. */
     private static final ThreadLocal<Boolean> STOCK_ANSWER = new ThreadLocal<>();
+    /** Set while {@link #fillScreenColors} runs TikTok's color theme, so its hook stands down. */
+    private static final ThreadLocal<Boolean> FILLING_SCREEN = new ThreadLocal<>();
     /**
      * Set once a stock panel has inflated with the switch on. Until then no fragment can sit under
      * one, so the fragments the rest of the app inflates skip the walk up their parents.
@@ -90,10 +92,20 @@ public final class LivePanelTheme {
     static volatile boolean stockSeen;
     /** Each darkened room's theme as it was before TikTok's dark app theme went on. */
     private static final Map<Activity, Resources.Theme> LIGHT_ROOMS = Collections.synchronizedMap(new WeakHashMap<>());
+    /**
+     * Each screen that shows a LIVE room without being the room activity, with its theme as it was
+     * before LIVE's dark colors went on it: a LIVE opened from a search result plays inside the
+     * search's video feed, where the room hook never runs (#362).
+     */
+    private static final Map<Activity, Resources.Theme> LIGHT_SCREENS = Collections.synchronizedMap(new WeakHashMap<>());
     /** Set once a panel has been darkened, so until then no fragment walks up its parents for one. */
     static volatile boolean panelSeen;
     /** Each darkened panel with the dark context its views inflated through. */
     private static final Map<Object, Context> DARK_PANELS = Collections.synchronizedMap(new WeakHashMap<>());
+    /** The Compose views of LIVE pages under a darkened panel, which take the dark palette. */
+    private static final Map<View, Boolean> DARK_COMPOSE = Collections.synchronizedMap(new WeakHashMap<>());
+    /** The name of the Dark constant of TikTok's Compose palette modes (X.0hLJ on 48.0.2: Auto, Light, Dark). */
+    static final String DARK_COMPOSE_MODE = "Dark";
     /** The profile card's label color when the server's is missing or unreadable: color/aj, #0F161823, on 47.4.3. */
     private static final int LABEL_DEFAULT = 0x0F161823;
     /**
@@ -114,25 +126,25 @@ public final class LivePanelTheme {
     /**
      * The older Video quality picker, the one Share > Video quality opens in some rooms. Its rows
      * read the theme, but its card is a fixed white shape and its title a fixed #161823, so the
-     * dark overlay alone left light rows on a white card (#168, 47.8.3).
+     * dark overlay alone left light rows on a white card (#168, 47.9.3).
      */
     static final String QUALITY_PICKER = "com.bytedance.android.livesdk.definition.LiveDefinitionSelectionDialog";
     /**
-     * The Video quality picker Share opens (S22, 47.8.3). Its sheet goes dark, but its list sits on
+     * The Video quality picker Share opens (S22, 47.9.2). Its sheet goes dark, but its list sits on
      * a rounded card filled from a theme color TikTok's dark LIVE palette also sets to white, so its
      * dark rows read on a white card (#168).
      */
     static final String TALENT_QUALITY_PICKER =
             "com.bytedance.android.livesdk.definition.talent.LiveTalentDefinitionSelectionDialog";
     /**
-     * The Rose's first-time card a LIVE room shows on a tap of its quick gift (#362, 47.8.3). The
+     * The Rose's first-time card a LIVE room shows on a tap of its quick gift (#362, 47.9.3). The
      * card fills from a theme color the dark overlay turns black, but its title, description and
      * footer are fixed #161823 inks, so they read dark on black.
      */
     static final String QUICK_GIFT = "com.bytedance.android.livesdk.widgets.giftwidget.presenter.FastGiftConfirmDialog";
     /**
      * The base of the guest panels a LIVE room's guest button opens: Request or Join as a guest
-     * over the host's picture and yours (#362, 47.8.3). Their sheet is a fixed white shape while
+     * over the host's picture and yours (#362, 47.9.3). Their sheet is a fixed white shape while
      * the title and the line under it read the dark overlay, so they came out light on white.
      */
     static final String GUEST_PANEL =
@@ -193,7 +205,7 @@ public final class LivePanelTheme {
     private static volatile boolean pinnedFailureLogged;
     /**
      * The base of LIVE's pinned comment widgets, the card a host pins over the chat with its
-     * Pinned and timer tags (#362, real-named on 47.8.3).
+     * Pinned and timer tags (#362, real-named on 47.9.3).
      */
     static final String PINNED_WIDGET = "com.bytedance.android.live.pin.widget.BaseCommentPinnedWidget";
     /** Whether each widget class builds on {@link #PINNED_WIDGET}. */
@@ -227,6 +239,10 @@ public final class LivePanelTheme {
             return inflater;
         }
         try {
+            // The profile card with colors picked for it is colored there instead (#487).
+            if (LiveProfileCard.colorCard(panel)) {
+                return inflater;
+            }
             Context context = inflater.getContext();
             if (!LiveControls.darkLivePanels(context)) {
                 return inflater;
@@ -347,7 +363,22 @@ public final class LivePanelTheme {
      * features.
      */
     public static void liveMenu(android.app.Dialog dialog) {
+        liveMenuShown = new WeakReference<>(dialog);
         liveMenu(dialog, 0);
+    }
+
+    private static WeakReference<android.app.Dialog> liveMenuShown = new WeakReference<>(null);
+
+    /** Closes LIVE's long-press menu if it's up, for a row that acts on the room behind it (#359). */
+    public static void closeLiveMenu() {
+        try {
+            android.app.Dialog dialog = liveMenuShown.get();
+            if (dialog != null && dialog.isShowing()) {
+                dialog.dismiss();
+            }
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not close the LIVE menu", failure);
+        }
     }
 
     private static void liveMenu(android.app.Dialog dialog, int attempt) {
@@ -792,28 +823,39 @@ public final class LivePanelTheme {
      * showing one of those.
      */
     static boolean ownBackdrop(Drawable background) {
+        return ownBackdrop(background, false);
+    }
+
+    /**
+     * {@link #ownBackdrop(Drawable)}, where with {@code seeThroughDark} a fill less than half opaque
+     * counts as dark too. A page under a darkened panel sits on the panel's dark sheet, so such a
+     * fill reads dark there whatever its color: the Muted and Blocked lists' Unmute and Remove
+     * buttons are TikTok's white at 12% under a fixed #161823 label, which stayed dark on the
+     * dark gray button (#362).
+     */
+    private static boolean ownBackdrop(Drawable background, boolean seeThroughDark) {
         if (background == null) {
             return false;
         }
         if (background instanceof DrawableContainer) {
             Drawable current = background.getCurrent();
-            return current != background && ownBackdrop(current);
+            return current != background && ownBackdrop(current, seeThroughDark);
         }
         if (background instanceof ColorDrawable) {
-            return !darkBackdrop(((ColorDrawable) background).getColor());
+            return !darkBackdrop(((ColorDrawable) background).getColor(), seeThroughDark);
         }
         if (background instanceof GradientDrawable && Build.VERSION.SDK_INT >= 24) {
             GradientDrawable shape = (GradientDrawable) background;
             ColorStateList color = shape.getColor();
             if (color != null) {
-                return !darkBackdrop(color.getDefaultColor());
+                return !darkBackdrop(color.getDefaultColor(), seeThroughDark);
             }
             int[] stops = shape.getColors();
             if (stops == null) {
                 return false;
             }
             for (int stop : stops) {
-                if (!darkBackdrop(stop)) {
+                if (!darkBackdrop(stop, seeThroughDark)) {
                     return true;
                 }
             }
@@ -831,8 +873,12 @@ public final class LivePanelTheme {
         return true;
     }
 
-    private static boolean darkBackdrop(int color) {
-        return Color.alpha(color) == 0 || (Color.alpha(color) >= MIN_FILL_ALPHA && !isLight(color));
+    private static boolean darkBackdrop(int color, boolean seeThroughDark) {
+        int alpha = Color.alpha(color);
+        if (alpha == 0) {
+            return true;
+        }
+        return alpha < MIN_FILL_ALPHA ? seeThroughDark : !isLight(color);
     }
 
     /**
@@ -1037,23 +1083,79 @@ public final class LivePanelTheme {
      * at a panel that wasn't darkened; anything else hands TikTok's inflater back.
      */
     private static LayoutInflater darkPanelPage(Object fragment, LayoutInflater inflater) {
+        Context dark = darkPanelAbove(fragment, inflater.getContext());
+        if (dark == null) {
+            return inflater;
+        }
+        inkPage(fragment);
+        return inflater.cloneInContext(dark);
+    }
+
+    /**
+     * The dark context of the panel a fragment sits under, by its parent fragments, while the
+     * switch is on for {@code context}. Null when the first panel up the walk wasn't darkened, at
+     * a stock panel, and for a fragment under no panel.
+     */
+    private static Context darkPanelAbove(Object fragment, Context context) {
         Object current = Reflect.invoke(fragment, "getParentFragment");
         for (int depth = 0; current != null && depth < MAX_PARENTS; depth++) {
             int kind = panelType(current.getClass());
             if (kind == STOCK) {
-                return inflater;
+                return null;
             }
             if (kind == PANEL) {
                 Context dark = DARK_PANELS.get(current);
-                if (dark == null || !LiveControls.darkLivePanels(inflater.getContext())) {
-                    return inflater;
-                }
-                inkPage(fragment);
-                return inflater.cloneInContext(dark);
+                return dark != null && LiveControls.darkLivePanels(context) ? dark : null;
             }
             current = Reflect.invoke(current, "getParentFragment");
         }
-        return inflater;
+        return null;
+    }
+
+    /**
+     * Called by the guest panels' "Find an open guest spot" page with the Compose view it just
+     * made, before it hands the view its content. The page is a plain fragment under the guest
+     * panel, whose white sheet goes black with the switch on, and a view under a panel the switch
+     * darkened takes Compose's dark palette from {@link #composeMode}.
+     */
+    public static void darkComposePage(Object page, View view) {
+        try {
+            if (!panelSeen || page == null || view == null) {
+                return;
+            }
+            if (darkPanelAbove(page, view.getContext()) != null) {
+                DARK_COMPOSE.put(view, Boolean.TRUE);
+            }
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not check a LIVE Compose page for a dark panel", failure);
+        }
+    }
+
+    /**
+     * Called by TikTok's LIVE Compose host with the view and the palette mode it gives every LIVE
+     * Compose view, always Light: the palette's black text and its pill at 5% black. Under the
+     * guest panel the switch turns the white sheet black, so the "Find an open guest spot" bar
+     * read black on black (#362). A view {@link #darkComposePage} found under a darkened panel
+     * takes the mode's Dark constant, near-white text on a dark gray pill; everything else, and
+     * anything that fails, keeps TikTok's mode.
+     */
+    public static Object composeMode(View view, Object mode) {
+        try {
+            if (view == null || !(mode instanceof Enum) || !DARK_COMPOSE.containsKey(view)) {
+                return mode;
+            }
+            Object[] modes = ((Enum<?>) mode).getDeclaringClass().getEnumConstants();
+            if (modes != null) {
+                for (Object constant : modes) {
+                    if (DARK_COMPOSE_MODE.equals(((Enum<?>) constant).name())) {
+                        return constant;
+                    }
+                }
+            }
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not pick a LIVE Compose view's palette", failure);
+        }
+        return mode;
     }
 
     /**
@@ -1062,8 +1164,8 @@ public final class LivePanelTheme {
      * in TikTok's fixed #161823, which no theme reaches, so on the dark sheet they read dark on
      * dark (#362). The page's view doesn't exist yet when its inflater is asked for, so it's
      * looked for on the next frames. While it's on screen its dark gray text and one-ink icons go
-     * white before each frame, and so does a button's dark outline. Anything on a light chip of
-     * its own keeps its ink.
+     * white before each frame, its list rows included, and so does a button's dark outline.
+     * Anything on a light chip of its own keeps its ink.
      */
     static void inkPage(Object page) {
         new Handler(Looper.getMainLooper()).post(() -> inkPage(page, 0));
@@ -1093,13 +1195,16 @@ public final class LivePanelTheme {
     }
 
     /**
-     * Keeps a page's ink light while the page is on screen: gathered again on each layout, since
-     * its lists bind rows as they scroll, and lit again before each frame, since TikTok sets the
-     * fixed colors back as it rebinds. It only listens while the page is in a window, so a page
-     * that was closed is let go.
+     * Keeps a page's ink light while the page is on screen: gathered and lit again before each
+     * frame. A list lays out the rows it binds while it scrolls on its own, with no layout pass
+     * of the window, so rows gathered only on a layout kept the fixed dark ink of whatever they
+     * first showed, read dark on the dark sheet and lit rows moved around as they were recycled
+     * (#362). TikTok also sets the fixed colors back as it binds a row again. Judging a view is
+     * cheap once its background was judged, and lighting writes only what TikTok changed back.
+     * It only listens while the page is in a window, so a page that was closed is let go.
      */
     private static final class PageInk implements View.OnAttachStateChangeListener,
-            ViewTreeObserver.OnGlobalLayoutListener, ViewTreeObserver.OnPreDrawListener {
+            ViewTreeObserver.OnPreDrawListener {
         private final View page;
         private final List<View> ink = new ArrayList<>();
         private final List<View> outlines = new ArrayList<>();
@@ -1110,21 +1215,15 @@ public final class LivePanelTheme {
 
         @Override
         public void onViewAttachedToWindow(View view) {
-            ViewTreeObserver observer = view.getViewTreeObserver();
-            observer.addOnGlobalLayoutListener(this);
-            observer.addOnPreDrawListener(this);
-            onGlobalLayout();
+            view.getViewTreeObserver().addOnPreDrawListener(this);
         }
 
         @Override
         public void onViewDetachedFromWindow(View view) {
-            ViewTreeObserver observer = view.getViewTreeObserver();
-            observer.removeOnGlobalLayoutListener(this);
-            observer.removeOnPreDrawListener(this);
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
 
-        @Override
-        public void onGlobalLayout() {
+        private void gather() {
             try {
                 ink.clear();
                 outlines.clear();
@@ -1136,6 +1235,8 @@ public final class LivePanelTheme {
                     }
                 }
             } catch (Throwable failure) {
+                ink.clear();
+                outlines.clear();
                 if (!pageFailureLogged) {
                     pageFailureLogged = true;
                     Logger.printException(() -> "Could not find a LIVE panel page's ink", failure);
@@ -1145,6 +1246,7 @@ public final class LivePanelTheme {
 
         @Override
         public boolean onPreDraw() {
+            gather();
             try {
                 for (View view : ink) {
                     lightInk(view);
@@ -1164,8 +1266,9 @@ public final class LivePanelTheme {
 
     /**
      * Gathers a page's text and icon views, and the views drawing a dark outline as their
-     * background. A view on a backdrop of its own, other than such an outline, keeps the ink it
-     * was picked for, and so does anything marked to stay light.
+     * background. A view on a backdrop of its own, other than such an outline or a see-through
+     * fill over the dark sheet, keeps the ink it was picked for, and so does anything marked to
+     * stay light.
      */
     private static void gatherPage(View view, List<View> ink, List<View> outlines, int depth) {
         if (view.getVisibility() != View.VISIBLE || KEEP_LIGHT.containsKey(view) || depth > MAX_TREE_DEPTH) {
@@ -1175,7 +1278,7 @@ public final class LivePanelTheme {
         if (background != null) {
             if (darkOutline(view)) {
                 outlines.add(view);
-            } else if (ownBackdrop(background)) {
+            } else if (ownBackdrop(background, true)) {
                 return;
             }
         }
@@ -1216,7 +1319,7 @@ public final class LivePanelTheme {
         int[] pixels = backgroundPixels(background, viewWidth, viewHeight, width, height);
         int middle = pixels[(height / 2) * width + width / 2];
         boolean outline = Color.alpha(middle) < MIN_INK_ALPHA && darkMonochrome(pixels);
-        OUTLINES.put(view, new OutlineCheck(background, outline));
+        OUTLINES.put(view, new OutlineCheck(background, outline, false));
         return outline;
     }
 
@@ -1238,25 +1341,80 @@ public final class LivePanelTheme {
         }
     }
 
-    /** Draws a judged dark outline white, once per background TikTok gives the view. */
+    /**
+     * Draws a judged dark outline white, once per background TikTok gives the view. Its middle
+     * stays clear: a shape with no fill color of its own paints all of itself under a color
+     * filter, the way a tint fills LIVE's empty button shapes, so the white ink turned a button's
+     * outline into a white box over its lit label, the Moderation list's buttons among them
+     * (#362). Each such shape takes a clear fill first.
+     */
     private static void lightOutline(View view) {
         Drawable background = view.getBackground();
-        if (background == null || !darkOutline(view) || background.getColorFilter() == WHITE_INK) {
+        if (background == null || background.getColorFilter() == WHITE_INK || litOutline(view, background)
+                || !darkOutline(view)) {
             return;
         }
         Drawable own = background.mutate();
+        keepMiddleClear(own, 0);
         own.setColorFilter(WHITE_INK);
-        OUTLINES.put(view, new OutlineCheck(own, true));
+        OUTLINES.put(view, new OutlineCheck(own, true, true));
         view.invalidate();
+    }
+
+    /**
+     * True once {@link #lightOutline} drew this view's background white. A state list or a layered
+     * background doesn't hand its color filter back, and LIVE's buttons carry state lists, so a lit
+     * one is remembered: lighting it again on every frame drew the page again on every frame.
+     */
+    private static boolean litOutline(View view, Drawable background) {
+        OutlineCheck seen = OUTLINES.get(view);
+        return seen != null && seen.lit && seen.drawable.get() == background;
+    }
+
+    /**
+     * Gives each shape in a mutated outline that has neither a fill color nor a gradient a clear
+     * fill, the states of a state list and the layers of a layered one included, so a color
+     * filter recolors its stroke and nothing else. One drawn as an outline has no tint filling
+     * it, so its look doesn't change.
+     */
+    private static void keepMiddleClear(Drawable drawable, int depth) {
+        if (drawable == null || depth > MAX_TREE_DEPTH) {
+            return;
+        }
+        if (drawable instanceof DrawableContainer) {
+            Drawable.ConstantState state = drawable.getConstantState();
+            if (state instanceof DrawableContainer.DrawableContainerState) {
+                for (Drawable child : ((DrawableContainer.DrawableContainerState) state).getChildren()) {
+                    keepMiddleClear(child, depth + 1);
+                }
+            } else if (drawable.getCurrent() != drawable) {
+                keepMiddleClear(drawable.getCurrent(), depth + 1);
+            }
+        } else if (drawable instanceof LayerDrawable) {
+            LayerDrawable layers = (LayerDrawable) drawable;
+            for (int i = 0; i < layers.getNumberOfLayers(); i++) {
+                keepMiddleClear(layers.getDrawable(i), depth + 1);
+            }
+        } else if (drawable instanceof GradientDrawable && Build.VERSION.SDK_INT >= 24) {
+            GradientDrawable shape = (GradientDrawable) drawable;
+            if (shape.getColor() == null && shape.getColors() == null) {
+                // Its own copy, so the shape TikTok's other views load stays as it is.
+                shape.mutate();
+                shape.setColor(Color.TRANSPARENT);
+            }
+        }
     }
 
     private static final class OutlineCheck {
         final WeakReference<Drawable> drawable;
         final boolean outline;
+        /** Drawn white by lightOutline. */
+        final boolean lit;
 
-        OutlineCheck(Drawable drawable, boolean outline) {
+        OutlineCheck(Drawable drawable, boolean outline, boolean lit) {
             this.drawable = new WeakReference<>(drawable);
             this.outline = outline;
+            this.lit = lit;
         }
     }
 
@@ -1271,13 +1429,17 @@ public final class LivePanelTheme {
      * TikTok gave the room since ({@link #roomStyle}) and LIVE's light color overlay where the room
      * took the dark one ({@link #liveColorTheme}). A room the hook never darkened, and anything
      * that fails, keeps TikTok's context.
+     * Also called by a pinned comment widget with its own context right before it makes the
+     * inflater for its card's rows. The rows' Pinned and timer tags resolve their pill color on
+     * that context, and the dark LIVE colors the darkened room got make it white at 50%, so the
+     * tags sat on pale pills they don't have with the switch off (#362).
      */
     public static Context lightRoomView(Context context) {
         try {
             if (context == null || !LiveControls.darkLivePanels(context)) {
                 return context;
             }
-            Resources.Theme light = lightRoom(context);
+            Resources.Theme light = lightRoomOrScreen(context);
             if (light == null) {
                 return context;
             }
@@ -1287,7 +1449,7 @@ public final class LivePanelTheme {
         } catch (Throwable failure) {
             if (!bubbleFailureLogged) {
                 bubbleFailureLogged = true;
-                Logger.printException(() -> "Could not give a LIVE room's gift guide its light theme", failure);
+                Logger.printException(() -> "Could not give a LIVE view its room's light theme", failure);
             }
             return context;
         }
@@ -1373,7 +1535,7 @@ public final class LivePanelTheme {
             if (!LiveControls.darkLivePanels(context)) {
                 return inflater;
             }
-            Resources.Theme light = lightRoom(context);
+            Resources.Theme light = lightRoomOrScreen(context);
             if (light == null) {
                 return inflater;
             }
@@ -1476,19 +1638,33 @@ public final class LivePanelTheme {
      * light one: the creator's DM tip and the gift guide bubble take their text color from these
      * overlays, and the dark one's is white, on their white bubbles (#362, Login2, 2026-11-13).
      * So before TikTok styles the room, its color theme runs once on the room's light copy, with
-     * the dark theme answer left to TikTok as in light mode. Every other context is TikTok's alone.
+     * the dark theme answer left to TikTok as in light mode. A screen that shows a room without
+     * being the room activity gets its copy here the first time ({@link #lightScreenCopy}), and
+     * its own theme gets what LIVE's dark colors leave unset ({@link #fillScreenColors}). Every
+     * other context is TikTok's alone.
      */
     public static void liveColorTheme(Context context, boolean force) {
+        if (FILLING_SCREEN.get() != null) {
+            return;
+        }
         try {
             Context light = lightColorTheme(context);
+            boolean screen = false;
+            if (light == null) {
+                light = lightScreenCopy(context);
+                screen = light != null;
+            }
             if (light == null) {
                 return;
             }
             STOCK_ANSWER.set(Boolean.TRUE);
             try {
-                applyLiveColorTheme(light, force);
+                runColorTheme(light, force);
             } finally {
                 STOCK_ANSWER.remove();
+            }
+            if (screen) {
+                fillScreenColors(context, force);
             }
         } catch (Throwable failure) {
             if (!colorThemeFailureLogged) {
@@ -1519,6 +1695,48 @@ public final class LivePanelTheme {
         return null;
     }
 
+    /**
+     * Fills in what LIVE's dark colors leave unset on a screen that shows a room without being the
+     * room activity ({@link #lightScreenCopy}), right as they first go on it. In the search feed
+     * TikTok picks the dark style that never sets the gift bar's line under the sender's name
+     * (style jm and attr f_8 on 47.9.3), so with the switch on that line had no color and the bars
+     * above chat showed who sent a gift but not what (#362, 2026-11-26). A room never misses it:
+     * its own styles set it before LIVE's dark colors go on. So the color theme runs here first
+     * with the switch's answer, then once more with TikTok's own, and since TikTok applies its
+     * styles without force, the light style only fills what the dark one left unset. TikTok's
+     * own run afterwards changes nothing.
+     */
+    private static void fillScreenColors(Context context, boolean force) {
+        FILLING_SCREEN.set(Boolean.TRUE);
+        try {
+            runColorTheme(context, force);
+            STOCK_ANSWER.set(Boolean.TRUE);
+            try {
+                runColorTheme(context, false);
+            } finally {
+                STOCK_ANSWER.remove();
+            }
+        } finally {
+            FILLING_SCREEN.remove();
+        }
+    }
+
+    /** TikTok's LIVE color theme as a test stands it in, with the hook's call first as patched. */
+    interface ColorTheme {
+        void apply(Context context, boolean force);
+    }
+
+    static volatile ColorTheme colorThemeForTests;
+
+    private static void runColorTheme(Context context, boolean force) {
+        ColorTheme stand = colorThemeForTests;
+        if (stand != null) {
+            stand.apply(context, force);
+        } else {
+            applyLiveColorTheme(context, force);
+        }
+    }
+
     /** TikTok's LIVE color theme. The patch rewrites this to call it. */
     static void applyLiveColorTheme(Context context, boolean force) {
     }
@@ -1532,6 +1750,14 @@ public final class LivePanelTheme {
     }
 
     /**
+     * Whether the profile card's own parts get their dark fixes: Dark LIVE panels on in dark mode,
+     * and no colors picked for the card, which then keeps TikTok's light parts (#487).
+     */
+    static boolean cardPartsDark(Context context) {
+        return LiveControls.darkLivePanels(context) && !LiveProfileCard.colorsPicked();
+    }
+
+    /**
      * Called by the LIVE profile card with the color it picked for a translated bio's "See
      * original" link and the bio's view. The card's theme already gives the dark theme's light
      * link color, but the link is drawn through a replacement span, which skips color spans and
@@ -1539,9 +1765,10 @@ public final class LivePanelTheme {
      * on the dark card (#159). While Dark LIVE panels is on in dark mode, the view's text color
      * becomes the link color. The bio's own text keeps the color its span gives it.
      */
+
     public static void bioLinkColor(int color, Object bio) {
         try {
-            if (bio instanceof TextView && LiveControls.darkLivePanels(((TextView) bio).getContext())) {
+            if (bio instanceof TextView && cardPartsDark(((TextView) bio).getContext())) {
                 ((TextView) bio).setTextColor(color);
             }
         } catch (Throwable failure) {
@@ -1561,7 +1788,7 @@ public final class LivePanelTheme {
     public static void cardLabels(Object labels, Object strip) {
         try {
             if (!(labels instanceof Iterable) || !(strip instanceof View)
-                    || !LiveControls.darkLivePanels(((View) strip).getContext())) {
+                    || !cardPartsDark(((View) strip).getContext())) {
                 return;
             }
             // The chips stay light on purpose, so the fill pass leaves the strip alone.
@@ -1638,7 +1865,7 @@ public final class LivePanelTheme {
      */
     public static void eventBox(Object box) {
         try {
-            if (!(box instanceof ViewGroup) || !LiveControls.darkLivePanels(((View) box).getContext())) {
+            if (!(box instanceof ViewGroup) || !cardPartsDark(((View) box).getContext())) {
                 return;
             }
             Drawable background = ((View) box).getBackground();
@@ -1665,7 +1892,7 @@ public final class LivePanelTheme {
     public static void badgeTile(View tile, Drawable background) {
         Drawable shown = background;
         try {
-            if (background instanceof GradientDrawable && LiveControls.darkLivePanels(tile.getContext())) {
+            if (background instanceof GradientDrawable && cardPartsDark(tile.getContext())) {
                 Drawable.ConstantState shape = background.getConstantState();
                 if (shape != null) {
                     // Copies with their own state, so the tile's shape keeps its fill and border.
@@ -2014,6 +2241,53 @@ public final class LivePanelTheme {
     static Resources.Theme lightRoom(Context context) {
         Activity room = roomOf(context);
         return room == null ? null : LIGHT_ROOMS.get(room);
+    }
+
+    /**
+     * The light theme kept for the room activity under the context, or for the screen showing a
+     * LIVE there ({@link #lightScreenCopy}), or null.
+     */
+    static Resources.Theme lightRoomOrScreen(Context context) {
+        Activity screen = roomOf(context);
+        if (screen == null) {
+            return null;
+        }
+        Resources.Theme room = LIGHT_ROOMS.get(screen);
+        return room != null ? room : LIGHT_SCREENS.get(screen);
+    }
+
+    /**
+     * Called through {@link #liveColorTheme} when TikTok's LIVE color theme is about to run on a
+     * context that isn't a darkened room's. A room can play inside another screen: one opened from
+     * a search result plays in the search's video feed (DetailActivity on 47.9.3), which the room
+     * hook never sees, so its pinned comment's Pinned and timer tags kept LIVE's pale dark-color
+     * pills (#362, 2026-11-23). While Dark LIVE panels is on in dark mode, the first run on such a
+     * screen's own theme keeps a copy of it as it is now, before LIVE's dark colors go on, and
+     * answers a context over that copy, so the color theme runs once more on it with TikTok's own
+     * answer, as on a room's copy. Later runs find the screen kept and leave it, since by then its
+     * theme has the dark colors. Null for anything else.
+     */
+    static Context lightScreenCopy(Context context) {
+        if (context == null || !LiveControls.darkLivePanels(context)) {
+            return null;
+        }
+        Activity screen = roomOf(context);
+        if (screen == null || LIGHT_ROOMS.containsKey(screen)) {
+            return null;
+        }
+        Resources.Theme theme = context.getTheme();
+        if (theme != screen.getTheme()) {
+            return null;
+        }
+        synchronized (LIGHT_SCREENS) {
+            if (LIGHT_SCREENS.containsKey(screen)) {
+                return null;
+            }
+            Resources.Theme copy = screen.getResources().newTheme();
+            copy.setTo(theme);
+            LIGHT_SCREENS.put(screen, copy);
+            return new ContextThemeWrapper(context, copy);
+        }
     }
 
     /** The activity under the context, or null. */

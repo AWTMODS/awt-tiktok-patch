@@ -35,7 +35,8 @@ import app.morphe.extension.tiktok.privacy.CleanupRunner.Source;
  *
  * <p>Comments have no service of their own in the app: the comment history is a web page. Its
  * list and the comment panel's delete go out through TikTok's general request service instead,
- * made on the same client as the liked-videos list (#442).</p>
+ * made on the same client as the liked-videos list (#442). So do the unfollows for the accounts
+ * that don't follow you back, with the form a profile's Unfollow posts.</p>
  */
 public final class AccountCleanupSources {
     /** Items asked for a page, what TikTok's own lists ask for. */
@@ -54,12 +55,18 @@ public final class AccountCleanupSources {
     static final String COMMENT_DELETE = "/aweme/v1/comment/delete/";
     /** Comments asked for a page, what the comment history page asks for. */
     static final int COMMENT_PAGE = 15;
+    /** What a profile's Follow and Unfollow send. */
+    static final String FOLLOW = "/aweme/v1/commit/follow/user/";
+    /** What a post's own Delete sends, for a post of yours (#487). */
+    static final String POST_DELETE = "/aweme/v1/aweme/delete/";
 
     static final String UPVOTE_API = "com.ss.android.ugc.aweme.upvote.api.UpvoteApi";
     static final String STORY_API = "com.ss.android.ugc.aweme.story.api.StoryApi";
+    /** Keeps the service a post's Delete goes out through, in a static field. */
+    static final String FEED_ACTION_API = "com.ss.android.ugc.aweme.feed.api.FeedActionApi";
 
-    /** What a run empties. */
-    public enum Kind { REPOSTS, LIKES, FAVORITES, COMMENTS }
+    /** What a run empties. NOT_FOLLOWING_BACK unfollows the accounts a check found first. */
+    public enum Kind { REPOSTS, LIKES, FAVORITES, COMMENTS, NOT_FOLLOWING_BACK }
 
     /** The services a run talks to, so a test can stand in for TikTok's. */
     interface Services {
@@ -75,6 +82,11 @@ public final class AccountCleanupSources {
 
         /** TikTok's general request service, for requests no service of the app declares. */
         Object network() throws Failure;
+
+        /** The service that deletes a post of yours. */
+        default Object posts() throws Failure {
+            throw new Failure(End.UNSUPPORTED, "no post service");
+        }
     }
 
     /** One of your comments as the comment history lists it. */
@@ -166,6 +178,11 @@ public final class AccountCleanupSources {
         public Object network() throws Failure {
             return built(networkService(), "general request");
         }
+
+        @Override
+        public Object posts() throws Failure {
+            return TikTokCalls.serviceIn(FEED_ACTION_API, POST_DELETE);
+        }
     };
 
     private static Object built(Object service, String what) throws Failure {
@@ -193,6 +210,9 @@ public final class AccountCleanupSources {
             case COMMENTS:
                 source = comments(services);
                 break;
+            case NOT_FOLLOWING_BACK:
+                // Only the accounts a check found are ever unfollowed: see unfollowFor.
+                throw new Failure(End.UNSUPPORTED, "unfollowing needs the checked accounts");
             default:
                 source = favorites(services);
                 break;
@@ -207,6 +227,39 @@ public final class AccountCleanupSources {
         return sameAccount(uid, pickedComments(services, cids));
     }
 
+    /** Posts of yours picked on a grid, for the account signed in now. */
+    static Source pickedPostsFor(Collection<String> ids, Services services) throws Failure {
+        String uid = SignedInUser.id();
+        if (uid == null) throw new Failure(End.STOPPED, "signed out");
+        List<String> picked = Collections.unmodifiableList(new ArrayList<>(ids));
+        return sameAccount(uid, new Source() {
+            @Override
+            public Page fetch(long cursor) {
+                return new Page(picked, cursor, false);
+            }
+
+            @Override
+            public void remove(String id) throws Failure {
+                deletePost(services, id);
+            }
+        });
+    }
+
+    /** Deletes a post of yours with the request its own Delete sends. */
+    static void deletePost(Services services, String id) throws Failure {
+        Map<String, Object> query = new HashMap<>();
+        query.put("aweme_id", id);
+        Object body = TikTokCalls.await(TikTokCalls.call(services.posts(), POST_DELETE, "deleteItem", query));
+        TikTokCalls.checkStatus(body);
+    }
+
+    /** The accounts a check found not following back (id to secure id), for the account signed in now. */
+    static Source unfollowFor(Map<String, String> accounts, Services services) throws Failure {
+        String uid = SignedInUser.id();
+        if (uid == null) throw new Failure(End.STOPPED, "signed out");
+        return sameAccount(uid, unfollow(services, accounts));
+    }
+
     static Source sameAccount(String uid, Source source) {
         return new Source() {
             @Override
@@ -219,6 +272,16 @@ public final class AccountCleanupSources {
             public void remove(String id) throws Failure {
                 check();
                 source.remove(id);
+            }
+
+            @Override
+            public CleanupRunner.Request again(String id) {
+                CleanupRunner.Request again = source.again(id);
+                if (again == null) return null;
+                return () -> {
+                    check();
+                    again.send();
+                };
             }
 
             @Override
@@ -366,6 +429,11 @@ public final class AccountCleanupSources {
             public void remove(String cid) throws Failure {
                 deleteComment(services, cid);
             }
+
+            @Override
+            public CleanupRunner.Request again(String cid) {
+                return () -> deleteCommentYouCantSee(services, cid);
+            }
         };
     }
 
@@ -382,7 +450,50 @@ public final class AccountCleanupSources {
             public void remove(String cid) throws Failure {
                 deleteComment(services, cid);
             }
+
+            @Override
+            public CleanupRunner.Request again(String cid) {
+                return () -> deleteCommentYouCantSee(services, cid);
+            }
         };
+    }
+
+    /** The accounts to unfollow as one page that's gone once each is unfollowed. */
+    static Source unfollow(Services services, Map<String, String> accounts) {
+        Map<String, String> secUids = new LinkedHashMap<>(accounts);
+        List<String> uids = Collections.unmodifiableList(new ArrayList<>(secUids.keySet()));
+        return new Source() {
+            @Override
+            public Page fetch(long cursor) {
+                return new Page(uids, cursor, false);
+            }
+
+            @Override
+            public void remove(String uid) throws Failure {
+                unfollowOne(services, uid, secUids.get(uid));
+            }
+        };
+    }
+
+    /**
+     * Unfollows one account with the form TikTok's own Unfollow posts: the account by its secure
+     * id when there is one (its plain id otherwise), type 0, and no channel or city.
+     */
+    static void unfollowOne(Services services, String uid, String secUid) throws Failure {
+        Map<String, String> form = new LinkedHashMap<>();
+        if (secUid == null || secUid.isEmpty()) {
+            form.put("user_id", uid);
+        } else {
+            form.put("sec_user_id", secUid);
+        }
+        // 1 follows, 0 unfollows.
+        form.put("type", "0");
+        form.put("channel_id", "-1");
+        form.put("city", "");
+        JSONObject body = answered(post(services.network(), FOLLOW, form));
+        // The answer carries the follow as it stands now: still following means it didn't take.
+        int now = body.optInt("follow_status", 0);
+        if (now == 1 || now == 2) throw new Failure(End.REFUSED, "still following after unfollow");
     }
 
     /** One page of the comment history from {@code offset}, newest first. */
@@ -408,10 +519,49 @@ public final class AccountCleanupSources {
         return new Comments(comments, next, flag(body.opt("has_more")));
     }
 
+    /**
+     * Deletes one comment with the comment panel's request. A status code TikTok answers for the
+     * comment itself, as it does for a comment on a video that's been deleted or made private
+     * since, marks the refusal as about this comment only, so a run asks once more with
+     * {@link #deleteCommentYouCantSee} and skips it if that's refused too (#557). A captcha or
+     * verify check, a 401, 403 or 429, an answer that isn't JSON and the signed-out code still
+     * stop the run.
+     */
     static void deleteComment(Services services, String cid) throws Failure {
+        deleteComment(services, cid, null);
+    }
+
+    /**
+     * Deletes one comment the way TikTok's comment panel does when it's opened from the comment
+     * history on a video you can't see anymore: a video made private since, or another account's
+     * Story that has expired. Comment history opens those with {@code no_permission_in_ch=1}, and
+     * the panel then adds {@link #NO_PERMISSION_SCENARIO}, which TikTok accepts where it refuses
+     * the plain delete (48.0.2 {@code CommentDeleteVM.aa3}, #557).
+     */
+    static void deleteCommentYouCantSee(Services services, String cid) throws Failure {
+        deleteComment(services, cid, NO_PERMISSION_SCENARIO);
+    }
+
+    /** The {@code scenario} the comment panel's Delete sends for a comment on a video you can't see. */
+    static final String NO_PERMISSION_SCENARIO = "5";
+
+    private static void deleteComment(Services services, String cid, String scenario) throws Failure {
         Map<String, String> form = new LinkedHashMap<>();
         form.put("cid", cid);
-        answered(post(services.network(), COMMENT_DELETE, form));
+        if (scenario != null) form.put("scenario", scenario);
+        try {
+            answered(post(services.network(), COMMENT_DELETE, form));
+        } catch (Failure refused) {
+            throw aboutThisCommentOnly(refused) ? refused.forThisItemOnly() : refused;
+        }
+    }
+
+    /** The status code TikTok answers a request with when nobody is signed in. */
+    static final int SIGNED_OUT_STATUS = 8;
+
+    /** Whether TikTok's refusal names a code about the comment asked for, not the account. */
+    static boolean aboutThisCommentOnly(Failure refused) {
+        return refused.end() == End.REFUSED && refused.code() != 0 && refused.code() != SIGNED_OUT_STATUS;
     }
 
     /** A GET through the general request service, with the app's usual query added. */
@@ -456,7 +606,7 @@ public final class AccountCleanupSources {
         }
         int status = json.optInt("status_code", 0);
         if (status != 0) {
-            throw new Failure(End.REFUSED, "status code " + status + " " + json.optString("status_msg", ""));
+            throw new Failure(End.REFUSED, "status code " + status + " " + json.optString("status_msg", ""), status);
         }
         return json;
     }

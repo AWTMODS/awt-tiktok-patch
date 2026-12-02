@@ -7,6 +7,7 @@ package app.morphe.patches.tiktok.misc.navigation
 import app.morphe.patcher.Fingerprint
 import app.morphe.patches.tiktok.shared.dispatchesOnIndex
 import app.morphe.util.getReference
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -14,6 +15,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
+import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -23,6 +25,7 @@ private const val TAB_ABILITY = "/TabAbilityAssem;"
 private const val COPY_ON_WRITE = "Ljava/util/concurrent/CopyOnWriteArrayList;"
 private const val TOP_TAB_SCENE = "scene_get_top_tab"
 private const val BOTTOM_TAB_SCENE = "scene_get_bottom_tab"
+private val LIST_QUESTIONS = setOf("isEmpty", "size")
 
 /**
  * Whether the method is a tab list getter for [scene]: fill the tabs, hand back the list.
@@ -32,28 +35,43 @@ private const val BOTTOM_TAB_SCENE = "scene_get_bottom_tab"
  * they are called on 46.2.3 and not on any build since, and through 47.5.3 each was three
  * instructions long: call the filler, read the list, return it. On 47.6.3 both grew a fast path
  * that hands back a cached list first, and the top getter's filler reports its scene one call
- * further down. What still sets the two apart from the getters beside them, which check their
- * list and rebuild it, is that each reads one own `CopyOnWriteArrayList` field, hands it straight
- * back, calls nothing on the list itself, and calls an own `()V` filler that reports
- * `scene_get_top_tab` or `scene_get_bottom_tab`, in its own body or through one of its own `()V`
- * calls. Those two strings are on every build since 46.2.3.
+ * further down. On 48.0.2 the bottom getter (`Ao1`) also seeds both lists on a cold launch when
+ * they're still empty, under a lock, so it asks its lists whether they're empty and how big they
+ * are and no longer ends on its return. What still sets the two apart from the getters beside
+ * them (`gB` and `W7` there), which check their list and hand both lists to a rebuild, is that
+ * every read of an own `CopyOnWriteArrayList` field goes straight to a return or to that list's
+ * own `isEmpty()` or `size()`, the last return hands back one own list read just before it, and
+ * the getter calls an own `()V` filler that reports `scene_get_top_tab` or
+ * `scene_get_bottom_tab`, in its own body or through one of its own `()V` calls. Those two
+ * strings are on every build since 46.2.3.
  */
 private fun Method.isTabModelList(classDef: ClassDef, scene: String): Boolean {
     val instructions = implementation?.instructions?.toList() ?: return false
-    if (instructions.size < 3) return false
-    if (instructions.last().opcode != Opcode.RETURN_OBJECT) return false
-    val handedBack = instructions[instructions.size - 2]
-    if (handedBack.opcode != Opcode.IGET_OBJECT) return false
-    val list = handedBack.getReference<FieldReference>() ?: return false
-    if (list.definingClass != classDef.type || list.type != COPY_ON_WRITE) return false
-    val ownListReads = instructions.count {
-        it.opcode == Opcode.IGET_OBJECT && it.getReference<FieldReference>()?.let { field ->
+    fun ownListRead(index: Int) = instructions.getOrNull(index)?.let { instruction ->
+        instruction.opcode == Opcode.IGET_OBJECT && instruction.getReference<FieldReference>()?.let { field ->
             field.definingClass == classDef.type && field.type == COPY_ON_WRITE
         } == true
+    } == true
+    val lastReturn = instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
+    if (!ownListRead(lastReturn - 1)) return false
+    val handedBack = instructions.indices
+        .filter { instructions[it].opcode == Opcode.RETURN_OBJECT && ownListRead(it - 1) }
+        .map { instructions[it - 1].getReference<FieldReference>()!!.name }
+        .distinct()
+    if (handedBack.size != 1) return false
+    val readsStayPut = instructions.indices.filter(::ownListRead).all { index ->
+        val list = (instructions[index] as TwoRegisterInstruction).registerA
+        val next = instructions.getOrNull(index + 1) ?: return@all false
+        when (next.opcode) {
+            Opcode.RETURN_OBJECT -> (next as OneRegisterInstruction).registerA == list
+            Opcode.INVOKE_VIRTUAL -> next.getReference<MethodReference>()?.let { call ->
+                call.definingClass == COPY_ON_WRITE && call.name in LIST_QUESTIONS && call.parameterTypes.isEmpty()
+            } == true && (next as FiveRegisterInstruction).registerCount == 1 && next.registerC == list
+            else -> false
+        }
     }
-    if (ownListReads != 1) return false
+    if (!readsStayPut) return false
     val calls = instructions.mapNotNull { it.getReference<MethodReference>() }
-    if (calls.any { it.definingClass == COPY_ON_WRITE }) return false
     val fillers = calls.filter {
         it.definingClass == classDef.type && it.returnType == "V" && it.parameterTypes.isEmpty()
     }.map { it.name }.distinct()
@@ -79,7 +97,7 @@ private fun Method.isOnlyTabModelList(classDef: ClassDef, scene: String) =
         classDef.methods.count { it.isTabModelList(classDef, scene) } == 1
 
 /**
- * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/0tdv;` on
+ * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/0qAO;` on
  * 46.2.3, `LX/066P;` on 47.0.3), but its setters keep their names, and each is the one method of
  * that name and shape in the app. Every show of the red count (Inbox) or the dot (Profile) goes
  * through them; the callers that fetch the views themselves animate them and write no visibility.
@@ -487,6 +505,66 @@ internal fun Method.backPress(): BackPress? {
     return BackPress(namedAt, tag, handledAt, handled, homeAt, home)
 }
 
+internal const val TIKTOK_BASE_MAIN_HELPER = "Lcom/ss/android/ugc/aweme/homepage/TiktokBaseMainHelper;"
+
+/**
+ * TikTok's press-twice-to-quit check, the main activity helper's onBackPressed (#489), which the
+ * main activity's Back ([BackPressFingerprint]) asks first. It quits when the time since the last
+ * Back is within a gap TikTok's settings give, and otherwise keeps the time, shows "Tap again to
+ * exit" unless the activity is finishing, and answers no, so Back goes on to the tab switch.
+ */
+internal object BackAgainFingerprint : Fingerprint(
+    name = "onBackPressed",
+    returnType = "Z",
+    parameters = listOf(),
+    custom = { method, classDef -> classDef.superclass == TIKTOK_BASE_MAIN_HELPER && method.backAgain() != null },
+)
+
+/**
+ * Where Exit with one Back answers in [BackAgainFingerprint]'s method: [firstBackAt] is the
+ * if-gtz that sends a Back past the gap on to the toast, testing the compare held in [compared];
+ * [toastAt] is the test of isFinishing()'s answer, held in [finishing], that skips the toast.
+ */
+internal class BackAgain(val firstBackAt: Int, val compared: Int, val toastAt: Int, val finishing: Int)
+
+internal fun Method.backAgain(): BackAgain? {
+    val code = implementation?.instructions?.toList() ?: return null
+    // The time since the last Back: now, less the long the helper keeps that time in.
+    val since = code.indices.firstOrNull { i ->
+        code[i].opcode == Opcode.SUB_LONG_2ADDR && code.getOrNull(i - 1)?.let { read ->
+            read.opcode == Opcode.IGET_WIDE &&
+                read.getReference<FieldReference>()?.let { it.definingClass == TIKTOK_BASE_MAIN_HELPER && it.type == "J" } == true &&
+                (read as TwoRegisterInstruction).registerA == (code[i] as TwoRegisterInstruction).registerB
+        } == true
+    } ?: return null
+    val elapsed = (code[since] as TwoRegisterInstruction).registerA
+    // That time against the gap, an int widened right before the compare.
+    val compareAt = code.indices.firstOrNull { i ->
+        i > since && code[i].opcode == Opcode.CMP_LONG && code.getOrNull(i - 1)?.opcode == Opcode.INT_TO_LONG &&
+            (code[i] as ThreeRegisterInstruction).registerB == elapsed &&
+            (code[i] as ThreeRegisterInstruction).registerC == (code[i - 1] as TwoRegisterInstruction).registerA
+    } ?: return null
+    val compared = (code[compareAt] as ThreeRegisterInstruction).registerA
+    // Past the gap is a first Back: the compare's answer is tested with if-gtz a few lines on,
+    // with nothing writing it in between.
+    val firstBackAt = (compareAt + 1..minOf(compareAt + 4, code.lastIndex)).firstOrNull {
+        code[it].opcode == Opcode.IF_GTZ && (code[it] as OneRegisterInstruction).registerA == compared
+    } ?: return null
+    if ((compareAt + 1 until firstBackAt).any { code[it].writes(compared) }) return null
+    // The toast waits on Activity.isFinishing(), whose yes skips it.
+    val toastAt = code.indices.firstOrNull { i ->
+        i > firstBackAt && code[i].opcode == Opcode.IF_NEZ && code.getOrNull(i - 1)?.opcode == Opcode.MOVE_RESULT &&
+            code.getOrNull(i - 2)?.getReference<MethodReference>()?.let {
+                it.definingClass == "Landroid/app/Activity;" && it.name == "isFinishing" && it.returnType == "Z"
+            } == true &&
+            (code[i] as OneRegisterInstruction).registerA == (code[i - 1] as OneRegisterInstruction).registerA
+    } ?: return null
+    val finishing = (code[toastAt] as OneRegisterInstruction).registerA
+    // Each answer goes in front of an instruction nothing jumps to, so no path skips it.
+    if (setOf(firstBackAt, toastAt).any { it in branchTargets() }) return null
+    return BackAgain(firstBackAt, compared, toastAt, finishing)
+}
+
 internal const val A11Y_FEED_TOOL = "Lcom/ss/android/ugc/feed/platform/panel/accessibility/A11yFeedToolComponent;"
 
 /**
@@ -527,12 +605,17 @@ internal object FeedButtonStateFingerprint : Fingerprint(
  * TikTok's handler for a hold on a bottom tab, where holding Profile opens the account switcher
  * sheet: ProfileTabLongPressHandlerImpl's observer of the tab tag the long press posts. It checks
  * the tag is "USER", logs long_press_profile_tab and shows the sheet with the
- * switch_account_long_press source, which nothing else on 47.8.3 loads.
+ * switch_account_long_press source, which nothing else loads. R8 gives the observer one of two
+ * shapes: its own onChanged (48.0.2), or a static in a shared lambda class that takes the
+ * observer first (47.9.1 to 47.9.3). Either way the tag is p1.
  */
 internal object ProfileTabSwitcherFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("Ljava/lang/Object;"),
     strings = listOf("USER", "long_press_profile_tab", "switch_account_long_press"),
+    custom = { method, _ ->
+        method.parameterTypes.lastOrNull() == "Ljava/lang/Object;" &&
+            method.parameterTypes.size == if (AccessFlags.STATIC.isSet(method.accessFlags)) 2 else 1
+    },
 )
 
 /**

@@ -21,6 +21,7 @@ import app.morphe.extension.tiktok.settings.preference.DeviceIdentityPreference;
 import app.morphe.extension.tiktok.settings.preference.GhostModePreference;
 import app.morphe.extension.tiktok.settings.preference.HookStatusPreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.LocalLikesPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
@@ -137,13 +138,34 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                             + "last status can linger.",
                     Settings.GHOST_HIDE_ONLINE_STATUS
             ));
-            addPreference(new TogglePreference(
-                    context,
-                    "Watch LIVEs unseen",
-                    "You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let "
-                            + "that host see you. Needs Ghost mode on.",
-                    Settings.GHOST_HIDE_LIVE_VIEWS
-            ));
+            // TikTok Lite's Ghost mode has neither of these two (#502).
+            if (SettingsStatus.ghostModeLiveViewsEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Watch LIVEs unseen",
+                        "You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let "
+                                + "that host see you. Needs Ghost mode on.",
+                        Settings.GHOST_HIDE_LIVE_VIEWS
+                ));
+                addPreference(new TogglePreference(
+                        context,
+                        "Double tap to let the host see you",
+                        "No eye on the video. Double tap a LIVE to let that host see you, and the "
+                                + "next LIVE you open hides you again. Needs Watch LIVEs unseen on.",
+                        Settings.GHOST_LIVE_DOUBLE_TAP
+                ));
+            }
+            if (SettingsStatus.ghostModeLocalLikesEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Keep likes on this phone",
+                        "A like you give a video stays on this phone. The heart turns red, but TikTok "
+                                + "isn't told, so the creator never sees it and it isn't on your "
+                                + "profile. Needs Ghost mode on.",
+                        Settings.GHOST_LOCAL_LIKES
+                ));
+                addPreference(new LocalLikesPreference(context));
+            }
             HookStatusPreference diagnostics = new HookStatusPreference(context);
             diagnostics.setKey("action_ghost_mode_diagnostics");
             diagnostics.setTitle(L10n.t(context, "Ghost mode diagnostics"));
@@ -329,6 +351,7 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
             // Your comments, all of them or the ones picked from your history (#442).
             addPreference(new AccountCleanupPreference(context, Kind.COMMENTS));
             addPreference(new CommentPickerPreference(context));
+            addPreference(new AccountCleanupPreference(context, Kind.NOT_FOLLOWING_BACK));
         }
     }
 }

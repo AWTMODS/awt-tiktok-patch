@@ -134,16 +134,18 @@ private object LynxFirstScreenCacheFingerprint : Fingerprint(
 )
 
 /**
- * The Lynx parameter helper, `LX/0Bav;` on 46.2.3 and `LX/09iY;` and `LX/09eO;` since.
+ * The Lynx parameter helper, `LX/0Bav;` on 46.2.3 and `LX/09iY;` and `LX/09eO;` since, `LX/0H9r;`
+ * on 47.9.3 and `LX/0Fpx;` on 48.0.2.
  *
  * <p>Four statics together name it: the reader this hooks, the two that answer with a name and a
  * map, and one that writes a value into a gson object. That last signature is what makes the set
- * specific, and exactly one class in the app carries all four on each of the three builds.
+ * specific, and exactly one class in the app carries all four. 48.0.2 swapped the writer's last
+ * two parameters: it takes (gson object, key, value), where 47.9.3 took (gson object, value, key).
  */
 private val LYNX_PARAMETER_SHAPES = setOf(
     "Ljava/lang/String;[]",
     "Ljava/util/Map;[]",
-    "V[Lcom/google/gson/n;, Ljava/lang/Object;, Ljava/lang/String;]",
+    "V[Lcom/google/gson/n;, Ljava/lang/String;, Ljava/lang/Object;]",
 )
 
 private object LynxParameterFingerprint : Fingerprint(
@@ -322,6 +324,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         // rather than half applied.
         val rewards = SearchRewardsServiceFingerprint.method
         val rewardsGetters = searchRewardsGetters()
+        val coinHotWord = coinHotWordServiceMethods()
         val nativeGuess = NativeGuessSearchFingerprint.method
         val searchHint = SearchHintObserverFingerprint.method
         val hintApplier = SearchHintApplierFingerprint.method
@@ -350,6 +353,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
         // The accessor above reaches the banner's service only. The coin and the other rewards
         // services come straight from their getters, so those take the not-downloaded branch.
         rewardsGetters.forEach { (method, getter) -> method.askBeforeLoadingSearchRewards(getter) }
+        coinHotWord.forEach { it.answerLikeTheSwitchedOffHotWordService() }
 
         IntermediatePreloadEnableFingerprint.method.guard("const/4 v0, 0x0\n                    return v0")
         nativeGuess.guard("const/4 v0, 0x0\n                    return v0")
@@ -404,7 +408,7 @@ internal fun MutableMethod.hookReentryVisibility() {
     val read = instructions.getOrNull(keyIndex + 1)
     val reference = read?.getReference<MethodReference>()
     val result = instructions.getOrNull(keyIndex + 2)
-    // The settings reader was named here as LX/0Cu8;->LJIIJJI, both of which R8 assigns. Its
+    // The settings reader was named here as LX/0CuJ;->LJIIJJI, both of which R8 assigns. Its
     // signature is what identifies it at this call site: two ints, the key this method just
     // loaded, a boolean, and an int back.
     if (read !is FiveRegisterInstruction || read.registerCount != 5 || read.registerF != keyRegister ||

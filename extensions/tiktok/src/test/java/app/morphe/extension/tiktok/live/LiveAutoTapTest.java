@@ -14,6 +14,7 @@ import android.graphics.Rect;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -422,18 +423,47 @@ public class LiveAutoTapTest {
         }
     }
 
-    @Test public void aBattleDrawnAsTwoSeatsStillNeverTapsEitherPane() {
-        // A battle shows no seat views today. Should one ever give each creator a seat, the taps
-        // stay off both panes rather than reaching the other creator's (#335).
-        List<Rect> panes = List.of(new Rect(0, 396, 358, 897), new Rect(361, 396, 720, 897));
-        List<Rect> taken = List.of(new Rect(24, 236, 230, 284), new Rect(24, 152, 442, 224));
+    @Test public void aBattleTapsTheHostsOwnPaneAndNeverItsBars() {
+        // A battle read off a 1080x2316 screen (#335). On 47.9.3 each creator's pane is a guest
+        // seat view, the other creator's listed first. A tap on the host's pane opens nothing, but
+        // above the panes sit the host's name and the score, and under them the top supporters.
+        Rect host = new Rect(0, 441, 537, 1420);
+        Rect other = new Rect(542, 441, 1080, 1420);
+        List<Rect> panes = List.of(other, host);
+        List<Rect> taken = List.of(new Rect(34, 98, 773, 199), new Rect(34, 216, 308, 284),
+                new Rect(552, 109, 760, 188), new Rect(0, 1420, 321, 1549), new Rect(759, 1420, 1080, 1549),
+                new Rect(207, 1441, 872, 1520), new Rect(996, 1335, 1035, 1397));
         for (int seed = 0; seed < 200; seed++) {
-            float[] point = LiveAutoTap.tapPoint(720, 1600, taken, panes, 32, 0, new Random(seed));
+            float[] point = LiveAutoTap.tapPoint(1080, 2316, taken, panes, 45, 0, new Random(seed));
             assertNotNull("seed " + seed, point);
-            assertClear(point, taken, panes, 32);
-            assertTrue("open room by the panes", (int) point[2] == LiveAutoTap.ABOVE_SEATS
-                    || (int) point[2] == LiveAutoTap.BELOW_SEATS);
+            assertTrue("a host-side spot " + point[2], point[2] < LiveAutoTap.ABOVE_SEATS);
+            assertTrue("in the host's pane " + point[0] + "," + point[1], point[0] > host.left
+                    && point[0] < host.right && point[1] > host.top && point[1] < host.bottom);
+            assertClear(point, taken, List.of(other), 45);
         }
+
+        // The same on a 720x1600 screen, panes listed host first.
+        List<Rect> small = List.of(new Rect(0, 396, 358, 897), new Rect(361, 396, 720, 897));
+        for (int seed = 0; seed < 200; seed++) {
+            float[] point = LiveAutoTap.tapPoint(720, 1600, List.of(), small, 32, 0, new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertTrue("in the host's pane", point[0] < 358 - 32 && point[1] > 396 && point[1] < 897);
+        }
+
+        // With the five spots used up, the finer grid across the host's pane takes over.
+        for (int seed = 0; seed < 100; seed++) {
+            float[] point = LiveAutoTap.tapPoint(1080, 2316, taken, panes, 45, 0b11111, new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertEquals(LiveAutoTap.PANE_GRID, (int) point[2]);
+            assertTrue("in the host's pane " + point[0] + "," + point[1], point[0] > host.left + 45
+                    && point[0] < host.right - 45 && point[1] > host.top + 45 && point[1] < host.bottom - 45);
+            assertClear(point, taken, List.of(other), 45);
+        }
+
+        // Once every spot in the host's pane has opened something, no tap goes out rather than
+        // one on the bars.
+        assertNull(LiveAutoTap.tapPoint(1080, 2316, taken, panes, 45, 0b11111 | 1 << LiveAutoTap.PANE_GRID,
+                new Random(1)));
     }
 
     @Test public void aSpotThatOpenedACardIsSkippedUntilEveryOneHas() {
@@ -442,6 +472,42 @@ public class LiveAutoTapTest {
         assertEquals("the chat's end is still left", 0b11111, LiveAutoTap.skipAfterCard(0b01111, 4));
         assertEquals("all seven opened something: start over", 0, LiveAutoTap.skipAfterCard(0b0111111, 6));
         assertEquals("no tap yet", 0b10, LiveAutoTap.skipAfterCard(0b10, -1));
+        // A battle tries the five spots and the grid across the host's pane.
+        int grid = 1 << LiveAutoTap.PANE_GRID;
+        assertEquals(0b1111 | grid, LiveAutoTap.skipAfterCard(0b1111, LiveAutoTap.PANE_GRID));
+        assertEquals("all a battle tries opened something: start over", 0,
+                LiveAutoTap.skipAfterCard(0b11111, LiveAutoTap.PANE_GRID));
+        assertEquals(0, LiveAutoTap.skipAfterCard(0b01111 | grid, 4));
+        assertEquals("past the last spot", 0b1, LiveAutoTap.skipAfterCard(0b1, LiveAutoTap.PANE_GRID + 1));
+    }
+
+    @Test public void nowhereToTapForThreeSecondsStopsTheTaps() {
+        FakeHost host = new FakeHost();
+        host.tapLands = false;
+        LiveAutoTap.Loop loop = new LiveAutoTap.Loop(host, 4, new Random(2));
+        assertEquals("three seconds of steps", 12, loop.missLimit());
+        loop.start();
+        host.run(11);
+        assertTrue(loop.running());
+
+        // One tap that lands starts the count again.
+        host.tapLands = true;
+        host.run(1);
+        long landed = host.now;
+        host.tapLands = false;
+        host.run(11);
+        assertTrue(loop.running());
+        host.run(1);
+
+        assertFalse(loop.running());
+        assertEquals(LiveAutoTap.End.NO_SPOT, host.stoppedWhy);
+        assertEquals(1, host.stoppedTaps);
+        assertTrue("stopped " + (host.now - landed) + " ms after the last tap",
+                host.now - landed >= 2000 && host.now - landed <= 4000);
+        assertTrue("nothing left to run", host.queue.isEmpty());
+
+        assertEquals(3, new LiveAutoTap.Loop(new FakeHost(), 1, new Random(1)).missLimit());
+        assertEquals(24, new LiveAutoTap.Loop(new FakeHost(), 8, new Random(1)).missLimit());
     }
 
     // ---- in a room ----------------------------------------------------------------------------
@@ -495,6 +561,7 @@ public class LiveAutoTapTest {
         SettingsStatus.liveControlsEnabled = false;
         LiveAutoTap.forgetSkippedSpotsForTests();
         LiveAutoTap.seatIdForTests(-1);
+        LiveAutoTap.battleIdForTests(-1);
     }
 
     private FakePage openRoom() {
@@ -567,6 +634,39 @@ public class LiveAutoTapTest {
         assertEquals("Auto tap", chip().getText().toString());
     }
 
+    @Test public void aStopBetweenATapsDownAndUpCancelsThatPressSoItNeverBecomesALongPress() {
+        openRoom();
+        boolean[] longPress = {false};
+        GestureDetector detector = new GestureDetector(activity, new GestureDetector.SimpleOnGestureListener() {
+            @Override public void onLongPress(MotionEvent event) {
+                longPress[0] = true;
+            }
+        });
+        room.setOnTouchListener((view, event) -> {
+            touches.add(new int[]{event.getActionMasked(), Math.round(event.getX()), Math.round(event.getY())});
+            detector.onTouchEvent(event);
+            return true;
+        });
+        chip().performClick();
+        for (int waited = 0; waited < 3000; waited += 5) {
+            if (!touches.isEmpty() && touches.get(touches.size() - 1)[0] == MotionEvent.ACTION_DOWN) break;
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(5));
+        }
+        assertFalse("a tap went down", touches.isEmpty());
+        int held = touches.size() - 1;
+        assertEquals("caught a tap between its down and up", MotionEvent.ACTION_DOWN, touches.get(held)[0]);
+
+        // The LIVE menu's row stops it from another window, so no touch in the room ends that press.
+        chip().performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
+
+        // A cancel reaches the view unshifted (ViewGroup passes it on as is), so only its order is checked.
+        assertEquals("one touch after the held down, and no tap after Stop", held + 2, touches.size());
+        assertEquals("the stop cancels the press it left open", MotionEvent.ACTION_CANCEL, touches.get(held + 1)[0]);
+        assertFalse("the room never sees a long press", longPress[0]);
+        assertEquals("Auto tap", chip().getText().toString());
+    }
+
     @Test public void inAGuestGridTheTapsStayOffEverySeat() {
         openRoom();
         int width = room.getWidth();
@@ -599,6 +699,311 @@ public class LiveAutoTapTest {
                 assertFalse("on a seat at " + touch[1] + "," + touch[2], rect.contains(touch[1], touch[2]));
             }
             assertTrue("just above the seats at " + touch[2], touch[2] < top && touch[2] > height * 0.15f);
+        }
+    }
+
+    private View addAt(View view, Rect rect) {
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(rect.width(), rect.height());
+        params.leftMargin = rect.left;
+        params.topMargin = rect.top;
+        room.addView(view, params);
+        return view;
+    }
+
+    private void seatAt(int seat, Rect rect) {
+        View view = new View(activity);
+        view.setId(seat);
+        addAt(view, rect);
+    }
+
+    /** A battle's countdown, hidden inside a shown holder, the way a battle room carries it. */
+    private void countdownAt(int countdown, Rect rect) {
+        FrameLayout holder = new FrameLayout(activity);
+        TextView count = new TextView(activity);
+        count.setId(countdown);
+        count.setVisibility(View.GONE);
+        holder.addView(count);
+        addAt(holder, rect);
+    }
+
+    private void assertEveryTapIn(Rect pane, List<Rect> never) {
+        assertTrue("taps " + downs(), downs() >= 5);
+        for (int[] touch : touches) {
+            assertTrue("in the host's pane " + pane.toShortString() + " at " + touch[1] + "," + touch[2],
+                    pane.contains(touch[1], touch[2]));
+            for (Rect rect : never) {
+                assertFalse("on " + rect.toShortString() + " at " + touch[1] + "," + touch[2],
+                        rect.contains(touch[1], touch[2]));
+            }
+        }
+    }
+
+    @Test public void aBattleWithAGuestOnOneTeamStillTapsTheHostsPane() {
+        // A 1v1 battle where a third seat sits in the other creator's pane (#335). The panes no
+        // longer read as a clean pair of two seats, so the taps went to the rows by the seats: the
+        // host's name above (their profile) and the supporters under them (the ranking).
+        openRoom();
+        int width = room.getWidth();
+        int height = room.getHeight();
+        int seat = View.generateViewId();
+        int countdown = View.generateViewId();
+        LiveAutoTap.seatIdForTests(seat);
+        LiveAutoTap.battleIdForTests(countdown);
+        int top = height * 22 / 100;
+        int bottom = height * 62 / 100;
+        Rect host = new Rect(0, top, width / 2 - 2, bottom);
+        Rect other = new Rect(width / 2 + 2, top, width, bottom);
+        Rect guest = new Rect(width * 3 / 4, bottom - height / 8, width, bottom);
+        // The other creator's pane comes first in the tree, as on 47.9.3.
+        for (Rect rect : List.of(other, guest, host)) seatAt(seat, rect);
+        Rect names = new Rect(0, height * 15 / 100, width, top - 2);
+        Rect supporters = new Rect(0, bottom + 2, width, bottom + height / 10);
+        addAt(new com.lynx.tasm.LynxView(activity), names);
+        addAt(new com.lynx.tasm.LynxView(activity), supporters);
+        countdownAt(countdown, new Rect(width / 2 - 30, top + 4, width / 2 + 30, top + 30));
+        shadowOf(Looper.getMainLooper()).idle();
+
+        chip().performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1500));
+
+        assertEveryTapIn(host, List.of(other, guest, names, supporters));
+    }
+
+    @Test public void aBattleLowerDownTapsTheMiddleOfTheHostsPaneNotTheBarAboveIt() {
+        // A battle whose panes sit lower and don't line up (#335): the other creator's runs taller.
+        // The room's fixed spots then land on the bar above the host's pane, the host's name and
+        // the score, drawn by a Lynx page that no tap target scan lists. The countdown says it's a
+        // battle, and the taps go to the middle of the host's pane as measured.
+        openRoom();
+        int width = room.getWidth();
+        int height = room.getHeight();
+        int seat = View.generateViewId();
+        int countdown = View.generateViewId();
+        LiveAutoTap.seatIdForTests(seat);
+        LiveAutoTap.battleIdForTests(countdown);
+        Rect host = new Rect(0, height * 45 / 100, width / 2 - 2, height * 80 / 100);
+        Rect other = new Rect(width / 2 + 2, height * 40 / 100, width, height * 85 / 100);
+        seatAt(seat, other);
+        seatAt(seat, host);
+        Rect bar = new Rect(0, height * 33 / 100, width, height * 44 / 100);
+        addAt(new com.lynx.tasm.LynxView(activity), bar);
+        // The supporters row is one part of a Lynx page laid over the whole room.
+        com.lynx.tasm.LynxView page = new com.lynx.tasm.LynxView(activity);
+        Rect supporters = new Rect(0, height * 81 / 100, width, height * 88 / 100);
+        View row = new View(activity);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(supporters.width(), supporters.height());
+        params.topMargin = supporters.top;
+        page.addView(row, params);
+        addAt(page, new Rect(0, 0, width, height));
+        countdownAt(countdown, new Rect(width / 2 - 30, height * 40 / 100, width / 2 + 30, height * 43 / 100));
+        shadowOf(Looper.getMainLooper()).idle();
+
+        chip().performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1500));
+
+        assertEveryTapIn(host, List.of(other, bar, supporters));
+    }
+
+    /**
+     * The 1v1 battle the S22 read on 48.0.2 (#335), 1080x2316: two panes under the score bar and
+     * the timer, and a Lynx page over the room whose layer for the host's pane, 534x934 and
+     * under a quarter of the room, holds the pane's win streak badge.
+     */
+    private static final Rect BATTLE_HOST = new Rect(0, 441, 537, 1420);
+    private static final Rect BATTLE_OTHER = new Rect(542, 441, 1080, 1420);
+    private static final Rect BATTLE_LAYER = new Rect(0, 486, 534, 1420);
+    private static final Rect BATTLE_BAR = new Rect(0, 441, 1080, 486);
+    private static final Rect BATTLE_TIMER = new Rect(0, 486, 1080, 554);
+    private static final Rect BATTLE_BADGE = new Rect(23, 509, 124, 559);
+
+    private static List<Rect> battleTaken() {
+        // The host's pill, the Auto tap chip, the top supporters and the gift points notice.
+        return List.of(new Rect(34, 98, 773, 199), new Rect(831, 529, 1046, 664),
+                new Rect(0, 1420, 321, 1504), new Rect(759, 1420, 1080, 1504), new Rect(34, 1441, 1046, 1504));
+    }
+
+    @Test public void theBattlesOwnLayerOverTheHostsPaneLeavesItOpen() {
+        // The layer counted as one Lynx part covering the whole pane, so every spot in it read as
+        // taken and no tap ever went out: the chip sat at 0 for 90 s on the S22.
+        List<Rect> seats = List.of(BATTLE_HOST, BATTLE_OTHER);
+        List<Rect> drawn = List.of(BATTLE_LAYER, BATTLE_BAR, BATTLE_TIMER, BATTLE_BADGE);
+        List<Rect> never = List.of(BATTLE_OTHER, BATTLE_BAR, BATTLE_TIMER, BATTLE_BADGE);
+        for (int seed = 0; seed < 200; seed++) {
+            float[] point = LiveAutoTap.pickPoint(1080, 2316, battleTaken(), seats, drawn, true, 45, 0,
+                    new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertTrue("in the host's pane " + point[0] + "," + point[1], point[0] > 45 && point[0] < 537 - 45
+                    && point[1] > 554 + 45 && point[1] < 1420 - 45);
+            assertClear(point, battleTaken(), never, 45);
+        }
+    }
+
+    /** The battle's Lynx page as the room's views hold it: a page over the room, its root, and its parts. */
+    private void battlePage(Rect layer, List<Rect> inLayer, List<Rect> rows) {
+        com.lynx.tasm.LynxView page = new com.lynx.tasm.LynxView(activity);
+        FrameLayout root = new FrameLayout(activity);
+        page.addView(root, new FrameLayout.LayoutParams(room.getWidth(), room.getHeight()));
+        FrameLayout paneLayer = new FrameLayout(activity);
+        FrameLayout.LayoutParams at = new FrameLayout.LayoutParams(layer.width(), layer.height());
+        at.leftMargin = layer.left;
+        at.topMargin = layer.top;
+        root.addView(paneLayer, at);
+        for (Rect part : inLayer) {
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(part.width(), part.height());
+            params.leftMargin = part.left - layer.left;
+            params.topMargin = part.top - layer.top;
+            paneLayer.addView(new View(activity), params);
+        }
+        for (Rect row : rows) {
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(row.width(), row.height());
+            params.leftMargin = row.left;
+            params.topMargin = row.top;
+            root.addView(new View(activity), params);
+        }
+        addAt(page, new Rect(0, 0, room.getWidth(), room.getHeight()));
+    }
+
+    /** {@code rect} of the 1080x2316 battle, scaled to the test room. */
+    private Rect scaled(Rect rect) {
+        float x = room.getWidth() / 1080f;
+        float y = room.getHeight() / 2316f;
+        return new Rect(Math.round(rect.left * x), Math.round(rect.top * y), Math.round(rect.right * x),
+                Math.round(rect.bottom * y));
+    }
+
+    @Test public void aOneOnOneBattleTapsTheHostsPaneThroughTheBattlesLynxPage() {
+        // The same battle through the views a room holds, chip to taps (#335).
+        openRoom();
+        int seat = View.generateViewId();
+        int countdown = View.generateViewId();
+        LiveAutoTap.seatIdForTests(seat);
+        LiveAutoTap.battleIdForTests(countdown);
+        Rect host = scaled(BATTLE_HOST);
+        Rect other = scaled(BATTLE_OTHER);
+        seatAt(seat, host);
+        seatAt(seat, other);
+        Rect bar = scaled(BATTLE_BAR);
+        Rect timer = scaled(BATTLE_TIMER);
+        Rect badge = scaled(BATTLE_BADGE);
+        battlePage(scaled(BATTLE_LAYER), List.of(badge), List.of(bar, timer));
+        countdownAt(countdown, new Rect(room.getWidth() / 2 - 20, timer.top, room.getWidth() / 2 + 20, timer.bottom));
+        shadowOf(Looper.getMainLooper()).idle();
+
+        chip().performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1500));
+
+        assertEveryTapIn(host, List.of(other, bar, timer, badge));
+    }
+
+    @Test public void withTheMiddleOfTheHostsPaneCoveredTheTapsGoToTheGridAroundIt() {
+        // Something the battle shows across the middle of the host's pane, over all five spots:
+        // the grid's nearest open row is above it, still well under the timer.
+        Rect middle = new Rect(134, 764, 403, 1097);
+        List<Rect> seats = List.of(BATTLE_HOST, BATTLE_OTHER);
+        List<Rect> drawn = List.of(BATTLE_LAYER, BATTLE_BAR, BATTLE_TIMER, BATTLE_BADGE, middle);
+        List<Rect> never = List.of(BATTLE_OTHER, BATTLE_BAR, BATTLE_TIMER, BATTLE_BADGE, middle);
+        for (int seed = 0; seed < 200; seed++) {
+            float[] point = LiveAutoTap.pickPoint(1080, 2316, battleTaken(), seats, drawn, true, 45, 0,
+                    new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertEquals(LiveAutoTap.PANE_GRID, (int) point[2]);
+            assertTrue("in the host's pane " + point[0] + "," + point[1], point[0] > 45 && point[0] < 537 - 45
+                    && point[1] > 554 + 45 && point[1] < 1420 - 45);
+            assertClear(point, battleTaken(), never, 45);
+        }
+        int all = 0b11111 | 1 << LiveAutoTap.PANE_GRID;
+        assertNull(LiveAutoTap.pickPoint(1080, 2316, battleTaken(), seats, drawn, true, 45, all, new Random(1)));
+
+        // Covered from its top to its bottom by two parts, each under half the pane (one part over half of
+        // it is the battle's own layer, which passes taps on), the pane has no safe spot left.
+        List<Rect> covered = List.of(BATTLE_LAYER, BATTLE_BAR, BATTLE_TIMER, new Rect(0, 554, 537, 987),
+                new Rect(0, 987, 537, 1420));
+        assertNull(LiveAutoTap.pickPoint(1080, 2316, battleTaken(), seats, covered, true, 45, 0, new Random(1)));
+    }
+
+    @Test public void theLogSaysWhyNoSpotWasFreeAndWhereTheFirstTapWent() {
+        List<Rect> seats = List.of(BATTLE_HOST, BATTLE_OTHER);
+        Rect card = new Rect(0, 441, 537, 1420);
+        List<Rect> taken = new ArrayList<>(battleTaken());
+        taken.add(card);
+        String[] why = LiveAutoTap.whyNoSpot(1080, 2316, taken, seats, List.of(BATTLE_LAYER, BATTLE_BAR), true, 45, 0);
+        assertEquals("battle pane covered by tap targets and Lynx parts", why[0]);
+        assertTrue(why[1], why[1].contains("host pane [0,441][537,1420]"));
+        assertTrue(why[1], why[1].contains("tap target [0,441][537,1420]"));
+        assertTrue(why[1], why[1].contains("Lynx part [0,441][1080,486]"));
+        assertTrue(why[1], why[1].contains("pane layer (passes taps) [0,486][534,1420]"));
+        assertFalse("the other creator's pane isn't over the host's", why[1].contains("seat [542"));
+
+        assertEquals("battle pane, every spot skipped", LiveAutoTap.whyNoSpot(1080, 2316, battleTaken(), seats,
+                List.of(), true, 45, 0b11111 | 1 << LiveAutoTap.PANE_GRID)[0]);
+        assertEquals("battle with no host pane, host side covered by Lynx parts", LiveAutoTap.whyNoSpot(1080, 2316,
+                List.of(), List.of(), List.of(new Rect(0, 500, 1080, 1200)), true, 45, 0)[0]);
+        assertEquals("host side covered by nothing listed",
+                LiveAutoTap.whyNoSpot(1080, 2316, List.of(), List.of(), List.of(), false, 45, 0)[0]);
+
+        String[] spot = LiveAutoTap.tapPlace(1080, 2316, seats, true, 45, 1);
+        assertEquals("battle pane spot", spot[0]);
+        assertEquals("spot 1, host pane [0,441][537,1420], battle countdown", spot[1]);
+        assertEquals("battle pane grid", LiveAutoTap.tapPlace(1080, 2316, seats, true, 45, LiveAutoTap.PANE_GRID)[0]);
+        assertEquals("row above the seats", LiveAutoTap.tapPlace(1080, 2316, seats, false, 45, LiveAutoTap.ABOVE_SEATS)[0]);
+        assertEquals("host side", LiveAutoTap.tapPlace(1080, 2316, List.of(), false, 45, 0)[0]);
+    }
+
+    @Test public void aBattleWithNoSafeSpotStopsWithAToastInsteadOfSittingAtZero() {
+        // Something that takes a tap covers the whole host's pane: no tap may go out, and after a
+        // few seconds of that the chip says Auto tap again and a toast says why.
+        openRoom();
+        int seat = View.generateViewId();
+        int countdown = View.generateViewId();
+        LiveAutoTap.seatIdForTests(seat);
+        LiveAutoTap.battleIdForTests(countdown);
+        Rect host = scaled(BATTLE_HOST);
+        seatAt(seat, host);
+        seatAt(seat, scaled(BATTLE_OTHER));
+        View card = new View(activity);
+        card.setOnClickListener(clicked -> { });
+        addAt(card, host);
+        countdownAt(countdown, scaled(BATTLE_TIMER));
+        shadowOf(Looper.getMainLooper()).idle();
+        org.robolectric.shadows.ShadowToast.reset();
+
+        chip().performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2000));
+        assertTrue("still trying", chip().getText().toString().startsWith("● 0"));
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2500));
+
+        assertEquals("no tap went out", 0, downs());
+        assertEquals("Auto tap", chip().getText().toString());
+        assertEquals("Auto tap stopped. No safe spot to tap.", org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+        String why = LiveAutoTap.lastNoSpotForTests();
+        assertNotNull(why);
+        assertTrue(why, why.contains("tap target " + host.toShortString()));
+    }
+
+    @Test public void aRoomInABattleNeverTapsTheRowsWhateverShapeItsSeatsTake() {
+        // The seats of a guest grid, but the room shows a battle's countdown: the taps stay in the
+        // host's tile, the biggest seat on the left, and with every spot there used up none go out.
+        List<Rect> seats = List.of(new Rect(361, 428, 720, 752), new Rect(0, 428, 358, 1080),
+                new Rect(361, 755, 720, 1080));
+        Rect tile = seats.get(1);
+        List<Rect> drawn = List.of(new Rect(0, 300, 720, 420), new Rect(0, 1090, 720, 1160));
+        for (int seed = 0; seed < 200; seed++) {
+            float[] point = LiveAutoTap.pickPoint(720, 1600, List.of(), seats, drawn, true, 32, 0, new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertTrue("a pane spot " + point[2], point[2] < LiveAutoTap.ABOVE_SEATS);
+            assertTrue("in the host's tile " + point[0] + "," + point[1], point[0] > tile.left + 32
+                    && point[0] < tile.right - 32 && point[1] > tile.top + 32 && point[1] < tile.bottom - 32);
+        }
+        assertNull(LiveAutoTap.pickPoint(720, 1600, List.of(), seats, drawn, true, 32,
+                0b11111 | 1 << LiveAutoTap.PANE_GRID, new Random(1)));
+
+        // With no seats on screen at all, the host's side of the room, still off the Lynx parts.
+        List<Rect> bars = List.of(new Rect(0, 760, 720, 830));
+        for (int seed = 0; seed < 100; seed++) {
+            float[] point = LiveAutoTap.pickPoint(720, 1600, List.of(), List.of(), bars, true, 32, 0, new Random(seed));
+            assertNotNull("seed " + seed, point);
+            assertTrue(point[0] < 720 * 0.45f);
+            assertClear(point, bars, List.of(), 32);
         }
     }
 

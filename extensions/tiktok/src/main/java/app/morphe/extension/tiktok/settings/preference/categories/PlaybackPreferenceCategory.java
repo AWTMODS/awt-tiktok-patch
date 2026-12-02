@@ -20,8 +20,12 @@ import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
+import app.morphe.extension.tiktok.settings.preference.SwitchListPreference;
+import app.morphe.extension.tiktok.playback.PlaybackQuality;
 import app.morphe.extension.tiktok.speed.HoldSpeedHud;
 import app.morphe.extension.tiktok.speed.PlaybackSpeedPatch;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @SuppressWarnings("deprecation")
@@ -130,6 +134,36 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "A LIVE room shows how many people are watching as a rounded number like 1.2K. "
                             + "This shows the exact count instead.",
                     Settings.SHOW_EXACT_LIVE_VIEWERS));
+            addPreference(new TogglePreference(context, "Show exact LIVE battle scores",
+                    "In a LIVE battle, TikTok caps the big scores viewers see while the host sees the "
+                            + "whole number. This shows the whole score in the battle bar and the co-host windows.",
+                    Settings.SHOW_EXACT_BATTLE_SCORES));
+            addPreference(new TogglePreference(context, "Show the room ID and your connection",
+                    "Adds a small line to LIVE rooms with the room's ID and how your own connection "
+                            + "to the stream is doing, as TikTok's player measures it: ping, latency and "
+                            + "download speed. Tap the line to shrink it to a dot, and tap the dot to bring it "
+                            + "back. Hold the line to copy the room ID.",
+                    Settings.LIVE_ROOM_INFO));
+            List<SwitchListPreference.Item> roomLineParts = new ArrayList<>();
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Room ID"), Settings.HIDE_LIVE_ROOM_ID));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Ping"), Settings.HIDE_LIVE_PING));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Latency"), Settings.HIDE_LIVE_LATENCY));
+            roomLineParts.add(new SwitchListPreference.Item(L10n.t(context, "Download speed"),
+                    Settings.HIDE_LIVE_DOWNLOAD_SPEED));
+            addPreference(new SwitchListPreference(context, "live_room_info_hidden_parts",
+                    "Hide parts of the room line",
+                    "Pick what to leave off the small line with the room ID and your connection. The rest stays on it.",
+                    roomLineParts));
+            addPreference(new TogglePreference(context, "Show how long a LIVE has been on",
+                    "Adds a small line to LIVE rooms with how long the host has been live, counted from "
+                            + "when the room started. With the room ID on too, it goes under that. Tap the "
+                            + "line to shrink it to a dot.",
+                    Settings.LIVE_RUNNING_TIME));
+            addPreference(new TogglePreference(context, "Swipe LIVEs in your Following row's order",
+                    "After a LIVE you open from the row at the top of Following, swiping takes you "
+                            + "through the row's other LIVEs in the order they sit there, starting with the "
+                            + "next one. TikTok's own picks come after them.",
+                    Settings.LIVE_FOLLOWING_ROW_ORDER));
             addPreference(new TogglePreference(context, "Offer LIVE quality in more rooms",
                     "TikTok lets you pick a LIVE's quality only in some rooms. This adds Video "
                             + "quality to the menu in most of the others, and the next room opens at the quality "
@@ -140,6 +174,12 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "that quality again after a restart. A room whose stream doesn't have it "
                             + "opens at TikTok's choice.",
                     Settings.REMEMBER_LIVE_QUALITY));
+            addPreference(new ChoicePreference(context, "Start LIVEs at", Settings.LIVE_START_QUALITY,
+                    app.morphe.extension.tiktok.live.LiveControls.START_QUALITY_LABELS,
+                    app.morphe.extension.tiktok.live.LiveControls.START_QUALITY_VALUES)
+                    .withNote("A LIVE room opens at this quality until you pick another one, and that pick "
+                            + "carries to the next rooms until TikTok closes. A room whose stream doesn't have "
+                            + "it opens at TikTok's choice."));
             addPreference(new TogglePreference(context, "Offer Audio only in LIVE quality",
                     "Adds Audio only to a LIVE's Video quality list. The room plays its sound without "
                             + "the picture, which uses much less data, until you pick another quality or "
@@ -153,6 +193,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "A LIVE you swipe to comes back with its chat, gifts and buttons showing. This "
                             + "keeps clear screen on from room to room until you turn it off.",
                     Settings.KEEP_LIVE_CLEAR_SCREEN));
+            addPreference(new TogglePreference(context, "Hide LIVE chat",
+                    "Hides the chat messages that scroll over a LIVE's video. The comment box and "
+                            + "the room's buttons stay.",
+                    Settings.HIDE_LIVE_CHAT));
             addPreference(new TogglePreference(context, "Offer full screen in more LIVEs",
                     "TikTok shows its full screen button only in LIVEs streamed from a computer or "
                             + "a shared screen. This shows it in every other LIVE with a wide video.",
@@ -161,6 +205,31 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "With TikTok in dark mode, a LIVE room still opens its share menu, fan club "
                             + "and other panels in light colors. This opens them dark.",
                     Settings.DARK_LIVE_PANELS));
+            // The card a tap on a name opens in a room (#487).
+            addPreference(new ChoicePreference(context, "LIVE profile card background", Settings.LIVE_CARD_BACKGROUND,
+                    new String[]{"TikTok's color", "Black", "Dark gray", "Light gray", "White"},
+                    new String[]{"off", "black", "dark_gray", "light_gray", "white"})
+                    .withNote("Colors the card a tap on a name opens in a LIVE room. Chips, buttons and "
+                            + "boxes on it keep their own colors, and while a color is picked the card skips "
+                            + "Dark LIVE panels."));
+            addPreference(new ChoicePreference(context, "LIVE profile card text", Settings.LIVE_CARD_TEXT,
+                    new String[]{"Automatic", "White", "Light gray", "Black", "Yellow"},
+                    new String[]{"off", "white", "light_gray", "black", "yellow"})
+                    .withNote("Colors the text drawn on the card itself. Automatic picks white or black, "
+                            + "whichever stands out from the card."));
+            List<SwitchListPreference.Item> cardRows = new ArrayList<>();
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Upcoming LIVE events"), Settings.HIDE_LIVE_CARD_EVENTS));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Products in the LIVE"), Settings.HIDE_LIVE_CARD_PRODUCTS));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Shop"), Settings.HIDE_LIVE_CARD_SHOP));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Shop rating"), Settings.HIDE_LIVE_CARD_SHOP_RATING));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Group chat"), Settings.HIDE_LIVE_CARD_GROUP_CHAT));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Bulletin board"), Settings.HIDE_LIVE_CARD_BULLETIN_BOARD));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Gift gallery"), Settings.HIDE_LIVE_CARD_GIFT_GALLERY));
+            cardRows.add(new SwitchListPreference.Item(L10n.t(context, "Festival honors"), Settings.HIDE_LIVE_CARD_FEST_HONORS));
+            addPreference(new SwitchListPreference(context, "live_card_hidden_rows",
+                    "Hide rows on LIVE profile cards",
+                    "Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.",
+                    cardRows));
             addPreference(new TogglePreference(context, "Record LIVEs you watch",
                     "Adds a Record button to LIVE rooms. Tap it to start or stop recording. Leaving the room also stops a recording.",
                     Settings.RECORD_LIVE));
@@ -181,7 +250,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     .withNote("Stream only saves the room's own video, as before. Screen records what your "
                             + "phone shows while you watch, with the sound the app plays when TikTok has the "
                             + "microphone permission. Android asks you to allow screen recording each time, and "
-                            + "shows its own notice while it records."));
+                            + "shows its own notice while it records. A screen recording looks as sharp as the "
+                            + "quality you're watching. Hold the Record button in a LIVE to change it."));
             addPreference(new TogglePreference(context, "Auto tap in LIVE rooms",
                     "Adds an Auto tap button to LIVE rooms. Tap it to send taps to the stream at a steady "
                             + "pace, and tap it again to stop. It also stops when you leave or swipe to "
@@ -194,6 +264,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(new ChoicePreference(context, "Size of the LIVE buttons", Settings.LIVE_BUTTON_SIZE,
                     new String[]{"Smallest", "Small", "Normal"},
                     new String[]{"32", "40", "48"}));
+            addPreference(new TogglePreference(context, "LIVE buttons in the long-press menu",
+                    "Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts "
+                            + "them in the menu you get by holding the middle of a LIVE.",
+                    Settings.LIVE_BUTTONS_IN_MENU));
             addPreference(new TogglePreference(context, "LIVE name alerts",
                     "Tells you when your name comes up in a LIVE, in the chat or said out loud in a room "
                             + "with captions on. You get a notification when TikTok's notifications are on, "
@@ -376,6 +450,11 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "opened up, still shows the whole video.",
                     Settings.FIT_FILLS_TALL_SCREEN));
             addPreference(fill);
+            // #505: Fill leaves wide and square videos whole (#394); this crops them too.
+            addPreference(new TogglePreference(context, "Fill wide videos too",
+                    "With the switch above on, landscape and square videos are cropped to cover "
+                            + "the screen too, so only their middle shows. Off, they stay whole.",
+                    Settings.FILL_WIDE_VIDEOS));
             addPreference(stretch);
             addPreference(blend);
             if (middle != null) addPreference(middle);
@@ -501,6 +580,11 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                                     + "With Up and down, slide up for faster and down for slower, and slide to the side "
                                     + "to lock it, so a hold near the edge still reaches every speed."));
                 }
+                addPreference(new NumberInputPreference(context, "Hold speed bubble size",
+                        L10n.f(context, "How big the bubble is drawn, from %1$d to %2$d. 100 is the normal size, "
+                                        + "which already grows with your phone's font size.",
+                                Settings.HOLD_SPEED_HUD_SIZE.minimum(), Settings.HOLD_SPEED_HUD_SIZE.maximum()),
+                        Settings.HOLD_SPEED_HUD_SIZE, "%1$s%%"));
             }
             if (SettingsStatus.hideSpeedToastsEnabled) {
                 addPreference(new TogglePreference(context, "Hide speed messages",
@@ -519,6 +603,18 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(new ChoicePreference(context, "On mobile data", Settings.PLAYBACK_QUALITY_METERED,
                     new String[]{"No limit", "Highest", "Lowest", "1080p", "720p", "540p", "480p", "360p"},
                     new String[]{"off", "highest", "lowest", "1080", "720", "540", "480", "360"}));
+            String[] limits = PlaybackQuality.BITRATE_LIMITS;
+            String[] limitLabels = new String[limits.length];
+            limitLabels[0] = "No limit";
+            // 1.5 Mb/s (#533) reads with the decimal mark of the language the settings show.
+            java.text.NumberFormat rate = java.text.NumberFormat.getNumberInstance(L10n.shownLocale(context));
+            for (int i = 1; i < limits.length; i++) {
+                limitLabels[i] = L10n.f(context, "%1$s Mb/s", rate.format(new java.math.BigDecimal(limits[i])));
+            }
+            addPreference(new ChoicePreference(context, "Video bitrate limit",
+                    Settings.PLAYBACK_BITRATE_LIMIT, limitLabels, limits)
+                    .withNote("A video heavier than this plays a lighter version. "
+                            + "If none fits, it plays its lightest one."));
         }
         if (SettingsStatus.sdrPlaybackEnabled) {
             addPreference(new TogglePreference(context, "Play SDR instead of HDR",

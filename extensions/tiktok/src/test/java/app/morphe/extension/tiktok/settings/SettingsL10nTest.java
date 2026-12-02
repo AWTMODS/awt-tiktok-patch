@@ -384,7 +384,9 @@ public class SettingsL10nTest {
     @Test public void noKeyCarriesALimitThatLivesInACodeConstant() throws Exception {
         java.util.regex.Pattern limit = java.util.regex.Pattern.compile(
                 "\\bfour seconds\\b|\\b4,?096\\b|\\b10,?000\\b|\\b256 KB\\b|\\b64 KB\\b|\\b1-1000\\b"
-                        + "|\\b12 to 48\\b|\\b0\\.5 to 3\\b|\\b8 (?:comma-separated )?speeds\\b");
+                        + "|\\b12 to 48\\b|\\b0\\.5 to 3\\b|\\b8 (?:comma-separated )?speeds\\b"
+                        // GridSort.LOAD_CAP: the grid sort note still said 300 after #180 raised it.
+                        + "|\\b(?:300|1,?000) videos\\b|\\bup to (?:300|1,?000)\\b");
         List<String> offenders = new ArrayList<>();
         for (String key : readTable(ENGLISH_BASE).keySet()) {
             if (limit.matcher(key).find()) offenders.add(key);
@@ -464,9 +466,11 @@ public class SettingsL10nTest {
                             + "' where the key ends with '" + terminator(key) + "' in: " + key);
                 }
 
-                // German opens low and closes high. Everything else here uses the English pair.
-                char open = "de".equals(language) ? '\u201e' : '\u201c';
-                char close = "de".equals(language) ? '\u201c' : '\u201d';
+                // German and Bulgarian open low and close high. Everything else here uses the
+                // English pair.
+                boolean lowOpen = "de".equals(language) || "bg".equals(language);
+                char open = lowOpen ? '\u201e' : '\u201c';
+                char close = lowOpen ? '\u201c' : '\u201d';
                 long opened = value.chars().filter(c -> c == open).count();
                 long closed = value.chars().filter(c -> c == close).count();
                 if (opened != closed) {
@@ -3507,6 +3511,9 @@ public class SettingsL10nTest {
     private static boolean isValueRatherThanProse(String text) {
         return text.matches("\\d+p")
                 || text.matches("\\d+(\\.\\d+)?x")
+                // Its key, %1$s Mb/s, is too nearly all placeholder for the template check.
+                // 1.5 Mb/s (#533) takes the shown language's decimal mark and digits.
+                || text.matches("\\p{Nd}+(\\p{P}\\p{Nd}+)? Mb/s")
                 || text.matches("[A-Za-z]+(/[A-Za-z0-9_-]+)+")
                 || text.matches(".*\\(\\d{5,6}\\)");
     }

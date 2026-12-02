@@ -111,6 +111,7 @@ public class LivePanelThemeTest {
     }
 
     @After public void tearDown() {
+        LivePanelTheme.colorThemeForTests = null;
         ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess", ClassParameter.from(boolean.class, false));
         SettingsStatus.liveControlsEnabled = false;
         Settings.DARK_LIVE_PANELS.save(Settings.DARK_LIVE_PANELS.defaultValue);
@@ -119,6 +120,7 @@ public class LivePanelThemeTest {
         ReflectionHelpers.<Map<?, ?>>getStaticField(LivePanelTheme.class, "DARK_PANELS").clear();
         // A Spark page asked with no activity looks for any darkened room, so none carries over.
         ReflectionHelpers.<Map<?, ?>>getStaticField(LivePanelTheme.class, "LIGHT_ROOMS").clear();
+        ReflectionHelpers.<Map<?, ?>>getStaticField(LivePanelTheme.class, "LIGHT_SCREENS").clear();
     }
 
     private static int textColor(Context context) {
@@ -498,6 +500,198 @@ public class LivePanelThemeTest {
         assertEquals(0xFF161823, stockTitle.getCurrentTextColor());
     }
 
+    /**
+     * #362: the Muted and Blocked lists' Unmute and Remove buttons are TikTok's white at 12% with a
+     * fixed #161823 label. Over the panel's dark sheet that fill is a dark gray, so the label read
+     * dark on dark; it goes white like the page's other dark ink, while a label on an opaque
+     * light chip keeps its own.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void aPageButtonOnASeeThroughFillHasItsDarkLabelLit() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        ShareDialog admin = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+        LivePanelTheme.darkLivePanel(admin, tiktok);
+
+        android.widget.LinearLayout root = new android.widget.LinearLayout(dark);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        GradientDrawable button = new GradientDrawable();
+        button.setColor(0x1EFFFFFF);
+        button.setStroke(3, 0x00FFFFFF);
+        button.setCornerRadius(6);
+        TextView unmute = text(dark, 0xFF161823);
+        unmute.setBackground(button);
+        root.addView(unmute, new android.widget.LinearLayout.LayoutParams(250, 80));
+        GradientDrawable white = new GradientDrawable();
+        white.setColor(Color.WHITE);
+        TextView onChip = text(dark, 0xFF161823);
+        onChip.setBackground(white);
+        root.addView(onChip, new android.widget.LinearLayout.LayoutParams(250, 80));
+
+        ManageList page = new ManageList();
+        page.parent = admin;
+        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(page, tiktok));
+        page.view = root;
+        Dialog shown = dialogWith(root);
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        nextFrame(shown);
+
+        assertEquals("the Unmute label on its see-through fill", Color.WHITE, unmute.getCurrentTextColor());
+        assertEquals("a label on its own light chip", 0xFF161823, onChip.getCurrentTextColor());
+    }
+
+    /**
+     * #362: a page's ink is looked at before every frame, and a state list, the background LIVE's
+     * buttons carry, doesn't hand its color filter back, so a lit outline on one was lit again, and
+     * its button drawn again, on every frame. Once lit, an outline is left alone.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void aLitOutlineIsntLitAgainOnEveryFrame() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        ShareDialog admin = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+        LivePanelTheme.darkLivePanel(admin, tiktok);
+
+        android.widget.LinearLayout root = new android.widget.LinearLayout(dark);
+        GradientDrawable outline = new GradientDrawable();
+        outline.setStroke(6, 0xFF161823);
+        outline.setCornerRadius(12);
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        states.addState(new int[0], outline);
+        int[] redraws = {0};
+        FrameLayout button = new FrameLayout(dark) {
+            @Override
+            public void invalidate() {
+                redraws[0]++;
+                super.invalidate();
+            }
+        };
+        button.setBackground(states);
+        root.addView(button, new android.widget.LinearLayout.LayoutParams(200, 60));
+
+        ManageList page = new ManageList();
+        page.parent = admin;
+        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(page, tiktok));
+        page.view = root;
+        Dialog shown = dialogWith(root);
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        nextFrame(shown);
+        assertNotNull("the outline is lit", states.getCurrent().getColorFilter());
+
+        int lit = redraws[0];
+        nextFrame(shown);
+        nextFrame(shown);
+        assertEquals("the frames after it don't draw it again", lit, redraws[0]);
+    }
+
+    /**
+     * #362: the Muted, Blocked and Moderation lists bind rows as they scroll, and a list lays out
+     * what it binds on its own then, with no layout pass of the window. Rows found only on a
+     * layout kept the fixed dark ink of whatever they first showed, so rows read black on black
+     * and the lit ones moved around as the list recycled them. A row the list adds and a button a
+     * row shows as it binds are lit by the next frame, with no layout in between.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void rowsAPageListBindsWhileScrollingAreLitWithoutALayout() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        ShareDialog admin = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+        LivePanelTheme.darkLivePanel(admin, tiktok);
+
+        android.widget.LinearLayout root = new android.widget.LinearLayout(dark);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        TextView first = text(dark, 0xFF161823);
+        root.addView(first);
+        TextView hidden = text(dark, 0xFF161823);
+        hidden.setVisibility(View.GONE);
+        root.addView(hidden);
+
+        ManageList page = new ManageList();
+        page.parent = admin;
+        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(page, tiktok));
+        page.view = root;
+        Dialog shown = dialogWith(root);
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        nextFrame(shown);
+        assertEquals("a row shown from the start", Color.WHITE, first.getCurrentTextColor());
+
+        // Scrolling: the list adds a row and binds a row's button visible, and lays both out
+        // itself. The looper isn't run, so the window sees no layout before the next frame.
+        TextView added = text(dark, 0xFF161823);
+        root.addView(added);
+        added.measure(View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(60, View.MeasureSpec.EXACTLY));
+        added.layout(0, 200, 400, 260);
+        hidden.setVisibility(View.VISIBLE);
+        nextFrame(shown);
+
+        assertEquals("a row the list added while scrolling", Color.WHITE, added.getCurrentTextColor());
+        assertEquals("a button a row showed as it bound", Color.WHITE, hidden.getCurrentTextColor());
+    }
+
+    /**
+     * #362: a page button drawn as a dark outline goes white, but a shape with no fill color of
+     * its own paints all of itself under a color filter, so the white ink made the outline a white
+     * box over the button's lit label, which is how the Moderation list's buttons showed. The
+     * outline goes white and its middle stays clear, on a plain shape and on a state list of
+     * them like LIVE's buttons carry.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void aPageButtonsOutlineGoesWhiteAndStaysOpen() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        ShareDialog admin = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+        LivePanelTheme.darkLivePanel(admin, tiktok);
+
+        android.widget.LinearLayout root = new android.widget.LinearLayout(dark);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        GradientDrawable plain = new GradientDrawable();
+        plain.setStroke(6, 0xFF161823);
+        plain.setCornerRadius(12);
+        FrameLayout remove = new FrameLayout(dark);
+        remove.setBackground(plain);
+        TextView removeLabel = text(dark, 0xFF161823);
+        remove.addView(removeLabel);
+        root.addView(remove, new android.widget.LinearLayout.LayoutParams(200, 60));
+        GradientDrawable state = new GradientDrawable();
+        state.setStroke(6, 0xFF161823);
+        state.setCornerRadius(12);
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        states.addState(new int[0], state);
+        FrameLayout add = new FrameLayout(dark);
+        add.setBackground(states);
+        TextView addLabel = text(dark, 0xFF161823);
+        add.addView(addLabel);
+        root.addView(add, new android.widget.LinearLayout.LayoutParams(200, 60));
+
+        ManageList page = new ManageList();
+        page.parent = admin;
+        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(page, tiktok));
+        page.view = root;
+        Dialog shown = dialogWith(root);
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        nextFrame(shown);
+
+        for (FrameLayout button : new FrameLayout[]{remove, add}) {
+            String name = button == remove ? "the plain outline" : "the state list's outline";
+            // A state list hands its filter back only through the state it shows.
+            assertNotNull(name + " is lit", button.getBackground().getCurrent().getColorFilter());
+            android.graphics.Bitmap drawn = android.graphics.Bitmap.createBitmap(200, 60, android.graphics.Bitmap.Config.ARGB_8888);
+            Drawable background = button.getBackground();
+            android.graphics.Rect bounds = background.copyBounds();
+            background.setBounds(0, 0, 200, 60);
+            background.draw(new android.graphics.Canvas(drawn));
+            background.setBounds(bounds);
+            int edge = drawn.getPixel(100, 2);
+            assertTrue(name + " goes white, not " + Integer.toHexString(edge),
+                    Color.alpha(edge) > 0xC0 && Color.red(edge) > 0xF0 && Color.green(edge) > 0xF0 && Color.blue(edge) > 0xF0);
+            int middle = drawn.getPixel(100, 30);
+            assertTrue(name + "'s middle stays clear, not " + Integer.toHexString(middle), Color.alpha(middle) < 0x10);
+        }
+        assertEquals("the label it frames", Color.WHITE, removeLabel.getCurrentTextColor());
+        assertEquals(Color.WHITE, addLabel.getCurrentTextColor());
+    }
+
     /** #362: the gift guide bubble is white, so over a darkened room it inflates over the room's light theme. */
     @Test public void theGiftGuideBubbleOverADarkenedRoomTakesTheRoomsLightTheme() {
         RuntimeEnvironment.setQualifiers("+night");
@@ -584,6 +778,28 @@ public class LivePanelThemeTest {
     }
 
     /**
+     * #362: a pinned comment's card rows inflate from the widget's own context, which a recyclable
+     * widget holds in a MutableContextWrapper around the room. Over a darkened room the rows take
+     * the room's light copy through that wrapper, so their tags resolve the colors they have with
+     * the switch off.
+     */
+    @Test public void aPinnedCommentsRowsOverADarkenedRoomResolveTheRoomsLightColors() {
+        RuntimeEnvironment.setQualifiers("+night");
+        Activity live = room();
+        int roomText = textColor(live);
+        Context widget = new android.content.MutableContextWrapper(live);
+        assertSame("the switch starts off", widget, LivePanelTheme.lightRoomView(widget));
+
+        Settings.DARK_LIVE_PANELS.save(true);
+        LivePanelTheme.darkLiveRoom(live, android.R.style.Theme_Black);
+        Context rows = LivePanelTheme.lightRoomView(widget);
+        assertNotSame(widget, rows);
+        assertSame("the rows still sit in the room", live, LivePanelTheme.roomOf(rows));
+        assertEquals("a row resolves the room's light colors", roomText, textColor(LayoutInflater.from(rows).getContext()));
+        assertTrue("the room itself stays dark", roomText != textColor(live));
+    }
+
+    /**
      * #362, S22 2026-11-08: TikTok applies color scheme styles to the room after the room hook took
      * the light copy, so the bubble inflated over a copy missing attributes its text looks up and
      * threw. Every style the room gets afterwards reaches the copy too, with TikTok's force.
@@ -659,6 +875,132 @@ public class LivePanelThemeTest {
         LivePanelTheme.liveColorTheme(null, false);
         LivePanelTheme.liveColorTheme(RuntimeEnvironment.getApplication(), false);
         assertTrue(!LivePanelTheme.askingStock());
+    }
+
+    /**
+     * #362, 2026-11-23: a LIVE opened from a search result plays inside the search's video feed,
+     * a screen the room hook never sees, so the pinned comment's Pinned and timer tags kept LIVE's
+     * pale dark-color pills there. The first time TikTok's LIVE color theme runs on such a screen,
+     * the screen's theme is kept as it is before LIVE's dark colors go on, and the pinned rows
+     * inflate over that copy.
+     */
+    @Test public void aLiveInsideAnotherScreenGetsThatScreensThemeFromBeforeItsDarkColors() {
+        RuntimeEnvironment.setQualifiers("+night");
+        Activity feed = room();
+        int before = textColor(feed);
+        Context widget = new android.content.MutableContextWrapper(feed);
+        LivePanelTheme.liveColorTheme(feed, false);
+        assertSame("the switch starts off", widget, LivePanelTheme.lightRoomView(widget));
+
+        Settings.DARK_LIVE_PANELS.save(true);
+        LivePanelTheme.liveColorTheme(feed, false);
+        // Then TikTok's color theme puts LIVE's dark colors on the screen.
+        feed.getTheme().applyStyle(android.R.style.Theme_Black, true);
+        assertTrue(before != textColor(feed));
+
+        Context rows = LivePanelTheme.lightRoomView(widget);
+        assertNotSame(widget, rows);
+        assertSame("the rows still sit in the screen", feed, LivePanelTheme.roomOf(rows));
+        assertEquals("a row resolves the screen's colors from before LIVE's dark ones", before, textColor(rows));
+        assertTrue("the screen itself keeps TikTok's colors", before != textColor(feed));
+
+        // Later runs keep the first copy: by then the screen has the dark colors.
+        LivePanelTheme.liveColorTheme(feed, false);
+        assertEquals(before, textColor(LivePanelTheme.lightRoomView(widget)));
+        assertTrue(!LivePanelTheme.askingStock());
+
+        // A context with a theme of its own, and a room the room hook darkened, keep to their own paths.
+        Activity other = room();
+        LivePanelTheme.liveColorTheme(new ContextThemeWrapper(other, PARTIAL_OVERLAY), false);
+        assertSame(other, LivePanelTheme.lightRoomView(other));
+        Activity live = room();
+        LivePanelTheme.darkLiveRoom(live, android.R.style.Theme_Black);
+        LivePanelTheme.liveColorTheme(live, false);
+        assertNull("a darkened room isn't a screen", ReflectionHelpers.<Map<Activity, Resources.Theme>>getStaticField(
+                LivePanelTheme.class, "LIGHT_SCREENS").get(live));
+    }
+
+    /**
+     * #362, 2026-11-26: in a LIVE opened from a search result, the gift combo bar's line under the
+     * sender's name was blank with Dark LIVE panels on. TikTok's dark LIVE colors (style jm on
+     * 47.9.3) leave that line's color unset, only its light ones set it, and an unset color draws
+     * nothing. A darkened room has it from the room's own dark theme, but the search screen doesn't,
+     * so after LIVE's dark colors go on there, TikTok's own light pick fills what they left unset.
+     */
+    @Test public void aScreenUnderALiveGetsTheColorsLivesDarkOnesLeaveUnset() {
+        RuntimeEnvironment.setQualifiers("+night");
+        Settings.DARK_LIVE_PANELS.save(true);
+        // TikTok's LIVE color theme as patched: the hook first, then its pick, applied without force.
+        LivePanelTheme.ColorTheme tikTok = (context, force) -> {
+            LivePanelTheme.liveColorTheme(context, force);
+            if (LiveControls.darkLivePanels(context)) {
+                context.getTheme().applyStyle(DARK_PICK, force);
+            } else {
+                context.getTheme().applyStyle(LIGHT_PICK, force);
+                context.getTheme().applyStyle(LIGHT_ONLY, force);
+            }
+        };
+        LivePanelTheme.colorThemeForTests = tikTok;
+        Activity feed = room();
+        Context widget = new android.content.MutableContextWrapper(feed);
+        assertEquals("the screen has neither of its own", 0, attr(feed, android.R.attr.windowEnterAnimation));
+        assertEquals(0, attr(feed, android.R.attr.activityOpenEnterAnimation));
+
+        tikTok.apply(feed, false);
+        assertEquals("the dark pick wins where both set it", style(DARK_PICK, android.R.attr.windowEnterAnimation),
+                attr(feed, android.R.attr.windowEnterAnimation));
+        assertEquals("the light pick fills what the dark one leaves unset",
+                style(LIGHT_ONLY, android.R.attr.activityOpenEnterAnimation), attr(feed, android.R.attr.activityOpenEnterAnimation));
+        assertTrue(!LivePanelTheme.askingStock());
+        assertEquals("the pinned rows' copy takes the light pick", style(LIGHT_PICK, android.R.attr.windowEnterAnimation),
+                attr(LivePanelTheme.lightRoomView(widget), android.R.attr.windowEnterAnimation));
+
+        // The next screen is filled too, so nothing of the first run stays behind.
+        Activity next = room();
+        tikTok.apply(next, false);
+        assertEquals(style(DARK_PICK, android.R.attr.windowEnterAnimation), attr(next, android.R.attr.windowEnterAnimation));
+        assertEquals(style(LIGHT_ONLY, android.R.attr.activityOpenEnterAnimation), attr(next, android.R.attr.activityOpenEnterAnimation));
+
+        // A room the room hook darkened has its own dark theme, so it gets only the dark pick.
+        Activity live = room();
+        LivePanelTheme.darkLiveRoom(live, android.R.style.Theme_Black);
+        tikTok.apply(live, false);
+        assertEquals(style(DARK_PICK, android.R.attr.windowEnterAnimation), attr(live, android.R.attr.windowEnterAnimation));
+        assertEquals(0, attr(live, android.R.attr.activityOpenEnterAnimation));
+
+        // With the switch off, a screen gets TikTok's light pick as before.
+        Settings.DARK_LIVE_PANELS.save(false);
+        Activity stock = room();
+        tikTok.apply(stock, false);
+        assertEquals(style(LIGHT_PICK, android.R.attr.windowEnterAnimation), attr(stock, android.R.attr.windowEnterAnimation));
+        assertEquals(style(LIGHT_ONLY, android.R.attr.activityOpenEnterAnimation), attr(stock, android.R.attr.activityOpenEnterAnimation));
+    }
+
+    /** Stands in for LIVE's dark colors: the window animations, which the light pick sets too. */
+    private static final int DARK_PICK = android.R.style.Animation_Toast;
+    /** Stands in for LIVE's light colors: the same attributes with other values... */
+    private static final int LIGHT_PICK = android.R.style.Animation_Dialog;
+    /** ...plus one the dark pick leaves out, like the gift line's color. */
+    private static final int LIGHT_ONLY = android.R.style.Animation_Activity;
+
+    /** The attribute's resource or value in the context's theme, 0 when it has none. */
+    private static int attr(Context context, int attr) {
+        TypedValue value = new TypedValue();
+        if (!context.getTheme().resolveAttribute(attr, value, true)) {
+            return 0;
+        }
+        return value.resourceId != 0 ? value.resourceId : value.data;
+    }
+
+    /** What the style alone sets the attribute to. */
+    private static int style(int style, int attr) {
+        Resources.Theme theme = RuntimeEnvironment.getApplication().getResources().newTheme();
+        theme.applyStyle(style, true);
+        TypedValue value = new TypedValue();
+        assertTrue(theme.resolveAttribute(attr, value, true));
+        int answer = value.resourceId != 0 ? value.resourceId : value.data;
+        assertTrue(answer != 0);
+        return answer;
     }
 
     /** Sets only the window animations, the way TikTok's light LIVE overlay leaves most of a theme alone. */

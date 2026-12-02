@@ -33,6 +33,11 @@ public final class LaunchCrashCleanup {
             app.morphe.extension.tiktok.settings.preference.NewSettingDots.FILE,
             app.morphe.extension.tiktok.ghostmode.StoryReads.PREFS_NAME,
             app.morphe.extension.tiktok.playback.PictureInPicture.STATE,
+            app.morphe.extension.tiktok.ghostmode.LocalLikes.PREFS_NAME,
+            app.morphe.extension.tiktok.profile.ProfileChanges.PREFS_NAME,
+            app.morphe.extension.tiktok.feed.LiteVideoRegion.PREFS_NAME,
+            app.morphe.extension.tiktok.inbox.PushDeliveryReport.PREFS_NAME,
+            app.morphe.extension.tiktok.offline.OfflineVideoQuality.PREFS_NAME,
     };
 
     private LaunchCrashCleanup() {

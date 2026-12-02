@@ -8,13 +8,16 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Picture;
 import android.graphics.PixelFormat;
+import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
@@ -31,6 +34,7 @@ import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.widget.TextView;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.tiktok.settings.Settings;
 
 import java.lang.ref.WeakReference;
@@ -71,10 +75,12 @@ final class SeeThroughBottomBar {
     static final int PILL_COLOR_ON_LIGHT = 0xD9FFFFFF, PILL_EDGE_ON_LIGHT = 0x1F000000;
     /**
      * The floating pill's proportions, HushGram's glass tab bar's: 5% of the bar's width clear on
-     * each side, at least 16dp, and never wider than 420dp on a wide screen.
+     * each side and at least 16dp. There's no cap on a wide screen: TikTok spreads its tabs over a
+     * tablet's whole width, and a pill held to a phone's 420dp sat in the middle with the bar
+     * empty on both sides (#567).
      */
     static final float PILL_SIDE_SHARE = 0.05f;
-    static final int PILL_MIN_SIDE_DP = 16, PILL_MAX_WIDTH_DP = 420;
+    static final int PILL_MIN_SIDE_DP = 16;
     /** The clear space under the pill, in dp: a hairline. */
     static final int PILL_GAP_DP = 1;
     /**
@@ -92,8 +98,7 @@ final class SeeThroughBottomBar {
     static int sidePx(int width, float density) {
         int minimum = Math.round(PILL_MIN_SIDE_DP * density);
         int byShare = Math.round(width * PILL_SIDE_SHARE);
-        int byWidth = Math.round((width - PILL_MAX_WIDTH_DP * density) / 2f);
-        return Math.max(minimum, Math.max(byShare, byWidth));
+        return Math.max(minimum, byShare);
     }
 
     /**
@@ -136,6 +141,35 @@ final class SeeThroughBottomBar {
         pillBounds(new Rect(0, 0, bar.getWidth(), bar.getHeight()), ((FloatingBackground) bar.getBackground()).density,
                 "compact".equals(Settings.GLASS_BAR_HEIGHT.get()), pill);
         return Math.max(0, -pill.top);
+    }
+
+    /**
+     * The pill stands {@link #PILL_RISE_DP} above the bar, which over the video only covers
+     * picture. A page that stops at the bar's top, Home's Community grid or another tab's page,
+     * showed the pill's top edge over its last row (#436), so with {@code paint} the strip the pill
+     * stands in is painted the color around the bar ({@link #stripColor}) and the pill sits inside
+     * the bottom area. Without it the strip is left clear.
+     */
+    static void paintRiseStrip(View bar, boolean paint) {
+        if (bar == null || !(bar.getBackground() instanceof FloatingBackground)) return;
+        ((FloatingBackground) bar.getBackground()).setStrip(paint ? stripColor(bar) : 0);
+    }
+
+    /**
+     * The color around {@code bar} where the page stops at its top: TikTok's own bar color when
+     * it's a solid one, otherwise white under dark tabs and black under light ones.
+     */
+    static int stripColor(View bar) {
+        Drawable theirs = BACKGROUNDS.get(bar);
+        Integer color = null;
+        if (theirs instanceof ColorDrawable) {
+            color = ((ColorDrawable) theirs).getColor();
+        } else if (theirs instanceof GradientDrawable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            android.content.res.ColorStateList colors = ((GradientDrawable) theirs).getColor();
+            if (colors != null) color = colors.getDefaultColor();
+        }
+        if (color != null && Color.alpha(color) == 0xFF) return color;
+        return bar instanceof ViewGroup && tabsOnLight((ViewGroup) bar) ? Color.WHITE : Color.BLACK;
     }
 
     /**
@@ -231,30 +265,131 @@ final class SeeThroughBottomBar {
 
     /**
      * The middle of {@code tab}'s icon, from the tab's top: the largest shown view in it that
-     * isn't text, so a count badge or a name never counts. NaN when it has none.
+     * isn't text and draws something, so a count badge, a name or an empty container never
+     * counts. NaN when it has none.
+     *
+     * <p>A picture whose view fills most of the tab's height says nothing by its box, so then the
+     * middle is where it draws. TikTok's Create tab (48.0.2, 144x98 on a 720px screen) holds two
+     * Fresco views as big as the cell, and the plate with the + draws in the cell's upper part,
+     * 10px above the view's middle, which left the + high in the pill (#474).
      */
     static float iconMiddle(View tab) {
-        float[] best = {0f, Float.NaN};
-        largestPicture(tab, 0f, best, 0);
-        return best[1];
+        List<View> pictures = new ArrayList<>();
+        List<PointF> at = new ArrayList<>();
+        pictures(tab, 0f, 0f, pictures, at, 0);
+        int best = -1;
+        float bestArea = 0f;
+        for (int i = 0; i < pictures.size(); i++) {
+            float area = (float) pictures.get(i).getWidth() * pictures.get(i).getHeight();
+            if (area > bestArea) {
+                bestArea = area;
+                best = i;
+            }
+        }
+        if (best < 0) return Float.NaN;
+        View icon = pictures.get(best);
+        float middle = at.get(best).y + icon.getHeight() / 2f;
+        if (icon.getHeight() * 4 < tab.getHeight() * 3) return middle;
+        float drawn = drawnMiddle(tab, pictures, at, bestArea);
+        return Float.isNaN(drawn) ? middle : drawn;
     }
 
-    private static void largestPicture(View view, float top, float[] best, int depth) {
+    /** Every shown view in {@code view} that isn't text and draws something, with where it sits in the tab. */
+    private static void pictures(View view, float left, float top, List<View> out, List<PointF> at, int depth) {
         if (view.getVisibility() != View.VISIBLE || depth > 8) return;
         if (view instanceof ViewGroup && ((ViewGroup) view).getChildCount() > 0) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
                 View child = group.getChildAt(i);
-                largestPicture(child, top + child.getTop() + child.getTranslationY(), best, depth + 1);
+                pictures(child, left + child.getLeft() + child.getTranslationX(),
+                        top + child.getTop() + child.getTranslationY(), out, at, depth + 1);
             }
             return;
         }
         if (view instanceof android.widget.TextView) return;
-        float area = (float) view.getWidth() * view.getHeight();
-        if (area > best[0]) {
-            best[0] = area;
-            best[1] = top + view.getHeight() / 2f;
+        // An empty container with no background draws nothing, so it can't be the icon. TikTok's
+        // Create tab (47.9.3 LX/05e7) can carry a centered container of its own, and taking that
+        // for the icon puts the tab's middle in the pill's middle, leaving the + high (#474).
+        // Android skips drawing such a view the same way: will-not-draw and nothing behind or over it.
+        if (view.willNotDraw() && view.getBackground() == null && view.getForeground() == null) return;
+        if (view.getWidth() <= 0 || view.getHeight() <= 0) return;
+        out.add(view);
+        at.add(new PointF(left, top));
+    }
+
+    /** The drawn middle each tab had at its size, and when an empty one may be tried again. */
+    private static final Map<View, float[]> DRAWN = new WeakHashMap<>();
+    /** How long a tab whose picture hadn't drawn yet (Fresco loads it late) waits for another look. */
+    static final long DRAWN_RETRY_MS = 500;
+    /** The alpha a pixel needs to count as part of the picture, so a soft shadow's fringe doesn't. */
+    static final int DRAWN_ALPHA = 0x40;
+
+    /**
+     * The middle of the rows {@code tab}'s big pictures draw on, from the tab's top: every picture
+     * at least 90% of {@code area}, since Create's two Fresco views overlap and only one shows its
+     * image. NaN when they draw nothing yet or can't be drawn here.
+     */
+    private static float drawnMiddle(View tab, List<View> pictures, List<PointF> at, float area) {
+        int width = tab.getWidth(), height = tab.getHeight();
+        if (width <= 0 || height <= 0) return Float.NaN;
+        long now = SystemClock.uptimeMillis();
+        float[] known = DRAWN.get(tab);
+        if (known != null && known[0] == width && known[1] == height
+                && (!Float.isNaN(known[2]) || now < known[3])) {
+            return known[2];
         }
+        float middle = Float.NaN;
+        Bitmap pixels = null;
+        try {
+            if (Build.VERSION.SDK_INT >= 28) {
+                // Through a Picture, so a hardware bitmap (which a software canvas refuses) is read
+                // back from the GPU instead of failing the draw.
+                Picture picture = new Picture();
+                drawPictures(picture.beginRecording(width, height), pictures, at, area);
+                picture.endRecording();
+                pixels = Bitmap.createBitmap(picture, width, height, Bitmap.Config.ARGB_8888);
+            } else {
+                pixels = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                drawPictures(new Canvas(pixels), pictures, at, area);
+            }
+            middle = opaqueMiddle(pixels);
+        } catch (IllegalArgumentException | IllegalStateException failed) {
+            // A view that refuses an off-screen canvas keeps its box's middle, as before.
+            Logger.printDebug(() -> "Bottom bar icon not measurable: " + failed);
+        } finally {
+            if (pixels != null) pixels.recycle();
+        }
+        DRAWN.put(tab, new float[]{width, height, middle, now + DRAWN_RETRY_MS});
+        return middle;
+    }
+
+    private static void drawPictures(Canvas canvas, List<View> pictures, List<PointF> at, float area) {
+        for (int i = 0; i < pictures.size(); i++) {
+            View picture = pictures.get(i);
+            if ((float) picture.getWidth() * picture.getHeight() < area * 0.9f) continue;
+            int save = canvas.save();
+            canvas.translate(at.get(i).x, at.get(i).y);
+            picture.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+    }
+
+    /** The middle of the rows of {@code pixels} that hold a pixel at least {@link #DRAWN_ALPHA} opaque. NaN when none do. */
+    static float opaqueMiddle(Bitmap pixels) {
+        int width = pixels.getWidth(), height = pixels.getHeight();
+        int[] row = new int[width];
+        int first = -1, last = -1;
+        for (int y = 0; y < height; y++) {
+            pixels.getPixels(row, 0, width, 0, y, width, 1);
+            for (int pixel : row) {
+                if ((pixel >>> 24) >= DRAWN_ALPHA) {
+                    if (first < 0) first = y;
+                    last = y;
+                    break;
+                }
+            }
+        }
+        return first < 0 ? Float.NaN : (first + last + 1) / 2f;
     }
 
     /** Takes back the offsets {@link #placeTabs} gave the bar's tabs, where nothing changed them since. */
@@ -323,6 +458,12 @@ final class SeeThroughBottomBar {
         private String height, corners;
         /** True while the pill is painted for TikTok's light bar ({@link #tabsOnLight}, #436). */
         boolean onLight;
+        /**
+         * The color the strip the pill stands in above the bar is painted, or 0 to leave it
+         * clear over the video ({@link #paintRiseStrip}, #436).
+         */
+        private int strip;
+        private final Paint stripPaint = new Paint();
         private final FrameWatch watch = new FrameWatch(this::beforeFrame);
 
         FloatingBackground(float density) {
@@ -373,8 +514,23 @@ final class SeeThroughBottomBar {
                 placeTabs(bar, pillRect, density);
                 followTabs(bar);
             }
+            Rect bounds = getBounds();
+            if (strip != 0 && pillRect.top < bounds.top) {
+                stripPaint.setColor(strip);
+                canvas.drawRect(bounds.left, pillRect.top, bounds.right, bounds.top, stripPaint);
+            }
             drawBehindPill(canvas);
             super.draw(canvas);
+        }
+
+        void setStrip(int color) {
+            if (strip == color) return;
+            strip = color;
+            invalidateSelf();
+        }
+
+        int strip() {
+            return strip;
         }
 
         /**
@@ -590,12 +746,20 @@ final class SeeThroughBottomBar {
     static final int LENS_SHEEN = 0x40FFFFFF;
     /** The bubble's rim: bright along its top where the light catches it, faint along its bottom. */
     static final int LENS_RIM_TOP = 0xB0FFFFFF, LENS_RIM_BOTTOM = 0x28FFFFFF;
+    /**
+     * The lens on TikTok's own bar (#483): a thin line and nothing inside, white at 80% on a dark
+     * bar and dark on a light one, since the frosted bubble looked like a heavy frame on a flat bar.
+     */
+    static final int LENS_OUTLINE = 0xCCFFFFFF, LENS_OUTLINE_ON_LIGHT = 0x8C000000;
+    static final float LENS_OUTLINE_DP = 1f;
     /** How far the lens stays in from the pill's top, bottom and ends, and how far past the tab's slot it stands, in dp. */
     static final int LENS_INSET_DP = 3, LENS_GROW_DP = 4;
     /** How much larger the bubble is midway through a slide and under a finger. */
     static final float BUBBLE_SWELL = 0.08f;
     /** With Liquid glass when held, how much larger a fully held bubble is (#440). */
-    static final float LIQUID_SWELL = 0.2f;
+    static final float LIQUID_SWELL = 0.3f;
+    /** And how much larger the tab right under a fully held bubble is. */
+    static final float TAB_SWELL = 0.15f;
     /** How long a held lens takes to swell all the way, and to wobble back to rest once let go. */
     static final long LIQUID_PRESS_MS = 160, LIQUID_RELEASE_MS = 560;
     /** How long the lens takes to slide to a newly picked tab. */
@@ -664,6 +828,18 @@ final class SeeThroughBottomBar {
     }
 
     /**
+     * How large a tab whose middle is at {@code middle} is under a lens {@code width} wide on
+     * {@code lens}, pressed {@code press}: {@link #TAB_SWELL} larger right under a fully held one,
+     * less the further off its middle the tab is, its own size a lens's width away, and a little
+     * smaller while the lens wobbles back past rest.
+     */
+    static float tabGrowth(float middle, float lens, float width, float press) {
+        if (width <= 0f || press == 0f) return 1f;
+        float near = Math.max(0f, 1f - Math.abs(middle - lens) / width);
+        return 1f + TAB_SWELL * press * near;
+    }
+
+    /**
      * Where the lens's left edge goes under a finger sliding across the tabs: {@code width} wide,
      * centered on {@code finger}, kept between {@code min} and {@code max}.
      */
@@ -703,8 +879,9 @@ final class SeeThroughBottomBar {
      * drawn and a new one slides on from there when that was moments ago (S22, 2026-10-21: the
      * lens jumped between tabs with animations on). With Slide across the tabs the lens follows a
      * finger ({@link GlassTabSlide}), and with Glass haptics it ticks each time its middle passes a
-     * tab ({@link GlassBarHaptics}). With Liquid glass when held a finger on the pill swells it,
-     * the magnifier bends harder under it, and it wobbles back once let go ({@link #liquidPress}).
+     * tab ({@link GlassBarHaptics}). With Liquid glass when held a finger on the pill brings the
+     * lens to it and swells it, the magnifier bends harder under it, the tabs under it grow and on
+     * Android 13 and up bend at its rim, and it all wobbles back once let go ({@link #liquidPress}).
      */
     static final class TabLens {
         /** Where each bar's lens was last drawn, kept only as long as the bar is. */
@@ -720,6 +897,9 @@ final class SeeThroughBottomBar {
         private final Paint bubbleSheen = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint bubbleRim = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint bubbleRimOnLight = new Paint(Paint.ANTI_ALIAS_FLAG);
+        /** Whether the lens is a thin outline instead of the glass bubble (#483). */
+        private final boolean outline;
+        private final Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Matrix shade = new Matrix();
         private final RectF target = new RectF();
         private final RectF shown = new RectF();
@@ -746,13 +926,27 @@ final class SeeThroughBottomBar {
         private float pressNow, bubbleShown = 1f;
         /** Where a finger sliding across the tabs holds the lens's middle, NaN without one. */
         float dragX = Float.NaN;
+        /** Where the finger holding the lens went down, in the bar's pixels, NaN without one. */
+        private float pressX = Float.NaN;
+        /** The tabs a held lens has grown, each with the scale it had before. */
+        private final Map<View, float[]> grown = new WeakHashMap<>();
+        private final RectF lensBox = new RectF();
+        private final RectF tabBox = new RectF();
         /** The tab the lens's middle was over at the last draw, null before the first. */
         private View tickedTab;
 
         TabLens(float density, Drawable owner, GlassVideoBlur blur) {
+            this(density, owner, blur, false);
+        }
+
+        /** With {@code outline}, the lens is the thin outline TikTok's own bar wears (#483). */
+        TabLens(float density, Drawable owner, GlassVideoBlur blur, boolean outline) {
             this.density = density;
             this.owner = owner;
             this.blur = blur;
+            this.outline = outline;
+            outlinePaint.setStyle(Paint.Style.STROKE);
+            outlinePaint.setStrokeWidth(Math.max(1f, density * LENS_OUTLINE_DP));
             bubbleSheen.setShader(new LinearGradient(0, 0, 0, 1, LENS_SHEEN, LENS_SHEEN & 0x00FFFFFF,
                     Shader.TileMode.CLAMP));
             for (Paint rim : new Paint[]{bubbleRim, bubbleRimOnLight}) {
@@ -775,12 +969,19 @@ final class SeeThroughBottomBar {
             if (area.isEmpty() || !selectedSpan(bar, span)
                     || !lensSpan(span, area, shownTabs(bar).size(), density, target)) {
                 drawnLeft = drawnRight = Float.NaN;
+                restoreTabs();
                 return;
             }
             float left = target.left, right = target.right;
             float inset = LENS_INSET_DP * density;
             long now = SystemClock.uptimeMillis();
             holdOverStall(now);
+            if (Float.isNaN(dragX) && !Float.isNaN(pressX) && Settings.GLASS_LIQUID_HOLD.get()) {
+                // Held (#440): the lens goes to the finger, sliding there as it would to a tab.
+                float width = right - left;
+                left = followLeft(pressX, width, area.left + inset, area.right - inset);
+                right = left + width;
+            }
             if (!Float.isNaN(dragX)) {
                 // Under a finger: on it, swollen, and no slide of its own.
                 float width = right - left;
@@ -834,7 +1035,86 @@ final class SeeThroughBottomBar {
             spot.at = now;
             tick(bar, shown.centerX());
             paintBubble(canvas, bar, area, alpha, onLight);
+            liquidTabs(bar);
             if (done < 1f || bubbleNow != 1f || pressMoving(now)) owner.invalidateSelf();
+        }
+
+        /**
+         * Liquid glass when held (#440): the tabs under a held lens grow toward its middle and, on
+         * Android 13 and up, bend at its rim the way the video under it does. They follow the
+         * press as it wobbles back, then get the scale they had and lose the bend.
+         */
+        private void liquidTabs(ViewGroup bar) {
+            if (pressNow == 0f) {
+                restoreTabs();
+                return;
+            }
+            float corner = swollen(lensBox);
+            for (View tab : shownTabs(bar)) {
+                float[] before = grown.get(tab);
+                // The floating pill spreads its tabs by moving them, so the middle counts the move.
+                float scale = tabGrowth(tab.getLeft() + tab.getTranslationX() + tab.getWidth() / 2f,
+                        lensBox.centerX(), lensBox.width(), pressNow);
+                if (before == null) {
+                    if (scale == 1f) continue;
+                    before = new float[]{tab.getScaleX(), tab.getScaleY()};
+                    grown.put(tab, before);
+                }
+                tab.setScaleX(before[0] * scale);
+                tab.setScaleY(before[1] * scale);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && tab.isHardwareAccelerated()) {
+                    if (magnifier == null) magnifier = new GlassLens();
+                    tab.setRenderEffect(inTab(tab, lensBox, tabBox)
+                            ? magnifier.tabBend(tabBox, corner / Math.max(0.01f, tab.getScaleX()), pressNow)
+                            : null);
+                }
+            }
+        }
+
+        /** Puts back every tab a held lens grew or bent. */
+        private void restoreTabs() {
+            if (grown.isEmpty()) return;
+            for (Map.Entry<View, float[]> entry : grown.entrySet()) {
+                View tab = entry.getKey();
+                if (tab == null) continue;
+                tab.setScaleX(entry.getValue()[0]);
+                tab.setScaleY(entry.getValue()[1]);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) tab.setRenderEffect(null);
+            }
+            grown.clear();
+        }
+
+        /**
+         * {@code lens}, in the bar's pixels, put in {@code out} in {@code tab}'s own pixels before
+         * its move and scale, the space its bend is drawn in. False when the two don't meet.
+         */
+        static boolean inTab(View tab, RectF lens, RectF out) {
+            float scaleX = Math.max(0.01f, tab.getScaleX()), scaleY = Math.max(0.01f, tab.getScaleY());
+            float originX = tab.getLeft() + tab.getTranslationX() + tab.getPivotX();
+            float originY = tab.getTop() + tab.getTranslationY() + tab.getPivotY();
+            out.set(tab.getPivotX() + (lens.left - originX) / scaleX,
+                    tab.getPivotY() + (lens.top - originY) / scaleY,
+                    tab.getPivotX() + (lens.right - originX) / scaleX,
+                    tab.getPivotY() + (lens.bottom - originY) / scaleY);
+            return out.right > 0f && out.left < tab.getWidth() && out.bottom > 0f && out.top < tab.getHeight();
+        }
+
+        /** The bubble at {@link #shown} swollen to {@link #bubbleShown}, put in {@code out}; returns its corners. */
+        private float swollen(RectF out) {
+            float corner = cornerPx(Settings.GLASS_CORNERS.get(), true, shown.height(), density);
+            out.set(shown);
+            if (bubbleShown != 1f) {
+                float swell = (bubbleShown - 1f) / 2f;
+                out.inset(-out.width() * swell, -out.height() * swell);
+                corner *= bubbleShown;
+            }
+            return corner;
+        }
+
+        /** A finger went down on the lens at {@code x}, in the bar's pixels ({@code now} true), or let go of it. */
+        void hold(boolean now, float x) {
+            pressX = now ? x : Float.NaN;
+            hold(now);
         }
 
         /** A finger went down on the lens ({@code now} true) or let go of it. */
@@ -865,12 +1145,15 @@ final class SeeThroughBottomBar {
          * lens bends harder and its tint and fill clear a little, so the bend shows through.
          */
         private void paintBubble(Canvas canvas, ViewGroup bar, Rect area, int alpha, boolean onLight) {
-            float corner = cornerPx(Settings.GLASS_CORNERS.get(), true, shown.height(), density);
-            capsule.set(shown);
-            if (bubbleShown != 1f) {
-                float swell = (bubbleShown - 1f) / 2f;
-                capsule.inset(-capsule.width() * swell, -capsule.height() * swell);
-                corner *= bubbleShown;
+            float corner = swollen(capsule);
+            if (outline) {
+                // TikTok's own bar is flat, so its lens is a line with nothing inside (#483).
+                int color = onLight ? LENS_OUTLINE_ON_LIGHT : LENS_OUTLINE;
+                outlinePaint.setColor(withAlpha(color, Color.alpha(color) * alpha / 255f));
+                float half = outlinePaint.getStrokeWidth() / 2f;
+                capsule.inset(half, half);
+                canvas.drawRoundRect(capsule, Math.max(0f, corner - half), Math.max(0f, corner - half), outlinePaint);
+                return;
             }
             float clear = 1f - 0.4f * Math.max(0f, pressNow);
             RenderNode backdrop = blur == null ? null : blur.drawnBackdrop();
@@ -960,6 +1243,7 @@ final class SeeThroughBottomBar {
                 // Off the bar, so off the screen. A listener the window kept anyway (off() can't
                 // reach one merged in from a detached observer) then leaves the memory alone.
                 drawnLeft = drawnRight = Float.NaN;
+                restoreTabs();
                 watch.off();
                 return true;
             }
@@ -1046,13 +1330,16 @@ final class SeeThroughBottomBar {
         }
     }
 
-    /** The plain floating pill with the lens behind the selected tab (#416). */
+    /**
+     * The plain floating pill with the lens behind the selected tab (#416), drawn as the thin
+     * outline (#483): the frosted bubble read as a gray block on the see-through pill.
+     */
     static final class FloatingLensBackground extends FloatingBackground implements LensCarrier {
         private final TabLens lens;
 
         FloatingLensBackground(float density) {
             super(density);
-            lens = new TabLens(density, this, null);
+            lens = new TabLens(density, this, null, true);
         }
 
         @Override
@@ -1149,7 +1436,8 @@ final class SeeThroughBottomBar {
             super(color);
             base = color;
             this.clear = clear;
-            lens = new TabLens(density, this, null);
+            // TikTok's own bar gets the outline (#483), the clear bar over the video the bubble.
+            lens = new TabLens(density, this, null, !clear);
         }
 
         @Override
@@ -1206,7 +1494,7 @@ final class SeeThroughBottomBar {
 
         LensOverBackground(Drawable theirs, float density) {
             super(theirs, 0);
-            lens = new TabLens(density, this, null);
+            lens = new TabLens(density, this, null, true);
         }
 
         @Override
@@ -1260,10 +1548,10 @@ final class SeeThroughBottomBar {
         }
 
         @Override
-        public void hold(boolean held) {
+        public void hold(boolean held, float x) {
             Drawable background = bar.getBackground();
             if (!(background instanceof LensCarrier)) return;
-            ((LensCarrier) background).lens().hold(held);
+            ((LensCarrier) background).lens().hold(held, x);
             background.invalidateSelf();
         }
     }

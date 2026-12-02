@@ -6,7 +6,6 @@ Burn-in guard	Ekran yanması koruması
 Couldn't add the caption. Saving without it.	Açıklama eklenemedi. Açıklamasız kaydediliyor.
 Dim when idle	Boştayken karart
 Dim when idle and shift	Boştayken karart ve kaydır
-For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to a quarter, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	OLED ekranlar için. 5 saniye dokunulmazsa videonun üzerindeki düğmeler, açıklama ve sekmeler dörtte bire kadar kararır, bir sonraki dokunuşun onları geri getirir. Kaydırma ayrıca akıştaki her şeyi 2 dakikada bir birkaç piksel kaydırır.
 Hashtags	Hashtagler
 Importing new history ended Undo for the earlier clear. You can clear the imported history.	Yeni geçmişi içe aktarmak önceki temizlemeyi geri alma seçeneğini sonlandırdı. İçe aktarılan geçmişi temizleyebilirsiniz.
 %1$d setting in that file can't be restored here and was skipped	Dosyadaki %1$d ayar burada geri yüklenemedi ve atlandı
@@ -157,9 +156,7 @@ Forget the video @%2$s has seen.	@%2$s hesabının gördüğü videoyu unut.
 Got it	Anladım
 Hide profile shortcuts	Profil kısayollarını gizle
 # context: Title of the checklist that hides tabs from the strip above a profile's videos
-Hide profile tabs	Profil sekmelerini gizle
 # context: Note under that title. Reposts and Liked videos are two of the checklist's rows, and the checklist never takes away every tab
-Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos. One tab always stays. Restart TikTok to apply this.	Bir profilin videolarının üstündeki şeritte gizlenecek sekmeleri seç, örneğin Yeniden gönderilenler veya Beğenilen videolar. Bir sekme her zaman kalır. Bunu uygulamak için TikTok'u yeniden başlat.
 # context: Checklist row for the profile tab with the account's private videos (lock icon)
 Private videos	Gizli videolar
 # context: Checklist row for the profile tab with the videos the account reposted
@@ -239,7 +236,7 @@ An operator code is five or six digits, like 310260	Operatör kodu beş veya alt
 An override changes the value TikTok reads from this gate. It doesn't change TikTok's saved copy or prove the named feature changed.	Bir geçersiz kılma, TikTok'un bu geçitten okuduğu değeri değiştirir. TikTok'un kayıtlı kopyasını değiştirmez ve adı geçen özelliğin değiştiğini kanıtlamaz.
 Animated sticker format	Hareketli çıkartma biçimi
 Save box for chat stickers	Sohbet çıkartmaları için kaydetme kutusu
-Tapping a sticker someone sent you in a chat opens a box with Save media. Turn this off to skip it.	Sohbette birinin gönderdiği bir çıkartmaya dokununca Medyayı kaydet düğmesi olan bir kutu açılır. Atlamak için bunu kapatın.
+Tapping a sticker someone sent you in a chat opens a box with Save media. Holding one of TikTok's own stickers in a chat puts Save media in its menu too. Turn this off to skip both.	Sohbette birinin gönderdiği bir çıkartmaya dokununca Medyayı kaydet düğmesi olan bir kutu açılır. Sohbette TikTok'un kendi çıkartmalarından birini basılı tutunca menüsünde de Medyayı kaydet çıkar. İkisini de atlamak için bunu kapatın.
 TikTok gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.	TikTok telefonundan hiçbir konum almaz. Bölge ayarları ülkeni ve saat dilimini değiştirir. Bu anahtar tam konumu durdurur.
 TikTok sees an empty contact list instead of yours. Find Friends and People you may know can no longer use your contacts.	TikTok seninkinin yerine boş bir kişi listesi görür. Arkadaşlarını bul ve Tanıyor olabileceğin kişiler artık kişilerini kullanamaz.
 TikTok sees an empty list of apps instead of the apps on your phone. Checks for one specific app, such as when TikTok opens an app you tap, still work.	TikTok, telefonundaki uygulamalar yerine boş bir uygulama listesi görür. Belirli bir uygulamayı kontrol etmek, örneğin TikTok'un dokunduğun bir uygulamayı açması, yine çalışır.
@@ -282,10 +279,14 @@ Block the creator in one tap. Once TikTok confirms, skip to the next video. A sm
 Block this commenter	Bu yorumu yazanı engelle
 Block this creator	Bu içerik üreticisini engelle
 Block this sound	Bu sesi engelle
+Block sound	Sesi engelle
+Unblock sound	Sesin engelini kaldır
 Blocked	Engellendi
 Blocked %1$s	%1$s engellendi
 Blocked %1$s. Unblock	%1$s engellendi. Engeli kaldır
 Blocked caption words	Engellenen açıklama kelimeleri
+Only show videos with these words	Yalnızca bu kelimeleri içeren videoları göster
+For You only. Separate words or phrases with commas, like #recipe, cooking. A video stays only when its caption or hashtags match one, with the same rules as Blocked caption words. A batch with no match keeps one video so the feed keeps moving. Leave it empty to show everything.	Yalnızca Senin İçin. Kelimeleri veya ifadeleri virgülle ayır, örneğin #recipe, cooking. Bir video yalnızca açıklaması veya etiketleri bunlardan biriyle eşleşirse kalır, kurallar Engellenen açıklama kelimeleri ile aynıdır. Hiç eşleşme olmayan bir grup, akış devam etsin diye bir video tutar. Her şeyi göstermek için boş bırak.
 Blocked comment words	Engellenen yorum kelimeleri
 Blocked creators	Engellenen içerik üreticileri
 Blocked sound ids	Engellenen ses kimlikleri
@@ -307,10 +308,12 @@ Use 0 for TikTok's size, or %1$d to %2$d. Sizes the author's name and the post d
 Captions	Altyazılar
 Captions, gestures and on-screen controls	Altyazılar, hareketler ve ekran kontrolleri
 Capture crash reports locally	Çökme raporlarını yerel olarak kaydet
+Free memory early	Belleği erken boşalt
 Choose %1$d to %2$d videos. Values outside this range use the nearest valid limit. Restart TikTok to apply this.	%1$d ile %2$d arasında bir video sayısı seç. Bu aralığın dışındaki değerler en yakın geçerli sınırı kullanır. Bunu uygulamak için TikTok'u yeniden başlat.
 Choose a backup file. Your current settings are kept for Undo.	Bir yedek dosyası seç. Mevcut ayarların Geri al için saklanır.
 Pick a folder on internal storage, not an SD card	Dahili depolamada klasör seç, SD kart değil
-Choose a preset to fill the SIM details.	SIM bilgilerini doldurmak için bir hazır ayar seç.
+Tick one preset to fill the SIM details, or several to use a different one each time TikTok starts.	SIM bilgilerini doldurmak için bir hazır ayar işaretle ya da TikTok her açıldığında farklı birini kullanmak için birkaçını.
+A different preset each time TikTok starts, in this order: %1$s	TikTok her açıldığında farklı bir hazır ayar, bu sırayla: %1$s
 Choose a subfolder under %1$s.	%1$s altında bir alt klasör seç.
 Choose what reaches your feed	Akışına nelerin ulaşacağını seç
 Choose which bottom tabs stay visible.	Hangi alt sekmelerin görünür kalacağını seç.
@@ -470,6 +473,7 @@ Top right double tap	Sağ üst çift dokunma
 Bottom left double tap	Sol alt çift dokunma
 Bottom right double tap	Sağ alt çift dokunma
 Download original photos	Orijinal fotoğrafları indir
+Download speed	İndirme hızı
 Downloads	İndirilenler
 Drag to move, release to place	Taşımak için sürükle, yerleştirmek için bırak
 Drama and Series	Drama ve Seri
@@ -608,6 +612,7 @@ Hide conversations	Sohbetleri gizle
 Hide every direct message conversation. Leaves the Inbox empty apart from whatever else is still turned on.	Tüm direkt mesaj sohbetlerini gizle. Hâlâ açık olan diğer şeyler dışında Gelen Kutusu boş kalır.
 Hide floating promotion badges, coins, and timer banners on the feed.	Akıştaki yüzen promosyon rozetlerini, jetonları ve sayaç bantlarını gizle.
 Hide floating promotions	Yüzen promosyonları gizle
+Hide from the host next time	Bir dahaki sefere sunucudan gizlen
 Hide inserted cards	Araya eklenen kartları gizle
 Hide location labels	Konum etiketlerini gizle
 Hide message requests	Mesaj isteklerini gizle
@@ -615,6 +620,7 @@ Hide message streaks	Mesajlaşma serilerini gizle
 Hide new follower notifications	Yeni takipçi bildirimlerini gizle
 Hide new followers	Yeni takipçileri gizle
 Hide paid partnerships	Ücretli ortaklıkları gizle
+Hide parts of the room line	Oda satırının bölümlerini gizle
 Hide people and options by name	Kişileri ve seçenekleri ada göre gizle
 Hide photo posts	Fotoğraf gönderilerini gizle
 Hide photo posts from the feed.	Fotoğraf gönderilerini akıştan gizle.
@@ -763,6 +769,7 @@ Larger (1.25x)	Daha büyük (1.25x)
 Last original value	Son özgün değer
 Last recording: %1$d gates.	Son kayıt: %1$d kapı.
 Last recording: 1 gate.	Son kayıt: 1 kapı.
+Latency	Gecikme
 Layout	Düzen
 Layout, search, profile and system	Düzen, arama, profil ve sistem
 Leave maximum empty to keep it unlimited.	Sınırsız kalması için maksimumu boş bırak.
@@ -1026,6 +1033,7 @@ Save media	Medyayı kaydet
 Saves your Adrmodtt settings and Feature Gate Lab rules to a file.	Adrmodtt ayarlarını ve Feature Gate Lab kurallarını bir dosyaya kaydeder.
 Save subtitles beside videos	Altyazıları videoların yanına kaydet
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	TikTok'un son çökme raporunu bu telefona kaydeder, böylece tanılama raporuna eklenebilir.
+Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	TikTok'un belleği, Android'in ana ekranı kapatıp akışın baştan başladığı noktaya yaklaştığında TikTok'tan önbelleklerini temizlemesini ister.
 Save the original sound	Orijinal sesi kaydet
 Save the sound as well	Sesi de kaydet
 Save videos without sound	Videoları sessiz kaydet
@@ -1060,6 +1068,9 @@ Search within comments	Yorumların içinde ara
 Seconds. Zero keeps every length. If everything the feed just sent would be filtered out, the video closest to your limit is kept so the feed isn't empty.	Saniye. Sıfır, her uzunluğu tutar. Akışın az önce gönderdiği her şey filtrelenecekse akış boş kalmasın diye sınırına en yakın video tutulur.
 Seconds. Zero keeps every length. Photo posts and videos without a known length stay. If everything the feed just sent would be filtered out, the video closest to your limit is kept.	Saniye. Sıfır, her uzunluğu tutar. Fotoğraf gönderileri ve uzunluğu bilinmeyen videolar kalır. Akışın az önce gönderdiği her şey filtrelenecekse sınırına en yakın video tutulur.
 Seek by	Sarma miktarı
+Seek back / forward	Geri / ileri sar
+Double tap seeks by	Çift dokunma sarma miktarı
+How far a double tap on the left or right third moves the video. A double tap in the middle still likes it.	Sol veya sağ üçte bire çift dokunmanın videoyu ne kadar sardığı. Ortada çift dokunma yine beğenir.
 Seek from the edges	Kenarlardan sar
 Seen	Görüldü
 Seen this session	Bu oturumda görüldü
@@ -1106,6 +1117,10 @@ Show the mute button on videos	Videolarda sesi kapatma düğmesini göster
 Add a button beside the block control that turns the feed's sound off and on.	Engelleme düğmesinin yanına, akışın sesini kapatıp açan bir düğme ekle.
 Show the block button on videos	Videolarda engelle düğmesini göster
 Show the block sound button	Sesi engelle düğmesini göster
+Show Block sound on sound pages	Ses sayfalarında Sesi engelle düğmesini göster
+Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.	Bir sesin sayfasında, videodaki dönen plağın açtığı sayfada, Kaydet'in altına Sesi engelle düğmesi ekler. O sesi kullanan her videoyu atlar.
+Hide sound page buttons	Ses sayfası düğmelerini gizle
+Hide Jam Sound and Use sound at the bottom of a sound's page, the one the spinning record on a video opens.	Bir sesin sayfasının altındaki Jam Sound ve Sesi kullan düğmelerini gizler. Bu, videodaki dönen plağın açtığı sayfadır.
 Show the country a video was posted from next to the creator's name.	Videonun paylaşıldığı ülkeyi içerik üreticisinin adının yanında göster.
 Show the current spoken caption while the other controls are hidden.	Diğer kontroller gizliyken o an konuşulan altyazıyı göster.
 Show the handle instead of the name	Ad yerine kullanıcı adını göster
@@ -1336,6 +1351,7 @@ Translate comments as they load, using TikTok's own translator.	Yorumları yükl
 Transparent	Saydam
 Try a different word or clear the search.	Başka bir kelime dene ya da aramayı temizle.
 Try again, or go back to TikTok.	Yeniden dene ya da TikTok'a geri dön.
+Turn off %1$s first.	Önce %1$s ayarını kapat.
 Turn on %1$s first.	Önce %1$s ayarını aç.
 Put %1$s in %2$s first.	Önce %2$s alanına %1$s yaz.
 Turn on overrides	Geçersiz kılmaları aç
@@ -1481,6 +1497,8 @@ One speed from %1$s to %2$s, like 1.8, for the hold and its pull-down lock. It t
 Enter one speed from %1$s to %2$s	%1$s ile %2$s arasında bir hız girin
 Slide to change the hold speed	Basılı tutma hızını kaydırarak değiştir
 Hold speed bubble style	Basılı tutma hızı balonunun stili
+Hold speed bubble size	Basılı tutma hızı balonunun boyutu
+How big the bubble is drawn, from %1$d to %2$d. 100 is the normal size, which already grows with your phone's font size.	Balonun ne kadar büyük çizileceği, %1$d ile %2$d arası. 100 normal boyuttur ve zaten telefonunun yazı boyutuyla birlikte büyür.
 Pill	Hap
 Circle	Daire
 Pill is the wide bubble with a row of dots under the speed. Circle is a small round dial with a notch for each speed around its edge.	Hap, hızın altında bir sıra nokta olan geniş balondur. Daire, kenarında her hız için bir çentik olan küçük yuvarlak bir kadrandır.
@@ -1533,6 +1551,17 @@ An exception names one creator, so a pattern can't be one: %1$s	Bir istisna tek 
 An exception takes a handle or id, not a display name: %1$s	Bir istisna hesap adı veya kimlik alır, görünen ad değil: %1$s
 Also on a block list, so still hidden: %1$s	Bir engelleme listesinde de var, bu yüzden gizli kalır: %1$s
 Find the sound on YouTube Music	Sesi YouTube Music'te bul
+Identify the song with Shazam	Şarkıyı Shazam ile tanı
+This video has no sound to identify	Bu videoda tanınacak bir ses yok
+Still looking up the song	Şarkı hâlâ aranıyor
+Looking up the song	Şarkı aranıyor
+Shazam didn't recognize this song	Shazam bu şarkıyı tanımadı
+This sound is too quiet to identify	Bu ses tanınmak için çok kısık
+Shazam is busy. Try again later.	Shazam meşgul. Daha sonra tekrar deneyin.
+The song couldn't be looked up. Try again.	Şarkı aranamadı. Tekrar deneyin.
+%1$s by %2$s	%1$s, sanatçı: %2$s
+Song copied	Şarkı kopyalandı
+YouTube Music	YouTube Music
 YouTube Music isn't installed	YouTube Music yüklü değil
 This video's sound has no title to look for	Bu videonun sesinin aranacak bir başlığı yok
 YouTube Music didn't open. Open it yourself to search.	YouTube Music açılmadı. Kendin açıp sesi ara.
@@ -1579,6 +1608,9 @@ Save again	Yeniden kaydet
 The saved-video choice couldn't open. Try again.	Kayıtlı video seçenekleri açılamadı. Yeniden deneyin.
 The saved-video choice is still open	Kayıtlı video seçenekleri hâlâ açık
 No full file for this video. Try again later.	Bu video için tam dosya yok. Sonra tekrar dene.
+Subscriber-only posts can't be saved	Abonelere özel gönderiler kaydedilemez
+Copy-protected videos can't be saved	Kopyalamaya karşı korumalı videolar kaydedilemez
+Not saved. The file wasn't a playable video.	Kaydedilmedi. Dosya oynatılabilir video değil.
 Saving video to %1$s	Video %1$s konumuna kaydediliyor
 Video and details saved to %1$s	Video ve ayrıntılar %1$s konumuna kaydedildi
 Saved, but a later save may make a second copy	Kaydedildi. Tekrar kaydetmek ikinci kopya yapabilir
@@ -1724,6 +1756,8 @@ Long-press menu on every post	Her gönderide uzun basma menüsü
 TikTok's hold to speed up	TikTok'un basılı tutarak hızlandırması
 TikTok's background play and Auto scroll	TikTok'un arka planda oynatma ve otomatik kaydırması
 Post dates in the feed	Akışta gönderi tarihleri
+# context: a line of the Account facts sheet, the number of posts the account has
+Posts	Gönderiler
 Show exact counts	Tam sayıları göster
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Sayıları tam olarak gösterir, örneğin 1.2M yerine 1.234.567.
 Play SDR instead of HDR	HDR yerine SDR oynat
@@ -1833,6 +1867,7 @@ Brightness	Parlaklık
 Volume	Ses
 Left edge strip	Sol kenar şeridi
 Right edge strip	Sağ kenar şeridi
+Room ID	Oda kimliği
 Stop search results playing on their own	Arama sonuçları kendiliğinden oynatılmasın
 Videos in search results show their cover and play when you open them. The feed and the videos you open play as usual.	Arama sonuçlarındaki videolar kapaklarını gösterir ve onları açtığında oynar. Akış ve açtığın videolar her zamanki gibi oynar.
 In a chat	Bir sohbette
@@ -1840,8 +1875,6 @@ Hide call buttons	Arama düğmelerini gizle
 The voice and video call buttons leave the top of a chat. Calls still ring, and the chat details button stays.	Sesli ve görüntülü arama düğmeleri sohbetin üst kısmından kalkar. Aramalar yine çalar, sohbet ayrıntıları düğmesi ise yerinde kalır.
 Hide sticker suggestions	Çıkartma önerilerini gizle
 The sticker suggestion banner stops showing in a chat. Your own stickers are still in the sticker picker.	Çıkartma önerisi bannerı sohbette artık gösterilmez. Kendi çıkartmaların çıkartma seçicide durur.
-Hide suggested replies	Önerilen yanıtları gizle
-TikTok's suggested reply cells and their intro banner stop showing in a chat. Messages you type or receive are untouched.	TikTok'un önerdiği yanıtlar ve bunları tanıtan banner sohbette artık gösterilmez. Yazdığın veya aldığın mesajlara dokunulmaz.
 Hide online status	Çevrimiçi durumunu gizle
 Friends won't see a green dot or Active now while you're in TikTok. Needs Ghost mode on. Their status may stop updating for you, and your last status can linger.	TikTok'tayken arkadaşların yeşil nokta veya Active now görmez. Ghost mode açık olmalı. Onların durumu sende güncellenmeyebilir, senin son durumun da bir süre görünür kalabilir.
 Stop LIVE previews opening by themselves	LIVE önizlemelerinin kendiliğinden açılmasını durdur
@@ -1855,6 +1888,8 @@ Play videos and mini dramas in their own language instead of TikTok's AI dub in 
 Match region fields in requests	İsteklerdeki bölge alanlarını eşleştir
 Keep the For You feed on your real SIM	Senin İçin akışını gerçek SIM'de tut
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	SIM değiştirildiğinde TikTok daha önce izlediğin videoları tekrar tekrar gösterebilir. Bunu durdurmak için aç. Çıkartma araması ve TikTok'un geri kalanı yukarıdaki SIM'i görmeye devam eder, Senin İçin ise telefonunun kendi SIM ülkesi ve operatörüyle video ister. IP adresin ve hesap geçmişin yine de etkilidir.
+Use the preset for TikTok's servers	TikTok sunucuları için hazır ayarı kullan
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	TikTok sunucuları, hangi ülkenin TikTok'unu alacağını onlara bildirilen SIM'e göre seçer. Hushfeed, TikTok'un engellendiği veya kısıtlandığı ülkeler dışında onlara gerçek SIM'ini bildirir, böylece görseller bulunduğun yerde yüklenir. Bölgen değişmiyorsa veya paylaşım yapamıyorsan bunu aç. O zaman VPN olmadan görseller yüklenmeyebilir.
 Show exact LIVE viewer counts	LIVE izleyici sayısını tam göster
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	Bir LIVE odası kaç kişinin izlediğini 1,2K gibi yuvarlanmış bir sayıyla gösterir. Bu, bunun yerine tam sayıyı gösterir.
 Offer LIVE quality in more rooms	Daha fazla LIVE odasında kalite seçimi sun
@@ -1867,6 +1902,10 @@ Clear screen hides a LIVE's chat, gifts and buttons so only the stream shows. Ti
 Keep clear screen in the next LIVE	Sonraki LIVE'da temiz ekranı koru
 # context: summary of Keep clear screen in the next LIVE; a room is a LIVE stream page, swiping moves to the next one (#354)
 A LIVE you swipe to comes back with its chat, gifts and buttons showing. This keeps clear screen on from room to room until you turn it off.	Kaydırdığın LIVE sohbeti, hediyeleri ve düğmeleriyle geri gelir. Bu, sen kapatana kadar temiz ekranı odadan odaya açık tutar.
+# context: LIVE settings row under Keep clear screen in the next LIVE; hides the list of viewers' messages over a LIVE stream (#525)
+Hide LIVE chat	LIVE sohbetini gizle
+# context: summary of Hide LIVE chat; the comment box is where you type a comment, the room's buttons are gifts, share and the rest (#525)
+Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.	Bir LIVE'ın videosunun üzerinde akan sohbet mesajlarını gizler. Yorum kutusu ve odanın düğmeleri kalır.
 # context: LIVE settings row under Keep clear screen in the next LIVE; adds TikTok's full screen button (turns the phone sideways for a wide stream) to LIVE rooms that lack it (#57)
 Offer full screen in more LIVEs	Daha fazla LIVE'da tam ekran sun
 # context: summary of Offer full screen in more LIVEs; streamed from a computer means TikTok LIVE Studio, a wide video is a landscape stream (#57)
@@ -2030,11 +2069,9 @@ Shows a small count under TikTok's top tabs of what the feed filter has removed 
 1 filtered out	1 filtrelendi
 %1$d filtered out	%1$d filtrelendi
 Account facts on profiles	Profillerde hesap bilgileri
-A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, when its username and display name last changed, whether it's private and whether its liked videos are public. Nothing extra is fetched.	Bir profilin paylaşma menüsüne Hesap bilgileri düğmesi eklenir. TikTok'un hesap hakkında zaten gönderdiklerini gösterir: ne zaman katıldığını, bölgesini ve dilini, kullanıcı adının ve görünen adının en son ne zaman değiştiğini, gizli olup olmadığını ve beğendiği videoların herkese açık olup olmadığını. Fazladan hiçbir şey indirilmez.
 Account facts	Hesap bilgileri
 TikTok account facts	TikTok hesap bilgileri
 Account facts copied	Hesap bilgileri kopyalandı
-Not sent	Gönderilmedi
 Joined	Katıldı
 Account region	Hesap bölgesi
 Language	Dil
@@ -2243,6 +2280,7 @@ The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on 
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	TikTok'un izin verdiği geniş videolarda videonun altında tek satırlık yorum ekleme düğmesi, tam ekranda da bunlar için bir çubuk görünür. Diğer videolar aynı kalır.
 
 Pick videos to save from profile grids	Profil ızgaralarından kaydedilecek videoları seç
+Pick what to leave off the small line with the room ID and your connection. The rest stays on it.	Oda kimliğini ve bağlantını gösteren küçük satırdan neyin çıkacağını seç. Gerisi kalır.
 Puts a circle on each video in a profile, Liked or Favorites grid. Pick up to %1$s, then tap Save to save them one after another, with a count and Cancel.	Profil, Beğenilenler veya Favoriler ızgarasındaki her videoya bir daire koyar. En fazla %1$s tane seç, sonra Kaydet'e dokun. Hepsi sayaç ve İptal ile sırayla kaydedilir.
 Pick for saving	Kaydetmek için seç
 You can pick up to %1$s at a time	Bir seferde en fazla %1$s seçebilirsin
@@ -2271,12 +2309,15 @@ LIVE recording saved to %1$s	LIVE kaydı %1$s konumuna kaydedildi
 LIVE ended or dropped. Recording saved to %1$s	LIVE bitti veya koptu. Kayıt kaydedildi: %1$s
 Storage almost full. Recording saved to %1$s	Depolama dolmak üzere. Kayıt kaydedildi: %1$s
 Size limit reached. Recording saved to %1$s	Boyut sınırına ulaşıldı. Kaydedildi: %1$s
+2 GB reached. Recording goes on in a new video.	2 GB'a ulaşıldı. Kayıt yeni videoda sürüyor.
 TikTok closed. What was recorded is saved to %1$s	TikTok kapandı. Kayıt kaydedildi: %1$s
 Recording stopped early. Saved to %1$s	Kayıt erken durdu. Kaydedildi: %1$s
 This LIVE's stream can't be saved	Bu LIVE'ın yayını kaydedilemiyor
 There isn't enough room on the phone to record	Kayıt için telefonda yeterli yer yok
 Nothing was recorded	Hiçbir şey kaydedilmedi
 The recording couldn't be saved. Try again.	Kayıt kaydedilemedi. Tekrar dene.
+An earlier recording is waiting. Retry or delete it.	Önceki bir kayıt bekliyor. Tekrar dene ya da sil.
+The recording couldn't start. Try again.	Kayıt başlatılamadı. Tekrar dene.
 Can't retry those photos. Save the post again.	Fotoğraflar denenemez. Gönderiyi tekrar kaydet.
 Show the time zone	Saat dilimini göster
 Puts your time zone after the time to the second, like EDT.	Saniyesine kadar gösterilen saatin ardına saat dilimini ekler, örneğin EDT.
@@ -2309,6 +2350,9 @@ Hide the profile views button at the top of your profile. Your profile view hist
 Hide Add friends	Arkadaş ekle'yi gizle
 Hide the Add friends button at the top of your profile. The menu button stays where it is.	Profilinin üstündeki Arkadaş ekle düğmesini gizle. Menü düğmesi yerinde kalır.
 Hide Balance in the profile menu	Profil menüsünde Bakiye'yi gizle
+Hide coin purchases	Jeton satın almalarını gizle
+Hide coin purchases closed this page	“Jeton satın almalarını gizle” bu sayfayı kapattı
+Close TikTok's Get Coins page and its coin package sheets as they open, so no coin packages or prices show. Your coins, gifts and Balance stay as they are.	TikTok'un Jeton Al sayfasını ve jeton paketi pencerelerini açılır açılmaz kapatır, böylece hiçbir jeton paketi veya fiyat görünmez. Jetonların, hediyelerin ve Bakiye olduğu gibi kalır.
 Hide Balance from the menu your profile's top right button opens. Your coins and gifts stay as they are.	Profilinin sağ üstündeki düğmenin açtığı menüden Bakiye'yi gizle. Jetonların ve hediyelerin olduğu gibi kalır.
 See-through status bar	Şeffaf durum çubuğu
 Let the video reach the top of the screen, with the clock and status icons over it. Works on the main feed and on videos you open from search, a profile or your Liked and Favorites. The tabs at the top stay where they are.	Videonun ekranın üstüne kadar uzanmasını sağlar, saat ve durum simgeleri videonun üzerinde görünür. Ana akışta ve aramadan, bir profilden ya da Beğenilenler ve Favoriler'inden açtığın videolarda çalışır. Üstteki sekmeler yerinde kalır.
@@ -2334,7 +2378,7 @@ On the main feed, a raised bubble of glass sits behind the tab you're on and sli
 Slide across the tabs	Sekmeler boyunca kaydır
 On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.	Ana akışta parmağını sekmeler boyunca kaydır, mercek onu takip eder. Bırakınca o sekme açılır. Dokunmalar ve uzun basmalar eskisi gibi çalışır. Geçerli sekmede cam mercek açık olmalıdır.
 Liquid glass when held	Basılı tutunca sıvı cam
-On the main feed, hold a finger on the tabs and the glass lens swells, then wobbles back when you let go. With Blur the video behind the bar on Android 13 and up, the video under it bends harder and splits into color at its edge. Needs Glass lens on the current tab.	Ana akışta parmağını sekmelerin üzerinde tut, cam mercek şişer ve bırakınca sallanarak geri döner. Android 13 ve üzerinde Çubuğun arkasındaki videoyu bulanıklaştır açıkken, altındaki video daha çok bükülür ve kenarında renklere ayrılır. Geçerli sekmede cam mercek açık olmalıdır.
+On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.	Ana akışta parmağını sekmelerin üzerinde tut, cam mercek altına kayar ve şişer, altındaki sekme büyür ve bırakınca sallanarak geri dönerler. Android 13 ve üzerinde sekmeler merceğin kenarında bükülür ve renklere ayrılır, Çubuğun arkasındaki videoyu bulanıklaştır açıkken video da. Geçerli sekmede cam mercek açık olmalıdır.
 Haptics on the tabs	Sekmelerde titreşim
 On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger. Needs Glass lens on the current tab.	Ana akışta cam mercek her sekmenin üzerinden geçtiğinde, bir dokunuştan sonra ya da parmağının altında kayarken hafif bir tık. Geçerli sekmede cam mercek açık olmalıdır.
 Haptic style	Titreşim stili
@@ -2394,10 +2438,11 @@ Most viewed first	Önce en çok izlenen
 Least viewed first	Önce en az izlenen
 Most liked first	Önce en çok beğenilen
 Least liked first	Önce en az beğenilen
-Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to 300 videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	Bir profil veya Beğenilenler ızgarasını sıralar, sabitlenen videolar başta kalır. Bir sıra seçiliyken ızgara 300 videoya kadar kendiliğinden yüklemeye devam eder, böylece sıra ilk ekrandan fazlasını kapsar. Izgaranın üst köşesindeki düğme sırayı orada değiştirir.
+Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to %1$s videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	Bir profil veya Beğenilenler ızgarasını sıralar, sabitlenen videolar başta kalır. Bir sıra seçiliyken ızgara %1$s videoya kadar kendiliğinden yüklemeye devam eder, böylece sıra ilk ekrandan fazlasını kapsar. Izgaranın üst köşesindeki düğme sırayı orada değiştirir.
+Tap to see the order now	Sırayı şimdi görmek için dokun
 Sort loaded videos on Liked grids	Beğenilenler ızgaralarında yüklenen videoları sırala
 Sort loaded videos on sound pages	Ses sayfalarında yüklenen videoları sırala
-Sorts the videos on a sound's page the same way, loading up to 300 of them while an order is on.	Bir sesin sayfasındaki videoları aynı şekilde sıralar ve bir sıra seçiliyken bunların 300 tanesine kadarını yükler.
+Sorts the videos on a sound's page the same way, loading up to %1$s of them while an order is on.	Bir sesin sayfasındaki videoları aynı şekilde sıralar ve bir sıra seçiliyken bunların %1$s tanesine kadarını yükler.
 Same as profile grids	Profil ızgaralarıyla aynı
 Sort this grid	Bu ızgarayı sırala
 Blur the video behind the bar	Çubuğun arkasındaki videoyu bulanıklaştır
@@ -2405,7 +2450,7 @@ Blur the part of the video that sits behind the glass pill on the main feed, so 
 LIVE recording source	LIVE kayıt kaynağı
 Stream only	Yalnızca yayın
 Screen	Ekran
-Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records.	Yalnızca yayın, odanın videosunu eskisi gibi kaydeder. Ekran, izlerken telefonunuzun gösterdiği her şeyi kaydeder. TikTok'un mikrofon izni varsa uygulamanın sesi de eklenir. Android her seferinde ekran kaydına izin vermenizi ister ve kayıt sırasında kendi bildirimini gösterir.
+Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.	Yalnızca yayın, odanın videosunu eskisi gibi kaydeder. Ekran, izlerken telefonunuzun gösterdiği her şeyi kaydeder. TikTok'un mikrofon izni varsa uygulamanın sesi de eklenir. Android her seferinde ekran kaydına izin vermenizi ister ve kayıt sırasında kendi bildirimini gösterir. Ekran kaydı, izlediğiniz kalite kadar net olur. Değiştirmek için bir LIVE'da Kaydet düğmesini basılı tutun.
 Recording this LIVE's screen	Bu LIVE'ın ekranı kaydediliyor
 Tap Stop or leave the room to save it.	Kaydetmek için Durdur'a dokunun veya odadan çıkın.
 Screen recording wasn't allowed	Ekran kaydına izin verilmedi
@@ -2452,8 +2497,6 @@ QR code	QR kodu
 Share profile	Profili paylaş
 TikTok Plus	TikTok Plus
 Invite friends	Arkadaşlarını davet et
-Inbox mode	Gelen kutusu modu
-Audience controls	Kitle kontrolleri
 Background audio	Arka planda ses
 Display	Ekran
 Commercial content library	Ticari içerik kütüphanesi
@@ -2465,7 +2508,6 @@ Shake to report	Bildirmek için salla
 Free up space	Yer aç
 Data Saver	Veri Tasarrufu
 Free data	Ücretsiz veri
-Live wallpaper	Canlı duvar kağıdı
 Check for updates	Güncellemeleri kontrol et
 Lite mode	Lite modu
 TikTok Beta	TikTok Beta
@@ -2479,6 +2521,16 @@ Policy updates	Politika güncellemeleri
 What's new on TikTok	TikTok'taki yenilikler
 Switch account	Hesap değiştir
 Log out	Çıkış yap
+Mentions	Bahsedilmeler
+Direct messages	Doğrudan mesajlar
+Reuse of content	İçeriği yeniden kullanma
+Display profile when sharing links	Bağlantı paylaşırken profili göster
+Following list	Takipte listesi
+Viewers	İzleyiciler
+Inbox & Messaging	Gelen Kutusu ve Mesajlaşma
+Audience control	Kitle kontrolü
+Wallpaper	Duvar kağıdı
+Help Center	Yardım Merkezi
 Open the search page	Arama sayfasını aç
 Search didn't open. Restart TikTok and try again.	Arama açılmadı. TikTok'u yeniden başlatıp dene.
 Fold the search into a button	Aramayı bir düğmeye katla
@@ -2489,7 +2541,6 @@ autoplay auto play	otomatik oynatma
 picture in picture PiP	resim içinde resim PiP
 search suggestions	arama önerileri
 AI chat	yapay zeka sohbeti
-AI Tako	yapay zeka Tako
 save photos	fotoğrafları kaydet
 download button	indirme düğmesi indir
 It's in %1$s, under %2$s. Tap to go there.	%1$s içinde, %2$s altında. Oraya gitmek için dokun.
@@ -2512,6 +2563,18 @@ Leave after no touch	Dokunulmazsa uygulamadan çık
 Zero switches this off. After that many minutes with no touch on the screen, the video stops and TikTok goes to the background, for when you fall asleep watching. Any touch starts the wait over.	Sıfır bunu kapatır. Ekrana o kadar dakika dokunulmazsa video durur ve TikTok arka plana geçer, izlerken uyuyakaldığın durumlar için. Herhangi bir dokunuş beklemeyi baştan başlatır.
 Left TikTok after no touch	Dokunulmadığı için TikTok'tan çıkıldı
 Show when an account was made	Hesabın ne zaman açıldığını göster
+Show how many videos a profile has	Bir profilde kaç video olduğunu göster
+Under the @username on a profile, yours included, show how many videos it has, as TikTok counts them.	Bir profilde, kendi profiliniz dahil, @kullanıcı adının altında TikTok'un saydığı video sayısını gösterin.
+Show what changed since your last visit	Son ziyaretinizden beri değişenleri göster
+Under the @username on a profile, show how its followers, following, likes and videos changed since you last opened it. The counts are kept on this phone only.	Bir profilde @kullanıcı adının altında, onu son açışınızdan bu yana takipçilerin, takip edilenlerin, beğenilerin ve videoların nasıl değiştiğini gösterir. Sayılar yalnızca bu telefonda tutulur.
+Since %1$s: %2$s	Son ziyaret %1$s: %2$s
+No changes since %1$s	Değişiklik yok (son ziyaret %1$s)
+%1$s, %2$s	%1$s, %2$s
+%1$s follower	%1$s takipçi
+%1$s followers	%1$s takipçi
+%1$s following	%1$s takip
+%1$s like	%1$s beğeni
+%1$s likes	%1$s beğeni
 Under the @username on someone else's profile, show the month and year the account was made. It's read from the account's ID, so very old accounts show nothing.	Başka birinin profilinde @kullanıcı adının altında hesabın açıldığı ayı ve yılı göster. Bu bilgi hesabın kimliğinden okunur, bu yüzden çok eski hesaplarda hiçbir şey görünmez.
 Joined %s	Katıldı: %s
 Keep unsent messages	Geri alınan mesajları koru
@@ -2618,7 +2681,7 @@ Use this phone's own IDs	Bu telefonun kendi kimliklerini kullan
 Wipes TikTok's data once, on the next start, and goes back to this phone's real Android ID and advertising ID. You'll be signed out and lose your drafts.	Bir sonraki açılışta TikTok verilerini bir kez siler ve bu telefonun gerçek Android kimliği ile reklam kimliğine döner. Oturumunuz kapanır ve taslaklarınızı kaybedersiniz.
 TikTok goes back to this phone's IDs after the restart. Tap again to cancel.	Yeniden başlatmanın ardından TikTok bu telefonun kimliklerine döner. İptal etmek için yeniden dokunun.
 On a one-photo post, Download video makes an MP4 with the post's sound and no TikTok logo or end card. On a post with several photos, Download asks if you want the originals or one video. A photo story saves as a video too.	Tek fotoğraflı bir gönderide Videoyu indir, gönderinin sesiyle, TikTok logosu ve bitiş kartı olmadan bir MP4 oluşturur. Birden çok fotoğraflı gönderide İndir, orijinalleri mi yoksa tek bir video mu istediğini sorar. Fotoğraflı bir hikaye de video olarak kaydedilir.
-How long each photo stays on screen in a video made from a photo post. A story's video runs as long as the story does.	Bir fotoğraf gönderisinden yapılan videoda her fotoğrafın ekranda ne kadar kalacağı. Bir hikayenin videosu hikaye kadar sürer.
+How long each photo stays on screen in a video made from a photo post. A post with just one photo runs as long as its sound. A story's video runs as long as the story does.	Bir fotoğraf gönderisinden yapılan videoda her fotoğrafın ekranda ne kadar kalacağı. Tek fotoğraflı bir gönderinin videosu, sesi kadar sürer. Bir hikayenin videosu hikaye kadar sürer.
 Stop loading	Yüklemeyi durdur
 Recording files deleted	Kayıt dosyaları silindi
 Hide story views	Hikâye görüntülemelerini gizle
@@ -2636,7 +2699,7 @@ Read receipts shown	Okundu bilgileri gösteriliyor
 Compact long-press menu everywhere	Her yerde kompakt uzun basma menüsü
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	Bir videoya uzun basmak, Sana Özel'de de TikTok'un küçük paylaşım sayfasını açar, bir yaratıcının videolarındakiyle aynı. Yukarıdaki iki tam menü anahtarına üstün gelir. Uzun basma ayarının TikTok varsayılanında olması gerekir.
 Hide streak pop-ups	Seri açılır pencerelerini gizle
-Stop the streak alerts that slide in over TikTok and the streak messages and tips it adds to your chats.	TikTok'un üzerine kayan seri uyarılarını ve sohbetlerinize eklediği seri mesajlarını ve ipuçlarını durdurur.
+Stop the streak alerts that slide in over TikTok, the Streak Pet invite in your Inbox, and the streak messages and tips it adds to your chats.	TikTok'un üzerine kayan seri uyarılarını, Gelen Kutusu'ndaki Streak Pet davetini ve sohbetlerinize eklediği seri mesajlarını ve ipuçlarını durdurur.
 Long press on For You opens my watch history	Senin İçin'e uzun basmak izleme geçmişimi açar
 Instead of these settings. The list has a button that brings you back here.	Bu ayarların yerine. Listede seni buraya geri getiren bir düğme var.
 Long press on Profile opens my watch history	Profil'e uzun basmak izleme geçmişimi açar
@@ -2652,6 +2715,8 @@ Auto tap	Otomatik dokunma
 Start tapping this LIVE	Bu LIVE'a dokunmaya başla
 Stop tapping this LIVE	Bu LIVE'a dokunmayı durdur
 Auto tap stopped	Otomatik dokunma durdu
+# context: Toast when Auto tap in a LIVE room stops on its own because every place it could tap on the host's side is covered by something that would open when tapped
+Auto tap stopped. No safe spot to tap.	Otomatik dokunma durdu. Güvenli bir yer yok.
 Clean up your account	Hesabını temizle
 Remove all reposts	Tüm yeniden yayınlamaları kaldır
 Removes every repost from your account one after another.	Hesabındaki tüm yeniden yayınlamaları tek tek siler.
@@ -2671,6 +2736,18 @@ Remove selected comments	Seçili yorumları kaldır
 Pick comments from your comment history to delete.	Yorum geçmişinden silinecek yorumları seç.
 Removing all comments in %1$d	Yorumlar kaldırılıyor: %1$d
 Removing the picked comments in %1$d	Seçili yorumlar kaldırılıyor: %1$d
+Unfollow accounts that don't follow you back	Sizi geri takip etmeyen hesapları takipten çık
+Checks your followers first and says how many it found, then unfollows them one after another. Accounts that follow you back stay.	Önce takipçilerinizi kontrol eder ve kaç tane bulduğunu söyler, sonra onları tek tek takipten çıkar. Sizi geri takip eden hesaplar kalır.
+Checking who you follow: %1$d	Takip ettikleriniz kontrol ediliyor: %1$d
+Checking your followers: %1$d	Takipçileriniz kontrol ediliyor: %1$d
+Everyone you follow follows you back	Takip ettiğiniz herkes sizi geri takip ediyor
+Couldn't check who follows you back. Try again.	Sizi kimin geri takip ettiği kontrol edilemedi. Tekrar deneyin.
+Accounts to unfollow: %1$d. Starting in %2$d	Takipten çıkılacak hesaplar: %1$d. Başlamasına %2$d
+Unfollowed: %1$d	Takipten çıkıldı: %1$d
+Done. %1$d unfollowed.	Bitti. %1$d hesap takipten çıkıldı.
+Stopped. %1$d unfollowed.	Durduruldu. %1$d hesap takipten çıkıldı.
+TikTok refused. %1$d unfollowed.	TikTok reddetti. %1$d hesap takipten çıkıldı.
+Network error. %1$d unfollowed.	Ağ hatası. %1$d hesap takipten çıkıldı.
 Comments removed: %1$d	Kaldırılan yorumlar: %1$d
 TikTok refused to list your comments	TikTok yorumlarını listelemeyi reddetti
 Couldn't load your comments. Try again.	Yorumların yüklenemedi. Tekrar dene.
@@ -2682,6 +2759,10 @@ Done. %1$d removed.	Bitti. %1$d kaldırıldı.
 Stopped. %1$d removed.	Durduruldu. %1$d kaldırıldı.
 TikTok refused. %1$d removed.	TikTok reddetti. %1$d kaldırıldı.
 Network error. %1$d removed.	Ağ hatası. %1$d kaldırıldı.
+Done. %1$d removed, %2$d skipped.	Bitti. %1$d kaldırıldı, %2$d atlandı.
+Stopped. %1$d removed, %2$d skipped.	Durduruldu. %1$d kaldırıldı, %2$d atlandı.
+TikTok refused. %1$d removed, %2$d skipped.	TikTok reddetti. %1$d kaldırıldı, %2$d atlandı.
+Network error. %1$d removed, %2$d skipped.	Ağ hatası. %1$d kaldırıldı, %2$d atlandı.
 Not available on this TikTok version	Bu TikTok sürümünde kullanılamıyor
 Sign in to TikTok first	Önce TikTok'ta oturum aç
 A removal is already running	Bir kaldırma işlemi zaten sürüyor
@@ -2725,7 +2806,9 @@ dialog popup greeting	iletişim kutusu açılır pencere karşılama
 Don't show again	Bir daha gösterme
 # context: a switch under See-through bottom bar; it stops the video blinking as it slides under the clear tab bar
 Stop the blink under the bar	Çubuğun altındaki titremeyi durdur
+Pages under the bar	Çubuğun altındaki sayfalar
 If the feed's video blinks as you swipe with See-through bottom bar on, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery. Needs See-through bottom bar.	Şeffaf alt çubuk açıkken kaydırırken video yanıp sönüyorsa, bu seçenek videoyu ayrı bir katman yerine TikTok'un içinde çizer. Biraz daha fazla pil kullanabilir. Şeffaf alt çubuk açık olmalıdır.
+Lets Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs. Needs See-through bottom bar.	Ana sayfadaki Topluluk ızgarasının ve sekmelerin üstünde biten diğer sayfaların şeffaf çubuğun altına kadar uzanmasını sağlar, böylece siyah veya beyaz şerit yerine çubuğun arkasından görünürler. Son satır yine de sekmelerin üstüne kaydırılabilir. Şeffaf alt çubuk açık olmalıdır.
 # context: a switch under Blur the video behind the bar; the glass tab bar's rim bends the blurred video like a lens edge
 Bend the video at the edges	Videoyu kenarlarda bük
 The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer. Needs Blur the video behind the bar and Android 13 and up.	Cam hapın kenarları arkasındaki bulanık videoyu gerçek camın kenarı gibi büker ve renkler biraz daha canlı görünür. Çubuğun arkasındaki videoyu bulanıklaştır ve Android 13 veya üstü gerekir.
@@ -2778,6 +2861,8 @@ Hide Send to new group	Yeni gruba gönder düğmesini gizle
 Hides the button that turns the people you picked into a new group chat. Send separately stays.	Seçtiğin kişilerden yeni bir grup sohbeti oluşturan düğmeyi gizler. Ayrı ayrı gönder kalır.
 # context: Switch in Adrmodtt settings > App > Appearance (#372)
 AMOLED dark mode	AMOLED karanlık mod
+Dark mode	Karanlık mod
+Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.	TikTok Lite'ın içinde olan ama hiç seçtirmediği karanlık temayı açar. Değişikliği görmek için TikTok Lite'ı yeniden başlat.
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Karanlık modu yama sırasında seçilen renkle doldurur, başka bir renk seçilmediyse tam siyah. TikTok'un kendi koyu grileri için kapat. Aydınlık mod değişmez. Değişikliği görmek için TikTok'u yeniden başlat.
 # context: Switch in Adrmodtt settings > App, under the startup message rows (#377)
@@ -2831,6 +2916,7 @@ Friends in the top tabs	Üst sekmelerde Arkadaşlar
 Friends moves up to the tabs at the top of the feed, next to Following, and Discover takes its spot in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.	Arkadaşlar, akışın üstündeki sekmelere, Takip Edilenler'in yanına geçer ve Keşfet alt çubukta onun yerini alır, TikTok bazı ülkelerde böyle dizer. Bölgen ve akışın olduğu gibi kalır.
 # context: Row title of the Inbox switch that lifts the app's cap on pinned chats
 Pin more chats	Daha fazla sohbet sabitle
+Ping	Ping
 # context: Summary under that switch; 5 is the cap TikTok's app usually puts on pinned chats
 Lifts the app's limit on pinned chats in the Inbox, usually 5, so you can pin more.	Uygulamanın Gelen kutusundaki sabitlenmiş sohbetlere koyduğu sınırı, genellikle 5, kaldırır, böylece daha fazlasını sabitleyebilirsiniz.
 # context: Row title of the Comments switch that hides voice comments
@@ -2917,6 +3003,10 @@ Cover the whole window without cropping anything. The video gets a little taller
 Sort loaded videos on Favorites grids	Favoriler ızgaralarında yüklenen videoları sırala
 Show the country and date under the caption	Ülkeyi ve tarihi açıklamanın altında göster
 Moves the country and the post date off the creator's row onto a line of their own below the caption.	Ülkeyi ve paylaşım tarihini içerik üreticisinin satırından alıp açıklamanın altındaki ayrı bir satıra taşır.
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Previous LIVE	Önceki LIVE
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Next LIVE	Sonraki LIVE
 # context: picture-in-picture window button that moves TikTok's feed
 Previous video	Önceki video
 # context: picture-in-picture window button that moves TikTok's feed
@@ -2952,10 +3042,52 @@ Crop and stretch to fill the screen	Ekranı doldurmak için kırp ve uzat
 Cover the whole window with half the crop of Fill and half the stretch of Stretch, so neither is easy to spot. A video far from the screen's shape keeps TikTok's size.	Tüm pencereyi Doldur'un yarısı kadar kırpma ve Uzat'ın yarısı kadar uzatmayla kaplar, böylece ikisi de pek fark edilmez. Şekli ekrandan çok farklı olan bir video TikTok'un boyutunu korur.
 Watch LIVEs unseen	LIVE'ları görünmeden izle
 You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let that host see you. Needs Ghost mode on.	Açtığın LIVE'ların izleyici listesinde görünmezsin. Sunucunun seni görmesi için LIVE'da göze dokun. Hayalet modu açık olmalı.
+Double tap to let the host see you	Sunucunun seni görmesi için iki kez dokun
+No eye on the video. Double tap a LIVE to let that host see you, and the next LIVE you open hides you again. Needs Watch LIVEs unseen on.	Videoda göz olmaz. Sunucunun seni görmesi için LIVE'a iki kez dokun, açtığın sonraki LIVE seni yine gizler. LIVE'ları görünmeden izle açık olmalı.
+Keep likes on this phone	Beğenileri bu telefonda tut
+A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it and it isn't on your profile. Needs Ghost mode on.	Bir videoya verdiğin beğeni bu telefonda kalır. Kalp kırmızı olur ama TikTok'a bildirilmez, bu yüzden içerik üreticisi bunu hiç görmez ve profilinde görünmez. Hayalet modu açık olmalı.
+My likes on this phone	Bu telefondaki beğenilerim
+Find and reopen the videos you liked only on this phone	Yalnızca bu telefonda beğendiğin videoları bul ve yeniden aç
+Videos you like on this phone show up here	Bu telefonda beğendiğin videolar burada görünür
+Likes cleared	Beğeniler temizlendi
+Export followers and following	Takipçileri ve takip edilenleri dışa aktar
+Saves the accounts that follow you, or the ones you follow, as a CSV, JSON or plain text file in Download/Hushfeed. They're read at about the pace of scrolling the list, up to %1$s at a time.	Seni takip eden hesapları ya da senin takip ettiklerini Download/Hushfeed klasörüne CSV, JSON ya da düz metin dosyası olarak kaydeder. Listeyi kaydırma hızına yakın bir hızla, bir seferde en fazla %1$s tane okunur.
+# context: a file type on the Export followers and following list, as in "Followers (Plain text)"
+Plain text	Düz metin
+A list is already being read	Zaten bir liste okunuyor
+Reading your followers (%1$s)	Takipçilerin okunuyor (%1$s)
+Reading who you follow (%1$s)	Takip ettiklerin okunuyor (%1$s)
+Couldn't read the list. Try again in a moment.	Liste okunamadı. Birazdan tekrar dene.
+Stopped before anyone was read	Kimse okunmadan durduruldu
+Nobody follows this account yet	Bu hesabı henüz kimse takip etmiyor
+This account doesn't follow anyone yet	Bu hesap henüz kimseyi takip etmiyor
+The file couldn't be saved. Try again.	Dosya kaydedilemedi. Tekrar dene.
+Saved one account to %2$s	Bir hesap %2$s konumuna kaydedildi
+Saved %1$s accounts to %2$s	%1$s hesap %2$s konumuna kaydedildi
+It stopped before the end of the list, so the file is partial.	Listenin sonuna gelmeden durdu, bu yüzden dosya eksik.
+TikTok stopped answering before the end of the list, so the file is partial.	TikTok listenin sonuna gelmeden yanıt vermeyi bıraktı, bu yüzden dosya eksik.
+Only the first %1$s are in the file.	Dosyada yalnızca ilk %1$s hesap var.
+Save your likes from a TikTok data export	Beğenilerini TikTok veri dışa aktarımından kaydet
+Pick the export TikTok sends from Settings and privacy > Account > Download your data, in JSON format. The videos it lists as liked or favorited are saved like picked videos, up to %1$s at a time.	TikTok'un Ayarlar ve gizlilik > Hesap > Verilerini indir bölümünden gönderdiği dışa aktarımı JSON biçiminde seç. Beğenilen veya favorilere eklenen olarak listelediği videolar, seçilen videolar gibi, bir seferde en fazla %1$s tane kaydedilir.
+Reading the data export	Veri dışa aktarımı okunuyor
+Liked videos (%1$s)	Beğenilen videolar (%1$s)
+Favorites (%1$s)	Favoriler (%1$s)
+That export lists no liked or favorited videos	Bu dışa aktarımda beğenilen veya favori video yok
+Couldn't start saving. Try again in a moment.	Kaydetme başlatılamadı. Birazdan tekrar dene.
+You've already saved every one of these videos here	Bu videoların hepsini burada zaten kaydettin
+Saving one video	Bir video kaydediliyor
+Saving %1$s videos	%1$s video kaydediliyor
+One you saved before is left out	Daha önce kaydettiğin bir video atlandı
+%1$s you saved before are left out	Daha önce kaydettiğin %1$s video atlandı
+Choose the file again after this run to save the other %1$s	Diğer %1$s videoyu kaydetmek için bu turdan sonra dosyayı yeniden seç
+That file is larger than %1$s MB. Choose the JSON file from the export.	Bu dosya %1$s MB'tan büyük. Dışa aktarımdaki JSON dosyasını seç.
+That isn't a TikTok data export in JSON format. Choose user_data_tiktok.json or the zip it came in.	Bu, JSON biçiminde bir TikTok veri dışa aktarımı değil. user_data_tiktok.json dosyasını ya da geldiği zip dosyasını seç.
+One isn't on TikTok anymore	Biri artık TikTok'ta yok
+%1$s aren't on TikTok anymore	%1$s tanesi artık TikTok'ta yok
 The host can see you	Sunucu seni görüyor
 Let the host see you	Sunucu seni görsün
 Couldn't tell which LIVE this is. Open it again.	Hangi LIVE olduğu anlaşılamadı. Tekrar aç.
-The host can already see you in this LIVE	Sunucu bu LIVE'da seni zaten görüyor
+The host won't see you next time you open it	Bir dahaki açışında sunucu seni görmeyecek
 Letting the host see you	Sunucuya görünüyorsun
 The host can see you now	Sunucu artık seni görüyor
 The host sees you next time you open it	Bir dahaki açışında sunucu seni görecek
@@ -2996,6 +3128,7 @@ Save episodes	Bölümleri kaydet
 Pick episodes to save	Kaydedilecek bölümleri seç
 Episode %1$s	Bölüm %1$s
 Preview only	Yalnızca önizleme
+Locked	Kilitli
 Loading episodes	Bölümler yükleniyor
 Couldn't load the episodes. Try again.	Bölümler yüklenemedi. Tekrar dene.
 Pick at least one episode	En az bir bölüm seç
@@ -3012,3 +3145,394 @@ The Widget circle at the end of the stories tray goes. TikTok's home screen widg
 # context: Feed screen settings, a switch under Show video length on profile grids. It removes the view count and the play icon from each video tile on profile grids. If the date, video length or engagement rate are switched on, they take the first line instead.
 Hide view counts on profile grids	Profil ızgarasında görüntülenme sayılarını gizle
 Takes the view count and its play icon off each video on profile grids. Dates, lengths and the engagement rate you turned on move up in its place.	Profil ızgarasında her videodan görüntülenme sayısını ve oynatma simgesini kaldırır. Açtığın tarihler, süreler ve etkileşim oranı onun yerine yukarı çıkar.
+Video bitrate limit	Video bit hızı sınırı
+%1$s Mb/s	%1$s Mb/sn
+A video heavier than this plays a lighter version. If none fits, it plays its lightest one.	Daha ağır bir video daha hafif bir sürümle oynatılır. Hiçbiri uymazsa en hafif sürüm oynatılır.
+Use an imported emoji font	İçe aktarılan emoji yazı tipini kullan
+Shows emoji in the font file you import below, whichever font the text is in. Restart TikTok to see the change.	Metnin yazı tipi ne olursa olsun emojileri aşağıda içe aktardığınız yazı tipi dosyasıyla gösterir. Değişikliği görmek için TikTok'u yeniden başlatın.
+Import an emoji font file	Emoji yazı tipi dosyası içe aktar
+Remove the imported emoji font	İçe aktarılan emoji yazı tipini kaldır
+No emoji font is imported	İçe aktarılmış emoji yazı tipi yok
+%1$s is imported. Turn on Use an imported emoji font to see it.	%1$s içe aktarıldı. Görmek için İçe aktarılan emoji yazı tipini kullan ayarını açın.
+Write the month as a word	Ayı yazıyla göster
+Writes TikTok's date by the creator's name with the month's name, like Oct 12. Day before month makes it 12 Oct.	Yaratıcının adının yanındaki TikTok tarihini ay adıyla yazar, örneğin Oct 12. Gün aydan önce bunu 12 Oct yapar.
+Fade the name, date and caption	Adı, tarihi ve açıklamayı soluklaştır
+Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.	İçerik üreticisinin adını, tarihi, açıklamayı ve müzik satırını videonun üzerinde bu düzeyde gösterir, onlara yine dokunulabilir. 100 olunca Video kontrollerini soluklaştır ayarını izler. 0 olunca gizlenir.
+LIVE buttons in the long-press menu	LIVE düğmeleri uzun basma menüsünde
+Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Kaydet ve Otomatik dokunma düğmelerini ve Hayalet modunun gözünü videodan kaldırır ve bir LIVE'ın ortasına basılı tutunca açılan menüye koyar.
+Auto tap started	Otomatik dokunma başladı
+Hide stories from accounts you don't follow	Takip etmediğin hesapların hikayelerini gizle
+Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	Takip etmediğin hesapların hikayeleri hikaye şeridinden çıkar. Takip ettiğin hesapların hikayeleri kalır.
+Hide the people you may know tag	Tanıyor olabileceğin kişiler etiketini gizle
+Hide the small tag next to the creator's name that says you may know them. The video stays.	İçerik üreticisinin adının yanında onu tanıyor olabileceğini söyleyen küçük etiketi gizler. Video kalır.
+Report a newer phone to game LIVE	Oyun LIVE'larına daha yeni bir telefon bildir
+TikTok's server picks the qualities a game LIVE can stream in, and some phones get fewer than they can handle. While you set up a LIVE, this tells the LIVE server you have a Galaxy S25 Ultra. Sign-in and everything else still see your real phone. A quality your phone can't keep up with may stutter.	Bir oyun LIVE'ının hangi kalitelerde yayın yapabileceğini TikTok sunucusu seçer ve bazı telefonlar kaldırabileceğinden azını alır. Bir LIVE hazırlarken bu ayar, LIVE sunucusuna Galaxy S25 Ultra kullandığını söyler. Giriş ve geri kalan her şey gerçek telefonunu görmeye devam eder. Telefonunun yetişemediği bir kalite takılabilir.
+Keep suggestions on profiles	Profillerde önerileri koru
+The Suggested accounts row under a profile's Follow button still shows, so you can find similar accounts after you follow someone.	Bir profilin Takip et düğmesinin altındaki Önerilen hesaplar satırı görünmeye devam eder, böylece birini takip ettikten sonra benzer hesaplar bulabilirsin.
+Sort pinned videos with the rest	Sabitlenen videoları diğerleriyle sırala
+Pinned videos take their place in the order instead of staying at the top, so Newest first puts them at the date they were posted.	Sabitlenen videolar en üstte kalmak yerine sıradaki yerini alır, böylece Önce en yeni onları paylaşıldıkları tarihe koyar.
+Hide or reorder profile tabs	Profil sekmelerini gizle veya yeniden sırala
+Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos, and use the arrows to put the rest in your order. One tab always stays. Restart TikTok to apply this.	Bir profilin videolarının üstündeki şeritte gizlenecek sekmeleri seç, örneğin Yeniden gönderilenler veya Beğenilen videolar, kalanları da oklarla istediğin sıraya koy. Bir sekme her zaman kalır. Bunu uygulamak için TikTok'u yeniden başlat.
+Hide tips on your profile	Profilindeki ipuçlarını gizle
+Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. You can still add a bio from Edit profile.	Profilindeki Biyografi ekle istemini ve TikTok'un öğeleri gösterdiği ipucu balonlarını gizle. Biyografiyi yine Profili düzenle bölümünden ekleyebilirsin.
+Show the picture before saving	Kaydetmeden önce resmi göster
+With the long press save on, holding a profile picture opens it full screen at full size, with a Save button under it.	Uzun basarak kaydetme açıkken bir profil fotoğrafına basılı tutmak onu tam ekranda, tam boyutta açar ve altında bir Kaydet düğmesi olur.
+The profile picture couldn't be loaded. Try again.	Profil fotoğrafı yüklenemedi. Yeniden dene.
+Share any comment	Her yorumu paylaş
+Share a comment or send it in a chat even when TikTok says it can't be shared.	TikTok paylaşılamaz dese bile bir yorumu paylaş veya sohbette gönder.
+# context: Comment tools switches; Hide the expand button in comments is another switch's title
+Always show the expand button in comments	Yorumlarda genişletme düğmesini hep göster
+Puts the button that stretches the comments over the whole screen on every video. TikTok only gives it to some accounts. Hide the expand button in comments wins if both are on.	Yorumları tüm ekrana yayan düğmeyi her videoya koyar. TikTok bu düğmeyi yalnızca bazı hesaplara verir. İkisi de açıksa Yorumlarda genişletme düğmesini gizle geçerli olur.
+Remember expanded comments	Genişletilmiş yorumları hatırla
+Once you stretch the comments over the whole screen with the expand button, they open that way on the next videos too, until you shrink them again.	Yorumları genişletme düğmesiyle tüm ekrana yaydığında, sonraki videolarda da böyle açılırlar, sen yeniden küçültene kadar.
+Keep the video full size under comments	Yorumların altında videoyu tam boyutta tut
+The video keeps its size when you open the comments, and the comments cover its lower part instead of pushing it up into a smaller box.	Yorumları açtığında video boyutunu korur, yorumlar da videoyu yukarı, daha küçük bir kutuya itmek yerine alt kısmını örter.
+# context: Always show publish date grid switch; rounds each profile grid cell's corners
+Round the corners on profile grids	Profil ızgarasında köşeleri yuvarla
+Gives each video on profile grids rounded corners, on your own profile and on Liked and Favorites too.	Profil ızgarasındaki her videonun köşelerini yuvarlar; kendi profilinde, Beğenilenler ve Favoriler'de de.
+# context: Account facts sheet on a profile's share sheet: the gifter level (pay_grade) and SecUID lines, the value shown for a detail TikTok left out, and the switch summary
+Gifter level	Hediye veren seviyesi
+SecUID	SecUID
+Unknown (TikTok didn't send it)	Bilinmiyor (TikTok göndermedi)
+# context: LIVE controls: a small line in a LIVE room with the room ID and the viewer's own connection (ping, latency, download speed) from TikTok's player; a tap copies the room ID
+Show the room ID and your connection	Oda kimliğini ve bağlantını göster
+Show the room line	Oda satırını göster
+Adds a small line to LIVE rooms with the room's ID and how your own connection to the stream is doing, as TikTok's player measures it: ping, latency and download speed. Tap the line to shrink it to a dot, and tap the dot to bring it back. Hold the line to copy the room ID.	LIVE odalarına, oda kimliğini ve yayına olan kendi bağlantının durumunu TikTok oynatıcısının ölçtüğü şekliyle gösteren küçük bir satır ekler: ping, gecikme ve indirme hızı. Satırı bir noktaya küçültmek için ona dokun, geri getirmek için noktaya dokun. Oda kimliğini kopyalamak için satıra basılı tut.
+Room ID %1$s	Oda kimliği %1$s
+Ping %1$s ms	Ping %1$s ms
+Latency %1$s s	Gecikme %1$s sn
+Room ID copied	Oda kimliği kopyalandı
+LIVE room ID	LIVE oda kimliği
+Hide playable games	Oynanabilir oyunları gizle
+Hide the mini games you can play right in the For You feed.	Senin İçin akışında doğrudan oynayabileceğin mini oyunları gizle.
+Playable games	Oynanabilir oyunlar
+Hide the pause icon	Duraklatma simgesini gizle
+A tap still pauses and plays the video, but the big play icon doesn't show over it.	Dokunmak videoyu yine duraklatır ve oynatır, ama büyük oynatma simgesi videonun üstünde görünmez.
+Exit with one Back	Tek Geri ile çık
+Back on Home leaves TikTok right away, with no "Tap again to exit" message. From another tab, Back still takes you to Home first, or to the tab Open TikTok on picks.	Ana Sayfa'da Geri, TikTok'tan hemen çıkar ve "Çıkmak için tekrar dokun" mesajı çıkmaz. Başka bir sekmede Geri seni yine önce Ana Sayfa'ya ya da TikTok'u şu sayfada aç ayarının seçtiği sekmeye götürür.
+# context: LIVE controls: colors and hidden rows for the profile card a tap on a name opens in a LIVE room
+LIVE profile card background	LIVE profil kartı arka planı
+Colors the card a tap on a name opens in a LIVE room. Chips, buttons and boxes on it keep their own colors, and while a color is picked the card skips Dark LIVE panels.	LIVE odasında bir ada dokununca açılan kartı renklendirir. Üzerindeki etiketler, düğmeler ve kutular kendi renklerini korur ve bir renk seçiliyken kart koyu LIVE panellerini kullanmaz.
+LIVE profile card text	LIVE profil kartı yazısı
+Colors the text drawn on the card itself. Automatic picks white or black, whichever stands out from the card.	Kartın kendi üzerindeki yazıyı renklendirir. Otomatik, kartta hangisi daha iyi seçiliyorsa beyazı ya da siyahı seçer.
+Hide rows on LIVE profile cards	LIVE profil kartlarında satırları gizle
+Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.	LIVE odasında bir ada dokununca açılan karttan kaldırılacak satırları seç. Gerisi yerinde kalır.
+Upcoming LIVE events	Yaklaşan LIVE etkinlikleri
+Products in the LIVE	LIVE'daki ürünler
+Shop rating	Mağaza puanı
+Group chat	Grup sohbeti
+Bulletin board	Duyuru panosu
+Gift gallery	Hediye galerisi
+Festival honors	Festival onurları
+# context: an Appearance switch and its summary (#476). Text size, Settings and privacy and Accessibility are TikTok's own labels (its NxString entries 13899, 2691 and 2892 on 47.9.3): the slider page, the menu, and the menu row that holds the page. Use TikTok's label for each in this language
+Smaller text sizes	Daha küçük metin boyutları
+Adds three stops below the smallest size on TikTok's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart TikTok.	TikTok'un Ayarlar ve gizlilik > Erişilebilirlik bölümündeki kendi Metin boyutu kaydırıcısına en küçük boyutun altında üç kademe ekler. Oradan birini seç, sonra TikTok'u yeniden başlat.
+# context: a number row under Appearance and its summary (#477). The number is a percent of TikTok's own size, from 50 to 100, and the row shows it as 80% and so on
+UI size	Arayüz boyutu
+Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change.	TikTok'un tüm arayüzünü, metni de düğmeleri de küçültür, böylece ekrana daha çok şey sığar. 100 onu olduğu gibi bırakır. Değişikliği görmek için TikTok'u yeniden başlat.
+Show how long a LIVE has been on	Bir LIVE'ın ne kadardır yayında olduğunu göster
+Adds a small line to LIVE rooms with how long the host has been live, counted from when the room started. With the room ID on too, it goes under that. Tap the line to shrink it to a dot.	LIVE odalarına, sunucunun ne kadardır canlı yayında olduğunu odanın başladığı andan itibaren sayan küçük bir satır ekler. Oda kimliği de açıksa onun altında durur. Satırı bir noktaya küçültmek için ona dokun.
+LIVE for %1$s	%1$s süredir LIVE
+%1$s watching	%1$s izliyor
+Open %1$s's profile	%1$s profilini aç
+Show exact LIVE battle scores	Tam LIVE savaş puanlarını göster
+In a LIVE battle, TikTok caps the big scores viewers see while the host sees the whole number. This shows the whole score in the battle bar and the co-host windows.	Bir LIVE savaşında TikTok, izleyicilerin gördüğü yüksek puanları sınırlar, sunucu ise sayının tamamını görür. Bu, tam puanı savaş çubuğunda ve ortak sunucu pencerelerinde gösterir.
+Start LIVEs at	LIVE'ları şu kalitede başlat
+The quality you picked last	En son seçtiğin kalite
+A LIVE room opens at this quality until you pick another one, and that pick carries to the next rooms until TikTok closes. A room whose stream doesn't have it opens at TikTok's choice.	Bir LIVE odası, başka bir kalite seçene kadar bu kalitede açılır ve o seçim TikTok kapanana kadar sonraki odalara geçer. Yayınında bu kalite olmayan bir oda TikTok'un seçimiyle açılır.
+Skip promo lines	Tanıtım satırlarını atla
+Skips the part of a video where a caption line has a word from Promo words, like a casino or promo code plug, and shows Undo. It reads the video's own captions, so a video without any plays as usual.	Videonun bir altyazı satırında Tanıtım kelimelerinden biri geçen kısmını, örneğin bir casino ya da promosyon kodu reklamını atlar ve Geri al gösterir. Videonun kendi altyazılarını okur, bu yüzden altyazısı olmayan bir video her zamanki gibi oynar.
+Promo words	Tanıtım kelimeleri
+Separate words or phrases with commas, like casino, promo code. Capital letters don't matter, and "a" & "b" or "a" !& "b" work as they do for Blocked caption words.	Kelimeleri veya ifadeleri virgülle ayırın, örneğin casino, promo code. Büyük harf fark etmez, "a" & "b" veya "a" !& "b" de Engellenen açıklama kelimelerindeki gibi çalışır.
+Skipped a promo line	Tanıtım satırı atlandı
+Country and date text size	Ülke ve tarih yazı boyutu
+Use 0 to match the post date's size, or %1$d to %2$d. Sizes only the line under the caption and keeps Android's font scaling.	Gönderi tarihinin boyutuna uymak için 0 ya da %1$d ile %2$d arası kullan. Yalnızca açıklamanın altındaki satırı boyutlandırır ve Android'in yazı tipi ölçeğini korur.
+Post date's size	Gönderi tarihinin boyutu
+Country and date opacity	Ülke ve tarih opaklığı
+How solid the line under the caption is drawn, from 10 to 100. Lower lets more of the video show through.	Açıklamanın altındaki satırın ne kadar dolgun çizildiği, 10 ile 100 arası. Düşük değer videonun daha fazla görünmesini sağlar.
+Shadow under the country and date	Ülke ve tarihin altında gölge
+Draws a dark shadow under the line's letters so it stays readable on bright videos.	Satırın harflerinin altına koyu bir gölge çizer, böylece parlak videolarda okunabilir kalır.
+Tap brings the controls back	Dokunmak kontrolleri geri getirir
+A tap shows the hidden controls again instead of pausing the video. They hide again after the delay, or after %1$d seconds if the delay is shorter.	Bir dokunuş, videoyu duraklatmak yerine gizli kontrolleri yeniden gösterir. Gecikmeden sonra ya da gecikme daha kısaysa %1$d saniye sonra yeniden gizlenirler.
+For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to the level below, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	OLED ekranlar için. 5 saniye dokunulmazsa videonun üzerindeki düğmeler, açıklama ve sekmeler aşağıdaki seviyeye kadar kararır, bir sonraki dokunuşun onları geri getirir. Kaydırma ayrıca akıştaki her şeyi 2 dakikada bir birkaç piksel kaydırır.
+Burn-in guard dim level	Ekran yanması koruması karartma seviyesi
+How solid the buttons, caption and tabs are while dimmed, from %1$d to %2$d. Lower dims them more.	Karartılmışken düğmelerin, açıklamanın ve sekmelerin ne kadar dolgun olduğu, %1$d ile %2$d arası. Düşük değer onları daha çok karartır.
+# context: #501 Fade the controls out, a switch under Automatic Clear display
+Fade the controls out	Kontrolleri yavaşça gizle
+The buttons, caption and tabs fade away instead of vanishing at once, and a touch during the fade brings them back. With Android's animations turned off they still vanish at once.	Düğmeler, açıklama ve sekmeler bir anda kaybolmak yerine yavaşça solar, solma sırasında bir dokunuş onları geri getirir. Android animasyonları kapalıysa yine bir anda kaybolurlar.
+# context: #461 Date instead of age, a switch under Write the month as a word
+Date instead of age	Süre yerine tarih
+Recent videos show the date they were posted by the creator's name, like 10-12, in place of an age like 2d ago. Day before month and Write the month as a word change it the same way.	Yeni videolar, içerik üreticisinin adının yanında paylaşıldıkları tarihi gösterir, 10-12 gibi, 2 g önce gibi bir süre yerine. Gün aydan önce ve Ayı yazıyla göster bunu da aynı şekilde değiştirir.
+Use this date format everywhere	Bu tarih biçimini her yerde kullan
+Writes the dates on comments, the date headers in chats and the dates on search results the way the three rows above write the date by the creator's name.	Yorumlardaki tarihleri, sohbetlerdeki tarih başlıklarını ve arama sonuçlarındaki tarihleri, yukarıdaki üç satırın içerik üreticisinin adının yanındaki tarihi yazdığı gibi yazar.
+# context: #503 Keep your place in chats, an Inbox switch under Show message times; the down arrow is the button that jumps a chat to its newest message
+Keep your place in chats	Sohbetlerde yerini koru
+A chat you've scrolled up in stays where you were when you come back from a video or send a reply. Sending a regular message or tapping the down arrow still takes you to the newest.	Yukarı kaydırdığın bir sohbet, bir videodan döndüğünde veya yanıt gönderdiğinde olduğun yerde kalır. Normal bir mesaj göndermek veya aşağı oka dokunmak seni yine en yeniye götürür.
+# context: #505 Fill wide videos too, a Playback switch right under Fill the screen with the video; it crops landscape and square videos to cover a phone held upright, which Fill alone leaves whole
+Fill wide videos too	Geniş videolar da ekranı doldursun
+With the switch above on, landscape and square videos are cropped to cover the screen too, so only their middle shows. Off, they stay whole.	Yukarıdaki anahtar açıkken yatay ve kare videolar da ekranı kaplayacak şekilde kırpılır, bu yüzden yalnızca ortaları görünür. Kapalıyken tam görünürler.
+# context: Inbox > Streak: a random daily send time (#507)
+Random time each day	Her gün rastgele saat
+Sends at a different time each day, somewhere between When to send and Latest time.	Her gün farklı bir saatte, Ne zaman gönderilsin ile En geç saat arasında bir zamanda gönderir.
+Latest time	En geç saat
+The end of the random window. If it's earlier than When to send, the window runs past midnight.	Rastgele aralığın sonu. Ne zaman gönderilsin saatinden önceyse aralık gece yarısını geçer.
+# context: Jump to a date on Favorites grids (#508): the Favorites tab holds the videos you saved with the bookmark icon
+Jump to a date on Favorites grids	Favoriler ızgaralarında bir tarihe git
+Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.	Favoriler ızgarasının üst köşesine, kaydettiğiniz videoları seçtiğiniz yıl veya aydan başlatan bir düğme ekler. Böylece eski kayıtlar, yenilerin arasından kaydırmadan yüklenir. Geri dönmek için orada En yeni favoriler seçeneğini seçin.
+Newest saves	En yeni favoriler
+# context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
+Pick a built-in font	Yerleşik bir yazı tipi seç
+Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	Hushfeed ile gelen %1$s yazı tipinden birini seçin. Her biri kendi stilinde gösterilir.
+Built-in fonts	Yerleşik yazı tipleri
+Delete	Sil
+Delete your picked posts	Seçtiğin gönderilerini sil
+Adds a trash button to the picking bar while every picked post is your own. It counts down from 5 so you can stop it, then deletes them from your account one at a time. A deleted post can't be brought back.	Seçilen tüm gönderiler senin olduğunda seçim çubuğuna bir çöp kutusu düğmesi ekler. Durdurabilmen için 5'ten geri sayar, sonra onları hesabından tek tek siler. Silinen bir gönderi geri getirilemez.
+Posts to delete: %1$d. Starting in %2$d	Silinecek gönderiler: %1$d. Başlamasına %2$d
+Posts deleted: %1$d of %2$d	Silinen gönderiler: %1$d / %2$d
+Swipe LIVEs in your Following row's order	CANLI yayınları Takip Edilenler satırının sırasıyla kaydır
+After a LIVE you open from the row at the top of Following, swiping takes you through the row's other LIVEs in the order they sit there, starting with the next one. TikTok's own picks come after them.	Takip Edilenler'in üstündeki satırdan açtığın bir CANLI yayından sonra kaydırmak, o satırdaki diğer CANLI yayınları orada durdukları sırayla, bir sonrakinden başlayarak gösterir. TikTok'un kendi önerileri onlardan sonra gelir.
+Remember saved videos	Kaydedilen videoları hatırla
+Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	Favorilerinizdeki her videonun kapağını, içerik üreticisini, açıklamasını ve paylaşım tarihini, ızgara videoyu yükledikçe bu telefonda saklar. Biri sonradan silinir veya gizli yapılırsa, kutucuğu gri bir kutu yerine saklanan kapağı ve içerik üreticisini gösterir, dokunmak da gerisini gösterir. Daha önce kaybolmuş videolar geri getirilemez.
+Unavailable saved videos	Kullanılamayan kayıtlı videolar
+See the saved videos that went away after Hushfeed remembered them	Hushfeed hatırladıktan sonra kaybolan kayıtlı videoları gör
+Saved videos that go away show up here	Kaybolan kayıtlı videolar burada görünür
+Unavailable saved videos cleared	Kullanılamayan videolar temizlendi
+Unavailable saved video	Kullanılamayan kayıtlı video
+Posted %1$s	Paylaşıldı: %1$s
+Remembered %1$s	Hatırlandı: %1$s
+Unavailable since %1$s	%1$s tarihinden beri kullanılamıyor
+# context: Number row under Round the corners on profile grids; how big the rounded corners are, in dp
+Corner size on profile grids	Profil ızgarasında köşe boyutu
+# context: Summary of Corner size on profile grids; dp is the screen unit shown next to the number
+How round the corners are, in dp. TikTok's own cards use about 8.	Köşelerin ne kadar yuvarlak olduğu, dp cinsinden. TikTok'un kendi kartları yaklaşık 8 kullanır.
+# context: Number row in the profile grid settings; extra space between the videos, in dp
+Gap between videos on profile grids	Profil ızgarasında videolar arası boşluk
+# context: Summary of Gap between videos on profile grids; 0 keeps the spacing TikTok draws itself
+Adds space between the videos on profile grids, on top of TikTok's own thin line. Use 0 for TikTok's spacing.	Profil ızgarasındaki videoların arasına, TikTok'un kendi ince çizgisine ek olarak boşluk koyar. TikTok'un aralığı için 0 kullanın.
+# context: Account facts line: the gifter points TikTok sent for the account (pay_grade now_diamond), shown beside Gifter level
+Gifter points	Hediye veren puanı
+# context: Account facts line: the points figure TikTok sent for the next gifter level (pay_grade next_diamond)
+Gifter points for the next level	Sonraki seviye için hediye veren puanı
+# context: Account facts line: all the gifter points TikTok counted for the account (pay_grade total_diamond_count)
+Gifter points in total	Toplam hediye veren puanı
+# context: Account facts line: web link to the account's profile picture at its smallest size
+Profile picture (small)	Profil fotoğrafı (küçük)
+# context: Account facts line: web link to the account's profile picture at its middle size
+Profile picture (medium)	Profil fotoğrafı (orta)
+# context: Account facts line: web link to the account's profile picture at its largest size
+Profile picture (large)	Profil fotoğrafı (büyük)
+# context: Account facts line: web link to the cover picture TikTok keeps for the profile (cover_url)
+Profile cover	Profil kapağı
+# context: Switch in Hushfeed settings > App, under Account facts on profiles: draws each Account facts line as a rounded bar (#549)
+Account facts in rounded bars	Hesap bilgileri yuvarlak çubuklarda
+# context: Summary of Account facts in rounded bars; the line's name is small text above its value inside one bar (#549)
+Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.	Hesap bilgileri penceresindeki her satır kendi yuvarlak çubuğunda durur, adı küçük harflerle değerinin üstünde yer alır, böylece uzun değerler daha kolay okunur. Değerini kopyalamak için bir çubuğa dokunun.
+# context: Checklist row in Hushfeed settings > App, under Account facts on profiles: one box per Account facts line to leave off (#549)
+Hide lines in Account facts	Hesap bilgilerinde satırları gizle
+# context: First summary line of Hide lines in Account facts; the second line is Nothing hidden. or Hidden: (#549)
+Pick what to leave off the Account facts sheet. The rest stays on it.	Hesap bilgileri penceresinden neyin çıkacağını seç. Gerisi kalır.
+# context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
+Profile picture links	Profil fotoğrafı bağlantıları
+# context: Message on the Account facts sheet when the reader hid every line (#549)
+Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	Tüm satırlar gizli. Hushfeed ayarlarında Hesap bilgilerinde satırları gizle bölümünde bazı kutuların işaretini kaldır.
+# context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
+Show the value before copying	Kopyalamadan önce değeri göster
+# context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
+The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.	Paylaşma menüsündeki Adı kopyala, Kullanıcı adını kopyala, Kullanıcı kimliğini kopyala ve Video kimliğini kopyala düğmeleri hemen kopyalamak yerine değeri ve bir Kopyala düğmesini gösteren küçük bir pencere açar. Hesap bilgileri ekranın altında, her satırda bir Kopyala düğmesiyle açılır.
+# context: Title of the small sheet Copy name opens when Show the value before copying is on; the account's display name (nickname) (#549)
+Display name	Görünen ad
+# context: Title of the small sheet Copy username opens when Show the value before copying is on (#549)
+Username	Kullanıcı adı
+# context: Title of the small sheet Copy user ID opens when Show the value before copying is on (#549)
+User ID	Kullanıcı kimliği
+# context: Title of the small sheet Copy video ID opens when Show the value before copying is on (#549)
+Video ID	Video kimliği
+# context: Button on the Account facts sheet when Show the value before copying is on; copies every line at once (#549)
+Copy all	Tümünü kopyala
+# context: Toast after tapping one value in the Account facts sheet, which copies just that value
+Copied to the clipboard	Panoya kopyalandı
+# context: Summary of Account facts on profiles; the sheet lists what TikTok sent, and a tap on one value copies only that value
+A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, its gifter level and SecUID, how many posts, liked videos, favorites and reposts it has, when its username and display name last changed, whether it's private and whether its liked videos are public. Links to its profile picture and cover come last. Tap a value to copy just that one. Nothing extra is fetched.	Bir profilin paylaşma menüsüne Hesap bilgileri düğmesi eklenir. TikTok'un hesap hakkında zaten gönderdiklerini gösterir: ne zaman katıldığını, bölgesini ve dilini, hediye veren seviyesini ve SecUID'sini, kaç gönderisi, beğendiği video, favorisi ve yeniden göndereni olduğunu, kullanıcı adının ve görünen adının en son ne zaman değiştiğini, gizli olup olmadığını ve beğendiği videoların herkese açık olup olmadığını. Profil fotoğrafının ve kapağın bağlantıları en sonda yer alır. Yalnızca onu kopyalamak için bir değere dokunun. Fazladan hiçbir şey indirilmez.
+# context: Settings toggle title: a profile's Followers or Following count shows in yellow when that list is private
+Yellow counts for private lists	Gizli listeler için sarı sayılar
+# context: Settings toggle summary for Yellow counts for private lists; it also applies to your own profile
+On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.	Takipçi veya takip edilenler listesini gizli tutan bir profilde o sayı sarı görünür, böylece dokunmadan önce gizli olduğunu anlarsın. Seninki de.
+# context: Settings toggle title: another app's username in a profile bio (IG, Snap, YT, X, Twitch, Threads, FB) becomes a tappable pill that opens its public page
+Links to other apps in bios	Biyografilerde diğer uygulamalara bağlantılar
+# context: Settings toggle summary for Links to other apps in bios; IG, Snap, YT, X, Twitch, Threads and FB are the short names people type in bios and stay as written
+A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns into a pill in that app's color. Tapping it opens that account's public page in the app or your browser. Nothing is looked up before you tap.	Biyografide IG, Snap, YT, X, Twitch, Threads veya FB'den sonra yazılan kullanıcı adı o uygulamanın renginde bir hapa dönüşür. Ona dokununca hesabın herkese açık sayfası uygulamada veya tarayıcında açılır. Dokunmadan önce hiçbir şey sorgulanmaz.
+# context: Settings row title: pick a picture that stands in for the blue verified check beside your own name on your own profile, on this phone only
+Badge picture	Rozet resmi
+# context: Settings row title: deletes the picked badge picture so the blue check comes back
+Remove the badge picture	Rozet resmini kaldır
+# context: Summary of the Badge picture row; Local verified badge is the name of the switch just above it
+Pick a picture to show in place of the blue check while Local verified badge is on. It's kept on this phone only and nobody else sees it.	Yerel doğrulama rozeti açıkken mavi tikin yerinde gösterilecek bir resim seç. Yalnızca bu telefonda tutulur ve başka kimse görmez.
+# context: Summary of the Badge picture row while the picked file is being read
+Reading the picture	Resim okunuyor
+# context: Summary of the Remove the badge picture row
+Deletes the picture, and the blue check comes back.	Resmi siler ve mavi tik geri gelir.
+# context: Summary of the Remove the badge picture row when there is none
+No badge picture is kept	Kayıtlı rozet resmi yok
+# context: Banner after a badge picture was picked while Local verified badge is on
+Badge picture saved. Open your profile to see it.	Rozet resmi kaydedildi. Görmek için profilini aç.
+# context: Banner after a badge picture was picked while Local verified badge is off; Local verified badge is the switch's name
+Badge picture saved. Turn on Local verified badge to see it.	Rozet resmi kaydedildi. Görmek için Yerel doğrulama rozeti'ni aç.
+# context: Banner when the picked badge picture could not be written to TikTok's private storage
+Couldn't save the picture in TikTok's storage. Free up some space and try again.	Resim TikTok'un depolama alanına kaydedilemedi. Biraz yer aç ve tekrar dene.
+# context: Banner when the picked badge picture file is too big; %1$s is the size limit in megabytes
+That picture is larger than %1$s MB. Choose a smaller one.	Bu resim %1$s MB'tan büyük. Daha küçük bir tane seç.
+# context: Banner when the picked badge file is not an image; PNG, JPEG and WebP are file formats and stay as written
+That file isn't a picture this phone can open. Choose a PNG, JPEG or WebP.	Bu dosya bu telefonun açabildiği bir resim değil. PNG, JPEG veya WebP seç.
+# context: Banner after the badge picture was deleted
+Badge picture removed. Your profile shows the blue check again.	Rozet resmi kaldırıldı. Profilin yine mavi tiki gösteriyor.
+# context: Banner when deleting the badge picture failed
+Couldn't remove the badge picture. Try again.	Rozet resmi kaldırılamadı. Tekrar dene.
+Keep the letters after the flag	Bayraktan sonra harfleri göster
+Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.	Ülkenin iki harfini bayrağının yanında gösterir, böylece tanımadığın bir bayrak da nereden olduğunu söyler.
+Write grid dates the way TikTok does	Izgara tarihlerini TikTok gibi yaz
+Profile grids show the date the way TikTok writes it by the creator's name, like 2d ago or 10-12, in place of Oct 12. Day before month, Write the month as a word and Date instead of age change it the same way.	Profil ızgaraları tarihi, TikTok'un içerik üreticisinin adının yanında yazdığı gibi gösterir, 2 g önce ya da 10-12 gibi, Oct 12 yerine. Gün aydan önce, Ayı yazıyla göster ve Süre yerine tarih bunu da aynı şekilde değiştirir.
+Where the date goes on grids	Izgarada tarihin yeri
+Under the view count	Görüntülenme sayısının altında
+After the view count	Görüntülenme sayısından sonra
+Above the view count	Görüntülenme sayısının üstünde
+Above the view count takes the video length along with the date.	Görüntülenme sayısının üstünde, videonun süresini de tarihle birlikte taşır.
+Show notices at the top	Bildirimleri üstte göster
+Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Hushfeed bildirimlerini, örneğin biten bir kaydetmeyi veya engellemeden sonraki Geri al düğmesini, sekme çubuğunun üstü yerine durum çubuğunun hemen altına koyar. Kapatmak için bildirimi sola veya sağa kaydırın.
+Blur behind notices	Bildirimlerin arkasını bulanıklaştır
+Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Hushfeed bildirimlerinin arkasındaki videoyu bulanıklaştırır, böylece buzlu cam gibi görünürler. Android 12 veya üstü gerekir. Video dışında normal koyu görünümlerini korurlar.
+# context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
+Glass sheets and menus	Cam paneller ve menüler
+# context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
+Draws the comment sheet, the share sheet, a video's long-press menu, the profile's side menu and Hushfeed's own windows as glass in their own color, with a thin bright edge. On Android 12 and up what's behind them is blurred. Glass opacity and Pill corners set how solid and how round they are. A LIVE room's own panels stay as they are.	Yorum panelini, paylaşım panelini, bir videoya uzun basınca açılan menüyü, profilin yan menüsünü ve Hushfeed'in kendi pencerelerini kendi renklerinde, ince açık bir kenarla cam gibi gösterir. Android 12 ve sonrasında arkalarında kalan bulanıklaşır. Cam opaklığı ve Kapsül köşeleri ne kadar dolu ve ne kadar yuvarlak olduklarını belirler. Bir LIVE odasının kendi panelleri olduğu gibi kalır.
+# context: Settings toggle title under Show follow status: edit counts and pictures of someone else's profile, shown only on this phone
+Local edits on other profiles	Diğer profillerde yerel düzenlemeler
+# context: Settings toggle summary for Local edits on other profiles; Edit on this phone and Use TikTok's are button labels and must match their own rows
+Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. A cover shows only where TikTok shows a picture background. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	Başka birinin profilinde @kullanıcı adının altına Bu telefonda düzenle düğmesi ekler. Takipçi, takip edilen ve beğeni sayılarını ayarla, o hesap için bir profil fotoğrafı ve kapak seç. Kapak yalnızca TikTok'un resimli arka plan gösterdiği yerde görünür. Hepsi bu telefonda kalır, TikTok'a hiçbir şey gönderilmez ve düzenleyicideki TikTok değerleri profili eski haline döndürür.
+# context: Small button under the @username on someone else's profile; opens an editor whose changes show only on this phone
+Edit on this phone	Bu telefonda düzenle
+# context: Explanation at the top of the editor for someone else's profile counts and pictures
+Leave a field empty to show TikTok's count. Only this phone shows these, and nothing is sent to TikTok.	TikTok'un sayısını göstermek için bir alanı boş bırak. Bu değerleri yalnızca bu telefon gösterir ve TikTok'a hiçbir şey gönderilmez.
+# context: Button in the editor for someone else's profile: choose a photo to show as their avatar on this phone
+Pick a profile picture	Profil fotoğrafı seç
+# context: Button in the editor for someone else's profile: choose a photo to show as their profile cover (background) on this phone
+Pick a cover	Kapak seç
+# context: Dialog button in the editor for someone else's profile: drop this phone's counts and pictures for it and show TikTok's own again
+Use TikTok's	TikTok değerleri
+# context: Toast and editor status line after a picked picture is kept for someone else's profile
+Picture saved on this phone	Fotoğraf bu telefona kaydedildi
+# context: Toast when a picked picture for someone else's profile couldn't be read or kept, after the editor was closed
+Couldn't use that picture. Pick another.	Bu fotoğraf kullanılamadı. Başka birini seçin.
+# context: Toast after saving counts for someone else's profile; they show once the profile is opened again
+Saved. Open the profile again.	Kaydedildi. Profili yeniden aç.
+# context: Toast after Use TikTok's: someone else's profile shows TikTok's own counts once it's opened again
+Reset to TikTok's. Open the profile again.	Sıfırlandı. Profili yeniden aç.
+# context: Settings row title on Hushfeed's main page, under Settings theme: moving colors on a few texts
+Animated text	Hareketli metin
+# context: Animated text choice: TikTok's cyan and red drifting slowly along the text
+Gradient	Renk geçişi
+# context: Animated text choice: rainbow hues running along the text
+Rainbow	Gökkuşağı
+# context: Note under Animated text when the build has Show follow status; keep @username as written
+Moves colors along the row titles in these settings and along your name and @username at the top of your profile. When the phone's animations are off, the colors hold still.	Bu ayarlardaki satır başlıklarında, profilinin üstündeki adında ve @username üzerinde renkleri hareket ettirir. Telefonun animasyonları kapalıyken renkler sabit kalır.
+# context: Note under Animated text when the build has no Show follow status
+Moves colors along the row titles in these settings. When the phone's animations are off, the colors hold still.	Bu ayarlardaki satır başlıklarında renkleri hareket ettirir. Telefonun animasyonları kapalıyken renkler sabit kalır.
+# context: Downloads row title; Save whole profile is the share sheet button it adds
+Save whole profile in the share sheet	Paylaşım menüsünde Tüm profili kaydet
+# context: Summary of the row above; Download is the phone's folder name and stays as written
+Adds Save whole profile when you share someone's profile. It scrolls their grid at a person's pace to load posts, then saves the profile picture, the cover, a details file and the posts in one folder named for the account, in Download. Anything that opens over the profile, like a CAPTCHA, stops it.	Birinin profilini paylaştığında Tüm profili kaydet seçeneğini ekler. Gönderileri yüklemek için ızgarayı bir insan hızında kaydırır, ardından profil fotoğrafını, kapağı, bir ayrıntı dosyasını ve gönderileri Download içinde hesabın adını taşıyan tek bir klasöre kaydeder. Profilin üstünde açılan her şey, örneğin bir CAPTCHA, onu durdurur.
+# context: Downloads row title: how many posts Save whole profile takes
+Posts in a whole profile save	Tüm profil kaydında gönderiler
+# context: Summary of the row above; %1$s is the most it takes
+How many posts to save, counted from the top of the profile grid, up to %1$s. With 0 it saves only the picture, the cover and the details file.	Profil ızgarasının üstünden sayılarak kaç gönderinin kaydedileceği, en fazla %1$s. 0 ile yalnızca fotoğraf, kapak ve ayrıntı dosyası kaydedilir.
+# context: One form of the count under Posts in a whole profile save
+%1$s post	%1$s gönderi
+# context: Other form of the count under Posts in a whole profile save
+%1$s posts	%1$s gönderi
+# context: Downloads row title: the quality Save whole profile saves videos at
+Whole profile video quality	Tüm profil video kalitesi
+# context: Choice under Whole profile video quality; Video download quality is that row's title
+Same as Video download quality	Video indirme kalitesi ile aynı
+# context: Button in a profile's share sheet
+Save whole profile	Tüm profili kaydet
+# context: Toast while Save whole profile scrolls the grid
+Loading the profile's posts	Profilin gönderileri yükleniyor
+# context: Toast when the share sheet stayed open over the profile
+Close the share sheet and try again	Paylaşım menüsünü kapatıp tekrar dene
+# context: Toast when Save whole profile is tapped during another one
+A profile is already being saved	Zaten bir profil kaydediliyor
+# context: Toast when a CAPTCHA, dialog or sheet opened while the posts loaded; nothing was saved
+Stopped. Something opened over the profile.	Durdu. Profilin üstünde bir şey açıldı.
+# context: Toast when the profile was left while its posts loaded
+Stopped because you left the profile	Profilden çıktığın için durdu
+# context: Toast when Save whole profile failed before any file
+The profile couldn't be saved. Try again.	Profil kaydedilemedi. Tekrar dene.
+# context: Banner after Save whole profile; %1$s is the folder
+Saved the profile to %1$s	Profil %1$s konumuna kaydedildi
+# context: Second line of the banner when the grid stopped short of the posts asked for
+TikTok stopped loading more posts	TikTok daha fazla gönderi yüklemeyi bıraktı
+# context: Second line of the banner when the profile's grid had no posts, a private one for example
+TikTok showed no posts to save	TikTok kaydedilecek gönderi göstermedi
+# context: Kind of save named in the notice about saves TikTok closed during
+Whole profile	Tüm profil
+# context: Downloads row title; Followers and Following are TikTok's two list pages
+Export button on Followers and Following	Takipçiler ve Takip Edilenler'de Dışa aktar düğmesi
+# context: Summary of the row above; Download/Hushfeed is the phone's folder and stays as written
+Adds an Export button to anyone's Followers and Following lists. It scrolls the list at a person's pace to load more accounts, then saves each one's username, name, user ID and follow status in Download/Hushfeed. A private list stays private, and anything that opens over the list, like a CAPTCHA, stops it.	Herkesin Takipçiler ve Takip Edilenler listelerine bir Dışa aktar düğmesi ekler. Daha fazla hesap yüklemek için listeyi bir insan hızında kaydırır, ardından her birinin kullanıcı adını, adını, kullanıcı kimliğini ve takip durumunu Download/Hushfeed içine kaydeder. Gizli bir liste gizli kalır ve listenin üstünde açılan her şey, örneğin bir CAPTCHA, onu durdurur.
+# context: Downloads row title: how many accounts the Followers or Following export takes
+Accounts in a list export	Liste dışa aktarımında hesaplar
+# context: Summary of the row above; %1$s is the most it takes
+How many accounts to save, counted from the top of the list, up to %1$s. With 0 it saves only the accounts already loaded.	Listenin üstünden sayılarak kaç hesabın kaydedileceği, en fazla %1$s. 0 ile yalnızca zaten yüklenmiş hesaplar kaydedilir.
+# context: One form of the count under Accounts in a list export
+%1$s account	%1$s hesap
+# context: Other form of the count under Accounts in a list export
+%1$s accounts	%1$s hesap
+# context: Downloads row title: CSV or JSON for the Followers and Following export
+List export file type	Liste dışa aktarımının dosya türü
+# context: Choice under List export file type; a file format name
+CSV	CSV
+# context: Choice under List export file type; a file format name
+JSON	JSON
+# context: Toast when Export was tapped on an empty or private list; nothing was saved
+No accounts are showing in this list	Bu listede hiç hesap görünmüyor
+# context: Toast while the export scrolls the Followers or Following list
+Loading more of the list	Listenin devamı yükleniyor
+# context: Toast when a CAPTCHA, dialog or sheet opened while the list loaded; what loaded is still saved
+Stopped. Something opened over the list.	Durdu. Listenin üstünde bir şey açıldı.
+# context: Toast when the list was left while it loaded; what loaded is still saved
+Stopped because you left the list	Listeden çıktığın için durdu
+# context: Toast when TikTok raised its anti-crawler check while the list loaded; what loaded is still saved
+Stopped. TikTok asked for a check.	Durdu. TikTok bir doğrulama istedi.
+# context: Toast when the list's error page came up while it loaded; what loaded is still saved
+Stopped. TikTok showed an error.	Durdu. TikTok bir hata gösterdi.
+# context: Feed tabs row title: TikTok's Community top tab moves to the bottom bar
+Community in the bottom bar	Alt çubukta Topluluk
+# context: Summary of the row above; Friends and Discover are TikTok's names for the bottom tabs that usually sit in that second spot
+Community leaves the tabs at the top of the feed and gets a button in the bottom bar, with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it takes the place of Friends or Discover there.	Topluluk, akışın üstündeki sekmelerden çıkar ve alt çubukta TikTok'un kendi simgesiyle bir düğme alır. TikTok onu yalnızca ikinci sıraya koymaya izin verir, bu yüzden orada Arkadaşlar'ın ya da Keşfet'in yerini alır.
+# context: Inbox settings row title; opens a checklist of notification kinds the red count or dot on TikTok's Inbox tab, and the bubble over it, don't count
+Leave out of the Inbox badge	Gelen Kutusu sayacına katma
+# context: Summary of the row above; the badge is the red count or dot on TikTok's Inbox tab, the bubble the one that pops up over it when TikTok opens
+Pick which notifications the Inbox badge and the bubble over it don't count. They still show in your Inbox. This applies the next time a count comes in.	Gelen Kutusu sayacının ve üstündeki baloncuğun saymayacağı bildirimleri seç. Bunlar Gelen Kutusu'nda görünmeye devam eder. Bu, bir sonraki sayım geldiğinde geçerli olur.
+# context: Choice in the notification kind checklists: every notification that isn't likes, comments, mentions, followers, direct messages or LIVE
+System and other notices	Sistem ve diğer bildirimler
+# context: Inbox settings row title; opens a checklist of notification kinds that never show in TikTok's Inbox
+Keep out of the Inbox	Gelen Kutusu'nun dışında tut
+# context: Summary of the row above; the Activity page is the one TikTok's Activity row in the Inbox opens, with a tab per kind, and the badge is the red count or dot on the Inbox tab
+Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.	Gelen Kutusu'nda hiç görünmeyecek bildirimleri seç. Satırları Gelen Kutusu'ndan kalkar, Etkinlik sayfası onları kendi sekmeleri dışındaki tüm listelerden çıkarır ve Gelen Kutusu sayacı onları saymaz.
+# context: Settings row title under Hold TikTok's save button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
+Hold saves with	Basılı tutma şununla kaydeder
+# context: Choice in the Hold saves with list. The hold goes wherever the share sheet's Download button goes
+Same as Download	İndir ile aynı
+# context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
+Your other app	Diğer uygulaman
+# context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
+Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Diğer uygulaman, Bağlantıları başka bir uygulamaya gönder kısmında ayarlanan uygulamadır. Hushfeed seçiliyken, o ayarlı olsa bile basılı tutmak burada kaydeder. Diğer uygulaman seçiliyken bağlantıyı oraya yalnızca basılı tutmak gönderir, diğer tüm kayıtlar burada kalır.
+# context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
+Save sound	Sesi kaydet
+# context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
+Save sound button in the share sheet	Paylaşım menüsünde Sesi kaydet düğmesi
+# context: Summary of the row above. Sound format is a row title on the same page, and Music is the phone's music folder, left in English
+Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.	Bir videoyu paylaşırken İndir'in yanına Sesi kaydet ekler, böylece yalnızca sesini kaydedebilirsin. Ses biçimi altında seçilen biçimi kullanır, Android 10 ve sonrasında dosya Music altında, videolarınla aynı adlı klasöre gider.
+# context: Toast after tapping Save sound in the share sheet on a post that has no sound Hushfeed can fetch
+This video has no sound to save	Bu videonun kaydedilecek sesi yok
+Best quality for Offline videos	Çevrimdışı videolar için en iyi kalite
+Saves offline videos in the sharpest quality TikTok has instead of the lighter one it usually picks. Each video takes more storage. Videos you already saved stay as they are.	Çevrimdışı videoları, TikTok'un genelde seçtiği daha hafif kalite yerine sunduğu en net kalitede kaydeder. Her video daha fazla depolama alanı kaplar. Daha önce kaydettiğin videolar olduğu gibi kalır.

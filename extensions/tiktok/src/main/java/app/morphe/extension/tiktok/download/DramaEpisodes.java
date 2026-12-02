@@ -4,6 +4,7 @@
  */
 package app.morphe.extension.tiktok.download;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.comment.AccountCountry;
 
@@ -15,6 +16,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,8 +33,14 @@ import java.util.Set;
  * episode is the same post TikTok would play.
  *
  * <p>An episode the account can't watch yet comes back as a short preview with
- * {@code is_partial_preview} set. Where the reply also carries the whole episode it is used;
- * otherwise the row says it's a preview, and saving it saves what TikTok sent.
+ * {@code is_partial_preview} set, and the row says it's a preview. Saving it saves that preview,
+ * what TikTok shows anyone. The reply can also carry the whole paid episode next to it
+ * ({@code full_paid_videos_for_partial_preview}); that's what TikTok sells, so it's never read
+ * (#527).
+ *
+ * <p>Past the episodes the account can watch, TikTok lists the rest with no video at all (#463).
+ * Those rows are locked: the picker says so and never saves them, and nothing asks TikTok for
+ * the episode another way, since the whole of it is what TikTok sells.
  */
 final class DramaEpisodes {
     static final String PATH = "/tiktok/v1/paid_content/collection/video";
@@ -61,18 +69,23 @@ final class DramaEpisodes {
     private DramaEpisodes() {
     }
 
-    /** One episode: the post, its number in the drama, and whether TikTok sent only a preview. */
+    /**
+     * One episode: the post, its number in the drama, whether TikTok sent only a preview, and
+     * whether it sent no video at all, the account not having unlocked it.
+     */
     static final class Episode {
         final Object post;
         final String id;
         final int number;
         final boolean preview;
+        final boolean locked;
 
-        Episode(Object post, String id, int number, boolean preview) {
+        Episode(Object post, String id, int number, boolean preview, boolean locked) {
             this.post = post;
             this.id = id;
             this.number = number;
             this.preview = preview;
+            this.locked = locked;
         }
     }
 
@@ -131,7 +144,10 @@ final class DramaEpisodes {
                     added++;
                 }
             }
-            if (!page.hasNext || added == 0) break;
+            if (!page.hasNext) break;
+            // TikTok's list starts at page 1 now: page 0 is empty and says more follow (#463).
+            // Any later page that adds nothing ends the list.
+            if (added == 0 && pages > 0) break;
             // TikTok says which page it sent; the next is the one after, whichever way it counts.
             requested = Math.max(requested, page.page) + 1;
         }
@@ -158,24 +174,59 @@ final class DramaEpisodes {
         int status = root.optInt("status_code", 0);
         if (status != 0) throw new IOException("TikTok said " + status + " " + root.optString("status_msg", ""));
         List<Episode> episodes = new ArrayList<>();
+        StringBuilder leftOut = new StringBuilder();
+        StringBuilder bare = new StringBuilder();
+        JSONObject firstBare = null;
         JSONArray videos = root.optJSONArray("paid_videos");
-        for (int index = 0; videos != null && index < videos.length(); index++) {
+        int rows = videos == null ? 0 : videos.length();
+        for (int index = 0; index < rows; index++) {
             JSONObject item = videos.optJSONObject(index);
             if (item == null || item.optBoolean("is_intro", false)) continue;
-            JSONObject whole = item.optJSONObject("full_paid_videos_for_partial_preview");
-            JSONObject post = whole != null ? whole : item.optJSONObject("aweme");
-            String id = post == null ? null : post.optString("aweme_id", null);
-            if (id == null || id.isEmpty()) continue;
-            Object read = reader.post(post.toString());
-            if (read == null) continue;
-            JSONObject paid = post.optJSONObject("paid_content_info");
-            boolean preview = paid != null && paid.optBoolean("is_partial_preview", false);
-            episodes.add(new Episode(read, id, number(item, paid, index), preview));
+            JSONObject used = item.optJSONObject("aweme");
+            Episode episode = episode(used, item, index, reader);
+            if (episode != null) {
+                episodes.add(episode);
+                if (episode.locked) {
+                    bare.append(" #").append(episode.number);
+                    if (firstBare == null) firstBare = used;
+                }
+            } else {
+                leftOut.append(" #").append(item.optInt("seq_id", index + 1)).append(' ').append(keys(item));
+            }
         }
         JSONObject info = root.optJSONObject("page_info");
         boolean hasNext = info != null && info.optBoolean("has_next", false);
         int page = info == null ? -1 : info.optInt("curr_page", -1);
+        int kept = episodes.size();
+        Logger.printDebug(() -> "Drama episodes page " + page + ": " + kept + " of " + rows + " rows"
+                + (leftOut.length() == 0 ? "" : ", left out" + leftOut));
+        if (bare.length() > 0) {
+            String first = paidFlags(firstBare);
+            Logger.printDebug(() -> "Drama episodes page " + page + " without a video:" + bare
+                    + " (first unpurchased " + root.opt("first_unpurchased_seq_id") + ", purchased "
+                    + root.optBoolean("has_purchased") + ", limited free " + root.optBoolean("is_limited_free")
+                    + ", ads " + root.opt("enable_ad") + first + ")");
+        }
         return new Page(episodes, hasNext, page, root.optInt("num_videos", 0));
+    }
+
+    /** The row's episode from its post, or null when the row has no readable post. */
+    private static Episode episode(JSONObject post, JSONObject item, int index, Reader reader) throws Exception {
+        String id = post == null ? "" : post.optString("aweme_id", "");
+        if (id.isEmpty()) return null;
+        Object read = reader.post(post.toString());
+        if (read == null) return null;
+        JSONObject paid = post.optJSONObject("paid_content_info");
+        boolean preview = paid != null && paid.optBoolean("is_partial_preview", false);
+        return new Episode(read, id, number(item, paid, index), preview, addresses(post) == 0);
+    }
+
+    /** A row's field names, for the log line about rows left out. */
+    private static String keys(JSONObject item) {
+        List<String> names = new ArrayList<>();
+        for (Iterator<String> it = item.keys(); it.hasNext(); ) names.add(it.next());
+        Collections.sort(names);
+        return names.toString();
     }
 
     /** The episode's number: its place in the drama, else the number on it, else its row. */
@@ -235,6 +286,57 @@ final class DramaEpisodes {
         }
         if (found == null) throw new NoSuchMethodException(type.getName() + " has no fromJson");
         return found;
+    }
+
+    /** TikTok's one-post reply, the one its player opens a shared link with. */
+    static final String DETAIL_PATH = "/aweme/v1/aweme/detail/";
+
+    /**
+     * Any post by its id, from the same one-post reply, for a save that starts from an id alone
+     * (a data export's likes). Null when TikTok sends no post for it: the creator deleted it or
+     * made it private. A request that fails throws, so it isn't taken for a missing post.
+     */
+    static Object post(String id) throws Exception {
+        Map<String, String> query = new LinkedHashMap<>();
+        query.put("aweme_id", id);
+        String json = source().get(DETAIL_PATH, query);
+        if (json == null) throw new java.io.IOException("No reply for post " + id);
+        JSONObject root = new JSONObject(json);
+        int status = root.optInt("status_code", -1);
+        JSONObject detail = root.optJSONObject("aweme_detail");
+        if (detail == null) {
+            if (status != 0) throw new java.io.IOException("TikTok answered post " + id + " with status " + status);
+            return null;
+        }
+        return reader().post(detail.toString());
+    }
+
+    /** How many video addresses a post's JSON carries, in its play address and its renditions. */
+    static int addresses(JSONObject post) {
+        JSONObject video = post == null ? null : post.optJSONObject("video");
+        if (video == null) return 0;
+        int count = urls(video.optJSONObject("play_addr"));
+        JSONArray rates = video.optJSONArray("bit_rate");
+        for (int i = 0; rates != null && i < rates.length(); i++) {
+            JSONObject rate = rates.optJSONObject(i);
+            if (rate != null) count += urls(rate.optJSONObject("play_addr"));
+        }
+        return count;
+    }
+
+    private static int urls(JSONObject address) {
+        JSONArray list = address == null ? null : address.optJSONArray("url_list");
+        return list == null ? 0 : list.length();
+    }
+
+    /** A post's paid flags and video fields, for the log lines about episodes without a video. */
+    private static String paidFlags(JSONObject post) {
+        if (post == null) return ", no post";
+        JSONObject paid = post.optJSONObject("paid_content_info");
+        JSONObject video = post.optJSONObject("video");
+        String info = paid == null ? "none" : paid.toString();
+        return ", paid " + (info.length() > 400 ? info.substring(0, 400) : info)
+                + ", video " + (video == null ? "none" : keys(video));
     }
 
     /** So a test starts without what an earlier one found. */

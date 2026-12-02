@@ -311,6 +311,7 @@
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/StoryDownloads.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/ProfileAvatarSaver.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/share/ShareSaveCover.java",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/share/ShareSaveSound.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/QualitySelector.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/share/ShareSaveEpisodes.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/EpisodePicker.java",
@@ -370,6 +371,12 @@
     "default": false,
     "type": "bool",
     "row": "Save cover button in the share sheet"
+   },
+   {
+    "key": "save_sound_button",
+    "default": false,
+    "type": "bool",
+    "row": "Save sound button in the share sheet"
    },
    {
     "key": "save_episodes_button",
@@ -502,6 +509,103 @@
      {
       "set": {
        "save_cover_button": "false"
+      }
+     }
+    ],
+    "auto": true
+   },
+   {
+    "id": "save-sound-button",
+    "what": "With Save sound button on, the share sheet lists a 'Save sound' action; with it off it does not.",
+    "steps": [
+     {
+      "set": {
+       "save_sound_button": "false"
+      }
+     },
+     {
+      "open": "feed"
+     },
+     {
+      "wait": 2500
+     },
+     {
+      "probe": "videoinfo",
+      "expect": "photo=false.*ad=false",
+      "retrySwipe": 8,
+      "precondition": true
+     },
+     {
+      "probe": "finddesc",
+      "extras": {
+       "desc": "Share",
+       "match": "contains",
+       "click": "true"
+      },
+      "expect": "ok finddesc found"
+     },
+     {
+      "wait": 1800
+     },
+     {
+      "probe": "findtext",
+      "extras": {
+       "text": "Save sound"
+      },
+      "expect": "ok findtext none"
+     },
+     {
+      "back": true
+     },
+     {
+      "set": {
+       "save_sound_button": "true"
+      }
+     },
+     {
+      "open": "feed"
+     },
+     {
+      "wait": 2500
+     },
+     {
+      "probe": "videoinfo",
+      "expect": "photo=false.*ad=false",
+      "retrySwipe": 8,
+      "precondition": true
+     },
+     {
+      "probe": "finddesc",
+      "extras": {
+       "desc": "Share",
+       "match": "contains",
+       "click": "true"
+      },
+      "expect": "ok finddesc found"
+     },
+     {
+      "wait": 1800
+     },
+     {
+      "probe": "hookdetails",
+      "extras": {
+       "family": "sound saves"
+      },
+      "expect": "share sheet button"
+     },
+     {
+      "probe": "findtext",
+      "extras": {
+       "text": "Save sound"
+      },
+      "expect": "ok findtext found"
+     },
+     {
+      "back": true
+     },
+     {
+      "set": {
+       "save_sound_button": "false"
       }
      }
     ],
@@ -839,7 +943,7 @@
     "auto": true
    }
   ],
-  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.010u, X.01nR, X.010s, X.01sF on 47.8.3), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
+  "notes": "SecurePopupProbe builds one of TikTok's own Compose popups with its obfuscated classes (X.013P, X.01pA, X.013N, X.01t1 on 48.0.2), so a TikTok build that renames them makes the action fail with an exception line instead of 'ok'; that means the probe needs updating, not that the patch is broken. The popup is shown on top of the feed for a moment and removed by secure-popup-close; it is a controlled test view, not a screen capture. Circle to Search itself is a system gesture and is a review item."
  },
  {
   "name": "Always show publish date",
@@ -848,7 +952,10 @@
   "kind": "runtime",
   "source": [
    "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/publishdate/AlwaysShowPublishDatePatch.kt",
-   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/publishdate/AlwaysShowPublishDatePatch.java"
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/publishdate/AlwaysShowPublishDatePatch.java",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/publishdate/GridCorners.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/feed/GridCorners.java",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/publishdate/DatesEverywhere.kt"
   ],
   "settings": [
    {
@@ -883,6 +990,12 @@
     "row": "Day before month"
    },
    {
+    "key": "publish_date_everywhere",
+    "default": false,
+    "type": "bool",
+    "row": "Use this date format everywhere"
+   },
+   {
     "key": "publish_date_on_grid",
     "default": false,
     "type": "bool",
@@ -893,6 +1006,12 @@
     "default": false,
     "type": "bool",
     "row": "Show video length on profile grids"
+   },
+   {
+    "key": "rounded_grid_corners",
+    "default": false,
+    "type": "bool",
+    "row": "Round the corners on profile grids"
    },
    {
     "key": "profile_grid_sort",
@@ -1603,6 +1722,84 @@
    }
   ],
   "notes": "The buttons are never pressed (a press sends a real block request). Hide this creator and Block this sound need the Feed filter patch in the build (SettingsStatus.feedFilterEnabled, BlockAuthorOverlay.java:setFeedVisible), true on an all-patches APK. The sound button also needs a usable sound on the current video and the overlay only shows on the recommendation feed with no comment sheet open, so a sound-less first video (a photo post or LIVE) can make that one finddesc fail; swipe once and rerun. The probe set for block_author_button runs the overlay refresh itself, the restart is for the other two switches."
+ },
+ {
+  "name": "Block sound on sound pages",
+  "category": "Interaction",
+  "default": true,
+  "kind": "runtime",
+  "source": [
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/blockauthor/SoundPageBlockPatch.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/SoundPageBlockButton.java"
+  ],
+  "settings": [
+   {
+    "key": "sound_page_block_button",
+    "default": true,
+    "type": "bool",
+    "row": "Show Block sound on sound pages"
+   }
+  ],
+  "surface": "other",
+  "checks": [
+   {
+    "id": "patch-applied",
+    "what": "SettingsStatus.soundPageBlockEnabled is true, so the sound page hook is in this APK and the extension loaded it.",
+    "steps": [
+     {
+      "probe": "fields",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.settings.SettingsStatus",
+       "names": "soundPageBlockEnabled"
+      },
+      "expect": "\\bsoundPageBlockEnabled=true\\b",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   },
+   {
+    "id": "switch-drives-hook",
+    "what": "With the switch on and Feed filter in the APK, the page's button is wanted (and not when the switch is off).",
+    "steps": [
+     {
+      "set": {
+       "sound_page_block_button": "true"
+      }
+     },
+     {
+      "probe": "call",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.blockauthor.SoundPageBlockButton",
+       "method": "enabled"
+      },
+      "expect": "^ok call enabled -> true",
+      "waitMs": 1500
+     },
+     {
+      "set": {
+       "sound_page_block_button": "false"
+      }
+     },
+     {
+      "probe": "call",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.blockauthor.SoundPageBlockButton",
+       "method": "enabled"
+      },
+      "expect": "^ok call enabled -> false",
+      "waitMs": 1500
+     },
+     {
+      "set": {
+       "sound_page_block_button": "true"
+      }
+     }
+    ],
+    "auto": true
+   }
+  ],
+  "notes": "MusicDetailActivity.onResume calls SoundPageBlockButton.onResume, which puts a Block sound pill under Save (the first Button in the header's HorizontalScrollView) once the header is built. The sound is the page intent's \"id\" extra, the id the feed filter matches; a Music handed to the page adds the name. Check on a phone: tap the spinning record on a video, tap Block sound, see the banner and the label turn to Unblock sound, and the id land in blocked_sound_ids; tap again to take it off."
  },
  {
   "name": "Block contact list access",
@@ -3416,7 +3613,9 @@
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/offline/CustomOfflineVideosLimitPatch.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/offline/OfflineVideoExpiry.java",
    "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/offlinevideos/OfflineWatchedDelete.kt",
-   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/offline/OfflineWatchedDelete.java"
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/offline/OfflineWatchedDelete.java",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/offlinevideos/OfflineVideoQuality.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/offline/OfflineVideoQuality.java"
   ],
   "settings": [
    {
@@ -3446,6 +3645,12 @@
     "type": "bool",
     "row": "Delete watched offline videos",
     "restart": true
+   },
+   {
+    "key": "offline_best_quality",
+    "default": false,
+    "type": "bool",
+    "row": "Best quality for Offline videos"
    }
   ],
   "surface": "app-start",
@@ -3531,6 +3736,10 @@
      {
       "probe": "report",
       "expect": "registered_switches:[^\\n]*\\bofflineWatchedDelete\\b"
+     },
+     {
+      "probe": "report",
+      "expect": "registered_switches:[^\\n]*\\bofflineBestQuality\\b"
      }
     ],
     "auto": true
@@ -4939,7 +5148,7 @@
   "checks": [
    {
     "id": "record-and-report",
-    "what": "A recording starts, TikTok's gate reads during a few feed swipes are captured, and the report names the 47.8.3 target with at least one gate.",
+    "what": "A recording starts, TikTok's gate reads during a few feed swipes are captured, and the report names the 48.0.4 target with at least one gate.",
     "steps": [
      {
       "open": "feed"
@@ -5123,6 +5332,13 @@
     "default": false,
     "type": "bool",
     "row": "Hide subscriber-only videos",
+    "restart": true
+   },
+   {
+    "key": "hide_playable_games",
+    "default": false,
+    "type": "bool",
+    "row": "Hide playable games",
     "restart": true
    },
    {
@@ -5719,6 +5935,12 @@
     "row": "Open TikTok on"
    },
    {
+    "key": "exit_with_one_back",
+    "default": false,
+    "type": "bool",
+    "row": "Exit with one Back"
+   },
+   {
     "key": "bottom_tab_icon_style",
     "default": "tiktok",
     "type": "string",
@@ -6192,6 +6414,12 @@
     "default": false,
     "type": "bool",
     "row": "Fill the screen with the video"
+   },
+   {
+    "key": "fill_wide_videos",
+    "default": false,
+    "type": "bool",
+    "row": "Fill wide videos too"
    },
    {
     "key": "stretch_video_to_screen",
@@ -6769,7 +6997,8 @@
   "kind": "static",
   "source": [
    "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/update/PlayStoreUpdatePatch.kt",
-   "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/diagnostics/BuildDetailsPatch.kt"
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/diagnostics/BuildDetailsPatch.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/misc/StockVersionCode.java"
   ],
   "settings": [],
   "surface": "apk",
@@ -6808,6 +7037,20 @@
       "probe": "feed",
       "expect": "isOnFeed=true",
       "waitMs": 1500
+     }
+    ],
+    "auto": true
+   },
+   {
+    "id": "stock-version-code-in-process",
+    "what": "TikTok's own reads of its package get the store build's version code back, so Shop and the security SDK never see the raised one (#506).",
+    "steps": [
+     {
+      "restart": true
+     },
+     {
+      "log": "Stock version code: TikTok read its own version code as [1-9]\\d+",
+      "within": 15000
      }
     ],
     "auto": true
@@ -8013,12 +8256,6 @@
     "row": "Hide call buttons"
    },
    {
-    "key": "hide_chat_ai_replies",
-    "default": false,
-    "type": "bool",
-    "row": "Hide suggested replies"
-   },
-   {
     "key": "hide_chat_sticker_banner",
     "default": false,
     "type": "bool",
@@ -8047,6 +8284,12 @@
     "default": false,
     "type": "bool",
     "row": "Show message times"
+   },
+   {
+    "key": "keep_chat_place",
+    "default": false,
+    "type": "bool",
+    "row": "Keep your place in chats"
    }
   ],
   "surface": "inbox",
@@ -8345,7 +8588,7 @@
     "auto": true
    }
   ],
-  "notes": "Row-level hiding is checked against the English labels 'Activity' and 'New followers' (the model-level category is FOLLOWER/ACTIVITY/SHOP, the label is only how the probe finds the row). Chat rows, Message requests, TikTok Shop, Bulletin board, Tako and the archive entrance depend on what the test account has, so conversations are a review check and the chat row ids (w22, tv_request_unread_count, uz0, on0) are named in InboxFilter.java for a person to look up with the views action. The header probe lines print shown=true/false for ids kpb, fhp and l7m; the hide path sets those views GONE. Chat-screen switches (Hide call buttons, Hide suggested replies, Hide sticker suggestions) need an open chat; opening a chat to look is allowed but writing is not, and a test account with no chats cannot show them. Search loaded activity (inbox_loaded_search) adds a search box to Activity and is a visual check only. The hide runs on layout passes, which is why every phase leaves and re-enters the Inbox before reading. 'group-banner' binds only when TikTok draws its group chat prompt in the Inbox, which the S22 account wasn't shown on 47.5.3 (2026-10-23), so the check read inconclusive."
+  "notes": "Row-level hiding is checked against the English labels 'Activity' and 'New followers' (the model-level category is FOLLOWER/ACTIVITY/SHOP, the label is only how the probe finds the row). Chat rows, Message requests, TikTok Shop, Bulletin board, Tako and the archive entrance depend on what the test account has, so conversations are a review check and the chat row ids (w22, tv_request_unread_count, uz0, on0) are named in InboxFilter.java for a person to look up with the views action. The header probe lines print shown=true/false for ids kpb, fhp and l7m; the hide path sets those views GONE. Chat-screen switches (Hide call buttons, Hide sticker suggestions) need an open chat; opening a chat to look is allowed but writing is not, and a test account with no chats cannot show them. Search loaded activity (inbox_loaded_search) adds a search box to Activity and is a visual check only. The hide runs on layout passes, which is why every phase leaves and re-enters the Inbox before reading. 'group-banner' binds only when TikTok draws its group chat prompt in the Inbox, which the S22 account wasn't shown on 47.5.3 (2026-10-23), so the check read inconclusive."
  },
  {
   "name": "Hide inbox stories",
@@ -8490,6 +8733,12 @@
     "default": false,
     "type": "bool",
     "row": "Hide Balance in the profile menu"
+   },
+   {
+    "key": "hide_coin_purchases",
+    "default": false,
+    "type": "bool",
+    "row": "Hide coin purchases"
    },
    {
     "key": "hide_profile_menu_minis_icons",
@@ -8776,6 +9025,79 @@
    }
   ],
   "notes": "The call results include the patch-applied flag (SettingsStatus.hideSearchSuggestionsEnabled), so 'true' proves both the patch and the setting. Suggestions come from a server request and a cached list; the patch withholds the request parameters (show_suggest_search_words, is_lynx_request_suggest), the cache and the re-entry panel. The trending word in the box arrives with the page's enter params from the feed, not from the suggestion request, so the patch swaps whatever word reaches the box (BaseDiscoverAndSearchFragmentNew's one-argument hint applier) for TikTok's own default placeholder. The search icon is found by its English description 'Search' (the probe clicks it; a uiautomator tap cannot run on a playing feed), which also needs Hide feed search button to be off. Rewards (the banner under the box) are served only to accounts in the rewards programme."
+ },
+ {
+  "name": "Hide sound page buttons",
+  "category": "Feed",
+  "default": true,
+  "kind": "runtime",
+  "source": [
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/soundpage/HideSoundPageButtonsPatch.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/feed/SoundPageButtons.java"
+  ],
+  "settings": [
+   {
+    "key": "hide_sound_page_buttons",
+    "default": false,
+    "type": "bool",
+    "row": "Hide sound page buttons"
+   }
+  ],
+  "surface": "other",
+  "checks": [
+   {
+    "id": "patch-applied",
+    "what": "SettingsStatus.hideSoundPageButtonsEnabled is true, so the sound page hook is in this APK and the extension loaded it.",
+    "steps": [
+     {
+      "probe": "fields",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.settings.SettingsStatus",
+       "names": "hideSoundPageButtonsEnabled"
+      },
+      "expect": "\\bhideSoundPageButtonsEnabled=true\\b",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   },
+   {
+    "id": "switch-drives-hook",
+    "what": "With the switch on, the page's bottom buttons are hidden (and not when the switch is off).",
+    "steps": [
+     {
+      "set": {
+       "hide_sound_page_buttons": "true"
+      }
+     },
+     {
+      "probe": "call",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.feed.SoundPageButtons",
+       "method": "enabled"
+      },
+      "expect": "^ok call enabled -> true",
+      "waitMs": 1500
+     },
+     {
+      "set": {
+       "hide_sound_page_buttons": "false"
+      }
+     },
+     {
+      "probe": "call",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.feed.SoundPageButtons",
+       "method": "enabled"
+      },
+      "expect": "^ok call enabled -> false",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   }
+  ],
+  "notes": "MusicDetailActivity.onResume calls SoundPageButtons.onResume, which hides each Button-role view in the lower part of the page that isn't inside a scrolling list (Jam Sound, Use sound), by its own tappable box, and hides them again from a layout listener when TikTok shows them. Turning the switch off shows them as they were on the next resume. Check on a phone: tap the spinning record on a video and see the page with no Jam Sound or Use sound at the bottom, Save and the video grid still there."
  },
  {
   "name": "Hide suggested accounts",
@@ -9107,6 +9429,18 @@
     "default": false,
     "type": "bool",
     "row": "Hide Footnotes"
+   },
+   {
+    "key": "hide_may_know_tag",
+    "default": false,
+    "type": "bool",
+    "row": "Hide the people you may know tag"
+   },
+   {
+    "key": "hide_pause_icon",
+    "default": false,
+    "type": "bool",
+    "row": "Hide the pause icon"
    },
    {
     "key": "hide_following_live_row",
@@ -9861,8 +10195,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1200"
       },
       "expect": "speed=2\\.0 then 2\\.0.*rate=(1\\.[6-9]\\d|2\\.\\d\\d)",
@@ -9924,8 +10258,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1200"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -10246,8 +10580,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -10966,6 +11300,44 @@
   "notes": "Issue #176, an experiment. The effect platform sends Build.MODEL as device_type in two configs (EffectConfiguration and DownloadableModelConfig), and the server's API error 2003 (\"The current device is not supported\") is what shows \"This effect doesn't work on this device\". With the switch on the three build sites send SM-S928B instead. Whether the server's verdict moves is unproven: it may also key on the device id. Check on a phone that gets the message (a Redmi A3), with the switch on, by opening an effect that was refused."
  },
  {
+  "name": "Report a newer phone to game LIVE",
+  "category": "Interface",
+  "default": true,
+  "kind": "runtime",
+  "source": [
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/live/GameLiveDevicePatch.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/live/GameLiveDevice.java"
+  ],
+  "settings": [
+   {
+    "key": "report_newer_phone_to_game_live",
+    "default": false,
+    "type": "bool",
+    "row": "Report a newer phone to game LIVE"
+   }
+  ],
+  "surface": "other",
+  "checks": [
+   {
+    "id": "patch-applied",
+    "what": "SettingsStatus.gameLiveDeviceEnabled is true, so the patch is in this APK and the extension loaded it.",
+    "steps": [
+     {
+      "probe": "fields",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.settings.SettingsStatus",
+       "names": "gameLiveDeviceEnabled"
+      },
+      "expect": "\\bgameLiveDeviceEnabled=true\\b",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   }
+  ],
+  "notes": "Issue #459, an experiment. A game LIVE's qualities come from RoomCreateInfo.pushStreamInfoMap, sent by /webcast/room/create_info/ when the Go LIVE page opens. With the switch on, the common-parameter handler swaps device_type for SM-S938B and device_brand for samsung on create_info, room/create and push_stream_info only. Whether the server offers more qualities is unproven: it may key on the device id or the account. The debug log line \"Game LIVE setup: reporting SM-S938B\" shows the swap ran. Check on an account that can go LIVE, Mobile Gaming, on a phone held below 1080p 60fps."
+ },
+ {
   "name": "LIVE controls",
   "category": "Playback",
   "default": true,
@@ -10988,10 +11360,58 @@
     "row": "Show exact LIVE viewer counts"
    },
    {
+    "key": "show_exact_battle_scores",
+    "default": false,
+    "type": "bool",
+    "row": "Show exact LIVE battle scores"
+   },
+   {
+    "key": "live_room_info",
+    "default": false,
+    "type": "bool",
+    "row": "Show the room ID and your connection"
+   },
+   {
+    "key": "hide_live_room_id",
+    "default": false,
+    "type": "bool",
+    "row": "Hide parts of the room line: Room ID"
+   },
+   {
+    "key": "hide_live_ping",
+    "default": false,
+    "type": "bool",
+    "row": "Hide parts of the room line: Ping"
+   },
+   {
+    "key": "hide_live_latency",
+    "default": false,
+    "type": "bool",
+    "row": "Hide parts of the room line: Latency"
+   },
+   {
+    "key": "hide_live_download_speed",
+    "default": false,
+    "type": "bool",
+    "row": "Hide parts of the room line: Download speed"
+   },
+   {
+    "key": "live_running_time",
+    "default": false,
+    "type": "bool",
+    "row": "Show how long a LIVE has been on"
+   },
+   {
     "key": "offer_live_quality",
     "default": false,
     "type": "bool",
     "row": "Offer LIVE quality in more rooms"
+   },
+   {
+    "key": "live_start_quality",
+    "default": "last",
+    "type": "string",
+    "row": "Start LIVEs at"
    },
    {
     "key": "offer_live_clear_screen",
@@ -11004,6 +11424,66 @@
     "default": false,
     "type": "bool",
     "row": "Dark LIVE panels in dark mode"
+   },
+   {
+    "key": "live_card_background",
+    "default": "off",
+    "type": "string",
+    "row": "LIVE profile card background"
+   },
+   {
+    "key": "live_card_text",
+    "default": "off",
+    "type": "string",
+    "row": "LIVE profile card text"
+   },
+   {
+    "key": "hide_live_card_events",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Upcoming LIVE events"
+   },
+   {
+    "key": "hide_live_card_products",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Products in the LIVE"
+   },
+   {
+    "key": "hide_live_card_shop",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Shop"
+   },
+   {
+    "key": "hide_live_card_shop_rating",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Shop rating"
+   },
+   {
+    "key": "hide_live_card_group_chat",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Group chat"
+   },
+   {
+    "key": "hide_live_card_bulletin_board",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Bulletin board"
+   },
+   {
+    "key": "hide_live_card_gift_gallery",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Gift gallery"
+   },
+   {
+    "key": "hide_live_card_fest_honors",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE profile card rows: Festival honors"
    },
    {
     "key": "remember_live_quality",
@@ -11022,6 +11502,12 @@
     "default": false,
     "type": "bool",
     "row": "Auto tap in LIVE rooms"
+   },
+   {
+    "key": "live_buttons_in_menu",
+    "default": false,
+    "type": "bool",
+    "row": "LIVE buttons in the long-press menu"
    },
    {
     "key": "live_button_size",
@@ -11303,8 +11789,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -11456,6 +11942,12 @@
     "default": false,
     "type": "bool",
     "row": "Hold TikTok's save button to download"
+   },
+   {
+    "key": "hold_save_with",
+    "default": "same",
+    "type": "string",
+    "row": "Hold saves with"
    }
   ],
   "surface": "feed",
@@ -12309,8 +12801,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1500"
       },
       "expect": "moved=(-\\d{3,}|[6-9]\\d\\d|\\d{4,})ms",
@@ -12668,8 +13160,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1000"
       },
       "expect": "speed=1\\.5 then 1\\.5",
@@ -12697,8 +13189,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "1000"
       },
       "expect": "speed=1\\.0 then 1\\.0",
@@ -13641,7 +14133,7 @@
     "auto": true
    }
   ],
-  "notes": "The strip empties the effect and VE SDK plugin libraries for both ABIs; 47.8.3's split bundle carries both arm64 copies. The face model (#285: face effects and Retouch lost the face), libEffectCreatorJni (#285: All effects closed TikTok) and the camera feature dex (libdex_*.so) stay on purpose. On the S22 2026-11-08 with the plugins empty, the camera, Retouch, a face effect, All effects, effect search, the Create tab and the editor all worked and TikTok never tried to load either plugin. The camera walk is not scripted: it uses the camera, and a crash dialog on the audit phone costs a restart."
+  "notes": "The strip empties the effect and VE SDK plugin libraries for both ABIs; 48.0.4's split bundle carries both libraries for arm64-v8a only, so there the strip empties those two. The face model (#285: face effects and Retouch lost the face), libEffectCreatorJni (#285: All effects closed TikTok) and the camera feature dex (libdex_*.so) stay on purpose. On the S22 2026-11-08 with the plugins empty, the camera, Retouch, a face effect, All effects, effect search, the Create tab and the editor all worked and TikTok never tried to load either plugin. The camera walk is not scripted: it uses the camera, and a crash dialog on the audit phone costs a restart."
  },
  {
   "name": "Remove unused language packs",
@@ -14021,8 +14513,8 @@
      {
       "probe": "playerspeed",
       "extras": {
-       "holder": "X.03Yy",
-       "getter": "LJIILIIL",
+       "holder": "X.05FA",
+       "getter": "LJIJI",
        "gap": "300"
       },
       "expect": "from=([3-9]\\d{3}|\\d{5,})ms",
@@ -14037,7 +14529,7 @@
  {
   "name": "Run beside the store app",
   "category": "Settings",
-  "default": false,
+  "default": true,
   "kind": "static",
   "source": [
    "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/branding/RunBesideStoreAppPatch.kt",
@@ -14072,7 +14564,9 @@
   "source": [
    "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/spoof/sim/SpoofSimPatch.kt",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/spoof/sim/SpoofSimPatch.java",
-   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/spoof/sim/SimPresets.java"
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/spoof/sim/SimPresets.java",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/misc/spoof/sim/NetworkStackSim.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/spoof/sim/NetworkStackSim.java"
   ],
   "settings": [
    {
@@ -14099,6 +14593,13 @@
     "default": "T-Mobile",
     "type": "string",
     "row": "Operator name"
+   },
+   {
+    "key": "simspoof_keep_network",
+    "default": false,
+    "type": "bool",
+    "row": "Use the preset for TikTok's servers",
+    "restart": true
    }
   ],
   "surface": "app-start",
@@ -15390,7 +15891,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0G9f",
+       "class": "X.0FJ8",
        "method": "LIZIZ",
        "count": "123456"
       },
@@ -15399,7 +15900,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0HG7",
+       "class": "X.0Ig0",
        "method": "LIZ",
        "count": "123456"
       },
@@ -15413,7 +15914,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0G9f",
+       "class": "X.0FJ8",
        "method": "LIZIZ",
        "count": "123456"
       },
@@ -15422,7 +15923,7 @@
      {
       "probe": "countformat",
       "extras": {
-       "class": "X.0HG7",
+       "class": "X.0Ig0",
        "method": "LIZ",
        "count": "123456"
       },
@@ -15513,6 +16014,12 @@
     "default": false,
     "type": "bool",
     "row": "Show when an account was made"
+   },
+   {
+    "key": "show_profile_video_count",
+    "default": false,
+    "type": "bool",
+    "row": "Show how many videos a profile has"
    },
    {
     "key": "local_profile_counts",
@@ -17061,7 +17568,10 @@
    "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/captions/CaptionsAvailable.kt",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/captions/CaptionStyle.java",
    "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/captions/CaptionTools.java",
-   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/captions/CaptionsAvailable.java"
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/captions/CaptionsAvailable.java",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/captions/PromoSkip.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/captions/PromoSkip.java",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/CaptionCues.java"
   ],
   "settings": [
    {
@@ -17112,6 +17622,18 @@
     "type": "bool",
     "row": "Keep captions available",
     "restart": true
+   },
+   {
+    "key": "skip_promo_lines",
+    "default": false,
+    "type": "bool",
+    "row": "Skip promo lines"
+   },
+   {
+    "key": "skip_promo_words",
+    "default": "",
+    "type": "string",
+    "row": "Promo words"
    },
    {
     "key": "download_subtitles",
@@ -18031,5 +18553,84 @@
    }
   ],
   "notes": "Importing a .ttf/.otf (imported_font) needs a file chosen in the Android picker and is not exercised; the 'imported' bound name would appear then. The hook records on the first typeface request after the process starts, hence every phase restarts. How the text looks on screen is a visual review the hook status stands in for."
+ },
+ {
+  "name": "Smaller text sizes",
+  "category": "Interface",
+  "default": true,
+  "kind": "runtime",
+  "source": [
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/textsize/SmallerTextSizesPatch.kt",
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/textsize/TextSizeSites.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/font/SmallerTextSizes.java"
+  ],
+  "settings": [
+   {
+    "key": "smaller_text_sizes",
+    "default": false,
+    "type": "bool",
+    "row": "Smaller text sizes",
+    "restart": true
+   }
+  ],
+  "surface": "other",
+  "checks": [
+   {
+    "id": "patch-applied",
+    "what": "SettingsStatus.smallerTextSizesEnabled is true, so every hook point was found and the extension loaded it.",
+    "steps": [
+     {
+      "probe": "fields",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.settings.SettingsStatus",
+       "names": "smallerTextSizesEnabled"
+      },
+      "expect": "\\bsmallerTextSizesEnabled=true\\b",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   }
+  ],
+  "notes": "Issue #476, inxomnyaa's pull request. TikTok's Text size page (Settings and privacy > Accessibility, DynamicFontSizeFragment) keeps a mode from 0 to 3 under dynamic_font_mode, and X.03Wx's LIZ()F and LIZJ()F turn it into the factor its density rewrites scale the whole interface by, 1.0 for mode 0. With the switch on the slider (X.1LpF) gets three positions below mode 0, smaller_text_size_level keeps the one confirmed (factors 0.93, 0.87 and 0.8) and TikTok still stores mode 0. The switch has a row; the level has none, the slider writes it. Check on a phone: switch on, restart, open Text size, confirm the leftmost stop, restart, and everything is smaller than at TikTok's smallest; switch off and restart, and TikTok's smallest is back."
+ },
+ {
+  "name": "UI scale",
+  "category": "Interface",
+  "default": true,
+  "kind": "runtime",
+  "source": [
+   "patches/src/main/kotlin/app/morphe/patches/tiktok/interaction/uiscale/UiScalePatch.kt",
+   "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/font/UiScale.java"
+  ],
+  "settings": [
+   {
+    "key": "ui_scale_percent",
+    "default": 100,
+    "type": "int",
+    "row": "UI size",
+    "restart": true
+   }
+  ],
+  "surface": "other",
+  "checks": [
+   {
+    "id": "patch-applied",
+    "what": "SettingsStatus.uiScaleEnabled is true, so both density rewrites were found and the extension loaded it.",
+    "steps": [
+     {
+      "probe": "fields",
+      "extras": {
+       "class": "app.morphe.extension.tiktok.settings.SettingsStatus",
+       "names": "uiScaleEnabled"
+      },
+      "expect": "\\buiScaleEnabled=true\\b",
+      "waitMs": 1500
+     }
+    ],
+    "auto": true
+   }
+  ],
+  "notes": "Issue #477, inxomnyaa's pull request. TikTok's two density rewrites in X.03Wx, LIZLLL(Context) at startup (from TuxInitTask) and LJFF(Activity) for each activity, read the text size factor from LIZ()F and divide the screen width by it. UiScale multiplies that factor by ui_scale_percent / 100 right after the read, so 80 makes the whole interface a fifth smaller; 100 changes nothing. It composes with Smaller text sizes, which answers the factor itself. Check on a phone: set UI size to 80, restart, and the feed's buttons and text are smaller; set 100 and restart, and they're back."
  }
 ]

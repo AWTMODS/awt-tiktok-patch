@@ -13,7 +13,9 @@ import app.morphe.extension.tiktok.blockauthor.Reflect;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Where TikTok's player draws each video, so the Long press frame save and the glass blur can read
@@ -29,7 +31,7 @@ import java.util.List;
  * calls the first helper too, but the player goes straight to the helpers, so those are what the
  * patch hands here, and the layer's own Surface is what PixelCopy reads.
  *
- * <p>The LIVE player does the same without TTPlayerSurface: on 47.8.3 it builds a Live-n layer on
+ * <p>The LIVE player does the same without TTPlayerSurface: on 47.9.3 it builds a Live-n layer on
  * SurfaceControl itself and hangs it under the LIVE cell's SurfaceView (the S22, 2026-11-11, #259).
  * Its hook hands over that layer's Surface, which stands in for the player here.
  *
@@ -73,6 +75,8 @@ public final class PlayerLayers {
 
     /** Oldest first, so the newest placement under a parent is found first from the end. */
     private static final List<Placed> placed = new ArrayList<>();
+    /** Layers already said to have no player layer under them. Guarded by {@link #placed}. */
+    private static final Set<String> saidEmpty = new HashSet<>();
 
     private PlayerLayers() {
     }
@@ -138,15 +142,31 @@ public final class PlayerLayers {
         } catch (RuntimeException gone) {
             return null;
         }
+        return layerUnder(own);
+    }
+
+    /**
+     * {@link #placedUnder}, saying when there's none, once for each layer until one is found
+     * under it again. TikTok's LIVE window asks on every layout pass, once a second while the
+     * room's bar ticks, and its own SurfaceView has none (#554).
+     */
+    static Layer layerUnder(Object own) {
         Layer layer = placedUnder(own);
-        if (layer == null) {
-            int count;
-            synchronized (placed) {
-                count = placed.size();
+        String name = layerName(own);
+        String key = name != null ? name : String.valueOf(own);
+        int count;
+        boolean first;
+        synchronized (placed) {
+            if (layer != null) {
+                saidEmpty.remove(key);
+                return layer;
             }
-            Logger.printDebug(() -> "No player layer under " + layerName(own) + " among " + count + " placed");
+            count = placed.size();
+            if (saidEmpty.size() >= MAX_PLACED) saidEmpty.clear();
+            first = saidEmpty.add(key);
         }
-        return layer;
+        if (first) Logger.printDebug(() -> "No player layer under " + name + " among " + count + " placed");
+        return null;
     }
 
     /**

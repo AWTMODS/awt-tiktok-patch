@@ -90,6 +90,7 @@ public class GridSearchTest {
         SettingsStatus.gridSortEnabled = gridSortEnabled;
         SettingsStatus.likedGridSortEnabled = likedGridSortEnabled;
         SettingsStatus.alwaysShowPublishDateEnabled = false;
+        SettingsStatus.publishDateGridsEnabled = false;
         HookStatus.clear();
         GridSearch.resetForTests();
         GridSort.resetForTests();
@@ -805,7 +806,7 @@ public class GridSearchTest {
     }
 
     /**
-     * TikTok 47.8.3 holds the Favorites grid in a LinearLayout, in a fragment container that
+     * TikTok 47.9.3 holds the Favorites grid in a LinearLayout, in a fragment container that
      * refuses other views, in a plain FrameLayout of the same size.
      */
     @Test public void aFavoritesGridInALinearLayoutGetsItsChipsInTheFrameAroundIt() {
@@ -1027,6 +1028,7 @@ public class GridSearchTest {
             var activity = controller.get();
             Utils.setContext(activity);
             SettingsStatus.alwaysShowPublishDateEnabled = true;
+            SettingsStatus.publishDateGridsEnabled = true;
             SettingsStatus.gridSortEnabled = true;
 
             SettingsStatus.likedGridSortEnabled = false;

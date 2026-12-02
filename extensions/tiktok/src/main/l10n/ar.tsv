@@ -6,7 +6,6 @@ Burn-in guard	حماية من الاحتراق
 Couldn't add the caption. Saving without it.	تعذرت إضافة الوصف. سيتم الحفظ بدونه.
 Dim when idle	تعتيم عند الخمول
 Dim when idle and shift	تعتيم عند الخمول والإزاحة
-For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to a quarter, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	لشاشات OLED. بعد 5 ثوان بدون لمس، تخفت الأزرار والتسمية والتبويبات فوق الفيديو إلى الربع، وتعيدها لمستك التالية. كما تحرك الإزاحة كل شيء في الخلاصة بضعة بكسلات كل دقيقتين.
 Hashtags	علامات الهاشتاج
 Importing new history ended Undo for the earlier clear. You can clear the imported history.	استيراد سجل جديد أنهى إمكانية التراجع عن المسح السابق. يمكنك مسح السجل المستورد.
 %1$d setting in that file can't be restored here and was skipped	%1$d إعداد في هذا الملف لا يمكن استعادته هنا وتم تخطيه
@@ -216,9 +215,7 @@ Forget the video @%2$s has seen.	انس الفيديو الذي شاهده @%2$s
 Got it	فهمت
 Hide profile shortcuts	إخفاء اختصارات الملف الشخصي
 # context: Title of the checklist that hides tabs from the strip above a profile's videos
-Hide profile tabs	إخفاء علامات تبويب الملف الشخصي
 # context: Note under that title. Reposts and Liked videos are two of the checklist's rows, and the checklist never takes away every tab
-Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos. One tab always stays. Restart TikTok to apply this.	اختر علامات التبويب التي تريد إخفاءها من الشريط فوق فيديوهات الملف الشخصي، مثل إعادات النشر أو الفيديوهات التي أعجبتك. تبقى علامة تبويب واحدة دائمًا. أعد تشغيل TikTok لتطبيق هذا.
 # context: Checklist row for the profile tab with the account's private videos (lock icon)
 Private videos	الفيديوهات الخاصة
 # context: Checklist row for the profile tab with the videos the account reposted
@@ -304,7 +301,7 @@ An operator code is five or six digits, like 310260	رمز المشغل يتكو
 An override changes the value TikTok reads from this gate. It doesn't change TikTok's saved copy or prove the named feature changed.	التجاوز يغيّر القيمة التي يقرؤها TikTok من هذه البوابة. لا يغيّر نسخة TikTok المحفوظة ولا يثبت أن الميزة المذكورة تغيرت.
 Animated sticker format	صيغة الملصقات المتحركة
 Save box for chat stickers	مربع حفظ لملصقات الدردشة
-Tapping a sticker someone sent you in a chat opens a box with Save media. Turn this off to skip it.	النقر على ملصق أرسله لك شخص ما في محادثة يفتح صندوقا يحتوي على حفظ الوسائط. أوقف هذا الخيار لتجاوزه.
+Tapping a sticker someone sent you in a chat opens a box with Save media. Holding one of TikTok's own stickers in a chat puts Save media in its menu too. Turn this off to skip both.	النقر على ملصق أرسله لك شخص ما في محادثة يفتح صندوقا يحتوي على حفظ الوسائط. والضغط المطوّل على أحد ملصقات TikTok نفسه في محادثة يضع حفظ الوسائط في قائمته أيضًا. أوقف هذا الخيار لتجاوز الاثنين.
 TikTok gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.	لا يحصل TikTok على موقع من هاتفك. تغيّر إعدادات المنطقة بلدك ومنطقتك الزمنية. يمنع هذا المفتاح تمرير الموقع الدقيق.
 TikTok sees an empty contact list instead of yours. Find Friends and People you may know can no longer use your contacts.	يرى TikTok قائمة جهات اتصال فارغة بدلاً من قائمتك. لن يتمكن خيار العثور على الأصدقاء وخيار الأشخاص الذين قد تعرفهم من استخدام جهات اتصالك بعد الآن.
 TikTok sees an empty list of apps instead of the apps on your phone. Checks for one specific app, such as when TikTok opens an app you tap, still work.	يرى TikTok قائمة فارغة من التطبيقات بدلا من التطبيقات الموجودة على هاتفك. لا تزال عمليات التحقق من تطبيق واحد معين، مثل عندما يفتح TikTok تطبيقا تضغط عليه، تعمل.
@@ -348,11 +345,15 @@ Block new bottom tabs	حظر التبويبات السفلية الجديدة
 Block this commenter	حظر هذا المعلق
 Block this creator	حظر هذا الصانع
 Block this sound	حظر هذا الصوت
+Block sound	حظر الصوت
+Unblock sound	إلغاء حظر الصوت
 Blocked	محظور
 Blocked %1$s	تم حظر %1$s
 Blocked %1$s. Unblock	تم حظر %1$s. إلغاء الحظر
 Couldn't confirm blocking %1$s. Check their profile.	تعذر تأكيد حظر %1$s. تحقق من ملفه الشخصي.
 Blocked caption words	كلمات الوصف المحظورة
+Only show videos with these words	إظهار الفيديوهات التي تحتوي على هذه الكلمات فقط
+For You only. Separate words or phrases with commas, like #recipe, cooking. A video stays only when its caption or hashtags match one, with the same rules as Blocked caption words. A batch with no match keeps one video so the feed keeps moving. Leave it empty to show everything.	في «لك» فقط. افصل الكلمات أو العبارات بفواصل، مثل #recipe, cooking. يبقى الفيديو فقط إذا طابق وصفه أو وسومه إحداها، بنفس قواعد كلمات الوصف المحظورة. الدفعة التي لا يطابق فيها شيء تُبقي فيديو واحدًا كي يستمر الموجز. اتركه فارغًا لإظهار كل شيء.
 Blocked comment words	كلمات التعليقات المحظورة
 Blocked creators	صناع المحتوى المحظورون
 Blocked sound ids	معرفات الأصوات المحظورة
@@ -373,10 +374,12 @@ Use 0 for TikTok's size, or %1$d to %2$d. Sizes the author's name and the post d
 Captions	التسميات التوضيحية
 Captions, gestures and on-screen controls	التسميات التوضيحية والإيماءات وعناصر التحكم على الشاشة
 Capture crash reports locally	التقاط تقارير الأعطال محليا
+Free memory early	تحرير الذاكرة مبكرًا
 Choose %1$d to %2$d videos. Values outside this range use the nearest valid limit. Restart TikTok to apply this.	اختر من %1$d إلى %2$d مقطع فيديو. القيم خارج هذا النطاق تستخدم أقرب حد صالح. أعد تشغيل TikTok لتطبيق هذا.
 Choose a backup file. Your current settings are kept for Undo.	اختر ملف نسخة احتياطية. يتم الاحتفاظ بإعداداتك الحالية للتراجع.
 Pick a folder on internal storage, not an SD card	اختر مجلد في وحدة التخزين الداخلية، وليس على بطاقة SD
-Choose a preset to fill the SIM details.	اختر إعدادا مسبقا لملء تفاصيل شريحة الاتصال.
+Tick one preset to fill the SIM details, or several to use a different one each time TikTok starts.	حدد إعدادا مسبقا واحدا لملء تفاصيل شريحة الاتصال، أو عدة إعدادات لاستخدام إعداد مختلف في كل مرة يبدأ فيها TikTok.
+A different preset each time TikTok starts, in this order: %1$s	إعداد مسبق مختلف في كل مرة يبدأ فيها TikTok، بهذا الترتيب: %1$s
 Choose a subfolder under %1$s.	اختر مجلد فرعي داخل %1$s.
 Pick the actions to remove from the share sheet. Names you typed by hand that TikTok hasn't shown yet stay in the list above.	اختر الإجراءات التي تريد إزالتها من قائمة المشاركة. الأسماء التي كتبتها يدويا ولم يعرضها TikTok بعد تبقى في القائمة أعلاه.
 Choose what reaches your feed	اختر ما يصل إلى خلاصتك
@@ -531,6 +534,7 @@ Top right double tap	نقر مزدوج أعلى اليمين
 Bottom left double tap	النقر المزدوج أسفل اليسار
 Bottom right double tap	النقر المزدوج أسفل اليمين
 Download original photos	تنزيل الصور الأصلية
+Download speed	سرعة التنزيل
 Destination updated	تم تحديث الوجهة
 Downloads	التنزيلات
 Drag to move, release to place	اسحب للتحريك، وأفلت للتثبيت
@@ -685,12 +689,14 @@ Hide the tab names above the feed	أخف أسماء التبويبات أعلى 
 The Following and For You names above the feed go away. Swiping between the feeds and the search button stay as they are.	يختفي اسما أتابعه ولك فوق الخلاصة. يظل التمرير بين الخلاصات وزر البحث كما هما.
 Hide floating promotion badges, coins, and timer banners on the feed.	أخف شارات الترويج العائمة والعملات ولافتات المؤقت في الخلاصة.
 Hide floating promotions	إخفاء العروض الترويجية العائمة
+Hide from the host next time	الاختفاء عن المضيف في المرة القادمة
 Hide inserted cards	إخفاء البطاقات المدرجة
 Hide message requests	إخفاء طلبات الرسائل
 Hide message streaks	إخفاء سلاسل الرسائل
 Hide new follower notifications	إخفاء إشعارات المتابعين الجدد
 Hide new followers	إخفاء المتابعين الجدد
 Hide paid partnerships	إخفاء الشراكات المدفوعة
+Hide parts of the room line	إخفاء أجزاء من سطر الغرفة
 Hide people and options by name	إخفاء الأشخاص والخيارات بالاسم
 Hide photo posts	إخفاء منشورات الصور
 Hide picture comments	إخفاء تعليقات الصور
@@ -826,6 +832,7 @@ Last recording: %1$d gates.|two	آخر تسجيل: %1$d بوابتين.
 Last recording: %1$d gates.|few	آخر تسجيل: %1$d بوابات.
 Last recording: %1$d gates.|many	آخر تسجيل: %1$d بوابة.
 Last recording: 1 gate.	آخر تسجيل: 1 بوابة.
+Latency	التأخير
 Layout	التخطيط
 Layout, search, profile and system	التخطيط والبحث والملف الشخصي والنظام
 Leave maximum empty to keep it unlimited.	اترك الحد الأقصى فارغًا ليبقى غير محدود.
@@ -1098,6 +1105,7 @@ Save media	حفظ الوسائط
 Saves your Adrmodtt settings and Feature Gate Lab rules to a file.	يحفظ إعدادات Adrmodtt وقواعد Feature Gate Lab في ملف.
 Save subtitles beside videos	حفظ الترجمة بجانب الفيديو
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	يحفظ أحدث تقرير أعطال من TikTok على هذا الهاتف ليتم تضمينه في التقرير التشخيصي.
+Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	يطلب من TikTok مسح ذاكرته المؤقتة عندما تقترب ذاكرته من الحد الذي يغلق عنده Android الشاشة الرئيسية فتبدأ الخلاصة من جديد.
 Save the original sound	حفظ الصوت الأصلي
 Save the sound as well	حفظ الصوت أيضًا
 Save videos without sound	حفظ الفيديوهات بدون صوت
@@ -1141,6 +1149,9 @@ Search by name or gate key	البحث بالاسم أو مفتاح البواب�
 Seconds. Zero keeps every length. If everything the feed just sent would be filtered out, the video closest to your limit is kept so the feed isn't empty.	بالثواني. صفر يبقي أي طول. إذا كان سيتم تصفية كل ما أرسلته الخلاصة للتو، فسيتم الاحتفاظ بالفيديو الأقرب إلى حدك حتى لا تصبح الخلاصة فارغة.
 Seconds. Zero keeps every length. Photo posts and videos without a known length stay. If everything the feed just sent would be filtered out, the video closest to your limit is kept.	بالثواني. الصفر يحافظ على كل طول. تبقى منشورات الصور ومقاطع الفيديو ذات الطول غير المعروف. إذا كان سيتم تصفية كل ما أرسلته الخلاصة للتو، يتم الاحتفاظ بالفيديو الأقرب إلى الحد الخاص بك.
 Seek by	التخطي بمقدار
+Seek back / forward	التخطي للخلف / للأمام
+Double tap seeks by	مقدار التخطي بالنقر المزدوج
+How far a double tap on the left or right third moves the video. A double tap in the middle still likes it.	مدى تحريك الفيديو عند النقر المزدوج على الثلث الأيسر أو الأيمن. النقر المزدوج في المنتصف لا يزال يسجّل إعجابًا.
 Seek from the edges	التمرير من الحواف
 Seen	شوهد
 Seen this session	شوهد في هذه الجلسة
@@ -1177,6 +1188,10 @@ Show the search entry inside TikTok's LIVE drawer, where available. This doesn't
 Show a video preview thumbnail while dragging the progress bar.	أظهر صورة مصغرة للفيديو أثناء سحب شريط التقدم.
 Show the block button on videos	إظهار زر الحظر على الفيديوهات
 Show the block sound button	إظهار زر حظر الصوت
+Show Block sound on sound pages	إظهار حظر الصوت في صفحات الأصوات
+Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.	يضيف زر حظر الصوت أسفل حفظ في صفحة الصوت، وهي الصفحة التي تفتحها الأسطوانة الدوّارة في الفيديو. يتخطى كل فيديو يستخدم هذا الصوت.
+Hide sound page buttons	إخفاء أزرار صفحة الصوت
+Hide Jam Sound and Use sound at the bottom of a sound's page, the one the spinning record on a video opens.	إخفاء Jam Sound و«استخدام الصوت» أسفل صفحة الصوت، وهي الصفحة التي تفتحها الأسطوانة الدوّارة في الفيديو.
 Show failures on screen	إظهار الأخطاء على الشاشة
 Show gates	إظهار البوابات
 Show last report	عرض آخر تقرير
@@ -1431,6 +1446,7 @@ Translate comments as they load, using TikTok's own translator.	ترجم الت�
 Transparent	شفاف
 Try a different word or clear the search.	جرب كلمة مختلفة أو امسح البحث.
 Try again, or go back to TikTok.	أعد المحاولة، أو عد إلى TikTok.
+Turn off %1$s first.	قم بإيقاف %1$s أولا.
 Turn on %1$s first.	قم بتشغيل %1$s أولا.
 Put %1$s in %2$s first.	ضع %1$s في %2$s أولا.
 Turn on overrides	تشغيل التجاوزات
@@ -1644,6 +1660,8 @@ One speed from %1$s to %2$s, like 1.8, for the hold and its pull-down lock. It t
 Enter one speed from %1$s to %2$s	أدخل سرعة واحدة من %1$s إلى %2$s
 Slide to change the hold speed	اسحب لتغيير سرعة الضغط المطول
 Hold speed bubble style	نمط فقاعة سرعة التثبيت
+Hold speed bubble size	حجم فقاعة سرعة التثبيت
+How big the bubble is drawn, from %1$d to %2$d. 100 is the normal size, which already grows with your phone's font size.	حجم رسم الفقاعة، من %1$d إلى %2$d. القيمة 100 هي الحجم العادي، وهو يكبر أصلًا مع حجم خط هاتفك.
 Pill	كبسولة
 Circle	دائرة
 Pill is the wide bubble with a row of dots under the speed. Circle is a small round dial with a notch for each speed around its edge.	الكبسولة هي الفقاعة العريضة مع صف من النقاط تحت السرعة. الدائرة هي قرص صغير مستدير مع شق لكل سرعة حول حافتها.
@@ -1720,6 +1738,17 @@ An exception names one creator, so a pattern can't be one: %1$s	الاستثنا
 An exception takes a handle or id, not a display name: %1$s	الاستثناء يأخذ اسم مستخدم أو id، وليس اسم العرض: %1$s
 Also on a block list, so still hidden: %1$s	موجود أيضا في قائمة الحظر، لذا لا يزال مخفيا: %1$s
 Find the sound on YouTube Music	العثور على الصوت في YouTube Music
+Identify the song with Shazam	التعرف على الأغنية عبر Shazam
+This video has no sound to identify	لا يحتوي هذا الفيديو على صوت للتعرف عليه
+Still looking up the song	لا يزال البحث عن الأغنية جاريا
+Looking up the song	جارٍ البحث عن الأغنية
+Shazam didn't recognize this song	لم يتعرف Shazam على هذه الأغنية
+This sound is too quiet to identify	هذا الصوت منخفض جدا للتعرف عليه
+Shazam is busy. Try again later.	Shazam مشغول. حاول لاحقا.
+The song couldn't be looked up. Try again.	تعذر البحث عن الأغنية. حاول مرة أخرى.
+%1$s by %2$s	%1$s لـ %2$s
+Song copied	تم نسخ الأغنية
+YouTube Music	YouTube Music
 YouTube Music isn't installed	YouTube Music غير مثبت
 This video's sound has no title to look for	صوت هذا الفيديو ليس له عنوان للبحث عنه
 YouTube Music didn't open. Open it yourself to search.	لم يفتح YouTube Music. افتحه بنفسك للبحث.
@@ -1766,6 +1795,9 @@ Save again	حفظ مرة أخرى
 The saved-video choice couldn't open. Try again.	تعذر فتح خيار الفيديو المحفوظ. حاول مرة أخرى.
 The saved-video choice is still open	اختيار الفيديو المحفوظ ما زال مفتوح
 No full file for this video. Try again later.	لا يوجد ملف كامل لهذا الفيديو. حاول لاحقًا.
+Subscriber-only posts can't be saved	لا يمكن حفظ منشورات للمشتركين فقط
+Copy-protected videos can't be saved	لا يمكن حفظ الفيديوهات المحمية من النسخ
+Not saved. The file wasn't a playable video.	لم يُحفظ. الملف ليس فيديو قابلا للتشغيل.
 Saving video to %1$s	جارٍ حفظ الفيديو إلى %1$s
 Video and details saved to %1$s	تم حفظ الفيديو والتفاصيل في %1$s
 Saved, but a later save may make a second copy	تم الحفظ، لكن قد يؤدي حفظ لاحق إلى إنشاء نسخة ثانية
@@ -1911,6 +1943,8 @@ Long-press menu on every post	قائمة الضغط المطول على كل م�
 TikTok's hold to speed up	الضغط المستمر للتسريع من TikTok
 TikTok's background play and Auto scroll	التشغيل في الخلفية والتمرير التلقائي في TikTok
 Post dates in the feed	تواريخ المنشورات في الخلاصة
+# context: a line of the Account facts sheet, the number of posts the account has
+Posts	المنشورات
 Show exact counts	إظهار الأعداد الدقيقة
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	عرض الأعداد كأرقام كاملة، مثل 1,234,567 بدلا من 1.2M.
 Play SDR instead of HDR	تشغيل SDR بدلا من HDR
@@ -2024,6 +2058,7 @@ Brightness	السطوع
 Volume	مستوى الصوت
 Left edge strip	الشريط الجانبي الأيسر
 Right edge strip	شريط الحافة الأيمن
+Room ID	معرّف الغرفة
 Stop search results playing on their own	أوقف التشغيل التلقائي لنتائج البحث
 Videos in search results show their cover and play when you open them. The feed and the videos you open play as usual.	تعرض الفيديوهات في نتائج البحث غلافها وتعمل عند فتحها. تعمل الخلاصة والفيديوهات التي تفتحها كالمعتاد.
 In a chat	في محادثة
@@ -2031,8 +2066,6 @@ Hide call buttons	إخفاء أزرار الاتصال
 The voice and video call buttons leave the top of a chat. Calls still ring, and the chat details button stays.	يغادر زرا المكالمة الصوتية ومكالمة الفيديو أعلى الدردشة. ما زالت المكالمات ترن، ويبقى زر تفاصيل الدردشة.
 Hide sticker suggestions	أخف اقتراحات الملصقات
 The sticker suggestion banner stops showing in a chat. Your own stickers are still in the sticker picker.	يتوقف شريط اقتراحات الملصقات عن الظهور في المحادثة. ملصقاتك الخاصة تبقى في منتقي الملصقات.
-Hide suggested replies	إخفاء الردود المقترحة
-TikTok's suggested reply cells and their intro banner stop showing in a chat. Messages you type or receive are untouched.	تتوقف خلايا الردود المقترحة من TikTok وبانر التعريف بها عن الظهور في الدردشة. الرسائل التي تكتبها أو تستقبلها لا تتأثر.
 Hide online status	إخفاء حالة الاتصال
 Friends won't see a green dot or Active now while you're in TikTok. Needs Ghost mode on. Their status may stop updating for you, and your last status can linger.	لن يرى أصدقاؤك نقطة خضراء أو «نشط الآن» أثناء وجودك في TikTok. يتطلب تفعيل «وضع الشبح». قد يتوقف تحديث حالة أصدقائك لديك، وقد تبقى آخر حالة لك ظاهرة لفترة.
 Stop LIVE previews opening by themselves	أوقف فتح معاينات LIVE تلقائيًا
@@ -2046,6 +2079,8 @@ Play videos and mini dramas in their own language instead of TikTok's AI dub in 
 Match region fields in requests	مطابقة حقول المنطقة في الطلبات
 Keep the For You feed on your real SIM	إبقاء خلاصة «لك» على شريحتك الحقيقية
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	مع تغيير شريحة SIM، قد يستمر TikTok في عرض فيديوهات سبق أن شاهدتها. فعّل هذا لإيقاف ذلك. يظل بحث الملصقات وبقية TikTok يرون الشريحة أعلاه، بينما تطلب «لك» فيديوهات ببلد شريحة هاتفك ومشغلها. لا يزال عنوان IP وسجل الحساب محسوبين.
+Use the preset for TikTok's servers	استخدام الإعداد المسبق لخوادم TikTok
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	تختار خوادم TikTok نسخة البلد التي تحصل عليها من TikTok حسب شريحة SIM التي تُبلَّغ بها. يبلغها Hushfeed بشريحتك الحقيقية لكي تُحمَّل الصور حيث أنت، إلا في البلدان التي يكون فيها TikTok محظورًا أو مقيّدًا. فعّل هذا إذا لم تتغير منطقتك أو لم تتمكن من النشر. قد لا تُحمَّل الصور حينها دون VPN.
 Show exact LIVE viewer counts	إظهار العدد الدقيق لمشاهدي LIVE
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	تعرض غرفة LIVE عدد المشاهدين كرقم مقرب مثل 1.2K. يعرض هذا العدد الدقيق بدلا من ذلك.
 Offer LIVE quality in more rooms	إتاحة جودة LIVE في مزيد من الغرف
@@ -2058,6 +2093,10 @@ Clear screen hides a LIVE's chat, gifts and buttons so only the stream shows. Ti
 Keep clear screen in the next LIVE	أبق شاشة نظيفة في LIVE التالي
 # context: summary of Keep clear screen in the next LIVE; a room is a LIVE stream page, swiping moves to the next one (#354)
 A LIVE you swipe to comes back with its chat, gifts and buttons showing. This keeps clear screen on from room to room until you turn it off.	يعود LIVE الذي تنتقل إليه بالتمرير مع ظهور المحادثة والهدايا والأزرار. هذا يحافظ على الشاشة نظيفة من غرفة إلى غرفة حتى توقفه.
+# context: LIVE settings row under Keep clear screen in the next LIVE; hides the list of viewers' messages over a LIVE stream (#525)
+Hide LIVE chat	إخفاء دردشة LIVE
+# context: summary of Hide LIVE chat; the comment box is where you type a comment, the room's buttons are gifts, share and the rest (#525)
+Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.	يخفي رسائل الدردشة التي تمر فوق فيديو LIVE. يبقى مربع التعليق وأزرار الغرفة.
 # context: LIVE settings row under Keep clear screen in the next LIVE; adds TikTok's full screen button (turns the phone sideways for a wide stream) to LIVE rooms that lack it (#57)
 Offer full screen in more LIVEs	عرض ملء الشاشة في المزيد من بث LIVE
 # context: summary of Offer full screen in more LIVEs; streamed from a computer means TikTok LIVE Studio, a wide video is a landscape stream (#57)
@@ -2257,11 +2296,9 @@ Shows a small count under TikTok's top tabs of what the feed filter has removed 
 %1$d filtered out|few	%1$d عناصر تمت تصفيتها
 %1$d filtered out|many	%1$d عنصرا تمت تصفيته
 Account facts on profiles	حقائق الحساب في الملفات الشخصية
-A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, when its username and display name last changed, whether it's private and whether its liked videos are public. Nothing extra is fetched.	تحصل ورقة مشاركة الملف الشخصي على زر حقائق الحساب. يعرض ما أرسله TikTok بالفعل عن الحساب: تاريخ انضمامه، ومنطقته ولغته، وآخر تغيير لاسم المستخدم واسم العرض، وما إذا كان خاصًا وما إذا كانت مقاطع الفيديو التي أعجبته عامة. لا يتم جلب أي شيء إضافي.
 Account facts	حقائق الحساب
 TikTok account facts	حقائق حساب TikTok
 Account facts copied	تم نسخ حقائق الحساب
-Not sent	لم يرسل
 Joined	انضم
 Account region	منطقة الحساب
 Language	اللغة
@@ -2474,6 +2511,7 @@ The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on 
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	تحصل الفيديوهات العريضة التي يسمح بها TikTok على زر لإضافة تعليق من سطر واحد أسفل الفيديو، وعلى شريط لهذه التعليقات في وضع ملء الشاشة. تبقى الفيديوهات الأخرى كما هي.
 
 Pick videos to save from profile grids	اختر الفيديوهات لحفظها من شبكات الملف الشخصي
+Pick what to leave off the small line with the room ID and your connection. The rest stays on it.	اختر ما تريد إزالته من السطر الصغير الذي فيه معرّف الغرفة واتصالك. يبقى الباقي فيه.
 Puts a circle on each video in a profile, Liked or Favorites grid. Pick up to %1$s, then tap Save to save them one after another, with a count and Cancel.	يضع دائرة على كل فيديو في شبكة ملف شخصي أو أعجبني أو المفضلات. اختر حتى %1$s، ثم انقر على حفظ لحفظها واحدا تلو الآخر، مع عداد وزر إلغاء.
 Pick for saving	اختر للحفظ
 You can pick up to %1$s at a time	يمكنك اختيار حتى %1$s في المرة الواحدة
@@ -2514,12 +2552,15 @@ LIVE recording saved to %1$s	تم حفظ تسجيل LIVE في %1$s
 LIVE ended or dropped. Recording saved to %1$s	انتهى الـ LIVE أو انقطع. تم حفظ التسجيل في %1$s
 Storage almost full. Recording saved to %1$s	مساحة التخزين شبه ممتلئة. تم حفظ التسجيل في %1$s
 Size limit reached. Recording saved to %1$s	تم بلوغ حد الحجم. تم حفظ التسجيل في %1$s
+2 GB reached. Recording goes on in a new video.	تم بلوغ 2 GB. يستمر التسجيل في فيديو جديد.
 TikTok closed. What was recorded is saved to %1$s	تم إغلاق TikTok. تم حفظ ما تم تسجيله في %1$s
 Recording stopped early. Saved to %1$s	توقف التسجيل مبكرا. تم الحفظ في %1$s
 This LIVE's stream can't be saved	لا يمكن حفظ بث هذا LIVE
 There isn't enough room on the phone to record	لا توجد مساحة كافية على الهاتف للتسجيل
 Nothing was recorded	لم يتم تسجيل أي شيء
 The recording couldn't be saved. Try again.	تعذر حفظ التسجيل. حاول مرة أخرى.
+An earlier recording is waiting. Retry or delete it.	تسجيل سابق ينتظر. أعد المحاولة أو احذفه.
+The recording couldn't start. Try again.	تعذر بدء التسجيل. حاول مرة أخرى.
 Can't retry those photos. Save the post again.	لا يمكن إعادة محاولة تلك الصور. احفظ المنشور مجددًا.
 Show the time zone	إظهار المنطقة الزمنية
 Puts your time zone after the time to the second, like EDT.	يضع منطقتك الزمنية بعد الوقت بالثانية، مثل EDT.
@@ -2552,6 +2593,9 @@ Hide the profile views button at the top of your profile. Your profile view hist
 Hide Add friends	إخفاء «إضافة الأصدقاء»
 Hide the Add friends button at the top of your profile. The menu button stays where it is.	أخف زر إضافة الأصدقاء أعلى ملفك الشخصي. يبقى زر القائمة في مكانه.
 Hide Balance in the profile menu	إخفاء «الرصيد» في قائمة الملف الشخصي
+Hide coin purchases	إخفاء شراء العملات
+Hide coin purchases closed this page	أغلق «إخفاء شراء العملات» هذه الصفحة
+Close TikTok's Get Coins page and its coin package sheets as they open, so no coin packages or prices show. Your coins, gifts and Balance stay as they are.	أغلق صفحة «الحصول على العملات» في TikTok وأوراق باقات العملات فور فتحها، فلا تظهر أي باقات أو أسعار للعملات. عملاتك وهداياك والرصيد تبقى كما هي.
 Hide Balance from the menu your profile's top right button opens. Your coins and gifts stay as they are.	أخف الرصيد من القائمة التي يفتحها الزر أعلى يمين ملفك الشخصي. عملاتك وهداياك تبقى كما هي.
 See-through status bar	شريط حالة شفاف
 Let the video reach the top of the screen, with the clock and status icons over it. Works on the main feed and on videos you open from search, a profile or your Liked and Favorites. The tabs at the top stay where they are.	يتيح للفيديو أن يصل إلى أعلى الشاشة، مع ظهور الساعة وأيقونات الحالة فوقه. يعمل في الخلاصة الرئيسية وفي الفيديوهات التي تفتحها من البحث أو من ملف شخصي أو من الإعجابات والمفضلة. تبقى علامات التبويب في الأعلى مكانها.
@@ -2577,7 +2621,7 @@ On the main feed, a raised bubble of glass sits behind the tab you're on and sli
 Slide across the tabs	التمرير عبر التبويبات
 On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.	في الخلاصة الرئيسية، مرر إصبعك على التبويبات وستتبعه العدسة. اترك إصبعك وسيفتح هذا التبويب. النقرات والضغط المطول يعملان كما في السابق. يتطلب عدسة زجاجية على التبويب الحالي.
 Liquid glass when held	زجاج سائل عند الإمساك
-On the main feed, hold a finger on the tabs and the glass lens swells, then wobbles back when you let go. With Blur the video behind the bar on Android 13 and up, the video under it bends harder and splits into color at its edge. Needs Glass lens on the current tab.	في الخلاصة الرئيسية، أبقِ إصبعك على التبويبات فتنتفخ العدسة الزجاجية، ثم تعود متمايلة عندما ترفع إصبعك. مع ضبابية الفيديو خلف الشريط على Android 13 وأحدث، ينحني الفيديو تحتها أكثر وينقسم إلى ألوان عند حافتها. يتطلب عدسة زجاجية على التبويب الحالي.
+On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.	في الخلاصة الرئيسية، أبقِ إصبعك على التبويبات فتنزلق العدسة الزجاجية تحته وتنتفخ، ويكبر التبويب الذي تحتها، ثم تعود متمايلة عندما ترفع إصبعك. على Android 13 وأحدث تنحني التبويبات عند حافة العدسة وتنقسم إلى ألوان، ومع ضبابية الفيديو خلف الشريط يحدث ذلك للفيديو أيضًا. يتطلب عدسة زجاجية على التبويب الحالي.
 Haptics on the tabs	الاهتزاز على التبويبات
 On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger. Needs Glass lens on the current tab.	في الخلاصة الرئيسية، صوت نقرة خفيفة في كل مرة تمر فيها العدسة الزجاجية فوق تبويب، أثناء انزلاقها بعد النقر أو تحت إصبعك. يتطلب «عدسة زجاجية على التبويب الحالي».
 Haptic style	نمط الاهتزاز
@@ -2637,10 +2681,11 @@ Most viewed first	الأكثر مشاهدة أولا
 Least viewed first	الأقل مشاهدة أولا
 Most liked first	الأكثر إعجابا أولا
 Least liked first	الأقل إعجابا أولا
-Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to 300 videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	يرتب شبكة الملف الشخصي أو شبكة أعجبني بحيث تكون الفيديوهات المثبتة أولا. أثناء تفعيل الترتيب، تستمر الشبكة بالتحميل تلقائيا حتى 300 فيديو، بحيث يغطي الترتيب أكثر من الشاشة الأولى. زر في الزاوية العلوية للشبكة يغير الترتيب من هناك مباشرة.
+Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to %1$s videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	يرتب شبكة الملف الشخصي أو شبكة أعجبني بحيث تكون الفيديوهات المثبتة أولا. أثناء تفعيل الترتيب، تستمر الشبكة بالتحميل تلقائيا حتى %1$s فيديو، بحيث يغطي الترتيب أكثر من الشاشة الأولى. زر في الزاوية العلوية للشبكة يغير الترتيب من هناك مباشرة.
+Tap to see the order now	اضغط لرؤية الترتيب الآن
 Sort loaded videos on Liked grids	رتب الفيديوهات المحملة في شبكات أعجبني
 Sort loaded videos on sound pages	رتب الفيديوهات المحملة في صفحات الأصوات
-Sorts the videos on a sound's page the same way, loading up to 300 of them while an order is on.	يفرز مقاطع الفيديو في صفحة الصوت بالطريقة نفسها، ويحمّل ما يصل إلى 300 مقطعًا منها أثناء تفعيل الترتيب.
+Sorts the videos on a sound's page the same way, loading up to %1$s of them while an order is on.	يفرز مقاطع الفيديو في صفحة الصوت بالطريقة نفسها، ويحمّل ما يصل إلى %1$s مقطعًا منها أثناء تفعيل الترتيب.
 Same as profile grids	مثل شبكات الملف الشخصي
 Sort this grid	فرز هذه الشبكة
 Blur the video behind the bar	ضبابية الفيديو خلف الشريط
@@ -2648,7 +2693,7 @@ Blur the part of the video that sits behind the glass pill on the main feed, so 
 LIVE recording source	مصدر تسجيل LIVE
 Stream only	البث فقط
 Screen	الشاشة
-Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records.	خيار البث فقط يحفظ فيديو الغرفة نفسه، كما في السابق. خيار الشاشة يسجل ما يعرضه هاتفك أثناء المشاهدة، مع الصوت الذي يشغله التطبيق عندما يملك TikTok إذن الميكروفون. يطلب Android منك السماح بتسجيل الشاشة في كل مرة، ويعرض إشعارًا خاصًا به أثناء التسجيل.
+Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.	خيار البث فقط يحفظ فيديو الغرفة نفسه، كما في السابق. خيار الشاشة يسجل ما يعرضه هاتفك أثناء المشاهدة، مع الصوت الذي يشغله التطبيق عندما يملك TikTok إذن الميكروفون. يطلب Android منك السماح بتسجيل الشاشة في كل مرة، ويعرض إشعارًا خاصًا به أثناء التسجيل. يكون تسجيل الشاشة بنفس وضوح الجودة التي تشاهدها. اضغط مطولًا على زر تسجيل في LIVE لتغييره.
 Recording this LIVE's screen	جار تسجيل شاشة هذا LIVE
 Tap Stop or leave the room to save it.	انقر على إيقاف أو غادر الغرفة لحفظه.
 Screen recording wasn't allowed	لم يُسمح بتسجيل الشاشة
@@ -2684,7 +2729,7 @@ Manage posts	إدارة المنشورات
 Content preferences	تفضيلات المحتوى
 Notifications	الإشعارات
 Time and well-being	الوقت والرفاهية
-Family Pairing	الاقتران العائلي
+Family Pairing	ربط الحسابات للعائلة
 Sign up	التسجيل
 Account	الحساب
 Security & permissions	الأمان والأذونات
@@ -2695,8 +2740,6 @@ QR code	رمز QR
 Share profile	مشاركة الملف الشخصي
 TikTok Plus	TikTok Plus
 Invite friends	دعوة الأصدقاء
-Inbox mode	وضع البريد الوارد
-Audience controls	عناصر التحكم في الجمهور
 Background audio	الصوت في الخلفية
 Display	العرض
 Commercial content library	مكتبة المحتوى التجاري
@@ -2708,7 +2751,6 @@ Shake to report	هزّ للإبلاغ
 Free up space	تحرير مساحة
 Data Saver	توفير البيانات
 Free data	بيانات مجانية
-Live wallpaper	خلفية حية
 Check for updates	التحقق من التحديثات
 Lite mode	وضع Lite
 TikTok Beta	TikTok Beta
@@ -2722,6 +2764,16 @@ Policy updates	تحديثات السياسة
 What's new on TikTok	الجديد على TikTok
 Switch account	تبديل الحساب
 Log out	تسجيل الخروج
+Mentions	الذِكر
+Direct messages	الرسائل الخاصة
+Reuse of content	إعادة استخدام المحتوى
+Display profile when sharing links	عرض الملف الشخصي عند مشاركة الروابط
+Following list	قائمة أتابعه
+Viewers	المشاهدون
+Inbox & Messaging	صندوق الوارد والمراسلة
+Audience control	التحكم في الجمهور
+Wallpaper	الخلفية
+Help Center	مركز المساعدة
 Open the search page	فتح صفحة البحث
 Search didn't open. Restart TikTok and try again.	لم يتم فتح البحث. أعد تشغيل TikTok وحاول مرة أخرى.
 Fold the search into a button	طي البحث في زر
@@ -2732,7 +2784,6 @@ autoplay auto play	تشغيل تلقائي تلقائي التشغيل
 picture in picture PiP	صورة داخل صورة PiP
 search suggestions	اقتراحات البحث
 AI chat	دردشة AI
-AI Tako	AI Tako
 save photos	حفظ الصور
 download button	زر التنزيل تنزيل
 It's in %1$s, under %2$s. Tap to go there.	تجده في %1$s ضمن %2$s. اضغط للانتقال إليه.
@@ -2755,6 +2806,26 @@ Leave after no touch	المغادرة عند عدم اللمس
 Zero switches this off. After that many minutes with no touch on the screen, the video stops and TikTok goes to the background, for when you fall asleep watching. Any touch starts the wait over.	الصفر يوقف هذه الميزة. بعد هذا العدد من الدقائق دون لمس الشاشة، يتوقف الفيديو وينتقل TikTok إلى الخلفية، عندما تغفو أثناء المشاهدة. أي لمسة تعيد بدء الانتظار.
 Left TikTok after no touch	تم الخروج من TikTok بعد عدم اللمس
 Show when an account was made	إظهار تاريخ إنشاء الحساب
+Show how many videos a profile has	إظهار عدد مقاطع الفيديو في الملف الشخصي
+Under the @username on a profile, yours included, show how many videos it has, as TikTok counts them.	تحت @username في الملف الشخصي، بما في ذلك ملفك، اعرض عدد مقاطع الفيديو فيه كما يحسبها TikTok.
+Show what changed since your last visit	إظهار ما تغيّر منذ زيارتك الأخيرة
+Under the @username on a profile, show how its followers, following, likes and videos changed since you last opened it. The counts are kept on this phone only.	أسفل @اسم المستخدم في الملف الشخصي، يعرض كيف تغيّر عدد المتابِعين والمتابَعين والإعجابات والفيديوهات منذ آخر مرة فتحته فيها. تُحفظ الأعداد على هذا الهاتف فقط.
+Since %1$s: %2$s	منذ %1$s: %2$s
+No changes since %1$s	لا تغييرات منذ %1$s
+%1$s, %2$s	%1$s، %2$s
+%1$s follower	%1$s متابِع
+%1$s followers	%1$s متابِع
+%1$s following	المتابَعون %1$s
+%1$s like	%1$s إعجاب
+%1$s likes	%1$s إعجاب
+%1$s followers|zero	%1$s متابِع
+%1$s likes|zero	%1$s إعجاب
+%1$s followers|two	%1$s متابِعان
+%1$s likes|two	%1$s إعجابان
+%1$s followers|few	%1$s متابِعين
+%1$s likes|few	%1$s إعجابات
+%1$s followers|many	%1$s متابِعًا
+%1$s likes|many	%1$s إعجابًا
 Under the @username on someone else's profile, show the month and year the account was made. It's read from the account's ID, so very old accounts show nothing.	أسفل @username في ملف شخص آخر، اعرض الشهر والسنة اللذين أنشئ فيهما الحساب. يقرأ ذلك من معرف الحساب، لذا لا تظهر الحسابات القديمة جدا شيئا.
 Joined %s	انضم في %s
 Keep unsent messages	الاحتفاظ بالرسائل غير المرسلة
@@ -2861,7 +2932,7 @@ Use this phone's own IDs	استخدم IDs هذا الهاتف
 Wipes TikTok's data once, on the next start, and goes back to this phone's real Android ID and advertising ID. You'll be signed out and lose your drafts.	يمسح بيانات TikTok مرة واحدة، عند بدء التشغيل التالي، ويعود إلى معرف Android الحقيقي ومعرف الإعلانات لهذا الهاتف. ستخرج من حسابك وتفقد مسوداتك.
 TikTok goes back to this phone's IDs after the restart. Tap again to cancel.	يعود TikTok إلى معرفات هذا الهاتف بعد إعادة التشغيل. اضغط مرة أخرى للإلغاء.
 On a one-photo post, Download video makes an MP4 with the post's sound and no TikTok logo or end card. On a post with several photos, Download asks if you want the originals or one video. A photo story saves as a video too.	في منشور بصورة واحدة، زر «تنزيل الفيديو» ينشئ ملف MP4 مع صوت المنشور وبدون شعار TikTok أو بطاقة النهاية. في منشور يضم عدة صور، يسأل «تنزيل» إن كنت تريد النسخ الأصلية أو فيديو واحد. قصة الصور تُحفظ كفيديو أيضًا.
-How long each photo stays on screen in a video made from a photo post. A story's video runs as long as the story does.	مدة بقاء كل صورة على الشاشة في فيديو مصنوع من منشور صور. يعمل فيديو القصة بنفس مدة القصة.
+How long each photo stays on screen in a video made from a photo post. A post with just one photo runs as long as its sound. A story's video runs as long as the story does.	مدة بقاء كل صورة على الشاشة في فيديو مصنوع من منشور صور. يستمر فيديو المنشور ذي الصورة الواحدة بطول صوته. يعمل فيديو القصة بنفس مدة القصة.
 Stop loading	أوقف التحميل
 Recording files deleted	تم حذف ملفات التسجيل
 Hide story views	إخفاء مشاهدات القصة
@@ -2879,7 +2950,7 @@ Read receipts shown	إيصالات القراءة ظاهرة
 Compact long-press menu everywhere	قائمة ضغط مطول مضغوطة في كل مكان
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	الضغط المطول على فيديو يفتح قائمة المشاركة الصغيرة من TikTok في تبويب لك أيضًا، نفس القائمة التي تحصل عليها فيديوهات صانعي المحتوى. لها الأولوية على مفتاحي القائمة الكاملة أعلاه. يتطلب أن يكون الضغط المطول على افتراضي TikTok.
 Hide streak pop-ups	إخفاء نوافذ السلاسل
-Stop the streak alerts that slide in over TikTok and the streak messages and tips it adds to your chats.	أوقف تنبيهات السلاسل التي تنزلق فوق TikTok ورسائل السلاسل والنصائح التي يضيفها إلى محادثاتك.
+Stop the streak alerts that slide in over TikTok, the Streak Pet invite in your Inbox, and the streak messages and tips it adds to your chats.	أوقف تنبيهات السلاسل التي تنزلق فوق TikTok، ودعوة Streak Pet في صندوق الوارد، ورسائل السلاسل والنصائح التي يضيفها إلى محادثاتك.
 Long press on For You opens my watch history	الضغط المطول على «لك» يفتح سجل مشاهداتي
 Instead of these settings. The list has a button that brings you back here.	بدلاً من هذه الإعدادات. تحتوي القائمة على زر يعيدك إلى هنا.
 Long press on Profile opens my watch history	الضغط المطول على «الملف الشخصي» يفتح سجل مشاهداتي
@@ -2895,6 +2966,8 @@ Auto tap	النقر التلقائي
 Start tapping this LIVE	ابدأ النقر على هذا LIVE
 Stop tapping this LIVE	إيقاف النقر على هذا LIVE
 Auto tap stopped	توقف النقر التلقائي
+# context: Toast when Auto tap in a LIVE room stops on its own because every place it could tap on the host's side is covered by something that would open when tapped
+Auto tap stopped. No safe spot to tap.	توقف النقر التلقائي. لا يوجد مكان آمن للنقر.
 Clean up your account	تنظيف حسابك
 Remove all reposts	إزالة جميع عمليات إعادة النشر
 Removes every repost from your account one after another.	يزيل كل إعادة نشر من حسابك واحدة تلو الأخرى.
@@ -2914,6 +2987,18 @@ Remove selected comments	إزالة التعليقات المحددة
 Pick comments from your comment history to delete.	اختر من سجل تعليقاتك ما تريد حذفه.
 Removing all comments in %1$d	إزالة جميع التعليقات خلال %1$d
 Removing the picked comments in %1$d	إزالة التعليقات المختارة خلال %1$d
+Unfollow accounts that don't follow you back	إلغاء متابعة الحسابات التي لا تتابعك
+Checks your followers first and says how many it found, then unfollows them one after another. Accounts that follow you back stay.	يتحقق من متابعيك أولا ويخبرك بعدد ما وجده، ثم يلغي متابعتهم واحدا تلو الآخر. الحسابات التي تتابعك تبقى.
+Checking who you follow: %1$d	جارٍ التحقق ممن تتابعهم: %1$d
+Checking your followers: %1$d	جارٍ التحقق من متابعيك: %1$d
+Everyone you follow follows you back	كل من تتابعهم يتابعونك
+Couldn't check who follows you back. Try again.	تعذر التحقق ممن يتابعك. حاول مرة أخرى.
+Accounts to unfollow: %1$d. Starting in %2$d	حسابات لإلغاء متابعتها: %1$d. البدء خلال %2$d
+Unfollowed: %1$d	أُلغيت المتابعة: %1$d
+Done. %1$d unfollowed.	تم. أُلغيت متابعة %1$d.
+Stopped. %1$d unfollowed.	توقف. أُلغيت متابعة %1$d.
+TikTok refused. %1$d unfollowed.	رفض TikTok. أُلغيت متابعة %1$d.
+Network error. %1$d unfollowed.	خطأ في الشبكة. أُلغيت متابعة %1$d.
 Comments removed: %1$d	التعليقات المحذوفة: %1$d
 TikTok refused to list your comments	رفض TikTok عرض تعليقاتك
 Couldn't load your comments. Try again.	تعذر تحميل تعليقاتك. حاول مرة أخرى.
@@ -2925,6 +3010,10 @@ Done. %1$d removed.	تم. تمت إزالة %1$d.
 Stopped. %1$d removed.	تم الإيقاف. تمت إزالة %1$d.
 TikTok refused. %1$d removed.	رفض TikTok. تمت إزالة %1$d.
 Network error. %1$d removed.	خطأ في الشبكة. تمت إزالة %1$d.
+Done. %1$d removed, %2$d skipped.	تم. تمت إزالة %1$d، وتم تخطي %2$d.
+Stopped. %1$d removed, %2$d skipped.	تم الإيقاف. تمت إزالة %1$d، وتم تخطي %2$d.
+TikTok refused. %1$d removed, %2$d skipped.	رفض TikTok. تمت إزالة %1$d، وتم تخطي %2$d.
+Network error. %1$d removed, %2$d skipped.	خطأ في الشبكة. تمت إزالة %1$d، وتم تخطي %2$d.
 Not available on this TikTok version	غير متاح في إصدار TikTok هذا
 Sign in to TikTok first	سجل الدخول إلى TikTok أولا
 A removal is already running	عملية الإزالة قيد التشغيل بالفعل
@@ -2968,7 +3057,9 @@ dialog popup greeting	نافذة منبثقة حوار تحية
 Don't show again	لا تظهر مجددا
 # context: a switch under See-through bottom bar; it stops the video blinking as it slides under the clear tab bar
 Stop the blink under the bar	إيقاف الوميض أسفل الشريط
+Pages under the bar	الصفحات أسفل الشريط
 If the feed's video blinks as you swipe with See-through bottom bar on, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery. Needs See-through bottom bar.	إذا كان فيديو الخلاصة يومض أثناء التمرير مع تفعيل شريط سفلي شفاف، فهذا يرسمه داخل TikTok بدلًا من طبقة خاصة به. قد يستهلك بطارية أكثر قليلًا. يتطلب شريط سفلي شفاف.
+Lets Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs. Needs See-through bottom bar.	يجعل شبكة المجتمع في الرئيسية والصفحات الأخرى التي تنتهي فوق علامات التبويب تمتد أسفل الشريط الشفاف، فتظهر من خلاله بدلًا من الشريط الأسود أو الأبيض. ويظل آخر صف قابلًا للتمرير إلى ما فوق علامات التبويب. يتطلب شريط سفلي شفاف.
 # context: a switch under Blur the video behind the bar; the glass tab bar's rim bends the blurred video like a lens edge
 Bend the video at the edges	ثني الفيديو عند الحواف
 The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer. Needs Blur the video behind the bar and Android 13 and up.	حواف الكبسولة الزجاجية تكسر فيديو الخلاصة الضبابي خلفها، مثل حافة زجاج حقيقي، وتظهر ألوانها أغنى قليلًا. يتطلب ضبابية الفيديو خلف الشريط وAndroid 13 أو أحدث.
@@ -3021,6 +3112,8 @@ Hide Send to new group	إخفاء «إرسال إلى مجموعة جديدة»
 Hides the button that turns the people you picked into a new group chat. Send separately stays.	يخفي الزر الذي يحوّل الأشخاص الذين اخترتهم إلى محادثة جماعية جديدة. يبقى الإرسال المنفصل.
 # context: Switch in Adrmodtt settings > App > Appearance (#372)
 AMOLED dark mode	وضع AMOLED الداكن
+Dark mode	الوضع الداكن
+Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.	يشغّل المظهر الداكن الموجود في TikTok Lite الذي لا يتيح لك اختياره أبدا. أعد تشغيل TikTok Lite لترى التغيير.
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	يملأ الوضع الداكن باللون المختار أثناء التعديل، أسود نقي ما لم يُختر لون آخر. أوقف تشغيله للحصول على درجات TikTok الرمادية الداكنة. الوضع الفاتح لا يتغير. أعد تشغيل TikTok لرؤية التغيير.
 # context: Switch in Adrmodtt settings > App, under the startup message rows (#377)
@@ -3074,6 +3167,7 @@ Friends in the top tabs	الأصدقاء في التبويبات العلوية
 Friends moves up to the tabs at the top of the feed, next to Following, and Discover takes its spot in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.	تنتقل «الأصدقاء» إلى التبويبات أعلى الخلاصة، بجوار «أتابعه»، ويحل «اكتشف» مكانها في الشريط السفلي، كما يرتبها TikTok في بعض البلدان. تبقى منطقتك وخلاصتك كما هما.
 # context: Row title of the Inbox switch that lifts the app's cap on pinned chats
 Pin more chats	تثبيت المزيد من المحادثات
+Ping	البينغ
 # context: Summary under that switch; 5 is the cap TikTok's app usually puts on pinned chats
 Lifts the app's limit on pinned chats in the Inbox, usually 5, so you can pin more.	يزيل حد التطبيق على الدردشات المثبتة في صندوق الوارد، عادة 5، لتتمكن من تثبيت المزيد.
 # context: Row title of the Comments switch that hides voice comments
@@ -3164,6 +3258,10 @@ Cover the whole window without cropping anything. The video gets a little taller
 Sort loaded videos on Favorites grids	رتب الفيديوهات المحملة في شبكات المفضلات
 Show the country and date under the caption	اعرض البلد والتاريخ تحت الوصف
 Moves the country and the post date off the creator's row onto a line of their own below the caption.	ينقل البلد وتاريخ النشر من صف صانع المحتوى إلى سطر خاص بهما أسفل الوصف.
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Previous LIVE	LIVE السابق
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Next LIVE	LIVE التالي
 # context: picture-in-picture window button that moves TikTok's feed
 Previous video	الفيديو السابق
 # context: picture-in-picture window button that moves TikTok's feed
@@ -3199,10 +3297,68 @@ Crop and stretch to fill the screen	قصّ ومدّ الفيديو ليملأ ا
 Cover the whole window with half the crop of Fill and half the stretch of Stretch, so neither is easy to spot. A video far from the screen's shape keeps TikTok's size.	يغطي النافذة بأكملها بنصف قص خيار الملء ونصف مدّ خيار المد، فلا يكاد يُلاحظ أيٌّ منهما. الفيديو الذي يختلف شكله كثيرًا عن شكل الشاشة يحتفظ بحجم TikTok.
 Watch LIVEs unseen	مشاهدة LIVE دون أن يراك أحد
 You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let that host see you. Needs Ghost mode on.	لن تظهر في قائمة مشاهدي LIVE التي تفتحها. اضغط على العين داخل LIVE ليراك مضيفه. يتطلب تفعيل وضع الشبح.
+Double tap to let the host see you	انقر مرتين ليراك المضيف
+No eye on the video. Double tap a LIVE to let that host see you, and the next LIVE you open hides you again. Needs Watch LIVEs unseen on.	لا تظهر العين على الفيديو. انقر مرتين على LIVE ليراك مضيفه، وأول LIVE تفتحه بعده يخفيك مرة أخرى. يتطلب تفعيل مشاهدة LIVE دون أن يراك أحد.
+Keep likes on this phone	الاحتفاظ بالإعجابات على هذا الهاتف
+A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it and it isn't on your profile. Needs Ghost mode on.	يبقى الإعجاب الذي تمنحه لفيديو على هذا الهاتف. يتحول القلب إلى الأحمر، لكن TikTok لا يعرف بذلك، فلا يراه صانع المحتوى أبدًا ولا يظهر في ملفك الشخصي. يتطلب تفعيل وضع الشبح.
+My likes on this phone	إعجاباتي على هذا الهاتف
+Find and reopen the videos you liked only on this phone	اعثر على الفيديوهات التي أعجبتك على هذا الهاتف فقط وأعد فتحها
+Videos you like on this phone show up here	الفيديوهات التي تعجبك على هذا الهاتف تظهر هنا
+Likes cleared	تم مسح الإعجابات
+Export followers and following	تصدير المتابِعين والمتابَعين
+Saves the accounts that follow you, or the ones you follow, as a CSV, JSON or plain text file in Download/Hushfeed. They're read at about the pace of scrolling the list, up to %1$s at a time.	يحفظ الحسابات التي تتابعك، أو التي تتابعها، كملف CSV أو JSON أو نص عادي في Download/Hushfeed. تُقرأ بسرعة تقارب سرعة تمرير القائمة، حتى %1$s في المرة الواحدة.
+# context: a file type on the Export followers and following list, as in "Followers (Plain text)"
+Plain text	نص عادي
+A list is already being read	تجري قراءة قائمة بالفعل
+Reading your followers (%1$s)	جارٍ قراءة متابِعيك (%1$s)
+Reading who you follow (%1$s)	جارٍ قراءة من تتابعهم (%1$s)
+Couldn't read the list. Try again in a moment.	تعذّرت قراءة القائمة. حاول مرة أخرى بعد لحظة.
+Stopped before anyone was read	توقّف قبل قراءة أي حساب
+Nobody follows this account yet	لا أحد يتابع هذا الحساب بعد
+This account doesn't follow anyone yet	هذا الحساب لا يتابع أحدًا بعد
+The file couldn't be saved. Try again.	تعذّر حفظ الملف. حاول مرة أخرى.
+Saved one account to %2$s	تم حفظ حساب واحد في %2$s
+Saved %1$s accounts to %2$s	تم حفظ %1$s حساب في %2$s
+It stopped before the end of the list, so the file is partial.	توقّف قبل نهاية القائمة، لذا الملف غير كامل.
+TikTok stopped answering before the end of the list, so the file is partial.	توقّف TikTok عن الرد قبل نهاية القائمة، لذا الملف غير كامل.
+Only the first %1$s are in the file.	الملف يضم أول %1$s فقط.
+Saved %1$s accounts to %2$s|zero	تم حفظ %1$s حساب في %2$s
+Saved %1$s accounts to %2$s|two	تم حفظ %1$s حسابين في %2$s
+Saved %1$s accounts to %2$s|few	تم حفظ %1$s حسابات في %2$s
+Saved %1$s accounts to %2$s|many	تم حفظ %1$s حسابًا في %2$s
+Save your likes from a TikTok data export	حفظ إعجاباتك من تصدير بيانات TikTok
+Pick the export TikTok sends from Settings and privacy > Account > Download your data, in JSON format. The videos it lists as liked or favorited are saved like picked videos, up to %1$s at a time.	اختر التصدير الذي يرسله TikTok من الإعدادات والخصوصية > الحساب > تنزيل بياناتك، بتنسيق JSON. تُحفظ الفيديوهات المدرجة فيه كمُعجَب بها أو مفضلة مثل الفيديوهات المختارة، حتى %1$s في المرة الواحدة.
+Reading the data export	جارٍ قراءة تصدير البيانات
+Liked videos (%1$s)	الفيديوهات التي أعجبتك (%1$s)
+Favorites (%1$s)	المفضلة (%1$s)
+That export lists no liked or favorited videos	هذا التصدير لا يتضمن فيديوهات أعجبتك أو مفضلة
+Couldn't start saving. Try again in a moment.	تعذّر بدء الحفظ. حاول مرة أخرى بعد لحظة.
+You've already saved every one of these videos here	لقد حفظت كل هذه الفيديوهات هنا من قبل
+Saving one video	جارٍ حفظ فيديو واحد
+Saving %1$s videos	جارٍ حفظ %1$s فيديو
+One you saved before is left out	تم تخطي فيديو واحد حفظته من قبل
+%1$s you saved before are left out	تم تخطي %1$s فيديو حفظتها من قبل
+Choose the file again after this run to save the other %1$s	اختر الملف مرة أخرى بعد هذه الجولة لحفظ الـ %1$s الباقية
+That file is larger than %1$s MB. Choose the JSON file from the export.	هذا الملف أكبر من %1$s ميغابايت. اختر ملف JSON من التصدير.
+That isn't a TikTok data export in JSON format. Choose user_data_tiktok.json or the zip it came in.	هذا ليس تصدير بيانات TikTok بتنسيق JSON. اختر user_data_tiktok.json أو ملف zip الذي وصل فيه.
+One isn't on TikTok anymore	فيديو واحد لم يعد موجودًا على TikTok
+%1$s aren't on TikTok anymore	%1$s فيديو لم تعد موجودة على TikTok
+Saving %1$s videos|zero	جارٍ حفظ %1$s فيديو
+%1$s you saved before are left out|zero	تم تخطي %1$s فيديو حفظتها من قبل
+%1$s aren't on TikTok anymore|zero	%1$s فيديو لم تعد موجودة على TikTok
+Saving %1$s videos|two	جارٍ حفظ %1$s فيديوين
+%1$s you saved before are left out|two	تم تخطي %1$s فيديوين حفظتهما من قبل
+%1$s aren't on TikTok anymore|two	%1$s فيديوان لم يعودا موجودين على TikTok
+Saving %1$s videos|few	جارٍ حفظ %1$s فيديوهات
+%1$s you saved before are left out|few	تم تخطي %1$s فيديوهات حفظتها من قبل
+%1$s aren't on TikTok anymore|few	%1$s فيديوهات لم تعد موجودة على TikTok
+Saving %1$s videos|many	جارٍ حفظ %1$s فيديو
+%1$s you saved before are left out|many	تم تخطي %1$s فيديو حفظتها من قبل
+%1$s aren't on TikTok anymore|many	%1$s فيديو لم يعد موجودًا على TikTok
 The host can see you	يمكن للمضيف رؤيتك
 Let the host see you	اسمح للمضيف برؤيتك
 Couldn't tell which LIVE this is. Open it again.	تعذّر معرفة أي LIVE هذا. افتحه مرة أخرى.
-The host can already see you in this LIVE	يمكن للمضيف رؤيتك بالفعل في هذا LIVE
+The host won't see you next time you open it	لن يراك المضيف في المرة القادمة التي تفتحه فيها
 Letting the host see you	جارٍ السماح للمضيف برؤيتك
 The host can see you now	يمكن للمضيف رؤيتك الآن
 The host sees you next time you open it	سيراك المضيف في المرة القادمة التي تفتحه فيها
@@ -3243,6 +3399,7 @@ Save episodes	حفظ الحلقات
 Pick episodes to save	اختر الحلقات المراد حفظها
 Episode %1$s	الحلقة %1$s
 Preview only	معاينة فقط
+Locked	مقفلة
 Loading episodes	جار تحميل الحلقات
 Couldn't load the episodes. Try again.	تعذر تحميل الحلقات. حاول مرة أخرى.
 Pick at least one episode	اختر حلقة واحدة على الأقل
@@ -3259,3 +3416,402 @@ The Widget circle at the end of the stories tray goes. TikTok's home screen widg
 # context: Feed screen settings, a switch under Show video length on profile grids. It removes the view count and the play icon from each video tile on profile grids. If the date, video length or engagement rate are switched on, they take the first line instead.
 Hide view counts on profile grids	إخفاء عدد المشاهدات في شبكات الملف الشخصي
 Takes the view count and its play icon off each video on profile grids. Dates, lengths and the engagement rate you turned on move up in its place.	يزيل عدد المشاهدات وأيقونة التشغيل بجانبه من كل فيديو في شبكات الملف الشخصي. التواريخ والمدد ونسبة التفاعل التي فعّلتها تنتقل إلى مكانه.
+Video bitrate limit	حد معدل البت للفيديو
+%1$s Mb/s	%1$s ميجابت/ث
+A video heavier than this plays a lighter version. If none fits, it plays its lightest one.	الفيديو الأثقل من هذا يعمل بنسخة أخف. إذا لم تناسبه أي نسخة، يعمل بأخف نسخة.
+Use an imported emoji font	استخدام خط إيموجي مستورد
+Shows emoji in the font file you import below, whichever font the text is in. Restart TikTok to see the change.	يعرض الإيموجي بملف الخط الذي تستورده أدناه، أيًا كان خط النص. أعد تشغيل TikTok لرؤية التغيير.
+Import an emoji font file	استيراد ملف خط إيموجي
+Remove the imported emoji font	أزل خط الإيموجي المستورد
+No emoji font is imported	لا يوجد خط إيموجي مستورد
+%1$s is imported. Turn on Use an imported emoji font to see it.	تم استيراد %1$s. فعّل «استخدام خط إيموجي مستورد» لرؤيته.
+Write the month as a word	اكتب الشهر بالاسم
+Writes TikTok's date by the creator's name with the month's name, like Oct 12. Day before month makes it 12 Oct.	يكتب تاريخ TikTok بجانب اسم صانع المحتوى باسم الشهر، مثل Oct 12. ويجعله خيار اليوم قبل الشهر 12 Oct.
+Fade the name, date and caption	إخفاء الاسم والتاريخ والوصف تدريجيا
+Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.	يعرض اسم صانع المحتوى والتاريخ والوصف وسطر الموسيقى فوق الفيديو بهذا المستوى، مع بقائها قابلة للنقر. عند 100 تتبع إخفاء عناصر التحكم في الفيديو تدريجيا. وعند 0 تُخفى.
+LIVE buttons in the long-press menu	أزرار LIVE في قائمة الضغط المطول
+Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	يزيل زري تسجيل والنقر التلقائي وعين وضع الشبح من الفيديو ويضعها في القائمة التي تظهر عند الضغط مطولا على وسط LIVE.
+Auto tap started	بدأ النقر التلقائي
+Hide stories from accounts you don't follow	إخفاء القصص من حسابات لا تتابعها
+Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	تختفي القصص من الحسابات التي لا تتابعها من شريط القصص. تبقى القصص من الحسابات التي تتابعها.
+Hide the people you may know tag	إخفاء وسم الأشخاص الذين قد تعرفهم
+Hide the small tag next to the creator's name that says you may know them. The video stays.	إخفاء الوسم الصغير بجوار اسم صانع المحتوى الذي يقول إنك قد تعرفه. يبقى الفيديو.
+Report a newer phone to game LIVE	إبلاغ LIVE الألعاب بهاتف أحدث
+TikTok's server picks the qualities a game LIVE can stream in, and some phones get fewer than they can handle. While you set up a LIVE, this tells the LIVE server you have a Galaxy S25 Ultra. Sign-in and everything else still see your real phone. A quality your phone can't keep up with may stutter.	يختار خادم TikTok الجودات التي يمكن بث LIVE الألعاب بها، وتحصل بعض الهواتف على أقل مما تستطيع. أثناء إعداد LIVE، يخبر هذا خادم LIVE أن لديك Galaxy S25 Ultra. لا يزال تسجيل الدخول وكل شيء آخر يريان هاتفك الحقيقي. قد تتقطع جودة لا يستطيع هاتفك مجاراتها.
+Keep suggestions on profiles	إبقاء الاقتراحات في الملفات الشخصية
+The Suggested accounts row under a profile's Follow button still shows, so you can find similar accounts after you follow someone.	يبقى صف الحسابات المقترحة أسفل زر المتابعة في الملف الشخصي ظاهرًا، لتجد حسابات مشابهة بعد أن تتابع شخصًا.
+Sort pinned videos with the rest	رتّب الفيديوهات المثبتة مع البقية
+Pinned videos take their place in the order instead of staying at the top, so Newest first puts them at the date they were posted.	تأخذ الفيديوهات المثبتة مكانها في الترتيب بدلًا من البقاء في الأعلى، فيضعها خيار الأحدث أولا في تاريخ نشرها.
+Hide or reorder profile tabs	إخفاء علامات تبويب الملف الشخصي أو إعادة ترتيبها
+Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos, and use the arrows to put the rest in your order. One tab always stays. Restart TikTok to apply this.	اختر علامات التبويب التي تريد إخفاءها من الشريط فوق فيديوهات الملف الشخصي، مثل إعادات النشر أو الفيديوهات التي أعجبتك، واستخدم الأسهم لترتيب البقية كما تريد. تبقى علامة تبويب واحدة دائمًا. أعد تشغيل TikTok لتطبيق هذا.
+Hide tips on your profile	إخفاء التلميحات في ملفك الشخصي
+Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. You can still add a bio from Edit profile.	إخفاء مطالبة إضافة نبذة وفقاعات التلميحات التي يوجّهها TikTok إلى عناصر في ملفك الشخصي. يمكنك إضافة نبذة من تعديل الملف الشخصي.
+Show the picture before saving	عرض الصورة قبل حفظها
+With the long press save on, holding a profile picture opens it full screen at full size, with a Save button under it.	مع تشغيل الحفظ بالضغط المطوّل، يفتح الضغط المطوّل على صورة الملف الشخصي الصورة بملء الشاشة وبحجمها الكامل، وتحتها زر حفظ.
+The profile picture couldn't be loaded. Try again.	تعذر تحميل صورة الملف الشخصي. حاول مرة أخرى.
+Share any comment	مشاركة أي تعليق
+Share a comment or send it in a chat even when TikTok says it can't be shared.	شارك تعليقًا أو أرسله في محادثة حتى عندما يقول TikTok إنه لا يمكن مشاركته.
+# context: Comment tools switches; Hide the expand button in comments is another switch's title
+Always show the expand button in comments	إظهار زر التوسيع في التعليقات دائمًا
+Puts the button that stretches the comments over the whole screen on every video. TikTok only gives it to some accounts. Hide the expand button in comments wins if both are on.	يضع الزر الذي يمدد التعليقات على كامل الشاشة في كل فيديو. لا يمنحه TikTok إلا لبعض الحسابات. إذا كان الخياران مفعّلين، يتغلب إخفاء زر التوسيع في التعليقات.
+Remember expanded comments	تذكّر التعليقات الموسّعة
+Once you stretch the comments over the whole screen with the expand button, they open that way on the next videos too, until you shrink them again.	بعد أن تمدّ التعليقات على كامل الشاشة بزر التوسيع، تُفتح بهذا الشكل في الفيديوهات التالية أيضًا، إلى أن تصغّرها مجددًا.
+Keep the video full size under comments	إبقاء الفيديو بحجمه الكامل تحت التعليقات
+The video keeps its size when you open the comments, and the comments cover its lower part instead of pushing it up into a smaller box.	يحتفظ الفيديو بحجمه عند فتح التعليقات، وتغطي التعليقات الجزء السفلي منه بدلًا من دفعه إلى الأعلى في مربع أصغر.
+# context: Always show publish date grid switch; rounds each profile grid cell's corners
+Round the corners on profile grids	تدوير الزوايا في شبكات الملف الشخصي
+Gives each video on profile grids rounded corners, on your own profile and on Liked and Favorites too.	يجعل زوايا كل فيديو في شبكات الملف الشخصي مستديرة، في ملفك الشخصي وفي الإعجابات والمفضلة أيضًا.
+# context: Account facts sheet on a profile's share sheet: the gifter level (pay_grade) and SecUID lines, the value shown for a detail TikTok left out, and the switch summary
+Gifter level	مستوى الإهداء
+SecUID	SecUID
+Unknown (TikTok didn't send it)	غير معروف (لم يرسله TikTok)
+# context: LIVE controls: a small line in a LIVE room with the room ID and the viewer's own connection (ping, latency, download speed) from TikTok's player; a tap copies the room ID
+Show the room ID and your connection	إظهار معرّف الغرفة واتصالك
+Show the room line	إظهار سطر الغرفة
+Adds a small line to LIVE rooms with the room's ID and how your own connection to the stream is doing, as TikTok's player measures it: ping, latency and download speed. Tap the line to shrink it to a dot, and tap the dot to bring it back. Hold the line to copy the room ID.	يضيف سطرًا صغيرًا إلى غرف LIVE فيه معرّف الغرفة وحالة اتصالك أنت بالبث، كما يقيسها مشغّل TikTok: البينغ والتأخير وسرعة التنزيل. اضغط على السطر لتصغيره إلى نقطة، واضغط على النقطة لإعادته. اضغط مطولًا على السطر لنسخ معرّف الغرفة.
+Room ID %1$s	معرّف الغرفة %1$s
+Ping %1$s ms	البينغ %1$s مللي ث
+Latency %1$s s	التأخير %1$s ث
+Room ID copied	تم نسخ معرّف الغرفة
+LIVE room ID	معرّف غرفة LIVE
+Hide playable games	إخفاء الألعاب القابلة للعب
+Hide the mini games you can play right in the For You feed.	إخفاء الألعاب الصغيرة التي يمكنك لعبها مباشرة في خلاصة لك.
+Playable games	ألعاب قابلة للعب
+Hide the pause icon	إخفاء أيقونة الإيقاف المؤقت
+A tap still pauses and plays the video, but the big play icon doesn't show over it.	لا يزال النقر يوقف الفيديو مؤقتاً ويشغّله، لكن أيقونة التشغيل الكبيرة لا تظهر فوقه.
+Exit with one Back	الخروج بضغطة رجوع واحدة
+Back on Home leaves TikTok right away, with no "Tap again to exit" message. From another tab, Back still takes you to Home first, or to the tab Open TikTok on picks.	الرجوع في الرئيسية يغلق TikTok فوراً، بدون رسالة "انقر مرة أخرى للخروج". من أي تبويب آخر، لا يزال الرجوع يأخذك إلى الرئيسية أولاً، أو إلى التبويب الذي يختاره إعداد فتح TikTok على.
+# context: LIVE controls: colors and hidden rows for the profile card a tap on a name opens in a LIVE room
+LIVE profile card background	خلفية بطاقة الملف الشخصي في LIVE
+Colors the card a tap on a name opens in a LIVE room. Chips, buttons and boxes on it keep their own colors, and while a color is picked the card skips Dark LIVE panels.	يلوّن البطاقة التي تفتح عند النقر على اسم في غرفة LIVE. تحتفظ الشارات والأزرار والمربعات عليها بألوانها، وما دام هناك لون مختار لا تستخدم البطاقة لوحات LIVE الداكنة.
+LIVE profile card text	نص بطاقة الملف الشخصي في LIVE
+Colors the text drawn on the card itself. Automatic picks white or black, whichever stands out from the card.	يلوّن النص المكتوب على البطاقة نفسها. يختار «تلقائي» الأبيض أو الأسود، أيهما أوضح على البطاقة.
+Hide rows on LIVE profile cards	إخفاء صفوف في بطاقات الملف الشخصي في LIVE
+Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.	اختر الصفوف التي تريد إزالتها من البطاقة التي تفتح عند النقر على اسم في غرفة LIVE. يبقى الباقي في مكانه.
+Upcoming LIVE events	فعاليات LIVE القادمة
+Products in the LIVE	المنتجات في LIVE
+Shop rating	تقييم المتجر
+Group chat	الدردشة الجماعية
+Bulletin board	لوحة الإعلانات
+Gift gallery	معرض الهدايا
+Festival honors	أوسمة المهرجانات
+# context: an Appearance switch and its summary (#476). Text size, Settings and privacy and Accessibility are TikTok's own labels (its NxString entries 13899, 2691 and 2892 on 47.9.3): the slider page, the menu, and the menu row that holds the page. Use TikTok's label for each in this language
+Smaller text sizes	أحجام نص أصغر
+Adds three stops below the smallest size on TikTok's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart TikTok.	يضيف ثلاث درجات أصغر من أصغر حجم إلى شريط حجم الخط في TikTok نفسه، في الإعدادات والخصوصية > صلاحية الوصول. اختر واحدة منها هناك، ثم أعد تشغيل TikTok.
+# context: a number row under Appearance and its summary (#477). The number is a percent of TikTok's own size, from 50 to 100, and the row shows it as 80% and so on
+UI size	حجم الواجهة
+Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change.	يصغّر واجهة TikTok بالكامل، النصوص والأزرار معًا، ليتسع المزيد على الشاشة. القيمة 100 تتركها كما هي. أعد تشغيل TikTok لرؤية التغيير.
+Show how long a LIVE has been on	إظهار مدة بث LIVE
+Adds a small line to LIVE rooms with how long the host has been live, counted from when the room started. With the room ID on too, it goes under that. Tap the line to shrink it to a dot.	يضيف سطرًا صغيرًا إلى غرف LIVE يبيّن منذ متى والمضيف في بث مباشر، محسوبًا من بدء الغرفة. وإذا كان معرّف الغرفة مفعّلًا أيضًا، يظهر تحته. اضغط على السطر لتصغيره إلى نقطة.
+LIVE for %1$s	مدة LIVE %1$s
+%1$s watching	%1$s يشاهدون
+Open %1$s's profile	فتح الملف الشخصي لـ %1$s
+Show exact LIVE battle scores	إظهار نتائج معارك LIVE الدقيقة
+In a LIVE battle, TikTok caps the big scores viewers see while the host sees the whole number. This shows the whole score in the battle bar and the co-host windows.	في معركة LIVE، يقيّد TikTok النتائج الكبيرة التي يراها المشاهدون بينما يرى المضيف الرقم كاملًا. يعرض هذا النتيجة كاملة في شريط المعركة ونوافذ المضيفين المشاركين.
+Start LIVEs at	بدء LIVE بجودة
+The quality you picked last	الجودة التي اخترتها آخر مرة
+A LIVE room opens at this quality until you pick another one, and that pick carries to the next rooms until TikTok closes. A room whose stream doesn't have it opens at TikTok's choice.	تُفتح غرفة LIVE بهذه الجودة حتى تختار جودة أخرى، ثم ينتقل اختيارك إلى الغرف التالية حتى يُغلق TikTok. الغرفة التي لا يتوفر بثها بهذه الجودة تُفتح باختيار TikTok.
+Skip promo lines	تخطي سطور الترويج
+Skips the part of a video where a caption line has a word from Promo words, like a casino or promo code plug, and shows Undo. It reads the video's own captions, so a video without any plays as usual.	يتخطى جزء الفيديو الذي يحتوي فيه سطر من التسميات التوضيحية على كلمة من كلمات الترويج، مثل إعلان كازينو أو رمز ترويجي، ويعرض تراجع. يقرأ التسميات التوضيحية الخاصة بالفيديو، لذا يُشغَّل الفيديو الذي لا يحتوي عليها كالمعتاد.
+Promo words	كلمات الترويج
+Separate words or phrases with commas, like casino, promo code. Capital letters don't matter, and "a" & "b" or "a" !& "b" work as they do for Blocked caption words.	افصل الكلمات أو العبارات بفواصل، مثل casino, promo code. لا تهم الأحرف الكبيرة، و"a" & "b" أو "a" !& "b" تعمل كما تعمل في كلمات الوصف المحظورة.
+Skipped a promo line	تم تخطي سطر ترويجي
+Country and date text size	حجم نص البلد والتاريخ
+Use 0 to match the post date's size, or %1$d to %2$d. Sizes only the line under the caption and keeps Android's font scaling.	استخدم 0 ليطابق حجم تاريخ المنشور، أو من %1$d إلى %2$d. يغيّر حجم السطر تحت الوصف فقط ويحافظ على تكبير الخط في Android.
+Post date's size	حجم تاريخ المنشور
+Country and date opacity	عتامة البلد والتاريخ
+How solid the line under the caption is drawn, from 10 to 100. Lower lets more of the video show through.	مدى وضوح السطر تحت الوصف، من 10 إلى 100. القيمة الأقل تُظهر المزيد من الفيديو خلفه.
+Shadow under the country and date	ظل تحت البلد والتاريخ
+Draws a dark shadow under the line's letters so it stays readable on bright videos.	يرسم ظلا داكنا تحت حروف السطر ليبقى مقروءا على مقاطع الفيديو الساطعة.
+Tap brings the controls back	النقر يعيد عناصر التحكم
+A tap shows the hidden controls again instead of pausing the video. They hide again after the delay, or after %1$d seconds if the delay is shorter.	النقرة تُظهر عناصر التحكم المخفية مجددا بدلا من إيقاف الفيديو مؤقتا. تختفي مرة أخرى بعد التأخير، أو بعد %1$d ثوان إذا كان التأخير أقصر.
+For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to the level below, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	لشاشات OLED. بعد 5 ثوان بدون لمس، تخفت الأزرار والتسمية والتبويبات فوق الفيديو إلى المستوى أدناه، وتعيدها لمستك التالية. كما تحرك الإزاحة كل شيء في الخلاصة بضعة بكسلات كل دقيقتين.
+Burn-in guard dim level	مستوى تعتيم الحماية من الاحتراق
+How solid the buttons, caption and tabs are while dimmed, from %1$d to %2$d. Lower dims them more.	مدى وضوح الأزرار والتسمية والتبويبات أثناء التعتيم، من %1$d إلى %2$d. القيمة الأقل تعتّمها أكثر.
+# context: #501 Fade the controls out, a switch under Automatic Clear display
+Fade the controls out	إخفاء عناصر التحكم بالتلاشي
+The buttons, caption and tabs fade away instead of vanishing at once, and a touch during the fade brings them back. With Android's animations turned off they still vanish at once.	تتلاشى الأزرار والتسمية والتبويبات تدريجيًا بدلًا من أن تختفي فجأة، ولمسة أثناء التلاشي تعيدها. عند إيقاف الرسوم المتحركة في Android تختفي فجأة كما كانت.
+# context: #461 Date instead of age, a switch under Write the month as a word
+Date instead of age	التاريخ بدل العمر
+Recent videos show the date they were posted by the creator's name, like 10-12, in place of an age like 2d ago. Day before month and Write the month as a word change it the same way.	تعرض الفيديوهات الحديثة تاريخ نشرها بجانب اسم صانع المحتوى، مثل 10-12، بدلًا من عمر مثل منذ يومين. يغيّر «اليوم قبل الشهر» و«اكتب الشهر بالاسم» شكله بالطريقة نفسها.
+Use this date format everywhere	استخدم تنسيق التاريخ هذا في كل مكان
+Writes the dates on comments, the date headers in chats and the dates on search results the way the three rows above write the date by the creator's name.	يكتب تواريخ التعليقات وعناوين التاريخ في الدردشات وتواريخ نتائج البحث بالطريقة التي تكتب بها الصفوف الثلاثة أعلاه التاريخ بجانب اسم صانع المحتوى.
+# context: #503 Keep your place in chats, an Inbox switch under Show message times; the down arrow is the button that jumps a chat to its newest message
+Keep your place in chats	الحفاظ على موضعك في الدردشات
+A chat you've scrolled up in stays where you were when you come back from a video or send a reply. Sending a regular message or tapping the down arrow still takes you to the newest.	تبقى الدردشة التي مررت فيها للأعلى حيث كنت عند عودتك من فيديو أو عند إرسال رد. إرسال رسالة عادية أو النقر على سهم الأسفل لا يزال ينقلك إلى الأحدث.
+# context: #505 Fill wide videos too, a Playback switch right under Fill the screen with the video; it crops landscape and square videos to cover a phone held upright, which Fill alone leaves whole
+Fill wide videos too	املأ الشاشة بالفيديوهات العريضة أيضًا
+With the switch above on, landscape and square videos are cropped to cover the screen too, so only their middle shows. Off, they stay whole.	عند تشغيل المفتاح أعلاه، تُقص الفيديوهات الأفقية والمربعة أيضًا لتغطي الشاشة، فيظهر وسطها فقط. عند إيقافه تبقى كاملة.
+# context: Inbox > Streak: a random daily send time (#507)
+Random time each day	وقت عشوائي كل يوم
+Sends at a different time each day, somewhere between When to send and Latest time.	يرسل في وقت مختلف كل يوم، في وقت ما بين وقت الإرسال وآخر وقت.
+Latest time	آخر وقت
+The end of the random window. If it's earlier than When to send, the window runs past midnight.	نهاية النافذة العشوائية. إذا كانت أبكر من وقت الإرسال، تمتد النافذة إلى ما بعد منتصف الليل.
+# context: Jump to a date on Favorites grids (#508): the Favorites tab holds the videos you saved with the bookmark icon
+Jump to a date on Favorites grids	الانتقال إلى تاريخ في شبكات المفضلات
+Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.	يضيف زرًا إلى الزاوية العلوية لشبكة المفضلات يبدأ عرض فيديوهاتك المحفوظة من سنة أو شهر تختاره، بحيث يتم تحميل المحفوظات القديمة دون التمرير عبر الأحدث. اختر أحدث المحفوظات هناك للعودة.
+Newest saves	أحدث المحفوظات
+# context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
+Pick a built-in font	اختر خطًا مدمجًا
+Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	اختر واحدًا من %1$s خطًا مضمّنة مع Hushfeed. يظهر كل خط بأسلوبه الخاص.
+Built-in fonts	الخطوط المدمجة
+Delete	حذف
+Delete your picked posts	حذف منشوراتك المختارة
+Adds a trash button to the picking bar while every picked post is your own. It counts down from 5 so you can stop it, then deletes them from your account one at a time. A deleted post can't be brought back.	يضيف زر سلة المهملات إلى شريط الاختيار عندما تكون كل المنشورات المختارة منشوراتك. يعدّ تنازليًا من 5 لتتمكن من إيقافه، ثم يحذفها من حسابك واحدًا تلو الآخر. لا يمكن استعادة المنشور المحذوف.
+Posts to delete: %1$d. Starting in %2$d	منشورات للحذف: %1$d. البدء خلال %2$d
+Posts deleted: %1$d of %2$d	المنشورات المحذوفة: %1$d من %2$d
+Swipe LIVEs in your Following row's order	التمرير بين LIVE بترتيب صف أتابعه
+After a LIVE you open from the row at the top of Following, swiping takes you through the row's other LIVEs in the order they sit there, starting with the next one. TikTok's own picks come after them.	بعد LIVE تفتحه من الصف أعلى أتابعه، ينقلك التمرير بين بقية LIVE في ذلك الصف بالترتيب الذي تظهر به، بدءًا من التالي. تأتي اختيارات TikTok بعدها.
+Remember saved videos	تذكر الفيديوهات المحفوظة
+Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	يحتفظ على هذا الهاتف بغلاف كل فيديو في مفضلاتك وصانعه ووصفه وتاريخ نشره عند تحميله في الشبكة. إذا حُذف أحدها لاحقًا أو أصبح خاصًا، يعرض مربعه الغلاف المحفوظ واسم الصانع بدل مربع رمادي، والنقر عليه يعرض الباقي. الفيديوهات التي اختفت من قبل لا يمكن استرجاعها.
+Unavailable saved videos	الفيديوهات المحفوظة غير المتاحة
+See the saved videos that went away after Hushfeed remembered them	اعرض الفيديوهات المحفوظة التي اختفت بعد أن تذكرها Hushfeed
+Saved videos that go away show up here	الفيديوهات المحفوظة التي تختفي تظهر هنا
+Unavailable saved videos cleared	تم مسح الفيديوهات غير المتاحة
+Unavailable saved video	فيديو محفوظ غير متاح
+Posted %1$s	نُشر في %1$s
+Remembered %1$s	تم تذكره في %1$s
+Unavailable since %1$s	غير متاح منذ %1$s
+# context: Number row under Round the corners on profile grids; how big the rounded corners are, in dp
+Corner size on profile grids	حجم الزوايا في شبكات الملف الشخصي
+# context: Summary of Corner size on profile grids; dp is the screen unit shown next to the number
+How round the corners are, in dp. TikTok's own cards use about 8.	مدى استدارة الزوايا بوحدة dp. تستخدم بطاقات TikTok نفسها نحو 8.
+# context: Number row in the profile grid settings; extra space between the videos, in dp
+Gap between videos on profile grids	المسافة بين الفيديوهات في شبكات الملف الشخصي
+# context: Summary of Gap between videos on profile grids; 0 keeps the spacing TikTok draws itself
+Adds space between the videos on profile grids, on top of TikTok's own thin line. Use 0 for TikTok's spacing.	يضيف مسافة بين الفيديوهات في شبكات الملف الشخصي فوق الخط الرفيع الذي يرسمه TikTok. استخدم 0 لمسافات TikTok.
+# context: Account facts line: the gifter points TikTok sent for the account (pay_grade now_diamond), shown beside Gifter level
+Gifter points	نقاط الإهداء
+# context: Account facts line: the points figure TikTok sent for the next gifter level (pay_grade next_diamond)
+Gifter points for the next level	نقاط الإهداء للمستوى التالي
+# context: Account facts line: all the gifter points TikTok counted for the account (pay_grade total_diamond_count)
+Gifter points in total	إجمالي نقاط الإهداء
+# context: Account facts line: web link to the account's profile picture at its smallest size
+Profile picture (small)	الصورة الشخصية (صغيرة)
+# context: Account facts line: web link to the account's profile picture at its middle size
+Profile picture (medium)	الصورة الشخصية (متوسطة)
+# context: Account facts line: web link to the account's profile picture at its largest size
+Profile picture (large)	الصورة الشخصية (كبيرة)
+# context: Account facts line: web link to the cover picture TikTok keeps for the profile (cover_url)
+Profile cover	غلاف الملف الشخصي
+# context: Switch in Hushfeed settings > App, under Account facts on profiles: draws each Account facts line as a rounded bar (#549)
+Account facts in rounded bars	حقائق الحساب في أشرطة مستديرة
+# context: Summary of Account facts in rounded bars; the line's name is small text above its value inside one bar (#549)
+Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.	يظهر كل سطر في نافذة حقائق الحساب داخل شريط مستدير خاص به، واسمه بخط صغير فوق قيمته، فتسهل قراءة القيم الطويلة. اضغط على شريط لنسخ قيمته.
+# context: Checklist row in Hushfeed settings > App, under Account facts on profiles: one box per Account facts line to leave off (#549)
+Hide lines in Account facts	إخفاء أسطر من حقائق الحساب
+# context: First summary line of Hide lines in Account facts; the second line is Nothing hidden. or Hidden: (#549)
+Pick what to leave off the Account facts sheet. The rest stays on it.	اختر ما تريد إزالته من نافذة حقائق الحساب. يبقى الباقي فيها.
+# context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
+Profile picture links	روابط الصورة الشخصية
+# context: Message on the Account facts sheet when the reader hid every line (#549)
+Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	كل الأسطر مخفية. أزل التحديد عن بعض المربعات في إخفاء أسطر من حقائق الحساب في إعدادات Hushfeed.
+# context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
+Show the value before copying	إظهار القيمة قبل النسخ
+# context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
+The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.	أزرار نسخ الاسم ونسخ اسم المستخدم ونسخ معرف المستخدم وانسخ ID الفيديو في ورقة المشاركة تفتح نافذة صغيرة فيها القيمة وزر نسخ بدلًا من النسخ مباشرةً. تفتح حقائق الحساب في أسفل الشاشة مع زر نسخ في كل سطر.
+# context: Title of the small sheet Copy name opens when Show the value before copying is on; the account's display name (nickname) (#549)
+Display name	اسم العرض
+# context: Title of the small sheet Copy username opens when Show the value before copying is on (#549)
+Username	اسم المستخدم
+# context: Title of the small sheet Copy user ID opens when Show the value before copying is on (#549)
+User ID	معرف المستخدم
+# context: Title of the small sheet Copy video ID opens when Show the value before copying is on (#549)
+Video ID	ID الفيديو
+# context: Button on the Account facts sheet when Show the value before copying is on; copies every line at once (#549)
+Copy all	نسخ الكل
+# context: Toast after tapping one value in the Account facts sheet, which copies just that value
+Copied to the clipboard	تم النسخ إلى الحافظة
+# context: Summary of Account facts on profiles; the sheet lists what TikTok sent, and a tap on one value copies only that value
+A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, its gifter level and SecUID, how many posts, liked videos, favorites and reposts it has, when its username and display name last changed, whether it's private and whether its liked videos are public. Links to its profile picture and cover come last. Tap a value to copy just that one. Nothing extra is fetched.	تحصل ورقة مشاركة الملف الشخصي على زر حقائق الحساب. يعرض ما أرسله TikTok بالفعل عن الحساب: تاريخ انضمامه، ومنطقته ولغته، ومستوى الإهداء ومعرّف SecUID، وعدد منشوراته والفيديوهات التي أعجبته والمفضلة وإعادات النشر، وآخر تغيير لاسم المستخدم واسم العرض، وما إذا كان خاصًا وما إذا كانت مقاطع الفيديو التي أعجبته عامة. تأتي روابط صورته الشخصية وغلافه في النهاية. اضغط على أي قيمة لنسخها وحدها. لا يتم جلب أي شيء إضافي.
+# context: Settings toggle title: a profile's Followers or Following count shows in yellow when that list is private
+Yellow counts for private lists	أعداد صفراء للقوائم الخاصة
+# context: Settings toggle summary for Yellow counts for private lists; it also applies to your own profile
+On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.	في الملف الشخصي الذي يُبقي قائمة متابعيه أو من يتابعهم خاصة، يظهر ذلك العدد باللون الأصفر، فتعرف أنها خاصة قبل أن تنقر عليه. وملفك أيضًا.
+# context: Settings toggle title: another app's username in a profile bio (IG, Snap, YT, X, Twitch, Threads, FB) becomes a tappable pill that opens its public page
+Links to other apps in bios	روابط التطبيقات الأخرى في السير الذاتية
+# context: Settings toggle summary for Links to other apps in bios; IG, Snap, YT, X, Twitch, Threads and FB are the short names people type in bios and stay as written
+A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns into a pill in that app's color. Tapping it opens that account's public page in the app or your browser. Nothing is looked up before you tap.	يتحوّل اسم المستخدم المكتوب بعد IG أو Snap أو YT أو X أو Twitch أو Threads أو FB في السيرة الذاتية إلى شارة بلون ذلك التطبيق. النقر عليها يفتح الصفحة العامة لذلك الحساب في التطبيق أو في متصفحك. لا يُبحث عن شيء قبل أن تنقر.
+# context: Settings row title: pick a picture that stands in for the blue verified check beside your own name on your own profile, on this phone only
+Badge picture	صورة الشارة
+# context: Settings row title: deletes the picked badge picture so the blue check comes back
+Remove the badge picture	إزالة صورة الشارة
+# context: Summary of the Badge picture row; Local verified badge is the name of the switch just above it
+Pick a picture to show in place of the blue check while Local verified badge is on. It's kept on this phone only and nobody else sees it.	اختر صورة تظهر مكان علامة التوثيق الزرقاء عندما يكون خيار شارة توثيق محلية مفعّلًا. تُحفظ على هذا الهاتف فقط ولا يراها أحد غيرك.
+# context: Summary of the Badge picture row while the picked file is being read
+Reading the picture	جارٍ قراءة الصورة
+# context: Summary of the Remove the badge picture row
+Deletes the picture, and the blue check comes back.	يحذف الصورة وتعود علامة التوثيق الزرقاء.
+# context: Summary of the Remove the badge picture row when there is none
+No badge picture is kept	لا توجد صورة شارة محفوظة
+# context: Banner after a badge picture was picked while Local verified badge is on
+Badge picture saved. Open your profile to see it.	تم حفظ صورة الشارة. افتح ملفك الشخصي لتراها.
+# context: Banner after a badge picture was picked while Local verified badge is off; Local verified badge is the switch's name
+Badge picture saved. Turn on Local verified badge to see it.	تم حفظ صورة الشارة. فعّل شارة توثيق محلية لتراها.
+# context: Banner when the picked badge picture could not be written to TikTok's private storage
+Couldn't save the picture in TikTok's storage. Free up some space and try again.	تعذّر حفظ الصورة في مساحة تخزين TikTok. أفرغ بعض المساحة وحاول مرة أخرى.
+# context: Banner when the picked badge picture file is too big; %1$s is the size limit in megabytes
+That picture is larger than %1$s MB. Choose a smaller one.	هذه الصورة أكبر من %1$s ميغابايت. اختر صورة أصغر.
+# context: Banner when the picked badge file is not an image; PNG, JPEG and WebP are file formats and stay as written
+That file isn't a picture this phone can open. Choose a PNG, JPEG or WebP.	هذا الملف ليس صورة يستطيع هذا الهاتف فتحها. اختر ملف PNG أو JPEG أو WebP.
+# context: Banner after the badge picture was deleted
+Badge picture removed. Your profile shows the blue check again.	تمت إزالة صورة الشارة. يعرض ملفك الشخصي علامة التوثيق الزرقاء من جديد.
+# context: Banner when deleting the badge picture failed
+Couldn't remove the badge picture. Try again.	تعذّرت إزالة صورة الشارة. حاول مرة أخرى.
+Keep the letters after the flag	إبقاء الحرفين بعد العلم
+Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.	يعرض حرفي الدولة بجانب علمها، فيبقى العلم الذي لا تعرفه دالا على مكانه.
+Write grid dates the way TikTok does	اكتب تواريخ الشبكة كما يكتبها TikTok
+Profile grids show the date the way TikTok writes it by the creator's name, like 2d ago or 10-12, in place of Oct 12. Day before month, Write the month as a word and Date instead of age change it the same way.	تعرض شبكات الملف الشخصي التاريخ كما يكتبه TikTok بجانب اسم صانع المحتوى، مثل منذ يومين أو 10-12، بدلًا من Oct 12. يغيّر «اليوم قبل الشهر» و«اكتب الشهر بالاسم» و«التاريخ بدل العمر» شكله بالطريقة نفسها.
+Where the date goes on grids	مكان التاريخ في الشبكات
+Under the view count	تحت عدد المشاهدات
+After the view count	بعد عدد المشاهدات
+Above the view count	فوق عدد المشاهدات
+Above the view count takes the video length along with the date.	مع «فوق عدد المشاهدات» تنتقل مدة الفيديو مع التاريخ.
+Show notices at the top	إظهار الإشعارات في الأعلى
+Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	يضع إشعارات Hushfeed، مثل اكتمال الحفظ أو «تراجع» بعد الحظر، أسفل شريط الحالة مباشرة بدلا من فوق شريط التبويبات. اسحب الإشعار يسارا أو يمينا لإغلاقه.
+Blur behind notices	ضبابية خلف الإشعارات
+Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	يجعل الفيديو خلف إشعارات Hushfeed ضبابيا لتبدو كزجاج مصنفر. يتطلب Android 12 أو أحدث. بعيدا عن الفيديو تحتفظ بمظهرها الداكن العادي.
+# context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
+Glass sheets and menus	لوحات وقوائم زجاجية
+# context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
+Draws the comment sheet, the share sheet, a video's long-press menu, the profile's side menu and Hushfeed's own windows as glass in their own color, with a thin bright edge. On Android 12 and up what's behind them is blurred. Glass opacity and Pill corners set how solid and how round they are. A LIVE room's own panels stay as they are.	يعرض لوحة التعليقات ولوحة المشاركة وقائمة الضغط المطوّل على الفيديو والقائمة الجانبية للملف الشخصي ونوافذ Hushfeed نفسها كزجاج بلونها الخاص، مع حافة رفيعة فاتحة. على Android 12 والأحدث يصبح ما خلفها ضبابيًا. شفافية الزجاج وزوايا الحبة تحددان مدى كثافتها واستدارتها. تبقى لوحات غرفة LIVE الخاصة كما هي.
+# context: Settings toggle title under Show follow status: edit counts and pictures of someone else's profile, shown only on this phone
+Local edits on other profiles	تعديلات محلية على الملفات الأخرى
+# context: Settings toggle summary for Local edits on other profiles; Edit on this phone and Use TikTok's are button labels and must match their own rows
+Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. A cover shows only where TikTok shows a picture background. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	يضيف زر «تعديل على هذا الهاتف» أسفل اسم المستخدم @ في ملف شخص آخر. اضبط أعداد المتابعين والمتابَعين والإعجابات، واختر له صورة ملف شخصي وغلافا. لا يظهر الغلاف إلا حيث يعرض TikTok خلفية بصورة. يُحفظ كل ذلك على هذا الهاتف، ولا يُرسل شيء إلى TikTok، ويعيد زر «قيم TikTok» في المحرر الملف كما كان.
+# context: Small button under the @username on someone else's profile; opens an editor whose changes show only on this phone
+Edit on this phone	تعديل على هذا الهاتف
+# context: Explanation at the top of the editor for someone else's profile counts and pictures
+Leave a field empty to show TikTok's count. Only this phone shows these, and nothing is sent to TikTok.	اترك الحقل فارغا لعرض عدد TikTok. لا يعرض هذه القيم إلا هذا الهاتف، ولا يُرسل شيء إلى TikTok.
+# context: Button in the editor for someone else's profile: choose a photo to show as their avatar on this phone
+Pick a profile picture	اختيار صورة الملف الشخصي
+# context: Button in the editor for someone else's profile: choose a photo to show as their profile cover (background) on this phone
+Pick a cover	اختيار غلاف
+# context: Dialog button in the editor for someone else's profile: drop this phone's counts and pictures for it and show TikTok's own again
+Use TikTok's	قيم TikTok
+# context: Toast and editor status line after a picked picture is kept for someone else's profile
+Picture saved on this phone	حُفظت الصورة على هذا الهاتف
+# context: Toast when a picked picture for someone else's profile couldn't be read or kept, after the editor was closed
+Couldn't use that picture. Pick another.	تعذر استخدام هذه الصورة. اختر صورة أخرى.
+# context: Toast after saving counts for someone else's profile; they show once the profile is opened again
+Saved. Open the profile again.	تم الحفظ. افتح الملف مرة أخرى.
+# context: Toast after Use TikTok's: someone else's profile shows TikTok's own counts once it's opened again
+Reset to TikTok's. Open the profile again.	أُعيدت قيم TikTok. افتح الملف مرة أخرى.
+# context: Settings row title on Hushfeed's main page, under Settings theme: moving colors on a few texts
+Animated text	نص متحرك
+# context: Animated text choice: TikTok's cyan and red drifting slowly along the text
+Gradient	تدرج
+# context: Animated text choice: rainbow hues running along the text
+Rainbow	قوس قزح
+# context: Note under Animated text when the build has Show follow status; keep @username as written
+Moves colors along the row titles in these settings and along your name and @username at the top of your profile. When the phone's animations are off, the colors hold still.	يحرّك الألوان على عناوين الصفوف في هذه الإعدادات وعلى اسمك و@username أعلى ملفك الشخصي. عندما تكون الرسوم المتحركة في الهاتف متوقفة، تبقى الألوان ثابتة.
+# context: Note under Animated text when the build has no Show follow status
+Moves colors along the row titles in these settings. When the phone's animations are off, the colors hold still.	يحرّك الألوان على عناوين الصفوف في هذه الإعدادات. عندما تكون الرسوم المتحركة في الهاتف متوقفة، تبقى الألوان ثابتة.
+# context: Downloads row title; Save whole profile is the share sheet button it adds
+Save whole profile in the share sheet	حفظ الملف الشخصي كاملًا في ورقة المشاركة
+# context: Summary of the row above; Download is the phone's folder name and stays as written
+Adds Save whole profile when you share someone's profile. It scrolls their grid at a person's pace to load posts, then saves the profile picture, the cover, a details file and the posts in one folder named for the account, in Download. Anything that opens over the profile, like a CAPTCHA, stops it.	يضيف «حفظ الملف الشخصي كاملًا» عند مشاركة ملف شخصي لشخص آخر. يمرّر الشبكة بوتيرة شخص عادي لتحميل المنشورات، ثم يحفظ الصورة الشخصية والغلاف وملف التفاصيل والمنشورات في مجلد واحد باسم الحساب داخل Download. أي شيء يُفتح فوق الملف الشخصي، مثل اختبار CAPTCHA، يوقفه.
+# context: Downloads row title: how many posts Save whole profile takes
+Posts in a whole profile save	عدد المنشورات في حفظ الملف الشخصي كاملًا
+# context: Summary of the row above; %1$s is the most it takes
+How many posts to save, counted from the top of the profile grid, up to %1$s. With 0 it saves only the picture, the cover and the details file.	عدد المنشورات التي تُحفظ بدءًا من أعلى شبكة الملف الشخصي، حتى %1$s. مع 0 تُحفظ الصورة والغلاف وملف التفاصيل فقط.
+# context: One form of the count under Posts in a whole profile save
+%1$s post	%1$s منشور
+# context: Other form of the count under Posts in a whole profile save
+%1$s posts	%1$s منشور
+%1$s posts|zero	%1$s منشور
+%1$s posts|two	%1$s منشوران
+%1$s posts|few	%1$s منشورات
+%1$s posts|many	%1$s منشورًا
+# context: Downloads row title: the quality Save whole profile saves videos at
+Whole profile video quality	جودة فيديو حفظ الملف الشخصي كاملًا
+# context: Choice under Whole profile video quality; Video download quality is that row's title
+Same as Video download quality	مثل جودة تنزيل الفيديو
+# context: Button in a profile's share sheet
+Save whole profile	حفظ الملف الشخصي كاملًا
+# context: Toast while Save whole profile scrolls the grid
+Loading the profile's posts	جارٍ تحميل منشورات الملف الشخصي
+# context: Toast when the share sheet stayed open over the profile
+Close the share sheet and try again	أغلق ورقة المشاركة وحاول مرة أخرى
+# context: Toast when Save whole profile is tapped during another one
+A profile is already being saved	يجري حفظ ملف شخصي بالفعل
+# context: Toast when a CAPTCHA, dialog or sheet opened while the posts loaded; nothing was saved
+Stopped. Something opened over the profile.	توقف. فُتح شيء فوق الملف الشخصي.
+# context: Toast when the profile was left while its posts loaded
+Stopped because you left the profile	توقف لأنك غادرت الملف الشخصي
+# context: Toast when Save whole profile failed before any file
+The profile couldn't be saved. Try again.	تعذّر حفظ الملف الشخصي. حاول مرة أخرى.
+# context: Banner after Save whole profile; %1$s is the folder
+Saved the profile to %1$s	تم حفظ الملف الشخصي في %1$s
+# context: Second line of the banner when the grid stopped short of the posts asked for
+TikTok stopped loading more posts	توقف TikTok عن تحميل المزيد من المنشورات
+# context: Second line of the banner when the profile's grid had no posts, a private one for example
+TikTok showed no posts to save	لم يعرض TikTok أي منشورات لحفظها
+# context: Kind of save named in the notice about saves TikTok closed during
+Whole profile	الملف الشخصي كاملًا
+# context: Downloads row title; Followers and Following are TikTok's two list pages
+Export button on Followers and Following	زر تصدير في «المتابعون» و«أتابعه»
+# context: Summary of the row above; Download/Hushfeed is the phone's folder and stays as written
+Adds an Export button to anyone's Followers and Following lists. It scrolls the list at a person's pace to load more accounts, then saves each one's username, name, user ID and follow status in Download/Hushfeed. A private list stays private, and anything that opens over the list, like a CAPTCHA, stops it.	يضيف زر تصدير إلى قائمتي «المتابعون» و«أتابعه» لأي شخص. يمرّر القائمة بوتيرة شخص عادي لتحميل مزيد من الحسابات، ثم يحفظ اسم المستخدم والاسم ومعرّف المستخدم وحالة المتابعة لكل حساب في Download/Hushfeed. تبقى القائمة الخاصة خاصة، وأي شيء يُفتح فوق القائمة، مثل اختبار CAPTCHA، يوقفه.
+# context: Downloads row title: how many accounts the Followers or Following export takes
+Accounts in a list export	عدد الحسابات في تصدير القائمة
+# context: Summary of the row above; %1$s is the most it takes
+How many accounts to save, counted from the top of the list, up to %1$s. With 0 it saves only the accounts already loaded.	عدد الحسابات التي تُحفظ بدءًا من أعلى القائمة، حتى %1$s. مع 0 تُحفظ الحسابات المحمّلة بالفعل فقط.
+# context: One form of the count under Accounts in a list export
+%1$s account	%1$s حساب
+# context: Other form of the count under Accounts in a list export
+%1$s accounts	%1$s حساب
+%1$s accounts|zero	%1$s حساب
+%1$s accounts|two	%1$s حسابان
+%1$s accounts|few	%1$s حسابات
+%1$s accounts|many	%1$s حسابًا
+# context: Downloads row title: CSV or JSON for the Followers and Following export
+List export file type	نوع ملف تصدير القائمة
+# context: Choice under List export file type; a file format name
+CSV	CSV
+# context: Choice under List export file type; a file format name
+JSON	JSON
+# context: Toast when Export was tapped on an empty or private list; nothing was saved
+No accounts are showing in this list	لا تظهر أي حسابات في هذه القائمة
+# context: Toast while the export scrolls the Followers or Following list
+Loading more of the list	جارٍ تحميل المزيد من القائمة
+# context: Toast when a CAPTCHA, dialog or sheet opened while the list loaded; what loaded is still saved
+Stopped. Something opened over the list.	توقف. فُتح شيء فوق القائمة.
+# context: Toast when the list was left while it loaded; what loaded is still saved
+Stopped because you left the list	توقف لأنك غادرت القائمة
+# context: Toast when TikTok raised its anti-crawler check while the list loaded; what loaded is still saved
+Stopped. TikTok asked for a check.	توقف. طلب TikTok إجراء تحقق.
+# context: Toast when the list's error page came up while it loaded; what loaded is still saved
+Stopped. TikTok showed an error.	توقف. أظهر TikTok خطأ.
+# context: Feed tabs row title: TikTok's Community top tab moves to the bottom bar
+Community in the bottom bar	المجتمع في الشريط السفلي
+# context: Summary of the row above; Friends and Discover are TikTok's names for the bottom tabs that usually sit in that second spot
+Community leaves the tabs at the top of the feed and gets a button in the bottom bar, with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it takes the place of Friends or Discover there.	يغادر «المجتمع» التبويبات أعلى الخلاصة ويحصل على زر في الشريط السفلي، بأيقونة TikTok الخاصة به. لا يسمح TikTok بوضعه إلا في الخانة الثانية، لذا يحل هناك محل الأصدقاء أو اكتشف.
+# context: Inbox settings row title; opens a checklist of notification kinds the red count or dot on TikTok's Inbox tab, and the bubble over it, don't count
+Leave out of the Inbox badge	استبعاد من شارة صندوق الوارد
+# context: Summary of the row above; the badge is the red count or dot on TikTok's Inbox tab, the bubble the one that pops up over it when TikTok opens
+Pick which notifications the Inbox badge and the bubble over it don't count. They still show in your Inbox. This applies the next time a count comes in.	اختر الإشعارات التي لا تحسبها شارة صندوق الوارد والفقاعة فوقه. ستظل تظهر في صندوق الوارد. يسري هذا عند وصول العدد التالي.
+# context: Choice in the notification kind checklists: every notification that isn't likes, comments, mentions, followers, direct messages or LIVE
+System and other notices	إشعارات النظام وغيرها
+# context: Inbox settings row title; opens a checklist of notification kinds that never show in TikTok's Inbox
+Keep out of the Inbox	إبعاد عن صندوق الوارد
+# context: Summary of the row above; the Activity page is the one TikTok's Activity row in the Inbox opens, with a tab per kind, and the badge is the red count or dot on the Inbox tab
+Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.	اختر الإشعارات التي لن تظهر أبدًا في صندوق الوارد. تختفي صفوفها من صندوق الوارد، وتستبعدها صفحة النشاط من كل قائمة عدا علامة التبويب الخاصة بها، وتتوقف شارة صندوق الوارد عن عدّها.
+# context: Settings row title under Hold TikTok's save button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
+Hold saves with	الحفظ بالضغط المطول عبر
+# context: Choice in the Hold saves with list. The hold goes wherever the share sheet's Download button goes
+Same as Download	مثل تنزيل
+# context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
+Your other app	تطبيقك الآخر
+# context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
+Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	تطبيقك الآخر هو المحدد في إرسال الروابط إلى تطبيق آخر. مع Hushfeed، يحفظ الضغط المطول هنا حتى عند ضبط ذلك. مع تطبيقك الآخر، يرسل الضغط المطول وحده الرابط إلى هناك وتبقى كل عمليات الحفظ الأخرى هنا.
+# context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
+Save sound	حفظ الصوت
+# context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
+Save sound button in the share sheet	زر حفظ الصوت في ورقة المشاركة
+# context: Summary of the row above. Sound format is a row title on the same page, and Music is the phone's music folder, left in English
+Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.	يضيف حفظ الصوت بجانب تنزيل عند مشاركة فيديو، لتحفظ صوته فقط. يستخدم الصيغة المختارة في تنسيق الصوت، وعلى Android 10 والإصدارات الأحدث يظهر في Music داخل مجلد يحمل اسم مجلد الفيديوهات نفسه.
+# context: Toast after tapping Save sound in the share sheet on a post that has no sound Hushfeed can fetch
+This video has no sound to save	لا يحتوي هذا الفيديو على صوت للحفظ
+Best quality for Offline videos	أفضل جودة للفيديوهات دون اتصال
+Saves offline videos in the sharpest quality TikTok has instead of the lighter one it usually picks. Each video takes more storage. Videos you already saved stay as they are.	يحفظ الفيديوهات دون اتصال بأوضح جودة يوفرها TikTok بدلًا من الجودة الأخف التي يختارها عادةً. يشغل كل فيديو مساحة تخزين أكبر. تبقى الفيديوهات التي حفظتها من قبل كما هي.

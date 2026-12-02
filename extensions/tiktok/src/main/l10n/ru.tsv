@@ -6,7 +6,6 @@ Burn-in guard	Защита от выгорания экрана
 Couldn't add the caption. Saving without it.	Описание не добавлено. Сохраняется без него.
 Dim when idle	Затемнять при бездействии
 Dim when idle and shift	Затемнять при бездействии и сдвигать
-For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to a quarter, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	Для OLED-экранов. Через 5 секунд без касаний кнопки, подпись и вкладки поверх видео затемняются до четверти, а следующее касание возвращает их. Сдвиг также смещает всё в ленте на несколько пикселей каждые 2 минуты.
 Hashtags	Хештеги
 Importing new history ended Undo for the earlier clear. You can clear the imported history.	После импорта новой истории нельзя отменить предыдущую очистку. Вы можете очистить импортированную историю.
 %1$d setting in that file can't be restored here and was skipped	%1$d настройку из файла нельзя восстановить здесь, и она пропущена
@@ -202,9 +201,7 @@ Forget the video @%2$s has seen.	Забыть видео, просмотренн
 Got it	Понятно
 Hide profile shortcuts	Скрыть ярлыки профиля
 # context: Title of the checklist that hides tabs from the strip above a profile's videos
-Hide profile tabs	Скрыть вкладки профиля
 # context: Note under that title. Reposts and Liked videos are two of the checklist's rows, and the checklist never takes away every tab
-Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos. One tab always stays. Restart TikTok to apply this.	Выберите вкладки, которые нужно скрыть над видео профиля, например Репосты или Понравившиеся видео. Одна вкладка остаётся всегда. Перезапустите TikTok, чтобы это применить.
 # context: Checklist row for the profile tab with the account's private videos (lock icon)
 Private videos	Личные видео
 # context: Checklist row for the profile tab with the videos the account reposted
@@ -290,7 +287,7 @@ An operator code is five or six digits, like 310260	Код оператора с
 An override changes the value TikTok reads from this gate. It doesn't change TikTok's saved copy or prove the named feature changed.	Переопределение меняет значение, которое TikTok читает из этого переключателя. Оно не меняет сохранённую копию TikTok и не доказывает, что названная функция изменилась.
 Animated sticker format	Формат анимированных стикеров
 Save box for chat stickers	Окно сохранения стикеров в чате
-Tapping a sticker someone sent you in a chat opens a box with Save media. Turn this off to skip it.	Если нажать на стикер, который вам прислали в чате, откроется окно с кнопкой сохранения. Выключите, чтобы его пропускать.
+Tapping a sticker someone sent you in a chat opens a box with Save media. Holding one of TikTok's own stickers in a chat puts Save media in its menu too. Turn this off to skip both.	Если нажать на стикер, который вам прислали в чате, откроется окно с кнопкой сохранения. Если удерживать в чате один из стикеров самого TikTok, пункт сохранения появится и в его меню. Выключите, чтобы пропускать и то, и другое.
 TikTok gets no location from your phone. The Region settings change your country and time zone. This switch stops the exact position.	TikTok не получает местоположение с вашего телефона. Настройки региона меняют страну и часовой пояс. Этот переключатель останавливает передачу точных координат.
 TikTok sees an empty contact list instead of yours. Find Friends and People you may know can no longer use your contacts.	TikTok видит пустой список контактов вместо вашего. «Найти друзей» и «Возможно, вы знакомы» больше не могут использовать ваши контакты.
 TikTok sees an empty list of apps instead of the apps on your phone. Checks for one specific app, such as when TikTok opens an app you tap, still work.	TikTok видит пустой список приложений вместо приложений на вашем телефоне. Проверки одного конкретного приложения, например когда TikTok открывает приложение, на которое вы нажали, продолжают работать.
@@ -333,11 +330,15 @@ Block new bottom tabs	Блокировать новые нижние вклад�
 Block this commenter	Заблокировать этого комментирующего
 Block this creator	Заблокировать этого автора
 Block this sound	Заблокировать этот звук
+Block sound	Заблокировать звук
+Unblock sound	Разблокировать звук
 Blocked	Заблокировано
 Blocked %1$s	Заблокировано: %1$s
 Blocked %1$s. Unblock	Заблокировано: %1$s. Разблокировать
 Couldn't confirm blocking %1$s. Check their profile.	Не подтверждена блокировка %1$s. Проверьте профиль.
 Blocked caption words	Заблокированные слова в подписях
+Only show videos with these words	Показывать только видео с этими словами
+For You only. Separate words or phrases with commas, like #recipe, cooking. A video stays only when its caption or hashtags match one, with the same rules as Blocked caption words. A batch with no match keeps one video so the feed keeps moving. Leave it empty to show everything.	Только в Рекомендациях. Разделяйте слова или фразы запятыми, например #recipe, cooking. Видео остаётся, только если его подпись или хэштеги совпадают с одним из них, по тем же правилам, что и Заблокированные слова в подписях. В подборке без совпадений остаётся одно видео, чтобы лента не останавливалась. Оставьте пустым, чтобы показывать всё.
 Blocked comment words	Заблокированные слова в комментариях
 Blocked creators	Заблокированные авторы
 Blocked sound ids	ID заблокированных звуков
@@ -358,10 +359,12 @@ Use 0 for TikTok's size, or %1$d to %2$d. Sizes the author's name and the post d
 Captions	Субтитры
 Captions, gestures and on-screen controls	Субтитры, жесты и элементы на экране
 Capture crash reports locally	Сохранять отчёты о сбоях локально
+Free memory early	Освобождать память заранее
 Choose %1$d to %2$d videos. Values outside this range use the nearest valid limit. Restart TikTok to apply this.	Выберите значение от %1$d до %2$d видео. Значения вне этого диапазона округляются до ближайшей допустимой границы. Перезапустите TikTok, чтобы это применить.
 Choose a backup file. Your current settings are kept for Undo.	Выберите файл резервной копии. Текущие настройки сохраняются для отмены.
 Pick a folder on internal storage, not an SD card	Выберите папку во внутренней памяти, не на SD-карте
-Choose a preset to fill the SIM details.	Выберите пресет, чтобы заполнить данные SIM.
+Tick one preset to fill the SIM details, or several to use a different one each time TikTok starts.	Отметьте один пресет, чтобы заполнить данные SIM, или несколько, чтобы при каждом запуске TikTok использовался другой.
+A different preset each time TikTok starts, in this order: %1$s	Другой пресет при каждом запуске TikTok, в таком порядке: %1$s
 Choose a subfolder under %1$s.	Выберите подпапку в %1$s.
 Pick the actions to remove from the share sheet. Names you typed by hand that TikTok hasn't shown yet stay in the list above.	Выберите действия, которые нужно убрать из меню «Поделиться». Введённые вручную названия, которые TikTok ещё не показывал, остаются в списке выше.
 Choose what reaches your feed	Выберите, что попадает в вашу ленту
@@ -516,6 +519,7 @@ Top right double tap	Двойное нажатие вверху справа
 Bottom left double tap	Двойное нажатие внизу слева
 Bottom right double tap	Двойное нажатие внизу справа
 Download original photos	Загружать оригиналы фото
+Download speed	Скорость загрузки
 Destination updated	Место назначения обновлено
 Downloads	Загрузки
 Drag to move, release to place	Перетащите, чтобы сдвинуть, отпустите, чтобы поставить
@@ -666,12 +670,14 @@ Hide the tab names above the feed	Скрывать названия вкладо
 The Following and For You names above the feed go away. Swiping between the feeds and the search button stay as they are.	Названия Подписки и Рекомендации над лентой исчезают. Переключение между лентами свайпом и кнопка поиска остаются как есть.
 Hide floating promotion badges, coins, and timer banners on the feed.	Скрывать плавающие рекламные значки, монеты и баннеры таймера в ленте.
 Hide floating promotions	Скрывать плавающую рекламу
+Hide from the host next time	Скрыться от ведущего в следующий раз
 Hide inserted cards	Скрывать вставленные карточки
 Hide message requests	Скрывать запросы на сообщения
 Hide message streaks	Скрывать серии сообщений
 Hide new follower notifications	Скрывать уведомления о новых подписчиках
 Hide new followers	Скрывать новых подписчиков
 Hide paid partnerships	Скрывать платные партнёрства
+Hide parts of the room line	Скрывать части строки комнаты
 Hide people and options by name	Скрывать людей и варианты по названию
 Hide photo posts	Скрывать фотопубликации
 Hide picture comments	Скрывать комментарии-картинки
@@ -806,6 +812,7 @@ Last recording: %1$d gates.|one	Последняя запись: %1$d перек
 Last recording: %1$d gates.|few	Последняя запись: %1$d переключателя.
 Last recording: %1$d gates.|many	Последняя запись: %1$d переключателей.
 Last recording: 1 gate.	Последняя запись: 1 переключатель.
+Latency	Задержка
 Layout	Раскладка
 Layout, search, profile and system	Раскладка, поиск, профиль и система
 Leave maximum empty to keep it unlimited.	Оставьте максимум пустым, чтобы снять ограничение.
@@ -1075,6 +1082,7 @@ Save media	Сохранение медиафайлов
 Saves your Adrmodtt settings and Feature Gate Lab rules to a file.	Сохраняет настройки Adrmodtt и правила Feature Gate Lab в файл.
 Save subtitles beside videos	Сохранять субтитры рядом с видео
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	Сохраняет на этом телефоне последний отчёт о сбое TikTok, чтобы его можно было включить в диагностический отчёт.
+Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	Просит TikTok очистить кэш, когда его память приближается к порогу, после которого Android закрывает главный экран и лента начинается заново.
 Save the original sound	Сохранять оригинальный звук
 Save the sound as well	Сохранять звук тоже
 Save videos without sound	Сохранять видео без звука
@@ -1116,6 +1124,9 @@ Search by name or gate key	Поиск по названию или ключу п
 Seconds. Zero keeps every length. If everything the feed just sent would be filtered out, the video closest to your limit is kept so the feed isn't empty.	Секунды. Ноль сохраняет любую длину. Если бы всё, что лента только что прислала, оказалось отфильтровано, остаётся видео, ближе всего подходящее к вашему лимиту, чтобы лента не была пустой.
 Seconds. Zero keeps every length. Photo posts and videos without a known length stay. If everything the feed just sent would be filtered out, the video closest to your limit is kept.	Секунды. Ноль сохраняет любую длину. Фотопосты и видео с неизвестной длительностью остаются. Если бы всё, что лента только что прислала, оказалось отфильтровано, остаётся видео, ближе всего подходящее к вашему лимиту.
 Seek by	Перемотка на
+Seek back / forward	Перемотка назад / вперёд
+Double tap seeks by	Перемотка двойным нажатием на
+How far a double tap on the left or right third moves the video. A double tap in the middle still likes it.	На сколько двойное нажатие в левой или правой трети сдвигает видео. Двойное нажатие в середине по-прежнему ставит лайк.
 Seek from the edges	Перематывать от краёв экрана
 Seen	Просмотрено
 Seen this session	Просмотрено в этом сеансе
@@ -1152,6 +1163,10 @@ Show the search entry inside TikTok's LIVE drawer, where available. This doesn't
 Show a video preview thumbnail while dragging the progress bar.	Показывать превью видео при перетаскивании полосы прогресса.
 Show the block button on videos	Показывать кнопку блокировки на видео
 Show the block sound button	Показывать кнопку блокировки звука
+Show Block sound on sound pages	Показывать «Заблокировать звук» на страницах звуков
+Add a Block sound button under Save on a sound's page, the one the spinning record on a video opens. It skips every video that uses that sound.	Добавляет кнопку «Заблокировать звук» под «Сохранить» на странице звука, которую открывает вращающаяся пластинка на видео. Пропускает все видео с этим звуком.
+Hide sound page buttons	Скрыть кнопки на странице звука
+Hide Jam Sound and Use sound at the bottom of a sound's page, the one the spinning record on a video opens.	Скрывает Jam Sound и «Использовать звук» внизу страницы звука, которую открывает вращающаяся пластинка в видео.
 Show failures on screen	Показывать ошибки на экране
 Show gates	Показывать переключатели
 Show last report	Показать последний отчёт
@@ -1402,6 +1417,7 @@ Translate comments as they load, using TikTok's own translator.	Переводи
 Transparent	Прозрачный
 Try a different word or clear the search.	Попробуйте другое слово или очистите поиск.
 Try again, or go back to TikTok.	Повторите попытку или вернитесь в TikTok.
+Turn off %1$s first.	Сначала отключите %1$s.
 Turn on %1$s first.	Сначала включите %1$s.
 Put %1$s in %2$s first.	Сначала укажите %1$s в %2$s.
 Turn on overrides	Включить переопределения
@@ -1601,6 +1617,8 @@ One speed from %1$s to %2$s, like 1.8, for the hold and its pull-down lock. It t
 Enter one speed from %1$s to %2$s	Введите одну скорость от %1$s до %2$s
 Slide to change the hold speed	Смена скорости удержания свайпом
 Hold speed bubble style	Вид пузыря скорости удержания
+Hold speed bubble size	Размер пузыря скорости удержания
+How big the bubble is drawn, from %1$d to %2$d. 100 is the normal size, which already grows with your phone's font size.	Насколько крупным рисуется пузырь, от %1$d до %2$d. 100 — обычный размер, который и так растёт вместе с размером шрифта вашего телефона.
 Pill	Капсула
 Circle	Круг
 Pill is the wide bubble with a row of dots under the speed. Circle is a small round dial with a notch for each speed around its edge.	Капсула: широкий пузырь с рядом точек под скоростью. Круг: маленький круглый циферблат с отметкой для каждой скорости по краю.
@@ -1671,6 +1689,17 @@ An exception names one creator, so a pattern can't be one: %1$s	Исключен
 An exception takes a handle or id, not a display name: %1$s	Исключение принимает имя аккаунта или id, а не отображаемое имя: %1$s
 Also on a block list, so still hidden: %1$s	Также в списке блокировки, поэтому всё ещё скрыт: %1$s
 Find the sound on YouTube Music	Найти звук в YouTube Music
+Identify the song with Shazam	Распознать песню через Shazam
+This video has no sound to identify	В этом видео нет звука для распознавания
+Still looking up the song	Песня ещё ищется
+Looking up the song	Ищем песню
+Shazam didn't recognize this song	Shazam не распознал эту песню
+This sound is too quiet to identify	Этот звук слишком тихий для распознавания
+Shazam is busy. Try again later.	Shazam занят. Попробуйте позже.
+The song couldn't be looked up. Try again.	Не удалось найти песню. Попробуйте ещё раз.
+%1$s by %2$s	%1$s, исполнитель: %2$s
+Song copied	Песня скопирована
+YouTube Music	YouTube Music
 YouTube Music isn't installed	YouTube Music не установлен
 This video's sound has no title to look for	У звука этого видео нет названия для поиска
 YouTube Music didn't open. Open it yourself to search.	YouTube Music не открылся. Откройте его сами и найдите.
@@ -1717,6 +1746,9 @@ Save again	Сохранить снова
 The saved-video choice couldn't open. Try again.	Выбор сохранённого видео не открылся. Повторите.
 The saved-video choice is still open	Выбор для сохранённого видео всё ещё открыт
 No full file for this video. Try again later.	Полного файла нет. Повторите позже.
+Subscriber-only posts can't be saved	Нельзя сохранить публикации для платных подписчиков
+Copy-protected videos can't be saved	Видео с защитой от копирования нельзя сохранить
+Not saved. The file wasn't a playable video.	Не сохранено. Файл не воспроизводится как видео.
 Saving video to %1$s	Видео сохраняется в %1$s
 Video and details saved to %1$s	Видео и детали сохранены в %1$s
 Saved, but a later save may make a second copy	Сохранено. Новое сохранение может создать вторую копию
@@ -1862,6 +1894,8 @@ Long-press menu on every post	Меню долгого нажатия на каж
 TikTok's hold to speed up	Ускорение удержанием от TikTok
 TikTok's background play and Auto scroll	Фоновое воспроизведение и автопрокрутка от TikTok
 Post dates in the feed	Даты публикаций в ленте
+# context: a line of the Account facts sheet, the number of posts the account has
+Posts	Публикации
 Show exact counts	Показывать точные числа
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Показывает числа полностью, например 1 234 567 вместо 1.2M.
 Play SDR instead of HDR	Воспроизводить SDR вместо HDR
@@ -1974,6 +2008,7 @@ Brightness	Яркость
 Volume	Громкость
 Left edge strip	Левая боковая полоса
 Right edge strip	Правая боковая полоса
+Room ID	ID комнаты
 Stop search results playing on their own	Не воспроизводить результаты поиска сами по себе
 Videos in search results show their cover and play when you open them. The feed and the videos you open play as usual.	Видео в результатах поиска показывают обложку и запускаются, когда вы их открываете. Лента и открытые вами видео воспроизводятся как обычно.
 In a chat	В чате
@@ -1981,8 +2016,6 @@ Hide call buttons	Скрывать кнопки звонка
 The voice and video call buttons leave the top of a chat. Calls still ring, and the chat details button stays.	Кнопки голосового и видеозвонка пропадают из верхней части чата. Звонки по-прежнему звонят, а кнопка сведений о чате остаётся.
 Hide sticker suggestions	Скрывать подсказки стикеров
 The sticker suggestion banner stops showing in a chat. Your own stickers are still in the sticker picker.	Баннер с подсказками стикеров больше не показывается в чате. Ваши стикеры остаются в выборе стикеров.
-Hide suggested replies	Скрывать предложенные ответы
-TikTok's suggested reply cells and their intro banner stop showing in a chat. Messages you type or receive are untouched.	Предложенные ответы TikTok и баннер, который их представляет, больше не показываются в чате. Сообщения, которые вы пишете или получаете, не затрагиваются.
 Hide online status	Скрыть статус «в сети»
 Friends won't see a green dot or Active now while you're in TikTok. Needs Ghost mode on. Their status may stop updating for you, and your last status can linger.	Друзья не увидят зелёную точку или Active now, пока вы в TikTok. Нужен включённый режим Ghost. Статус друзей у вас может перестать обновляться, а ваш последний статус ещё какое-то время может быть виден.
 Stop LIVE previews opening by themselves	Не открывать превью LIVE самостоятельно
@@ -1996,6 +2029,8 @@ Play videos and mini dramas in their own language instead of TikTok's AI dub in 
 Match region fields in requests	Подменять поля региона в запросах
 Keep the For You feed on your real SIM	Оставить «Рекомендации» на настоящей SIM
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	С подменённой SIM TikTok может снова и снова показывать уже просмотренные видео. Включите это, чтобы такого не было. Поиск стикеров и остальной TikTok по-прежнему видят SIM, указанную выше, а «Рекомендации» запрашивают видео со страной и оператором SIM вашего телефона. Ваш IP-адрес и история аккаунта по-прежнему учитываются.
+Use the preset for TikTok's servers	Использовать предустановку для серверов TikTok
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	Серверы TikTok выбирают, TikTok какой страны вам показывать, по SIM, о которой им сообщают. Hushfeed сообщает им вашу настоящую SIM, чтобы картинки загружались там, где вы находитесь, кроме стран, где TikTok заблокирован или ограничен. Включите это, если регион не меняется или не получается публиковать видео. Без VPN картинки тогда могут не загружаться.
 Show exact LIVE viewer counts	Показывать точное число зрителей LIVE
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	В комнате LIVE число зрителей показано округлённо, например 1,2K. Этот переключатель показывает точное число.
 Offer LIVE quality in more rooms	Выбор качества LIVE в большем числе комнат
@@ -2008,6 +2043,10 @@ Clear screen hides a LIVE's chat, gifts and buttons so only the stream shows. Ti
 Keep clear screen in the next LIVE	Сохранять чистый экран в следующем LIVE
 # context: summary of Keep clear screen in the next LIVE; a room is a LIVE stream page, swiping moves to the next one (#354)
 A LIVE you swipe to comes back with its chat, gifts and buttons showing. This keeps clear screen on from room to room until you turn it off.	LIVE, на который вы перелистываете, снова показывает чат, подарки и кнопки. Этот переключатель сохраняет чистый экран от комнаты к комнате, пока вы его не выключите.
+# context: LIVE settings row under Keep clear screen in the next LIVE; hides the list of viewers' messages over a LIVE stream (#525)
+Hide LIVE chat	Скрыть чат LIVE
+# context: summary of Hide LIVE chat; the comment box is where you type a comment, the room's buttons are gifts, share and the rest (#525)
+Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.	Скрывает сообщения чата, которые идут поверх видео LIVE. Поле комментария и кнопки комнаты остаются.
 # context: LIVE settings row under Keep clear screen in the next LIVE; adds TikTok's full screen button (turns the phone sideways for a wide stream) to LIVE rooms that lack it (#57)
 Offer full screen in more LIVEs	Полноэкранный режим в других LIVE
 # context: summary of Offer full screen in more LIVEs; streamed from a computer means TikTok LIVE Studio, a wide video is a landscape stream (#57)
@@ -2198,11 +2237,9 @@ Shows a small count under TikTok's top tabs of what the feed filter has removed 
 %1$d filtered out|few	Отфильтровано: %1$d
 %1$d filtered out|many	Отфильтровано: %1$d
 Account facts on profiles	Сведения об аккаунте в профилях
-A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, when its username and display name last changed, whether it's private and whether its liked videos are public. Nothing extra is fetched.	В меню «Поделиться» профиля появляется кнопка «Сведения об аккаунте». Она показывает то, что TikTok уже прислал об аккаунте: когда он создан, его регион и язык, когда последний раз менялись имя пользователя и отображаемое имя, закрыт ли он и открыты ли понравившиеся видео. Ничего дополнительно не загружается.
 Account facts	Сведения об аккаунте
 TikTok account facts	Сведения об аккаунте TikTok
 Account facts copied	Сведения об аккаунте скопированы
-Not sent	Не прислано
 Joined	Создан
 Account region	Регион аккаунта
 Language	Язык
@@ -2414,6 +2451,7 @@ The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on 
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	На широких видео, где TikTok это разрешает, под видео появляется кнопка для однострочных комментариев, а в полноэкранном режиме панель для них. Остальные видео не меняются.
 
 Pick videos to save from profile grids	Выбирать видео для сохранения в сетках профилей
+Pick what to leave off the small line with the room ID and your connection. The rest stays on it.	Выберите, что убрать из небольшой строки с ID комнаты и вашим соединением. Остальное остаётся.
 Puts a circle on each video in a profile, Liked or Favorites grid. Pick up to %1$s, then tap Save to save them one after another, with a count and Cancel.	Ставит кружок на каждое видео в сетке профиля, «Понравилось» или «Избранное». Выберите до %1$s, затем нажмите «Сохранить», чтобы сохранить их по очереди, со счётчиком и кнопкой «Отмена».
 Pick for saving	Выбрать для сохранения
 You can pick up to %1$s at a time	За раз можно выбрать не больше %1$s
@@ -2451,12 +2489,15 @@ LIVE recording saved to %1$s	Запись LIVE сохранена в %1$s
 LIVE ended or dropped. Recording saved to %1$s	LIVE завершён или прерван. Запись сохранена: %1$s
 Storage almost full. Recording saved to %1$s	Память почти заполнена. Запись сохранена: %1$s
 Size limit reached. Recording saved to %1$s	Достигнут лимит размера. Запись сохранена: %1$s
+2 GB reached. Recording goes on in a new video.	Достигнуто 2 ГБ. Запись идёт в новом видео.
 TikTok closed. What was recorded is saved to %1$s	TikTok закрылся. Записанное сохранено в %1$s
 Recording stopped early. Saved to %1$s	Запись остановлена раньше. Сохранено в %1$s
 This LIVE's stream can't be saved	Трансляцию этого LIVE нельзя сохранить
 There isn't enough room on the phone to record	На телефоне не хватает места для записи
 Nothing was recorded	Ничего не записано
 The recording couldn't be saved. Try again.	Не удалось сохранить запись. Попробуйте ещё раз.
+An earlier recording is waiting. Retry or delete it.	Предыдущая запись ждёт. Повторите или удалите её.
+The recording couldn't start. Try again.	Не удалось начать запись. Попробуйте ещё раз.
 Can't retry those photos. Save the post again.	Эти фото нельзя повторить. Сохраните публикацию снова.
 Show the time zone	Показывать часовой пояс
 Puts your time zone after the time to the second, like EDT.	Добавляет ваш часовой пояс после времени до секунды, например EDT.
@@ -2489,6 +2530,9 @@ Hide the profile views button at the top of your profile. Your profile view hist
 Hide Add friends	Скрывать «Добавить друзей»
 Hide the Add friends button at the top of your profile. The menu button stays where it is.	Скрывать кнопку «Добавить друзей» вверху вашего профиля. Кнопка меню остаётся на месте.
 Hide Balance in the profile menu	Скрывать «Баланс» в меню профиля
+Hide coin purchases	Скрывать покупку монет
+Hide coin purchases closed this page	Страницу закрыл параметр «Скрывать покупку монет»
+Close TikTok's Get Coins page and its coin package sheets as they open, so no coin packages or prices show. Your coins, gifts and Balance stay as they are.	Закрывать страницу «Получить монеты» в TikTok и окна с пакетами монет сразу при открытии, чтобы пакеты и цены не показывались. Ваши монеты, подарки и «Баланс» остаются как есть.
 Hide Balance from the menu your profile's top right button opens. Your coins and gifts stay as they are.	Скрывать «Баланс» в меню, которое открывает кнопка справа вверху вашего профиля. Ваши монеты и подарки остаются как есть.
 See-through status bar	Прозрачная строка состояния
 Let the video reach the top of the screen, with the clock and status icons over it. Works on the main feed and on videos you open from search, a profile or your Liked and Favorites. The tabs at the top stay where they are.	Видео доходит до верхнего края экрана, а часы и значки состояния показываются поверх него. Работает в основной ленте и в видео, которые вы открываете из поиска, профиля или своих разделов «Понравившиеся» и «Избранное». Вкладки вверху остаются на месте.
@@ -2514,7 +2558,7 @@ On the main feed, a raised bubble of glass sits behind the tab you're on and sli
 Slide across the tabs	Скольжение по вкладкам
 On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.	В основной ленте проведите пальцем по вкладкам, и линза последует за ним. Отпустите, и откроется эта вкладка. Нажатия и долгие нажатия работают как раньше. Нужна «Стеклянная линза на текущей вкладке».
 Liquid glass when held	Жидкое стекло при удержании
-On the main feed, hold a finger on the tabs and the glass lens swells, then wobbles back when you let go. With Blur the video behind the bar on Android 13 and up, the video under it bends harder and splits into color at its edge. Needs Glass lens on the current tab.	В основной ленте удерживайте палец на вкладках, и стеклянная линза раздуется, а когда отпустите, вернётся, покачиваясь. С «Размывать видео за панелью» на Android 13 и новее видео под ней изгибается сильнее и распадается на цвета по краю. Нужна «Стеклянная линза на текущей вкладке».
+On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.	В основной ленте удерживайте палец на вкладках, и стеклянная линза переместится под него и раздуется, вкладка под ней увеличится, а когда отпустите, всё вернётся, покачиваясь. На Android 13 и новее вкладки изгибаются у края линзы и распадаются на цвета, а с «Размывать видео за панелью» так же и видео. Нужна «Стеклянная линза на текущей вкладке».
 Haptics on the tabs	Вибрация на вкладках
 On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger. Needs Glass lens on the current tab.	В основной ленте лёгкий щелчок каждый раз, когда стеклянная линза проходит вкладку, после нажатия или под вашим пальцем. Нужна «Стеклянная линза на текущей вкладке».
 Haptic style	Стиль вибрации
@@ -2574,10 +2618,11 @@ Most viewed first	Сначала самые просматриваемые
 Least viewed first	Сначала наименее просматриваемые
 Most liked first	Сначала с наибольшим числом лайков
 Least liked first	Сначала с наименьшим числом лайков
-Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to 300 videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	Сортирует сетку профиля или раздела «Понравившиеся», закреплённые видео остаются первыми. Пока выбран порядок, сетка сама подгружает до 300 видео, чтобы порядок охватывал больше первого экрана. Кнопка в верхнем углу сетки меняет порядок прямо там.
+Sorts a profile or Liked grid with pinned videos first. While an order is on, the grid keeps loading by itself up to %1$s videos, so the order covers more than the first screen. A button in the grid's top corner changes the order right there.	Сортирует сетку профиля или раздела «Понравившиеся», закреплённые видео остаются первыми. Пока выбран порядок, сетка сама подгружает до %1$s видео, чтобы порядок охватывал больше первого экрана. Кнопка в верхнем углу сетки меняет порядок прямо там.
+Tap to see the order now	Нажмите, чтобы увидеть порядок сейчас
 Sort loaded videos on Liked grids	Сортировать загруженные видео в сетках «Понравилось»
 Sort loaded videos on sound pages	Сортировать загруженные видео на страницах звуков
-Sorts the videos on a sound's page the same way, loading up to 300 of them while an order is on.	Так же сортирует видео на странице звука и подгружает до 300 из них, пока выбран порядок.
+Sorts the videos on a sound's page the same way, loading up to %1$s of them while an order is on.	Так же сортирует видео на странице звука и подгружает до %1$s из них, пока выбран порядок.
 Same as profile grids	Как в сетках профиля
 Sort this grid	Сортировка этой сетки
 Blur the video behind the bar	Размывать видео за панелью
@@ -2585,7 +2630,7 @@ Blur the part of the video that sits behind the glass pill on the main feed, so 
 LIVE recording source	Источник записи LIVE
 Stream only	Только поток
 Screen	Экран
-Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records.	Только поток сохраняет видео комнаты, как раньше. Экран записывает то, что показывает телефон, со звуком приложения, если у TikTok есть доступ к микрофону. Android каждый раз спрашивает разрешение на запись экрана и показывает своё уведомление во время записи.
+Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.	Только поток сохраняет видео комнаты, как раньше. Экран записывает то, что показывает телефон, со звуком приложения, если у TikTok есть доступ к микрофону. Android каждый раз спрашивает разрешение на запись экрана и показывает своё уведомление во время записи. Запись экрана получается такой же чёткой, как качество, которое вы смотрите. Удерживайте кнопку «Запись» в LIVE, чтобы сменить источник.
 Recording this LIVE's screen	Идёт запись экрана этого LIVE
 Tap Stop or leave the room to save it.	Нажмите «Стоп» или выйдите из комнаты, чтобы сохранить запись.
 Screen recording wasn't allowed	Запись экрана не разрешена
@@ -2621,7 +2666,7 @@ Manage posts	Управление публикациями
 Content preferences	Настройки контента
 Notifications	Уведомления
 Time and well-being	Время и благополучие
-Family Pairing	Семейный режим
+Family Pairing	Привязка аккаунтов семьи
 Sign up	Регистрация
 Account	Аккаунт
 Security & permissions	Безопасность и разрешения
@@ -2632,8 +2677,6 @@ QR code	QR-код
 Share profile	Поделиться профилем
 TikTok Plus	TikTok Plus
 Invite friends	Пригласить друзей
-Inbox mode	Режим входящих
-Audience controls	Управление аудиторией
 Background audio	Фоновое аудио
 Display	Экран
 Commercial content library	Библиотека коммерческого контента
@@ -2645,7 +2688,6 @@ Shake to report	Встряхнуть, чтобы сообщить
 Free up space	Освободить место
 Data Saver	Экономия трафика
 Free data	Бесплатный трафик
-Live wallpaper	Живые обои
 Check for updates	Проверить обновления
 Lite mode	Облегчённый режим
 TikTok Beta	TikTok Beta
@@ -2659,6 +2701,16 @@ Policy updates	Обновления правил
 What's new on TikTok	Новое в TikTok
 Switch account	Сменить аккаунт
 Log out	Выйти
+Mentions	Упоминания
+Direct messages	Личные сообщения
+Reuse of content	Повторное использование контента
+Display profile when sharing links	Показывать профиль при отправке ссылок
+Following list	Список подписок
+Viewers	Зрители
+Inbox & Messaging	Входящие и обмен сообщениями
+Audience control	Ограничение аудитории
+Wallpaper	Обои
+Help Center	Центр поддержки
 Open the search page	Открыть страницу поиска
 Search didn't open. Restart TikTok and try again.	Поиск не открылся. Перезапустите TikTok.
 Fold the search into a button	Свернуть поиск в кнопку
@@ -2669,7 +2721,6 @@ autoplay auto play	автовоспроизведение автозапуск
 picture in picture PiP	картинка в картинке PiP
 search suggestions	подсказки поиска
 AI chat	чат ИИ
-AI Tako	ИИ Tako
 save photos	сохранить фото
 download button	кнопка скачивания скачать
 It's in %1$s, under %2$s. Tap to go there.	Находится в разделе %1$s, в группе %2$s. Нажмите, чтобы перейти туда.
@@ -2692,6 +2743,24 @@ Leave after no touch	Выходить, если нет касаний
 Zero switches this off. After that many minutes with no touch on the screen, the video stops and TikTok goes to the background, for when you fall asleep watching. Any touch starts the wait over.	Ноль отключает это. Если столько минут не касаться экрана, видео останавливается и TikTok уходит в фон, на случай если вы уснули за просмотром. Любое касание начинает ожидание заново.
 Left TikTok after no touch	TikTok свёрнут: не было касаний
 Show when an account was made	Показывать дату создания аккаунта
+Show how many videos a profile has	Показывать, сколько видео в профиле
+Under the @username on a profile, yours included, show how many videos it has, as TikTok counts them.	Под @именем пользователя в профиле, включая свой, показывать, сколько в нём видео по подсчёту TikTok.
+Show what changed since your last visit	Показывать, что изменилось с прошлого визита
+Under the @username on a profile, show how its followers, following, likes and videos changed since you last opened it. The counts are kept on this phone only.	Под @именем пользователя в профиле показывает, как изменились подписчики, подписки, лайки и видео с тех пор, как вы открывали его в последний раз. Числа хранятся только на этом телефоне.
+Since %1$s: %2$s	С %1$s: %2$s
+No changes since %1$s	Без изменений с %1$s
+%1$s, %2$s	%1$s, %2$s
+%1$s follower	%1$s подписчик
+%1$s followers	%1$s подписчиков
+%1$s following	подписки: %1$s
+%1$s like	%1$s лайк
+%1$s likes	%1$s лайков
+%1$s followers|one	%1$s подписчик
+%1$s likes|one	%1$s лайк
+%1$s followers|few	%1$s подписчика
+%1$s likes|few	%1$s лайка
+%1$s followers|many	%1$s подписчиков
+%1$s likes|many	%1$s лайков
 Under the @username on someone else's profile, show the month and year the account was made. It's read from the account's ID, so very old accounts show nothing.	Под @именем пользователя в чужом профиле показывать месяц и год создания аккаунта. Дата берётся из ID аккаунта, поэтому у очень старых аккаунтов ничего не показывается.
 Joined %s	Создан: %s
 Keep unsent messages	Сохранять отозванные сообщения
@@ -2798,7 +2867,7 @@ Use this phone's own IDs	Использовать ID этого телефона
 Wipes TikTok's data once, on the next start, and goes back to this phone's real Android ID and advertising ID. You'll be signed out and lose your drafts.	Один раз, при следующем запуске, стирает данные TikTok и возвращает настоящие Android ID и рекламный ID этого телефона. Вы выйдете из аккаунта и потеряете черновики.
 TikTok goes back to this phone's IDs after the restart. Tap again to cancel.	После перезапуска TikTok вернётся к ID этого телефона. Нажмите ещё раз, чтобы отменить.
 On a one-photo post, Download video makes an MP4 with the post's sound and no TikTok logo or end card. On a post with several photos, Download asks if you want the originals or one video. A photo story saves as a video too.	В посте с одним фото «Скачать видео» делает MP4 со звуком поста, без логотипа TikTok и заключительной заставки. В посте с несколькими фото «Скачать» спрашивает, нужны ли оригиналы или одно видео. Фотоистория тоже сохраняется как видео.
-How long each photo stays on screen in a video made from a photo post. A story's video runs as long as the story does.	Сколько каждое фото остаётся на экране в видео из фотопубликации. Видео из истории длится столько же, сколько сама история.
+How long each photo stays on screen in a video made from a photo post. A post with just one photo runs as long as its sound. A story's video runs as long as the story does.	Сколько каждое фото остаётся на экране в видео из фотопубликации. Публикация с одним фото длится столько же, сколько её звук. Видео из истории длится столько же, сколько сама история.
 Stop loading	Остановить загрузку
 Recording files deleted	Файлы записи удалены
 Hide story views	Скрыть просмотры историй
@@ -2816,7 +2885,7 @@ Read receipts shown	Отметки о прочтении видны
 Compact long-press menu everywhere	Компактное меню долгого нажатия везде
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	Долгое нажатие на видео открывает маленькое меню «Поделиться» TikTok и в «Рекомендациях», такое же, как у видео автора. Оно главнее двух переключателей полного меню выше. Нужно, чтобы «Долгое нажатие» было по умолчанию TikTok.
 Hide streak pop-ups	Скрыть всплывающие окна серий
-Stop the streak alerts that slide in over TikTok and the streak messages and tips it adds to your chats.	Убирает уведомления о сериях, которые выезжают поверх TikTok, а также сообщения и подсказки о сериях в ваших чатах.
+Stop the streak alerts that slide in over TikTok, the Streak Pet invite in your Inbox, and the streak messages and tips it adds to your chats.	Убирает уведомления о сериях, которые выезжают поверх TikTok, приглашение Streak Pet во входящих, а также сообщения и подсказки о сериях в ваших чатах.
 Long press on For You opens my watch history	Долгое нажатие на «Рекомендации» открывает мою историю просмотров
 Instead of these settings. The list has a button that brings you back here.	Вместо этих настроек. В списке есть кнопка, которая вернёт вас сюда.
 Long press on Profile opens my watch history	Долгое нажатие на Профиль открывает мою историю просмотров
@@ -2832,6 +2901,8 @@ Auto tap	Автонажатие
 Start tapping this LIVE	Начать нажатия в этом LIVE
 Stop tapping this LIVE	Остановить нажатия в этом LIVE
 Auto tap stopped	Автонажатие остановлено
+# context: Toast when Auto tap in a LIVE room stops on its own because every place it could tap on the host's side is covered by something that would open when tapped
+Auto tap stopped. No safe spot to tap.	Автонажатие остановлено. Нет безопасного места.
 Clean up your account	Очистка аккаунта
 Remove all reposts	Удалить все репосты
 Removes every repost from your account one after another.	Удаляет все репосты с аккаунта по одному.
@@ -2851,6 +2922,18 @@ Remove selected comments	Удалить выбранные комментари�
 Pick comments from your comment history to delete.	Выберите в истории комментариев те, что нужно удалить.
 Removing all comments in %1$d	Удаление всех комментариев через %1$d
 Removing the picked comments in %1$d	Удаление выбранных комментариев через %1$d
+Unfollow accounts that don't follow you back	Отписаться от тех, кто не подписан на вас
+Checks your followers first and says how many it found, then unfollows them one after another. Accounts that follow you back stay.	Сначала проверяет ваших подписчиков и сообщает, сколько нашлось, затем отписывается от них по одному. Подписки на тех, кто подписан на вас, остаются.
+Checking who you follow: %1$d	Проверка ваших подписок: %1$d
+Checking your followers: %1$d	Проверка ваших подписчиков: %1$d
+Everyone you follow follows you back	Все, на кого вы подписаны, подписаны на вас
+Couldn't check who follows you back. Try again.	Не удалось проверить, кто подписан на вас. Попробуйте ещё раз.
+Accounts to unfollow: %1$d. Starting in %2$d	Аккаунтов для отписки: %1$d. Начало через %2$d
+Unfollowed: %1$d	Отписано: %1$d
+Done. %1$d unfollowed.	Готово. Отписано: %1$d.
+Stopped. %1$d unfollowed.	Остановлено. Отписано: %1$d.
+TikTok refused. %1$d unfollowed.	TikTok отказал. Отписано: %1$d.
+Network error. %1$d unfollowed.	Ошибка сети. Отписано: %1$d.
 Comments removed: %1$d	Удалено комментариев: %1$d
 TikTok refused to list your comments	TikTok отказался показать ваши комментарии
 Couldn't load your comments. Try again.	Не удалось загрузить ваши комментарии. Попробуйте ещё раз.
@@ -2862,6 +2945,10 @@ Done. %1$d removed.	Готово. Удалено: %1$d.
 Stopped. %1$d removed.	Остановлено. Удалено: %1$d.
 TikTok refused. %1$d removed.	TikTok отказал. Удалено: %1$d.
 Network error. %1$d removed.	Ошибка сети. Удалено: %1$d.
+Done. %1$d removed, %2$d skipped.	Готово. Удалено: %1$d, пропущено: %2$d.
+Stopped. %1$d removed, %2$d skipped.	Остановлено. Удалено: %1$d, пропущено: %2$d.
+TikTok refused. %1$d removed, %2$d skipped.	TikTok отказал. Удалено: %1$d, пропущено: %2$d.
+Network error. %1$d removed, %2$d skipped.	Ошибка сети. Удалено: %1$d, пропущено: %2$d.
 Not available on this TikTok version	Недоступно в этой версии TikTok
 Sign in to TikTok first	Сначала войдите в TikTok
 A removal is already running	Удаление уже идёт
@@ -2905,7 +2992,9 @@ dialog popup greeting	диалог всплывающее окно привет�
 Don't show again	Больше не показывать
 # context: a switch under See-through bottom bar; it stops the video blinking as it slides under the clear tab bar
 Stop the blink under the bar	Убрать мерцание под панелью
+Pages under the bar	Страницы под панелью
 If the feed's video blinks as you swipe with See-through bottom bar on, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery. Needs See-through bottom bar.	Если видео мигает при пролистывании с включённой «Прозрачная нижняя панель», это рисует его внутри TikTok, а не на отдельном слое. Может чуть больше расходовать батарею. Нужна «Прозрачная нижняя панель».
+Lets Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs. Needs See-through bottom bar.	Продлевает сетку «Сообщество» на главной и другие страницы, которые заканчиваются над вкладками, под прозрачную панель, чтобы они просвечивали сквозь неё вместо чёрной или белой полосы. Последний ряд по-прежнему прокручивается выше вкладок. Нужна «Прозрачная нижняя панель».
 # context: a switch under Blur the video behind the bar; the glass tab bar's rim bends the blurred video like a lens edge
 Bend the video at the edges	Преломлять видео по краям
 The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer. Needs Blur the video behind the bar and Android 13 and up.	Края стеклянной панели преломляют размытое видео за ними, как край настоящего стекла, а цвета становятся чуть насыщеннее. Нужен «Размывать видео за панелью» и Android 13 или новее.
@@ -2958,6 +3047,8 @@ Hide Send to new group	Скрывать «Отправить в новую гр�
 Hides the button that turns the people you picked into a new group chat. Send separately stays.	Скрывает кнопку, которая делает из выбранных людей новый групповой чат. «Отправить по отдельности» остаётся.
 # context: Switch in Adrmodtt settings > App > Appearance (#372)
 AMOLED dark mode	Тёмная тема AMOLED
+Dark mode	Тёмная тема
+Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.	Включает тёмную тему, которая есть в TikTok Lite, но которую там нельзя выбрать. Перезапустите TikTok Lite, чтобы увидеть изменения.
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Заливает тёмную тему цветом, выбранным при патчинге, чисто чёрным, если не выбран другой. Выключите, чтобы вернуть собственные тёмно-серые цвета TikTok. Светлая тема не меняется. Перезапустите TikTok, чтобы увидеть изменения.
 # context: Switch in Adrmodtt settings > App, under the startup message rows (#377)
@@ -3011,6 +3102,7 @@ Friends in the top tabs	«Друзья» во вкладках сверху
 Friends moves up to the tabs at the top of the feed, next to Following, and Discover takes its spot in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.	«Друзья» переходит к вкладкам вверху ленты, рядом с «Подписки», а «Интересное» занимает её место в нижней панели, как TikTok делает в некоторых странах. Регион и лента остаются прежними.
 # context: Row title of the Inbox switch that lifts the app's cap on pinned chats
 Pin more chats	Закреплять больше чатов
+Ping	Пинг
 # context: Summary under that switch; 5 is the cap TikTok's app usually puts on pinned chats
 Lifts the app's limit on pinned chats in the Inbox, usually 5, so you can pin more.	Снимает ограничение приложения на закреплённые чаты во «Входящих», обычно 5, чтобы можно было закрепить больше.
 # context: Row title of the Comments switch that hides voice comments
@@ -3100,6 +3192,10 @@ Cover the whole window without cropping anything. The video gets a little taller
 Sort loaded videos on Favorites grids	Сортировать загруженные видео в сетках «Избранное»
 Show the country and date under the caption	Показывать страну и дату под описанием
 Moves the country and the post date off the creator's row onto a line of their own below the caption.	Переносит страну и дату публикации из строки автора на отдельную строку под описанием.
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Previous LIVE	Предыдущий LIVE
+# context: picture-in-picture window button that moves TikTok's LIVE rooms
+Next LIVE	Следующий LIVE
 # context: picture-in-picture window button that moves TikTok's feed
 Previous video	Предыдущее видео
 # context: picture-in-picture window button that moves TikTok's feed
@@ -3135,10 +3231,64 @@ Crop and stretch to fill the screen	Обрезать и растягивать �
 Cover the whole window with half the crop of Fill and half the stretch of Stretch, so neither is easy to spot. A video far from the screen's shape keeps TikTok's size.	Заполняет всё окно, обрезая вдвое меньше, чем «Заполнять», и растягивая вдвое меньше, чем «Растягивать», так что ни то, ни другое почти не заметно. Видео, форма которого сильно отличается от экрана, сохраняет размер TikTok.
 Watch LIVEs unseen	Смотреть LIVE незаметно
 You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let that host see you. Needs Ghost mode on.	Вас не будет в списке зрителей LIVE, которые вы открываете. Нажмите на глаз в LIVE, чтобы ведущий вас увидел. Нужен включённый режим призрака.
+Double tap to let the host see you	Двойное нажатие, чтобы ведущий вас увидел
+No eye on the video. Double tap a LIVE to let that host see you, and the next LIVE you open hides you again. Needs Watch LIVEs unseen on.	Без глаза на видео. Дважды нажмите на LIVE, чтобы ведущий вас увидел, а следующий открытый LIVE снова скроет вас. Нужна включённая функция «Смотреть LIVE незаметно».
+Keep likes on this phone	Хранить лайки на этом телефоне
+A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it and it isn't on your profile. Needs Ghost mode on.	Лайк, который вы ставите видео, остаётся на этом телефоне. Сердечко становится красным, но TikTok об этом не узнаёт, поэтому автор его не увидит и в вашем профиле его не будет. Нужен включённый режим призрака.
+My likes on this phone	Мои лайки на этом телефоне
+Find and reopen the videos you liked only on this phone	Находите и снова открывайте видео, которые вы лайкнули только на этом телефоне
+Videos you like on this phone show up here	Здесь появятся видео, которые вы лайкнули на этом телефоне
+Likes cleared	Лайки очищены
+Export followers and following	Экспорт подписчиков и подписок
+Saves the accounts that follow you, or the ones you follow, as a CSV, JSON or plain text file in Download/Hushfeed. They're read at about the pace of scrolling the list, up to %1$s at a time.	Сохраняет аккаунты, которые на вас подписаны, или те, на которые подписаны вы, в файл CSV, JSON или обычный текстовый файл в папке Download/Hushfeed. Они читаются примерно с той скоростью, с какой листают список, до %1$s за раз.
+# context: a file type on the Export followers and following list, as in "Followers (Plain text)"
+Plain text	Обычный текст
+A list is already being read	Список уже читается
+Reading your followers (%1$s)	Читаем ваших подписчиков (%1$s)
+Reading who you follow (%1$s)	Читаем ваши подписки (%1$s)
+Couldn't read the list. Try again in a moment.	Не удалось прочитать список. Попробуйте ещё раз чуть позже.
+Stopped before anyone was read	Остановлено до того, как кто-то был прочитан
+Nobody follows this account yet	На этот аккаунт пока никто не подписан
+This account doesn't follow anyone yet	Этот аккаунт пока ни на кого не подписан
+The file couldn't be saved. Try again.	Не удалось сохранить файл. Попробуйте ещё раз.
+Saved one account to %2$s	Один аккаунт сохранён в %2$s
+Saved %1$s accounts to %2$s	Сохранено аккаунтов в %2$s: %1$s
+It stopped before the end of the list, so the file is partial.	Чтение остановлено до конца списка, поэтому файл неполный.
+TikTok stopped answering before the end of the list, so the file is partial.	TikTok перестал отвечать до конца списка, поэтому файл неполный.
+Only the first %1$s are in the file.	В файле только первые %1$s.
+Saved %1$s accounts to %2$s|one	Сохранён %1$s аккаунт в %2$s
+Saved %1$s accounts to %2$s|few	Сохранено %1$s аккаунта в %2$s
+Saved %1$s accounts to %2$s|many	Сохранено %1$s аккаунтов в %2$s
+Save your likes from a TikTok data export	Сохранить ваши лайки из экспорта данных TikTok
+Pick the export TikTok sends from Settings and privacy > Account > Download your data, in JSON format. The videos it lists as liked or favorited are saved like picked videos, up to %1$s at a time.	Выберите экспорт, который TikTok присылает из раздела Настройки и конфиденциальность > Аккаунт > Скачать свои данные, в формате JSON. Видео, которые в нём отмечены как понравившиеся или избранные, сохраняются как выбранные видео, до %1$s за раз.
+Reading the data export	Читаем экспорт данных
+Liked videos (%1$s)	Понравившиеся видео (%1$s)
+Favorites (%1$s)	Избранное (%1$s)
+That export lists no liked or favorited videos	В этом экспорте нет понравившихся или избранных видео
+Couldn't start saving. Try again in a moment.	Не удалось начать сохранение. Попробуйте ещё раз чуть позже.
+You've already saved every one of these videos here	Вы уже сохранили здесь все эти видео
+Saving one video	Сохраняем одно видео
+Saving %1$s videos	Сохраняем %1$s видео
+One you saved before is left out	Одно уже сохранённое видео пропущено
+%1$s you saved before are left out	Пропущено уже сохранённых видео: %1$s
+Choose the file again after this run to save the other %1$s	Выберите файл снова после этого прохода, чтобы сохранить остальные %1$s
+That file is larger than %1$s MB. Choose the JSON file from the export.	Этот файл больше %1$s МБ. Выберите JSON-файл из экспорта.
+That isn't a TikTok data export in JSON format. Choose user_data_tiktok.json or the zip it came in.	Это не экспорт данных TikTok в формате JSON. Выберите user_data_tiktok.json или zip-архив, в котором он пришёл.
+One isn't on TikTok anymore	Одного видео больше нет в TikTok
+%1$s aren't on TikTok anymore	Видео, которых больше нет в TikTok: %1$s
+Saving %1$s videos|one	Сохраняем %1$s видео
+%1$s you saved before are left out|one	Пропущено уже сохранённых видео: %1$s
+%1$s aren't on TikTok anymore|one	Видео, которых больше нет в TikTok: %1$s
+Saving %1$s videos|few	Сохраняем %1$s видео
+%1$s you saved before are left out|few	Пропущено уже сохранённых видео: %1$s
+%1$s aren't on TikTok anymore|few	Видео, которых больше нет в TikTok: %1$s
+Saving %1$s videos|many	Сохраняем %1$s видео
+%1$s you saved before are left out|many	Пропущено уже сохранённых видео: %1$s
+%1$s aren't on TikTok anymore|many	Видео, которых больше нет в TikTok: %1$s
 The host can see you	Ведущий вас видит
 Let the host see you	Показаться ведущему
 Couldn't tell which LIVE this is. Open it again.	Непонятно, какой это LIVE. Откройте его снова.
-The host can already see you in this LIVE	Ведущий уже видит вас в этом LIVE
+The host won't see you next time you open it	Ведущий не увидит вас, когда вы откроете его снова
 Letting the host see you	Показываем вас ведущему
 The host can see you now	Теперь ведущий вас видит
 The host sees you next time you open it	Ведущий увидит вас, когда вы откроете его снова
@@ -3179,6 +3329,7 @@ Save episodes	Сохранить серии
 Pick episodes to save	Выберите серии для сохранения
 Episode %1$s	Серия %1$s
 Preview only	Только превью
+Locked	Закрыта
 Loading episodes	Загрузка серий
 Couldn't load the episodes. Try again.	Не удалось загрузить серии. Попробуйте ещё раз.
 Pick at least one episode	Выберите хотя бы одну серию
@@ -3195,3 +3346,400 @@ The Widget circle at the end of the stories tray goes. TikTok's home screen widg
 # context: Feed screen settings, a switch under Show video length on profile grids. It removes the view count and the play icon from each video tile on profile grids. If the date, video length or engagement rate are switched on, they take the first line instead.
 Hide view counts on profile grids	Скрывать число просмотров в сетке профиля
 Takes the view count and its play icon off each video on profile grids. Dates, lengths and the engagement rate you turned on move up in its place.	Убирает число просмотров и значок воспроизведения у каждого видео в сетке профиля. Включённые вами даты, длительность и уровень вовлечённости поднимаются на их место.
+Video bitrate limit	Лимит битрейта видео
+%1$s Mb/s	%1$s Мбит/с
+A video heavier than this plays a lighter version. If none fits, it plays its lightest one.	Более тяжёлое видео воспроизводится в облегчённой версии. Если ни одна не подходит, включается самая лёгкая.
+Use an imported emoji font	Использовать импортированный шрифт эмодзи
+Shows emoji in the font file you import below, whichever font the text is in. Restart TikTok to see the change.	Показывает эмодзи шрифтом из файла, который вы импортируете ниже, каким бы шрифтом ни был набран текст. Перезапустите TikTok, чтобы увидеть изменения.
+Import an emoji font file	Импортировать файл шрифта эмодзи
+Remove the imported emoji font	Удалить импортированный шрифт эмодзи
+No emoji font is imported	Шрифт эмодзи не импортирован
+%1$s is imported. Turn on Use an imported emoji font to see it.	%1$s импортирован. Включите Использовать импортированный шрифт эмодзи, чтобы увидеть его.
+Write the month as a word	Писать месяц словом
+Writes TikTok's date by the creator's name with the month's name, like Oct 12. Day before month makes it 12 Oct.	Пишет дату TikTok рядом с именем автора с названием месяца, например Oct 12. С параметром «День перед месяцем» получится 12 Oct.
+Fade the name, date and caption	Приглушить имя, дату и подпись
+Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.	Показывает имя автора, дату, подпись и строку с музыкой поверх видео на этом уровне, и на них по-прежнему можно нажимать. При 100 они следуют настройке Приглушить кнопки поверх видео. При 0 они скрыты.
+LIVE buttons in the long-press menu	Кнопки LIVE в меню долгого нажатия
+Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Убирает кнопки Запись и Автонажатие и глаз Режима призрака с видео и помещает их в меню, которое открывается при долгом нажатии на середину LIVE.
+Auto tap started	Автонажатие запущено
+Hide stories from accounts you don't follow	Скрывать истории аккаунтов, на которые вы не подписаны
+Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	Истории аккаунтов, на которые вы не подписаны, исчезают из панели историй. Истории аккаунтов, на которые вы подписаны, остаются.
+Hide the people you may know tag	Скрывать метку «Возможно, вы знакомы»
+Hide the small tag next to the creator's name that says you may know them. The video stays.	Скрывает маленькую метку рядом с именем автора о том, что вы можете быть знакомы. Видео остаётся.
+Report a newer phone to game LIVE	Сообщать игровым LIVE о более новом телефоне
+TikTok's server picks the qualities a game LIVE can stream in, and some phones get fewer than they can handle. While you set up a LIVE, this tells the LIVE server you have a Galaxy S25 Ultra. Sign-in and everything else still see your real phone. A quality your phone can't keep up with may stutter.	Сервер TikTok выбирает, в каком качестве может идти игровая LIVE-трансляция, и некоторым телефонам достаётся меньше, чем они тянут. Пока вы настраиваете LIVE, эта настройка сообщает серверу LIVE, что у вас Galaxy S25 Ultra. Вход в аккаунт и всё остальное по-прежнему видят ваш настоящий телефон. Качество, которое телефон не тянет, может подтормаживать.
+Keep suggestions on profiles	Оставить рекомендации в профилях
+The Suggested accounts row under a profile's Follow button still shows, so you can find similar accounts after you follow someone.	Строка «Рекомендуемые аккаунты» под кнопкой «Подписаться» в профиле остаётся, чтобы после подписки можно было найти похожие аккаунты.
+Sort pinned videos with the rest	Сортировать закреплённые видео вместе с остальными
+Pinned videos take their place in the order instead of staying at the top, so Newest first puts them at the date they were posted.	Закреплённые видео встают на своё место в порядке, а не остаются наверху, поэтому «Сначала новые» ставит их по дате публикации.
+Hide or reorder profile tabs	Скрыть или упорядочить вкладки профиля
+Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos, and use the arrows to put the rest in your order. One tab always stays. Restart TikTok to apply this.	Выберите вкладки, которые нужно скрыть над видео профиля, например Репосты или Понравившиеся видео, а стрелками расставьте остальные в нужном порядке. Одна вкладка остаётся всегда. Перезапустите TikTok, чтобы это применить.
+Hide tips on your profile	Скрыть подсказки в вашем профиле
+Hide the Add bio prompt and the tip bubbles TikTok points at things on your own profile. You can still add a bio from Edit profile.	Скрывает подсказку «Добавить описание» и всплывающие подсказки, которыми TikTok указывает на элементы вашего профиля. Добавить описание по-прежнему можно в разделе «Изменить профиль».
+Show the picture before saving	Показывать фото перед сохранением
+With the long press save on, holding a profile picture opens it full screen at full size, with a Save button under it.	Когда сохранение долгим нажатием включено, удержание фото профиля открывает его во весь экран в полном размере, с кнопкой Сохранить под ним.
+The profile picture couldn't be loaded. Try again.	Не удалось загрузить фото профиля. Повторите попытку.
+Share any comment	Делиться любым комментарием
+Share a comment or send it in a chat even when TikTok says it can't be shared.	Делитесь комментарием или отправляйте его в чат, даже если TikTok говорит, что им нельзя поделиться.
+# context: Comment tools switches; Hide the expand button in comments is another switch's title
+Always show the expand button in comments	Всегда показывать кнопку развёртывания в комментариях
+Puts the button that stretches the comments over the whole screen on every video. TikTok only gives it to some accounts. Hide the expand button in comments wins if both are on.	Добавляет кнопку, которая растягивает комментарии на весь экран, к каждому видео. TikTok даёт её только некоторым аккаунтам. Если включены оба переключателя, побеждает «Скрывать кнопку развёртывания в комментариях».
+Remember expanded comments	Запоминать развёрнутые комментарии
+Once you stretch the comments over the whole screen with the expand button, they open that way on the next videos too, until you shrink them again.	Если растянуть комментарии на весь экран кнопкой развёртывания, они будут открываться так и в следующих видео, пока вы снова их не свернёте.
+Keep the video full size under comments	Оставлять видео в полный размер под комментариями
+The video keeps its size when you open the comments, and the comments cover its lower part instead of pushing it up into a smaller box.	Видео сохраняет размер, когда вы открываете комментарии, и комментарии закрывают его нижнюю часть, а не сдвигают его вверх в окно поменьше.
+# context: Always show publish date grid switch; rounds each profile grid cell's corners
+Round the corners on profile grids	Скруглять углы в сетке профиля
+Gives each video on profile grids rounded corners, on your own profile and on Liked and Favorites too.	Скругляет углы каждого видео в сетке профиля, в вашем профиле, а также в понравившихся и в избранном.
+# context: Account facts sheet on a profile's share sheet: the gifter level (pay_grade) and SecUID lines, the value shown for a detail TikTok left out, and the switch summary
+Gifter level	Уровень дарителя
+SecUID	SecUID
+Unknown (TikTok didn't send it)	Неизвестно (TikTok не прислал)
+# context: LIVE controls: a small line in a LIVE room with the room ID and the viewer's own connection (ping, latency, download speed) from TikTok's player; a tap copies the room ID
+Show the room ID and your connection	Показывать ID комнаты и ваше соединение
+Show the room line	Показать строку комнаты
+Adds a small line to LIVE rooms with the room's ID and how your own connection to the stream is doing, as TikTok's player measures it: ping, latency and download speed. Tap the line to shrink it to a dot, and tap the dot to bring it back. Hold the line to copy the room ID.	Добавляет в комнаты LIVE небольшую строку с ID комнаты и состоянием вашего собственного соединения с трансляцией, как его измеряет плеер TikTok: пинг, задержка и скорость загрузки. Нажмите на строку, чтобы свернуть её в точку, и нажмите на точку, чтобы вернуть её. Удерживайте строку, чтобы скопировать ID комнаты.
+Room ID %1$s	ID комнаты %1$s
+Ping %1$s ms	Пинг %1$s мс
+Latency %1$s s	Задержка %1$s с
+Room ID copied	ID комнаты скопирован
+LIVE room ID	ID комнаты LIVE
+Hide playable games	Скрывать игры, в которые можно играть
+Hide the mini games you can play right in the For You feed.	Скрывать мини-игры, в которые можно играть прямо в ленте Рекомендации.
+Playable games	Игры, в которые можно играть
+Hide the pause icon	Скрывать значок паузы
+A tap still pauses and plays the video, but the big play icon doesn't show over it.	Нажатие по-прежнему ставит видео на паузу и запускает его, но большой значок воспроизведения поверх него не появляется.
+Exit with one Back	Выход одним нажатием Назад
+Back on Home leaves TikTok right away, with no "Tap again to exit" message. From another tab, Back still takes you to Home first, or to the tab Open TikTok on picks.	Назад на Главной сразу закрывает TikTok, без сообщения «Нажмите ещё раз, чтобы выйти». На другой вкладке Назад по-прежнему сначала ведёт на Главную или на вкладку, выбранную в «Открыть TikTok на».
+# context: LIVE controls: colors and hidden rows for the profile card a tap on a name opens in a LIVE room
+LIVE profile card background	Фон карточки профиля в LIVE
+Colors the card a tap on a name opens in a LIVE room. Chips, buttons and boxes on it keep their own colors, and while a color is picked the card skips Dark LIVE panels.	Красит карточку, которая открывается по нажатию на имя в LIVE. Метки, кнопки и блоки на ней сохраняют свои цвета, а пока цвет выбран, карточка не использует тёмные панели LIVE.
+LIVE profile card text	Текст карточки профиля в LIVE
+Colors the text drawn on the card itself. Automatic picks white or black, whichever stands out from the card.	Красит текст на самой карточке. «Автоматически» выбирает белый или чёрный, смотря что лучше видно на карточке.
+Hide rows on LIVE profile cards	Скрывать строки в карточках профиля в LIVE
+Pick the rows to take off the card a tap on a name opens in a LIVE room. The rest stay where they are.	Выберите строки, которые нужно убрать с карточки, открывающейся по нажатию на имя в LIVE. Остальные остаются на месте.
+Upcoming LIVE events	Предстоящие события LIVE
+Products in the LIVE	Товары в LIVE
+Shop rating	Рейтинг магазина
+Group chat	Групповой чат
+Bulletin board	Доска объявлений
+Gift gallery	Галерея подарков
+Festival honors	Награды фестивалей
+# context: an Appearance switch and its summary (#476). Text size, Settings and privacy and Accessibility are TikTok's own labels (its NxString entries 13899, 2691 and 2892 on 47.9.3): the slider page, the menu, and the menu row that holds the page. Use TikTok's label for each in this language
+Smaller text sizes	Уменьшенные размеры текста
+Adds three stops below the smallest size on TikTok's own Text size slider, in Settings and privacy > Accessibility. Pick one there, then restart TikTok.	Добавляет три деления ниже самого маленького размера на собственный ползунок TikTok Размер текста в разделе Настройки и конфиденциальность > Универсальный доступ. Выберите там одно из них и перезапустите TikTok.
+# context: a number row under Appearance and its summary (#477). The number is a percent of TikTok's own size, from 50 to 100, and the row shows it as 80% and so on
+UI size	Размер интерфейса
+Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. 100 leaves it as it is. Restart TikTok to see the change.	Уменьшает весь интерфейс TikTok, и текст, и кнопки, чтобы на экране помещалось больше. При 100 всё остаётся как есть. Перезапустите TikTok, чтобы увидеть изменения.
+Show how long a LIVE has been on	Показывать, сколько длится LIVE
+Adds a small line to LIVE rooms with how long the host has been live, counted from when the room started. With the room ID on too, it goes under that. Tap the line to shrink it to a dot.	Добавляет в комнаты LIVE небольшую строку с тем, сколько ведущий уже в эфире, с момента начала комнаты. Если ID комнаты тоже включён, строка идёт под ним. Нажмите на строку, чтобы свернуть её в точку.
+LIVE for %1$s	В эфире %1$s
+%1$s watching	%1$s смотрят
+Open %1$s's profile	Открыть профиль %1$s
+Show exact LIVE battle scores	Показывать точные очки в битвах LIVE
+In a LIVE battle, TikTok caps the big scores viewers see while the host sees the whole number. This shows the whole score in the battle bar and the co-host windows.	В битве LIVE TikTok ограничивает большие очки, которые видят зрители, а ведущий видит полное число. Этот переключатель показывает полный счёт на полосе битвы и в окнах соведущих.
+Start LIVEs at	Начинать LIVE в качестве
+The quality you picked last	Последнее выбранное качество
+A LIVE room opens at this quality until you pick another one, and that pick carries to the next rooms until TikTok closes. A room whose stream doesn't have it opens at TikTok's choice.	Комната LIVE открывается в этом качестве, пока вы не выберете другое, и этот выбор переходит в следующие комнаты, пока TikTok не закроется. Комната, в трансляции которой его нет, открывается в качестве, выбранном TikTok.
+Skip promo lines	Пропускать рекламные строки
+Skips the part of a video where a caption line has a word from Promo words, like a casino or promo code plug, and shows Undo. It reads the video's own captions, so a video without any plays as usual.	Пропускает часть видео, где строка субтитров содержит слово из списка Рекламные слова, например рекламу казино или промокода, и показывает Отменить. Читает собственные субтитры видео, поэтому видео без них воспроизводится как обычно.
+Promo words	Рекламные слова
+Separate words or phrases with commas, like casino, promo code. Capital letters don't matter, and "a" & "b" or "a" !& "b" work as they do for Blocked caption words.	Разделяйте слова или фразы запятыми, например casino, promo code. Регистр не важен, а "a" & "b" или "a" !& "b" работают так же, как в Заблокированные слова в подписях.
+Skipped a promo line	Рекламная строка пропущена
+Country and date text size	Размер текста страны и даты
+Use 0 to match the post date's size, or %1$d to %2$d. Sizes only the line under the caption and keeps Android's font scaling.	Укажите 0, чтобы размер совпадал с датой публикации, или от %1$d до %2$d. Меняет только строку под описанием и сохраняет масштаб шрифта Android.
+Post date's size	Размер даты публикации
+Country and date opacity	Непрозрачность страны и даты
+How solid the line under the caption is drawn, from 10 to 100. Lower lets more of the video show through.	Насколько плотно рисуется строка под описанием, от 10 до 100. Меньшее значение пропускает больше видео.
+Shadow under the country and date	Тень под страной и датой
+Draws a dark shadow under the line's letters so it stays readable on bright videos.	Рисует тёмную тень под буквами строки, чтобы её было видно на светлых видео.
+Tap brings the controls back	Касание возвращает кнопки
+A tap shows the hidden controls again instead of pausing the video. They hide again after the delay, or after %1$d seconds if the delay is shorter.	Касание снова показывает скрытые кнопки вместо паузы видео. Они снова скрываются после задержки или через %1$d сек., если задержка короче.
+For OLED screens. After 5 seconds without a touch, the buttons, caption and tabs over the video dim to the level below, and your next touch brings them back. Shift also moves everything on the feed a few pixels every 2 minutes.	Для OLED-экранов. Через 5 секунд без касаний кнопки, подпись и вкладки поверх видео затемняются до уровня ниже, а следующее касание возвращает их. Сдвиг также смещает всё в ленте на несколько пикселей каждые 2 минуты.
+Burn-in guard dim level	Уровень затемнения защиты от выгорания
+How solid the buttons, caption and tabs are while dimmed, from %1$d to %2$d. Lower dims them more.	Насколько плотными остаются кнопки, подпись и вкладки при затемнении, от %1$d до %2$d. Меньшее значение затемняет сильнее.
+# context: #501 Fade the controls out, a switch under Automatic Clear display
+Fade the controls out	Плавно скрывать кнопки
+The buttons, caption and tabs fade away instead of vanishing at once, and a touch during the fade brings them back. With Android's animations turned off they still vanish at once.	Кнопки, подпись и вкладки плавно исчезают, а не пропадают сразу, а касание во время исчезновения возвращает их. Если анимации Android выключены, они по-прежнему пропадают сразу.
+# context: #461 Date instead of age, a switch under Write the month as a word
+Date instead of age	Дата вместо возраста
+Recent videos show the date they were posted by the creator's name, like 10-12, in place of an age like 2d ago. Day before month and Write the month as a word change it the same way.	Новые видео показывают дату публикации рядом с именем автора, например 10-12, вместо возраста вроде 2 дн. назад. День перед месяцем и Писать месяц словом меняют её так же.
+Use this date format everywhere	Использовать этот формат даты везде
+Writes the dates on comments, the date headers in chats and the dates on search results the way the three rows above write the date by the creator's name.	Пишет даты у комментариев, заголовки с датой в чатах и даты в результатах поиска так же, как три строки выше пишут дату рядом с именем автора.
+# context: #503 Keep your place in chats, an Inbox switch under Show message times; the down arrow is the button that jumps a chat to its newest message
+Keep your place in chats	Сохранять место в чатах
+A chat you've scrolled up in stays where you were when you come back from a video or send a reply. Sending a regular message or tapping the down arrow still takes you to the newest.	Чат, который вы прокрутили вверх, остаётся на месте, когда вы возвращаетесь из видео или отправляете ответ. Обычное сообщение или нажатие на стрелку вниз по-прежнему переносит к самым новым.
+# context: #505 Fill wide videos too, a Playback switch right under Fill the screen with the video; it crops landscape and square videos to cover a phone held upright, which Fill alone leaves whole
+Fill wide videos too	Заполнять экран и широкими видео
+With the switch above on, landscape and square videos are cropped to cover the screen too, so only their middle shows. Off, they stay whole.	Когда переключатель выше включён, горизонтальные и квадратные видео тоже обрезаются, чтобы закрыть весь экран, и видна только их середина. Когда выключен, они показываются целиком.
+# context: Inbox > Streak: a random daily send time (#507)
+Random time each day	Случайное время каждый день
+Sends at a different time each day, somewhere between When to send and Latest time.	Отправляет каждый день в разное время, где-то между «Когда отправлять» и «Самое позднее время».
+Latest time	Самое позднее время
+The end of the random window. If it's earlier than When to send, the window runs past midnight.	Конец случайного окна. Если оно раньше, чем «Когда отправлять», окно переходит через полночь.
+# context: Jump to a date on Favorites grids (#508): the Favorites tab holds the videos you saved with the bookmark icon
+Jump to a date on Favorites grids	Переход к дате в сетках «Избранное»
+Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.	Добавляет кнопку в верхний угол сетки «Избранное», которая начинает список сохранённых видео с выбранного года или месяца, чтобы старые загружались без прокрутки мимо новых. Чтобы вернуться, выберите там «Последние в избранном».
+Newest saves	Последние в избранном
+# context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
+Pick a built-in font	Выбрать встроенный шрифт
+Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	Выберите один из %1$s шрифтов, которые входят в Hushfeed. Каждый показан в своём стиле.
+Built-in fonts	Встроенные шрифты
+Delete	Удалить
+Delete your picked posts	Удалять выбранные свои публикации
+Adds a trash button to the picking bar while every picked post is your own. It counts down from 5 so you can stop it, then deletes them from your account one at a time. A deleted post can't be brought back.	Добавляет кнопку корзины на панель выбора, когда все выбранные публикации ваши. Отсчитывает от 5, чтобы вы могли остановить, затем удаляет их из аккаунта по одной. Удалённую публикацию нельзя вернуть.
+Posts to delete: %1$d. Starting in %2$d	Публикаций для удаления: %1$d. Начало через %2$d
+Posts deleted: %1$d of %2$d	Удалено публикаций: %1$d из %2$d
+Swipe LIVEs in your Following row's order	Листать LIVE в порядке ряда «Подписок»
+After a LIVE you open from the row at the top of Following, swiping takes you through the row's other LIVEs in the order they sit there, starting with the next one. TikTok's own picks come after them.	После LIVE, открытого из ряда вверху «Подписок», свайп ведёт по остальным LIVE этого ряда в том порядке, в каком они там стоят, начиная со следующего. Подборка TikTok идёт после них.
+Remember saved videos	Запоминать сохранённые видео
+Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	Сохраняет на этом телефоне обложку, автора, подпись и дату публикации каждого видео в «Избранном», когда сетка его загружает. Если позже видео удалят или сделают приватным, на его плитке вместо серого квадрата будут сохранённая обложка и автор, а нажатие покажет остальное. Видео, которые пропали раньше, восстановить нельзя.
+Unavailable saved videos	Недоступные сохранённые видео
+See the saved videos that went away after Hushfeed remembered them	Сохранённые видео, которые пропали после того, как Hushfeed их запомнил
+Saved videos that go away show up here	Здесь появятся сохранённые видео, которые пропадут
+Unavailable saved videos cleared	Недоступные видео очищены
+Unavailable saved video	Недоступное сохранённое видео
+Posted %1$s	Опубликовано %1$s
+Remembered %1$s	Запомнено %1$s
+Unavailable since %1$s	Недоступно с %1$s
+# context: Number row under Round the corners on profile grids; how big the rounded corners are, in dp
+Corner size on profile grids	Размер скругления в сетке профиля
+# context: Summary of Corner size on profile grids; dp is the screen unit shown next to the number
+How round the corners are, in dp. TikTok's own cards use about 8.	Насколько скруглены углы, в dp. Карточки самого TikTok используют около 8.
+# context: Number row in the profile grid settings; extra space between the videos, in dp
+Gap between videos on profile grids	Отступ между видео в сетке профиля
+# context: Summary of Gap between videos on profile grids; 0 keeps the spacing TikTok draws itself
+Adds space between the videos on profile grids, on top of TikTok's own thin line. Use 0 for TikTok's spacing.	Добавляет отступ между видео в сетке профиля поверх тонкой линии самого TikTok. Укажите 0, чтобы оставить отступы TikTok.
+# context: Account facts line: the gifter points TikTok sent for the account (pay_grade now_diamond), shown beside Gifter level
+Gifter points	Очки дарителя
+# context: Account facts line: the points figure TikTok sent for the next gifter level (pay_grade next_diamond)
+Gifter points for the next level	Очки дарителя для следующего уровня
+# context: Account facts line: all the gifter points TikTok counted for the account (pay_grade total_diamond_count)
+Gifter points in total	Всего очков дарителя
+# context: Account facts line: web link to the account's profile picture at its smallest size
+Profile picture (small)	Фото профиля (маленькое)
+# context: Account facts line: web link to the account's profile picture at its middle size
+Profile picture (medium)	Фото профиля (среднее)
+# context: Account facts line: web link to the account's profile picture at its largest size
+Profile picture (large)	Фото профиля (большое)
+# context: Account facts line: web link to the cover picture TikTok keeps for the profile (cover_url)
+Profile cover	Обложка профиля
+# context: Switch in Hushfeed settings > App, under Account facts on profiles: draws each Account facts line as a rounded bar (#549)
+Account facts in rounded bars	Сведения об аккаунте в скруглённых плашках
+# context: Summary of Account facts in rounded bars; the line's name is small text above its value inside one bar (#549)
+Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.	Каждая строка в окне «Сведения об аккаунте» стоит в своей скруглённой плашке, название мелко над значением, так длинные значения легче читать. Нажмите на плашку, чтобы скопировать её значение.
+# context: Checklist row in Hushfeed settings > App, under Account facts on profiles: one box per Account facts line to leave off (#549)
+Hide lines in Account facts	Скрывать строки в сведениях об аккаунте
+# context: First summary line of Hide lines in Account facts; the second line is Nothing hidden. or Hidden: (#549)
+Pick what to leave off the Account facts sheet. The rest stays on it.	Выберите, что убрать из окна «Сведения об аккаунте». Остальное остаётся.
+# context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
+Profile picture links	Ссылки на фото профиля
+# context: Message on the Account facts sheet when the reader hid every line (#549)
+Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	Все строки скрыты. Снимите несколько отметок в «Скрывать строки в сведениях об аккаунте» в настройках Hushfeed.
+# context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
+Show the value before copying	Показывать значение перед копированием
+# context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
+The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.	Кнопки «Копировать имя», «Копировать имя пользователя», «Копировать ID пользователя» и «Копировать ID видео» в меню «Поделиться» открывают небольшое окно со значением и кнопкой «Копировать», а не копируют сразу. «Сведения об аккаунте» открываются внизу экрана, с кнопкой «Копировать» в каждой строке.
+# context: Title of the small sheet Copy name opens when Show the value before copying is on; the account's display name (nickname) (#549)
+Display name	Отображаемое имя
+# context: Title of the small sheet Copy username opens when Show the value before copying is on (#549)
+Username	Имя пользователя
+# context: Title of the small sheet Copy user ID opens when Show the value before copying is on (#549)
+User ID	ID пользователя
+# context: Title of the small sheet Copy video ID opens when Show the value before copying is on (#549)
+Video ID	ID видео
+# context: Button on the Account facts sheet when Show the value before copying is on; copies every line at once (#549)
+Copy all	Копировать всё
+# context: Toast after tapping one value in the Account facts sheet, which copies just that value
+Copied to the clipboard	Скопировано в буфер обмена
+# context: Summary of Account facts on profiles; the sheet lists what TikTok sent, and a tap on one value copies only that value
+A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, its gifter level and SecUID, how many posts, liked videos, favorites and reposts it has, when its username and display name last changed, whether it's private and whether its liked videos are public. Links to its profile picture and cover come last. Tap a value to copy just that one. Nothing extra is fetched.	В меню «Поделиться» профиля появляется кнопка «Сведения об аккаунте». Она показывает то, что TikTok уже прислал об аккаунте: когда он создан, его регион и язык, уровень дарителя и SecUID, сколько у него публикаций, понравившихся видео, избранного и репостов, когда последний раз менялись имя пользователя и отображаемое имя, закрыт ли он и открыты ли понравившиеся видео. Ссылки на фото профиля и обложку идут в конце. Нажмите на значение, чтобы скопировать только его. Ничего дополнительно не загружается.
+# context: Settings toggle title: a profile's Followers or Following count shows in yellow when that list is private
+Yellow counts for private lists	Жёлтые счётчики для скрытых списков
+# context: Settings toggle summary for Yellow counts for private lists; it also applies to your own profile
+On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.	В профиле, где список подписчиков или подписок скрыт, этот счётчик жёлтый, так что вы видите, что он скрыт, ещё до нажатия. Ваш тоже.
+# context: Settings toggle title: another app's username in a profile bio (IG, Snap, YT, X, Twitch, Threads, FB) becomes a tappable pill that opens its public page
+Links to other apps in bios	Ссылки на другие приложения в био
+# context: Settings toggle summary for Links to other apps in bios; IG, Snap, YT, X, Twitch, Threads and FB are the short names people type in bios and stay as written
+A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns into a pill in that app's color. Tapping it opens that account's public page in the app or your browser. Nothing is looked up before you tap.	Имя пользователя после IG, Snap, YT, X, Twitch, Threads или FB в био становится плашкой цвета этого приложения. Нажатие открывает публичную страницу аккаунта в приложении или браузере. До нажатия ничего не запрашивается.
+# context: Settings row title: pick a picture that stands in for the blue verified check beside your own name on your own profile, on this phone only
+Badge picture	Картинка значка
+# context: Settings row title: deletes the picked badge picture so the blue check comes back
+Remove the badge picture	Удалить картинку значка
+# context: Summary of the Badge picture row; Local verified badge is the name of the switch just above it
+Pick a picture to show in place of the blue check while Local verified badge is on. It's kept on this phone only and nobody else sees it.	Выберите картинку, которая будет вместо синей галочки, пока включён Локальный значок верификации. Она хранится только на этом телефоне, и её больше никто не видит.
+# context: Summary of the Badge picture row while the picked file is being read
+Reading the picture	Чтение картинки
+# context: Summary of the Remove the badge picture row
+Deletes the picture, and the blue check comes back.	Удаляет картинку, и синяя галочка возвращается.
+# context: Summary of the Remove the badge picture row when there is none
+No badge picture is kept	Картинка значка не сохранена
+# context: Banner after a badge picture was picked while Local verified badge is on
+Badge picture saved. Open your profile to see it.	Картинка значка сохранена. Откройте свой профиль, чтобы её увидеть.
+# context: Banner after a badge picture was picked while Local verified badge is off; Local verified badge is the switch's name
+Badge picture saved. Turn on Local verified badge to see it.	Картинка значка сохранена. Включите Локальный значок верификации, чтобы её увидеть.
+# context: Banner when the picked badge picture could not be written to TikTok's private storage
+Couldn't save the picture in TikTok's storage. Free up some space and try again.	Не удалось сохранить картинку в хранилище TikTok. Освободите немного места и попробуйте ещё раз.
+# context: Banner when the picked badge picture file is too big; %1$s is the size limit in megabytes
+That picture is larger than %1$s MB. Choose a smaller one.	Эта картинка больше %1$s МБ. Выберите поменьше.
+# context: Banner when the picked badge file is not an image; PNG, JPEG and WebP are file formats and stay as written
+That file isn't a picture this phone can open. Choose a PNG, JPEG or WebP.	Этот файл не картинка, которую может открыть телефон. Выберите PNG, JPEG или WebP.
+# context: Banner after the badge picture was deleted
+Badge picture removed. Your profile shows the blue check again.	Картинка значка удалена. В профиле снова синяя галочка.
+# context: Banner when deleting the badge picture failed
+Couldn't remove the badge picture. Try again.	Не удалось удалить картинку значка. Попробуйте ещё раз.
+Keep the letters after the flag	Оставлять буквы после флага
+Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.	Показывает две буквы страны рядом с её флагом, чтобы даже незнакомый флаг подсказывал, откуда он.
+Write grid dates the way TikTok does	Писать даты в сетке как TikTok
+Profile grids show the date the way TikTok writes it by the creator's name, like 2d ago or 10-12, in place of Oct 12. Day before month, Write the month as a word and Date instead of age change it the same way.	Сетки профилей показывают дату так, как TikTok пишет её рядом с именем автора, например 2 дн. назад или 10-12, вместо Oct 12. День перед месяцем, Писать месяц словом и Дата вместо возраста меняют её так же.
+Where the date goes on grids	Место даты в сетке
+Under the view count	Под числом просмотров
+After the view count	После числа просмотров
+Above the view count	Над числом просмотров
+Above the view count takes the video length along with the date.	«Над числом просмотров» переносит вместе с датой и длительность видео.
+Show notices at the top	Показывать уведомления сверху
+Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Показывает уведомления Hushfeed, например о завершённом сохранении или «Отменить» после блокировки, сразу под строкой состояния, а не над панелью вкладок. Смахните уведомление влево или вправо, чтобы закрыть его.
+Blur behind notices	Размывать фон уведомлений
+Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Размывает видео за уведомлениями Hushfeed, чтобы они выглядели как матовое стекло. Нужен Android 12 или новее. Вне видео они сохраняют обычный тёмный вид.
+# context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
+Glass sheets and menus	Стеклянные панели и меню
+# context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
+Draws the comment sheet, the share sheet, a video's long-press menu, the profile's side menu and Hushfeed's own windows as glass in their own color, with a thin bright edge. On Android 12 and up what's behind them is blurred. Glass opacity and Pill corners set how solid and how round they are. A LIVE room's own panels stay as they are.	Показывает панель комментариев, панель «Поделиться», меню долгого нажатия на видео, боковое меню профиля и собственные окна Hushfeed как стекло их собственного цвета с тонкой светлой каймой. На Android 12 и новее то, что за ними, размывается. Прозрачность стекла и Углы плашки задают, насколько они плотные и скруглённые. Собственные панели LIVE-эфира остаются как есть.
+# context: Settings toggle title under Show follow status: edit counts and pictures of someone else's profile, shown only on this phone
+Local edits on other profiles	Локальные правки чужих профилей
+# context: Settings toggle summary for Local edits on other profiles; Edit on this phone and Use TikTok's are button labels and must match their own rows
+Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. A cover shows only where TikTok shows a picture background. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	Добавляет кнопку «Изменить на этом телефоне» под @именем пользователя в чужом профиле. Задайте число подписчиков, подписок и лайков и выберите для аккаунта фото профиля и обложку. Обложка видна только там, где TikTok показывает фон с картинкой. Всё хранится на этом телефоне, в TikTok ничего не отправляется, а кнопка «Значения TikTok» в редакторе возвращает профиль как было.
+# context: Small button under the @username on someone else's profile; opens an editor whose changes show only on this phone
+Edit on this phone	Изменить на этом телефоне
+# context: Explanation at the top of the editor for someone else's profile counts and pictures
+Leave a field empty to show TikTok's count. Only this phone shows these, and nothing is sent to TikTok.	Оставьте поле пустым, чтобы показать число из TikTok. Эти значения видны только на этом телефоне, и в TikTok ничего не отправляется.
+# context: Button in the editor for someone else's profile: choose a photo to show as their avatar on this phone
+Pick a profile picture	Выбрать фото профиля
+# context: Button in the editor for someone else's profile: choose a photo to show as their profile cover (background) on this phone
+Pick a cover	Выбрать обложку
+# context: Dialog button in the editor for someone else's profile: drop this phone's counts and pictures for it and show TikTok's own again
+Use TikTok's	Значения TikTok
+# context: Toast and editor status line after a picked picture is kept for someone else's profile
+Picture saved on this phone	Фото сохранено на телефоне
+# context: Toast when a picked picture for someone else's profile couldn't be read or kept, after the editor was closed
+Couldn't use that picture. Pick another.	Не удалось использовать фото. Выберите другое.
+# context: Toast after saving counts for someone else's profile; they show once the profile is opened again
+Saved. Open the profile again.	Сохранено. Откройте профиль снова.
+# context: Toast after Use TikTok's: someone else's profile shows TikTok's own counts once it's opened again
+Reset to TikTok's. Open the profile again.	Сброшено. Откройте профиль снова.
+# context: Settings row title on Hushfeed's main page, under Settings theme: moving colors on a few texts
+Animated text	Анимированный текст
+# context: Animated text choice: TikTok's cyan and red drifting slowly along the text
+Gradient	Градиент
+# context: Animated text choice: rainbow hues running along the text
+Rainbow	Радуга
+# context: Note under Animated text when the build has Show follow status; keep @username as written
+Moves colors along the row titles in these settings and along your name and @username at the top of your profile. When the phone's animations are off, the colors hold still.	Двигает цвета по заголовкам строк в этих настройках и по вашему имени и @username вверху профиля. Когда анимации на телефоне выключены, цвета не двигаются.
+# context: Note under Animated text when the build has no Show follow status
+Moves colors along the row titles in these settings. When the phone's animations are off, the colors hold still.	Двигает цвета по заголовкам строк в этих настройках. Когда анимации на телефоне выключены, цвета не двигаются.
+# context: Downloads row title; Save whole profile is the share sheet button it adds
+Save whole profile in the share sheet	«Сохранить весь профиль» в меню «Поделиться»
+# context: Summary of the row above; Download is the phone's folder name and stays as written
+Adds Save whole profile when you share someone's profile. It scrolls their grid at a person's pace to load posts, then saves the profile picture, the cover, a details file and the posts in one folder named for the account, in Download. Anything that opens over the profile, like a CAPTCHA, stops it.	Добавляет «Сохранить весь профиль», когда вы делитесь чужим профилем. Прокручивает сетку в темпе человека, чтобы загрузить публикации, затем сохраняет фото профиля, обложку, файл с данными и публикации в одну папку с именем аккаунта в Download. Всё, что открывается поверх профиля, например CAPTCHA, останавливает его.
+# context: Downloads row title: how many posts Save whole profile takes
+Posts in a whole profile save	Публикации при сохранении всего профиля
+# context: Summary of the row above; %1$s is the most it takes
+How many posts to save, counted from the top of the profile grid, up to %1$s. With 0 it saves only the picture, the cover and the details file.	Сколько публикаций сохранить, считая сверху сетки профиля, до %1$s. При 0 сохраняются только фото, обложка и файл с данными.
+# context: One form of the count under Posts in a whole profile save
+%1$s post	%1$s публикация
+# context: Other form of the count under Posts in a whole profile save
+%1$s posts	%1$s публикаций
+%1$s posts|few	%1$s публикации
+%1$s posts|many	%1$s публикаций
+%1$s posts|one	%1$s публикация
+# context: Downloads row title: the quality Save whole profile saves videos at
+Whole profile video quality	Качество видео для всего профиля
+# context: Choice under Whole profile video quality; Video download quality is that row's title
+Same as Video download quality	Как «Качество скачиваемого видео»
+# context: Button in a profile's share sheet
+Save whole profile	Сохранить весь профиль
+# context: Toast while Save whole profile scrolls the grid
+Loading the profile's posts	Загружаем публикации профиля
+# context: Toast when the share sheet stayed open over the profile
+Close the share sheet and try again	Закройте меню «Поделиться» и повторите
+# context: Toast when Save whole profile is tapped during another one
+A profile is already being saved	Профиль уже сохраняется
+# context: Toast when a CAPTCHA, dialog or sheet opened while the posts loaded; nothing was saved
+Stopped. Something opened over the profile.	Остановлено. Поверх профиля что-то открылось.
+# context: Toast when the profile was left while its posts loaded
+Stopped because you left the profile	Остановлено: вы покинули профиль
+# context: Toast when Save whole profile failed before any file
+The profile couldn't be saved. Try again.	Не удалось сохранить профиль. Повторите попытку.
+# context: Banner after Save whole profile; %1$s is the folder
+Saved the profile to %1$s	Профиль сохранён в %1$s
+# context: Second line of the banner when the grid stopped short of the posts asked for
+TikTok stopped loading more posts	TikTok перестал загружать публикации
+# context: Second line of the banner when the profile's grid had no posts, a private one for example
+TikTok showed no posts to save	TikTok не показал публикаций для сохранения
+# context: Kind of save named in the notice about saves TikTok closed during
+Whole profile	Весь профиль
+# context: Downloads row title; Followers and Following are TikTok's two list pages
+Export button on Followers and Following	Кнопка экспорта в «Подписчиках» и «Подписках»
+# context: Summary of the row above; Download/Hushfeed is the phone's folder and stays as written
+Adds an Export button to anyone's Followers and Following lists. It scrolls the list at a person's pace to load more accounts, then saves each one's username, name, user ID and follow status in Download/Hushfeed. A private list stays private, and anything that opens over the list, like a CAPTCHA, stops it.	Добавляет кнопку экспорта в списки «Подписчики» и «Подписки» любого человека. Прокручивает список в темпе человека, чтобы загрузить больше аккаунтов, затем сохраняет имя пользователя, имя, ID пользователя и статус подписки каждого в Download/Hushfeed. Закрытый список остаётся закрытым, а всё, что открывается поверх списка, например CAPTCHA, останавливает экспорт.
+# context: Downloads row title: how many accounts the Followers or Following export takes
+Accounts in a list export	Аккаунты при экспорте списка
+# context: Summary of the row above; %1$s is the most it takes
+How many accounts to save, counted from the top of the list, up to %1$s. With 0 it saves only the accounts already loaded.	Сколько аккаунтов сохранить, считая сверху списка, до %1$s. При 0 сохраняются только уже загруженные аккаунты.
+# context: One form of the count under Accounts in a list export
+%1$s account	%1$s аккаунт
+# context: Other form of the count under Accounts in a list export
+%1$s accounts	%1$s аккаунтов
+%1$s accounts|few	%1$s аккаунта
+%1$s accounts|many	%1$s аккаунтов
+%1$s accounts|one	%1$s аккаунт
+# context: Downloads row title: CSV or JSON for the Followers and Following export
+List export file type	Тип файла при экспорте списка
+# context: Choice under List export file type; a file format name
+CSV	CSV
+# context: Choice under List export file type; a file format name
+JSON	JSON
+# context: Toast when Export was tapped on an empty or private list; nothing was saved
+No accounts are showing in this list	В этом списке нет аккаунтов
+# context: Toast while the export scrolls the Followers or Following list
+Loading more of the list	Загружаем ещё часть списка
+# context: Toast when a CAPTCHA, dialog or sheet opened while the list loaded; what loaded is still saved
+Stopped. Something opened over the list.	Остановлено. Поверх списка что-то открылось.
+# context: Toast when the list was left while it loaded; what loaded is still saved
+Stopped because you left the list	Остановлено: вы покинули список
+# context: Toast when TikTok raised its anti-crawler check while the list loaded; what loaded is still saved
+Stopped. TikTok asked for a check.	Остановлено. TikTok запросил проверку.
+# context: Toast when the list's error page came up while it loaded; what loaded is still saved
+Stopped. TikTok showed an error.	Остановлено. TikTok показал ошибку.
+# context: Feed tabs row title: TikTok's Community top tab moves to the bottom bar
+Community in the bottom bar	«Сообщество» в нижней панели
+# context: Summary of the row above; Friends and Discover are TikTok's names for the bottom tabs that usually sit in that second spot
+Community leaves the tabs at the top of the feed and gets a button in the bottom bar, with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it takes the place of Friends or Discover there.	«Сообщество» уходит из вкладок вверху ленты и получает кнопку в нижней панели со значком самого TikTok. TikTok разрешает ставить её только на второе место, поэтому там она занимает место «Друзей» или «Интересного».
+# context: Inbox settings row title; opens a checklist of notification kinds the red count or dot on TikTok's Inbox tab, and the bubble over it, don't count
+Leave out of the Inbox badge	Не учитывать в значке «Входящих»
+# context: Summary of the row above; the badge is the red count or dot on TikTok's Inbox tab, the bubble the one that pops up over it when TikTok opens
+Pick which notifications the Inbox badge and the bubble over it don't count. They still show in your Inbox. This applies the next time a count comes in.	Выберите уведомления, которые не учитываются в значке «Входящих» и во всплывающем значке над ним. Они по-прежнему видны во «Входящих». Это сработает со следующего обновления счётчика.
+# context: Choice in the notification kind checklists: every notification that isn't likes, comments, mentions, followers, direct messages or LIVE
+System and other notices	Системные и прочие уведомления
+# context: Inbox settings row title; opens a checklist of notification kinds that never show in TikTok's Inbox
+Keep out of the Inbox	Не показывать во «Входящих»
+# context: Summary of the row above; the Activity page is the one TikTok's Activity row in the Inbox opens, with a tab per kind, and the badge is the red count or dot on the Inbox tab
+Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.	Выберите уведомления, которые никогда не появятся во «Входящих». Их строки пропадут из «Входящих», страница «Активность» уберёт их из всех списков, кроме их собственной вкладки, а значок «Входящих» перестанет их учитывать.
+# context: Settings row title under Hold TikTok's save button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
+Hold saves with	Удержание сохраняет через
+# context: Choice in the Hold saves with list. The hold goes wherever the share sheet's Download button goes
+Same as Download	Как «Скачать»
+# context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
+Your other app	Ваше другое приложение
+# context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
+Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Ваше другое приложение задаётся в «Отправлять ссылки в другое приложение». С Hushfeed удержание сохраняет здесь, даже если оно задано. С «Ваше другое приложение» только удержание отправляет туда ссылку, а всё остальное сохраняется здесь.
+# context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
+Save sound	Сохранить звук
+# context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
+Save sound button in the share sheet	Кнопка «Сохранить звук» в меню «Поделиться»
+# context: Summary of the row above. Sound format is a row title on the same page, and Music is the phone's music folder, left in English
+Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.	Добавляет «Сохранить звук» рядом со «Скачать», когда вы делитесь видео, чтобы сохранить только его звук. Используется формат, выбранный в «Формат звука», а на Android 10 и новее файл попадает в Music, в папку с тем же именем, что и ваши видео.
+# context: Toast after tapping Save sound in the share sheet on a post that has no sound Hushfeed can fetch
+This video has no sound to save	У видео нет звука для сохранения
+Best quality for Offline videos	Лучшее качество для офлайн-видео
+Saves offline videos in the sharpest quality TikTok has instead of the lighter one it usually picks. Each video takes more storage. Videos you already saved stay as they are.	Сохраняет офлайн-видео в самом чётком качестве, которое есть в TikTok, а не в более лёгком, которое он обычно выбирает. Каждое видео занимает больше места. Уже сохранённые видео остаются как есть.
