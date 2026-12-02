@@ -37,7 +37,7 @@ public final class SettingsHeader extends Preference {
     /** The resource patch that gives TikTok Adrmodtt's launcher icon. */
     static final String LAUNCHER_ICON_PATCH = "customLauncherIcon";
     /** The product name, which reads the same in every language and is not translated. */
-    private static final String NAME_TEXT = "Adrmodtt";
+    private static final String NAME_TEXT = "AWTMODS";
 
     SettingsHeader(Context context) {
         super(context);

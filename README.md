@@ -1,11 +1,11 @@
 ![Adrmodtt. Take back your feed with focused controls for filtering, gestures, playback, downloads and privacy.](assets/readme-hero.png)
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-0.86.0-6f42c1.svg" /></a>
+  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-1.2.0-6f42c1.svg" /></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPLv3-blue.svg" /></a>
   <a href="https://www.android.com/"><img alt="platform" src="https://img.shields.io/badge/platform-Android-3ddc84.svg" /></a>
   <a href="https://github.com/MorpheApp/morphe-manager"><img alt="Morphe" src="https://img.shields.io/badge/works%20with-Morphe-00b894.svg" /></a>
-  <a href="https://github.com/SysAdminDoc/hushfeed/discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/SysAdminDoc/hushfeed?color=0969da" /></a>
+  <a href="https://github.com/AWTMODS/awt-tiktok-patch/discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/AWTMODS/awt-tiktok-patch?color=0969da" /></a>
   <a href="https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/"><img alt="TikTok 48.0.4" src="https://img.shields.io/badge/TikTok-48.0.4-ff0050.svg" /></a>
 </p>
 
@@ -25,12 +25,12 @@ AWT TikTok Patch is a set of [Morphe](https://github.com/MorpheApp/morphe-manage
 
 Most switches start off, so a freshly patched TikTok looks and works the way it ships until you turn something on. What changed in each version is in the [changelog](CHANGELOG.md).
 
-**[Add Hushfeed to Morphe](https://morphe.software/add-source?github=SysAdminDoc%2Fhushfeed)** | [Download the latest bundle](https://github.com/SysAdminDoc/hushfeed/releases/latest) | [Browse the 151 source patches](#patches)
+**[Add AWT TikTok Patch to Morphe](https://morphe.software/add-source?github=AWTMODS%2Fawt-tiktok-patch)** | [Download the latest bundle](https://github.com/AWTMODS/awt-tiktok-patch/releases/latest) | [Browse the 151 source patches](#patches)
 
 > [!IMPORTANT]
 > Hushfeed targets the global TikTok package, `com.zhiliaoapp.musically`, version [48.0.4](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tik-tok-including-musical-ly-48-0-4-release/). Patch that exact build, as the bundle or the APK ([step 1](#install) says which). See [Supported target](#supported-target) for the build details.
 
-Hushfeed v0.86.0 contains 158 patches for TikTok 48.0.4. New in this one: TikTok 48.0.4, a Save sound button, glass sheets and menus, Followers exports and SIM presets that take turns. It needs Morphe Manager 2.8.0 or newer.
+AWT TikTok Patch v1.2.0 contains 158 patches for TikTok 48.0.4. New in this one: TikTok 48.0.4, a Save sound button, glass sheets and menus, Followers exports and SIM presets that take turns. It needs Morphe Manager 2.8.0 or newer.
 
 The main branch contains 159 patches, the same set as v0.86.0.
 
@@ -56,7 +56,7 @@ The block, hide, sound and Not interested buttons Adrmodtt can put on a video:
 
    On Android 11 and newer, Morphe Manager checks that TikTok's own key signed the file and warns you if it didn't. That warning means the file was changed after TikTok published it, so download it again.
 2. Use Morphe Manager 2.8.0 or newer. Hushfeed bundles after v0.85.0 are built against patcher 2.6.0, which Manager 2.8.0 was the first to ship, and older Managers won't load them (v0.85.0 itself still loads in 2.7.0). morphe-desktop 2.4.0 or newer works from a computer. Give it 2 GB of memory (`java -Xmx2g -jar morphe-desktop-2.4.0-all.jar patch ...`), because with every patch picked it runs out at 1 GB, which is Java's default on a computer with 4 GB of RAM. Universal ReVanced Manager can't import a Morphe bundle at all ([its issue #733](https://github.com/Jman-Github/Universal-ReVanced-Manager/issues/733)).
-3. Add Hushfeed as a source. On the phone, open [Add Hushfeed to Morphe](https://morphe.software/add-source?github=SysAdminDoc%2Fhushfeed). If **Open in Morphe** leaves you in the browser, open Morphe Manager, tap **Sources**, tap **+**, and paste `https://github.com/SysAdminDoc/hushfeed`. You can also download the `.mpp` file from the [latest release](https://github.com/SysAdminDoc/hushfeed/releases/latest) and load it as a local bundle. It's a patch bundle, not a TikTok APK.
+3. Add Hushfeed as a source. On the phone, open [Add AWT TikTok Patch to Morphe](https://morphe.software/add-source?github=AWTMODS%2Fawt-tiktok-patch). If **Open in Morphe** leaves you in the browser, open Morphe Manager, tap **Sources**, tap **+**, and paste `https://github.com/AWTMODS/awt-tiktok-patch`. You can also download the `.mpp` file from the [latest release](https://github.com/AWTMODS/awt-tiktok-patch/releases/latest) and load it as a local bundle. It's a patch bundle, not a TikTok APK.
 4. Pick the patches. Simple mode in Morphe Manager selects 139 of the 157 Hushfeed patches. The other 18 need Expert mode in Manager settings, and [Patches](#patches) says why each one stays out. Manager shows all 159 Hushfeed patches in eleven categories you can expand or collapse. Leave **Use embedded VM** on under **Settings > Patcher**, since it lets the patcher use whatever memory the phone can spare. Patch TikTok with Hushfeed's patches alone. Another source picked beside it can add to the memory patching needs, and its patches can change the same TikTok code Hushfeed does. Where Manager runs as a 32-bit app, Manager 2.7.0 gives the patcher 1.5 GB at most. On a phone with that limit, every Hushfeed patch went through on TikTok 47.9.3's bundle in about two and a half minutes, and on the APK in about three. The APK comes close to the limit, so the bundle is the safer pick there.
 5. Patch the original file from step 1. Hushfeed stops with an error on an APK it has already patched. Keep the manager's existing signing key, because an update only installs over your copy, with your login intact, when it's signed with the same key.
 6. Install the patched APK. If TikTok from Google Play is still on the phone, uninstall it first. Android won't put the patched app over it because they're signed with different keys. Uninstalling erases TikTok's data on the phone, so you'll log in again, and drafts you haven't posted go with it. Then open TikTok and go to **Settings and privacy**. Hushfeed is the first row, and [Settings](#settings) has two quicker ways in.
