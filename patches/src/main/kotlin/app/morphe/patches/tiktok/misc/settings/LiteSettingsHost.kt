@@ -48,8 +48,8 @@ private const val JAVA_ARRAY_LIST = "Ljava/util/ArrayList;"
 private const val VIEW_CLICK_LISTENER = "Landroid/view/View\$OnClickListener;"
 private const val LITE_PROFILE_MENU = "TikTok Lite's profile menu"
 
-/** The title of TikTok's own Hushfeed row in Settings and privacy, which Lite's row shows too. */
-internal const val HUSHFEED_ROW_TITLE = "Hushfeed"
+/** The title of TikTok's own AWTMODS row in Settings and privacy, which Lite's row shows too. */
+internal const val HUSHFEED_ROW_TITLE = "AWTMODS"
 
 internal object OwnSettingsActivityFingerprint : Fingerprint(
     definingClass = "Lapp/morphe/extension/tiktok/settings/TikTokActivityHook;",

@@ -1,5 +1,5 @@
 {
-  "version": "v0.88.0",
+  "version": "v1.3.0",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -15,6 +15,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -85,6 +89,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -228,6 +236,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -286,6 +298,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -336,6 +352,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -835,6 +855,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -893,6 +917,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -942,6 +970,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1249,6 +1281,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1298,6 +1334,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1356,6 +1396,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1431,6 +1475,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1470,6 +1518,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1762,6 +1814,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1835,6 +1891,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -1908,6 +1968,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -1975,6 +2039,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2024,6 +2092,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2073,6 +2145,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -2145,6 +2221,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -2217,6 +2297,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2256,6 +2340,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2295,6 +2383,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2345,6 +2437,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2720,6 +2816,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -2850,6 +2950,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3097,6 +3201,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3145,6 +3253,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3184,6 +3296,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3278,6 +3394,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3412,6 +3532,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3488,6 +3612,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -3605,6 +3733,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3643,6 +3775,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -3706,6 +3842,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3755,6 +3895,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3804,6 +3948,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -3854,6 +4002,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -3981,6 +4133,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -4171,6 +4327,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4220,6 +4380,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4269,6 +4433,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4318,6 +4486,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4366,6 +4538,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4405,6 +4581,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -4444,6 +4624,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -5066,6 +5250,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -5436,6 +5624,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5512,6 +5704,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5614,6 +5810,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5652,6 +5852,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5691,6 +5895,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5730,6 +5938,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5805,6 +6017,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5844,6 +6060,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -5893,6 +6113,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -6038,6 +6262,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6087,6 +6315,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6135,6 +6367,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6174,6 +6410,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6224,6 +6464,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6318,6 +6562,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6367,6 +6615,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6416,6 +6668,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6483,6 +6739,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6532,6 +6792,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6581,6 +6845,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6630,6 +6898,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -6688,6 +6960,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7052,6 +7328,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7101,6 +7381,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7231,6 +7515,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7280,6 +7568,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7356,6 +7648,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7405,6 +7701,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7463,6 +7763,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7512,6 +7816,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -7551,6 +7859,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -8272,6 +8584,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8321,6 +8637,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -8394,6 +8714,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8524,6 +8848,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -8615,6 +8943,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8663,6 +8995,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8702,6 +9038,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8769,6 +9109,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8818,6 +9162,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8867,6 +9215,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8916,6 +9268,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -8965,6 +9321,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9023,6 +9383,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9486,6 +9850,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9535,6 +9903,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9592,6 +9964,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9631,6 +10007,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9682,6 +10062,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9830,6 +10214,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9889,6 +10277,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -9983,6 +10375,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10076,6 +10472,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -10140,6 +10540,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10225,6 +10629,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10310,6 +10718,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10359,6 +10771,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10408,6 +10824,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10475,6 +10895,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10524,6 +10948,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10573,6 +11001,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10640,6 +11072,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10797,6 +11233,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10846,6 +11286,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -10896,6 +11340,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11035,6 +11483,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -11152,6 +11604,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11191,6 +11647,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11284,6 +11744,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11322,6 +11786,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11360,6 +11828,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11408,6 +11880,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11447,6 +11923,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11505,6 +11985,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11554,6 +12038,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11593,6 +12081,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11651,6 +12143,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11699,6 +12195,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11738,6 +12238,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -11865,6 +12369,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -11956,6 +12464,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -11996,7 +12508,7 @@
     },
     {
       "name": "Settings",
-      "description": "Adds the Hushfeed settings page to TikTok, at the top of Settings and privacy. Pressing and holding For You at the top of the feed opens it too. In TikTok Lite, it's the first row in the menu at the top of your profile, and pressing and holding the app's icon offers Open Hushfeed settings. That page is where you turn Hushfeed's features on and off, and pick any of TikTok's own Settings and privacy rows to hide. Works as soon as you patch it in, with no switch.",
+      "description": "Adds the AWTMODS settings page to TikTok, at the top of Settings and privacy. Pressing and holding For You at the top of the feed opens it too. In TikTok Lite, it's the first row in the menu at the top of your profile, and pressing and holding the app's icon offers Open AWTMODS settings. That page is where you turn AWTMODS's features on and off, and pick any of TikTok's own Settings and privacy rows to hide. Works as soon as you patch it in, with no switch.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -12004,6 +12516,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -12298,6 +12814,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12445,6 +12965,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12494,6 +13018,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -12648,6 +13176,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12751,6 +13283,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12800,6 +13336,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12849,6 +13389,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -12997,6 +13541,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13099,6 +13647,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13148,6 +13700,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13215,6 +13771,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13264,6 +13824,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13313,6 +13877,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13362,6 +13930,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13411,6 +13983,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13469,6 +14045,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13518,6 +14098,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13567,6 +14151,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13616,6 +14204,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13665,6 +14257,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13714,6 +14310,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13763,6 +14363,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13812,6 +14416,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -13881,6 +14489,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14040,6 +14652,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14089,6 +14705,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14200,6 +14820,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ],
         "com.zhiliaoapp.musically.go": [
@@ -14263,6 +14887,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14312,6 +14940,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14361,6 +14993,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14400,6 +15036,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14449,6 +15089,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
@@ -14498,6 +15142,10 @@
       ],
       "compatiblePackages": {
         "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
           "48.2.1"
         ]
       },
