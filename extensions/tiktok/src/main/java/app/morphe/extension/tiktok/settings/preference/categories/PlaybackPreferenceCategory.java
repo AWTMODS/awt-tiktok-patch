@@ -46,6 +46,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.feedMuteEnabled || SettingsStatus.keepPulledSoundsEnabled
                 || SettingsStatus.originalAudioEnabled
                 || SettingsStatus.backgroundPlayEnabled || SettingsStatus.pictureInPictureEnabled
+                || SettingsStatus.liteBackgroundPlayEnabled
                 || SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
                 || SettingsStatus.stopVideoLoopingEnabled || SettingsStatus.resumeVideoAfterScrollEnabled
                 // The comment sheet switch is a playback switch, and on a bundle with the
@@ -116,6 +117,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Keep a photo story on screen until you tap or swipe, instead of moving on "
                             + "after a few seconds.",
                     Settings.STORY_PHOTO_HOLD));
+            addPreference(new TogglePreference(context, "Show likes on stories",
+                    "Show the like count under the like button on someone else's story, when "
+                            + "TikTok sends it. Your own like adds to it.",
+                    Settings.STORY_LIKE_COUNT));
         }
         if (SettingsStatus.liveControlsEnabled) {
             addPreference(new TogglePreference(context, "Stop LIVE previews opening by themselves",
@@ -130,6 +135,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "A LIVE in the feed can show a Summary card that sums up the stream. This keeps "
                             + "it hidden.",
                     Settings.HIDE_LIVE_AI_SUMMARY));
+            addPreference(new TogglePreference(context, "Show the LIVE itself, not its highlight",
+                    "A LIVE in the feed can play a highlight from earlier in the stream, with a label "
+                            + "over it, until you open it. This plays what's on the LIVE right now instead.",
+                    Settings.LIVE_PREVIEW_NO_HIGHLIGHT));
             addPreference(new TogglePreference(context, "Show exact LIVE viewer counts",
                     "A LIVE room shows how many people are watching as a rounded number like 1.2K. "
                             + "This shows the exact count instead.",
@@ -268,6 +277,23 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts "
                             + "them in the menu you get by holding the middle of a LIVE.",
                     Settings.LIVE_BUTTONS_IN_MENU));
+            addPreference(new TogglePreference(context, "Hushfeed menu in a LIVE's share panel",
+                    "Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the "
+                            + "small window's menu over the room, so you can change quality, record or "
+                            + "share without leaving full screen.",
+                    Settings.LIVE_SHARE_MENU));
+            addPreference(new TogglePreference(context, "Share in a LIVE's small window",
+                    "Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's "
+                            + "share sheet while the LIVE keeps playing in the window. Nothing goes to "
+                            + "TikTok, so it works with Ghost mode on.",
+                    Settings.LIVE_WINDOW_SHARE));
+            addPreference(new ChoicePreference(context, "The small window's button opens",
+                    Settings.LIVE_WINDOW_SHARE_OPENS,
+                    app.morphe.extension.tiktok.live.LivePipRecord.OPENS_LABELS,
+                    app.morphe.extension.tiktok.live.LivePipRecord.OPENS_VALUES)
+                    .withNote("Hushfeed's menu switches the stream quality, records, copies the host's "
+                            + "username, shares the LIVE and sets the recording quality. The share sheet "
+                            + "has Record too on Android 14 or later."));
             addPreference(new TogglePreference(context, "LIVE name alerts",
                     "Tells you when your name comes up in a LIVE, in the chat or said out loud in a room "
                             + "with captions on. You get a notification when TikTok's notifications are on, "
@@ -320,7 +346,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         if (SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
                 || SettingsStatus.videoFitEnabled || SettingsStatus.feedMuteEnabled
                 || SettingsStatus.keepPulledSoundsEnabled || SettingsStatus.originalAudioEnabled
-                || SettingsStatus.backgroundPlayEnabled
+                || SettingsStatus.backgroundPlayEnabled || SettingsStatus.liteBackgroundPlayEnabled
                 || SettingsStatus.pictureInPictureEnabled) {
             addPreference(new SectionHeadingPreference(context, "Player"));
         }
@@ -500,6 +526,14 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "for one video and other videos stop as usual. Has no effect while "
                             + "Keep playing in the background is on. Restart TikTok to apply this.",
                     Settings.BACKGROUND_PLAY_MENU));
+        } else if (SettingsStatus.liteBackgroundPlayEnabled) {
+            // TikTok Lite (#611) keeps its own feed player going, which starts a video over by
+            // itself, and its long-press menu has no background play row to add.
+            addPreference(new TogglePreference(context, "Keep playing in the background",
+                    "The video you're watching keeps playing after you leave TikTok Lite or turn "
+                            + "the screen off, with a notification to pause it or close it. "
+                            + "Restart TikTok Lite to apply this.",
+                    Settings.BACKGROUND_PLAY));
         }
         if (SettingsStatus.pictureInPictureEnabled) {
             addPreference(new TogglePreference(context, "Keep watching in a small window",
@@ -509,6 +543,19 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "on videos you open from a profile, search or a sound. Needs Android 8 "
                             + "or later.",
                     Settings.PICTURE_IN_PICTURE));
+            addPreference(new TogglePreference(context, "Hushfeed menu in the small window",
+                    "Puts a button in a video's small window that opens Hushfeed's menu with Save "
+                            + "video, Copy username and Share. Previous moves into the menu, and Next "
+                            + "too while the window is at its smallest. The video keeps playing in the "
+                            + "window.",
+                    Settings.PICTURE_IN_PICTURE_MENU));
+            // The line follows the room pages Ghost mode's hooks hand over (#554).
+            if (SettingsStatus.ghostModeEnabled) {
+                addPreference(new TogglePreference(context, "LIVE time and viewers in the small window",
+                        "A LIVE in the small window shows how long it has been on and how many "
+                                + "people are watching beside the video, with Ghost mode off too.",
+                        Settings.LIVE_WINDOW_LINE));
+            }
         }
 
         if (SettingsStatus.playbackSpeedEnabled) {
@@ -591,6 +638,13 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                         "Hides TikTok's message when you pick a speed from the menu, or lock or unlock one with a hold.",
                         Settings.HIDE_SPEED_TOASTS));
             }
+            if (SettingsStatus.seeThroughLockPromptEnabled) {
+                addPreference(new TogglePreference(context, "See-through lock prompt",
+                        "Draws the prompt to pull down and lock the hold speed like the floating bottom bar, a dark "
+                                + "see-through pill, so the video shows behind it. It still turns white once "
+                                + "letting go locks.",
+                        Settings.SEE_THROUGH_LOCK_PROMPT));
+            }
         }
         if (SettingsStatus.playbackQualityEnabled || SettingsStatus.sdrPlaybackEnabled
                 || SettingsStatus.h264PlaybackEnabled) {
@@ -620,7 +674,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(new TogglePreference(context, "Play SDR instead of HDR",
                     "HDR videos light the screen extra bright. This plays the standard (SDR) "
                             + "version instead, so the screen doesn't jump to full brightness. "
-                            + "Videos with no standard version still play in HDR.",
+                            + "On Android 13 and later it also draws videos inside TikTok instead "
+                            + "of on a layer of their own, so one with no standard version "
+                            + "(Dolby Vision, HDR10+) stays at normal brightness. "
+                            + "It can use a little more battery.",
                     Settings.PLAY_SDR));
         }
         if (SettingsStatus.h264PlaybackEnabled) {

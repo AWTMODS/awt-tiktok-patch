@@ -13,6 +13,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.SignedInUser;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.L10n;
 import java.io.File;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public final class OriginalPhotos {
      * a tap is never a tap that did nothing.
      */
     public static void startFromButton(Object aweme, Context context) {
-        startFromButton(aweme, context, false);
+        startFromButton(aweme, context, false, true);
     }
 
     /**
@@ -61,17 +62,26 @@ public final class OriginalPhotos {
      * own say over the app in Send links to another app (#570).
      */
     public static void startFromHold(Object aweme, Context context) {
-        startFromButton(aweme, context, true);
+        startFromButton(aweme, context, true, true);
     }
 
-    private static void startFromButton(Object aweme, Context context, boolean hold) {
+    /**
+     * Save video in the menu a video's small window opens (#413): the save button's, less the
+     * quality choice, since the window has no screen to ask on and the menu shows no dialog. The
+     * Downloads quality setting picks the rendition.
+     */
+    public static void startFromWindow(Object aweme, Context context) {
+        startFromButton(aweme, context, false, false);
+    }
+
+    private static void startFromButton(Object aweme, Context context, boolean hold, boolean ask) {
         if (aweme == null || context == null) {
             Utils.showToastShort(L10n.t("No video selected. Open a video first."));
             return;
         }
         if (PlayableVideo.refusedUpFront(aweme)) return;
         if (hold ? ExternalDownloader.handOffHold(aweme, context) : ExternalDownloader.handOff(aweme, context)) return;
-        if (QualityChoice.offer(aweme, context)) return;
+        if (ask && QualityChoice.offer(aweme, context)) return;
         if (!VideoDownloads.savesTheCover()) CoverSaver.beside(context, aweme);
         if (VideoDownloads.start(aweme, context)) return;
         boolean started;
@@ -141,9 +151,11 @@ public final class OriginalPhotos {
      *
      * <p>With Save photo posts as a video on, Adrmodtt makes that video itself, without the
      * logo and end card TikTok's render adds. Otherwise Download original photos saves the image.
+     * With neither on, Remove watermark still has Hushfeed make the video (#605): TikTok's render
+     * is the watermarked copy, the one Share, Download, Download as video saved.
      */
     public static boolean startImageAsVideo(Object aweme) {
-        boolean asVideo = SlideshowVideo.enabled();
+        boolean asVideo = SlideshowVideo.enabled() || cleanImageVideo();
         if (!asVideo && !Settings.DOWNLOAD_ORIGINAL_PHOTOS.get()) return false;
         Object info = Reflect.property(aweme, "getPhotoModeImageInfo", "photoModeImageInfo");
         // Keep the null-info video path outside this Photo Mode conversion hook.
@@ -152,6 +164,16 @@ public final class OriginalPhotos {
         if (raw instanceof List<?> && anyChosenIsLive(aweme, null)) return false;
         if (asVideo) return SlideshowVideo.start(aweme, null);
         return savePhotos(aweme, Utils.getContext(), null, true);
+    }
+
+    /**
+     * Remove watermark's video for TikTok's Download as video, unless Download original photos
+     * already takes that save. TikTok's own render also checked DCIM/Camera for its copy after
+     * Downloads put it in the video folder, so it said the download failed with the video saved.
+     */
+    private static boolean cleanImageVideo() {
+        return SettingsStatus.advancedDownloadsEnabled && !Settings.DOWNLOAD_ORIGINAL_PHOTOS.get()
+                && DownloadsPatch.shouldRemoveWatermark();
     }
 
     /**

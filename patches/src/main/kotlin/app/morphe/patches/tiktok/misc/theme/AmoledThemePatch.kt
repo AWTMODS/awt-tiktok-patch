@@ -33,9 +33,10 @@ val amoledThemePatch = resourcePatch(
     name = "AMOLED dark theme",
     description = "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick " +
         "in this patch's options. Black lets OLED screens switch those pixels off. Light mode " +
-        "doesn't change. The AMOLED dark mode switch in Adrmodtt settings > App starts on, and " +
-        "turning it off brings TikTok's own dark grays back.",
-    default = false,
+        "doesn't change. Turn it on with the AMOLED dark mode switch in Hushfeed settings > App. " +
+        "It starts off, so TikTok keeps its own dark grays until you do, and a phone that " +
+        "already had it on keeps it on.",
+    default = true,
 ) {
     category("Interface")
     compatibleWith(*AppCompatibilities.tiktok())
@@ -170,8 +171,8 @@ internal const val RESTORE_ALL_STYLE = "${AMOLED_RESTORE_PREFIX}restore_all"
 /**
  * The theme attributes the switch can put back, sorted so each keeps one index: every surface
  * item, and every item whose value is one of the repainted colors itself (`@color/a2a`). On
- * 48.0.2 those are the dark app themes' g7r to g8f (g7g to g85 on 47.9.3), which point straight
- * at the palette.
+ * 48.1.3 those are the dark app themes' g7w to g8k (g7r to g8f on 48.0.2, g7g to g85 on 47.9.3),
+ * which point straight at the palette.
  */
 internal fun restorableAttributes(styles: List<Document>, surfaces: Set<String>, colors: Set<String>): List<String> {
     val names = TreeSet(surfaces)
@@ -323,12 +324,12 @@ internal fun renamedPathCollisions(
  * (47.4.3 added two), and an older build's names there are an accent and see-through white
  * overlays, which the patch painted black until this was read off the fixture (AmoledPaletteTest
  * holds every fixture's block to its entry here). Only the declared build is listed, so a build
- * the bundle moves to needs its own entry read off its fixture. 48.0.2's sit at a2a to a2n, well
+ * the bundle moves to needs its own entry read off its fixture. 48.2.1's sit at a2f to a2s, well
  * short of 47.6.3's a3w to a49, so a shift by one would have painted other colors. The block's pure
  * black is a token of its own and stays.
  */
 internal val DARK_BACKGROUND_COLORS: Map<String, Set<String>> = linkedMapOf(
-    "48.0.4" to setOf("a2a", "a2c", "a2d", "a2f", "a2n"),
+    "48.2.1" to setOf("a2f", "a2h", "a2i", "a2k", "a2s"),
 )
 
 /** This build's background grays, or a refusal: a name carried over from another build is a guess. */
@@ -381,21 +382,23 @@ internal fun declaredVersions(): Set<String> =
  *   (one is a 1px line under a card, which goes black with the sheet). It's #2C2C2C, #3A3A3A,
  *   #2D3138 or #262A31 by palette, all under the plain gate, and the light themes send a2c to axz.
  *   The X stayed on a gray circle on the black comments before (#371).
+ * 48.2.1 moved every one of them two places along (ain is aj0, agx is ah_, c1 is cb) and gave the
+ * old names to other colors, two of them dark, which the completeness check caught.
  * The token names move a place or two with every build, and on 46.x a name these use now was
  * another surface tier, which is why only a build whose names were read is patched.
  */
 internal val SURFACE_STYLE_ITEMS: Map<String, Set<String>> = linkedMapOf(
-    "48.0.4" to setOf("agv", "c7", "ail", "air", "ait", "c1", "agy", "agq", "agr", "ags", "agw", "agx", "aip", "ain"),
+    "48.2.1" to setOf("ah_", "ch", "aj0", "aj6", "aj8", "cb", "ahc", "ah5", "ah6", "ah7", "aha", "ahb", "aj4", "aj2"),
 )
 
 /**
- * Surface items a palette sets lighter than [isDarkOpaqueLiteral]'s gate. UISheetFlat3 (aip) is
+ * Surface items a palette sets lighter than [isDarkOpaqueLiteral]'s gate. UISheetFlat3 (aip on 47.9.3, air on 48.1.3, aj4 on 48.2.1) is
  * #484848 in a_b and #363A41 and #2E3239 in the two tinted palettes the dark-mode experiment
  * applies, so under the 0x40 gate only the default palette's toast went black. These are taken
  * up to [RAISED_SURFACE_CEILING]; every value they hold is a raised sheet gray, never text.
  */
 internal val RAISED_STYLE_ITEMS: Map<String, Set<String>> = linkedMapOf(
-    "48.0.4" to setOf("aip"),
+    "48.2.1" to setOf("aj4"),
 )
 
 internal const val RAISED_SURFACE_CEILING = 0x50

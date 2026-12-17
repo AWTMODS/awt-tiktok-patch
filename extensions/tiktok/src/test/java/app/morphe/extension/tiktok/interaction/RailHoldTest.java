@@ -99,6 +99,37 @@ public class RailHoldTest {
         assertFalse("Favorites offers a collection", RailHold.skipFavoritesMenu());
     }
 
+    /**
+     * #661: accounts in TikTok's feed_speed_up_increase_priority test get a hold check that never
+     * asks Share, Comment or Like, so a hold on one opened its menu and sped the video up too.
+     */
+    @Test public void tikToksHoldFirstTestReadsAsOff() {
+        assertFalse("the hold still went ahead of the buttons",
+                RailHold.buttonsBeforeHold(RailHold.HOLD_FIRST_GATE, true));
+        assertTrue("the answer left no mark", HookStatus.report().toString().contains(RailHold.FAMILY));
+        assertFalse("an account outside the test was changed",
+                RailHold.buttonsBeforeHold(RailHold.HOLD_FIRST_GATE, false));
+        assertTrue("another switch was answered", RailHold.buttonsBeforeHold("feed_speed_up_other", true));
+        assertFalse(RailHold.buttonsBeforeHold("long_press_quick_comment", false));
+    }
+
+    @Test public void aPausedHushfeedLeavesTikToksHoldFirstTestOn() throws Exception {
+        Class<?> pause = Class.forName("app.morphe.extension.shared.settings.HushfeedPause");
+        Class<?> reason = Class.forName("app.morphe.extension.shared.settings.HushfeedPause$Reason");
+        java.lang.reflect.Method pauseNow = pause.getDeclaredMethod("pauseForTests", reason);
+        java.lang.reflect.Method resume = pause.getDeclaredMethod("resetForTests");
+        pauseNow.setAccessible(true);
+        resume.setAccessible(true);
+        Object[] reasons = reason.getEnumConstants();
+        try {
+            pauseNow.invoke(null, reasons[reasons.length - 1]);
+            assertTrue(RailHold.buttonsBeforeHold(RailHold.HOLD_FIRST_GATE, true));
+        } finally {
+            resume.invoke(null);
+        }
+        assertFalse(RailHold.buttonsBeforeHold(RailHold.HOLD_FIRST_GATE, true));
+    }
+
     @Test public void eachSwitchFreesOnlyItsOwnButton() {
         Settings.RAIL_HOLD_COMMENT.save(true);
         assertFalse("Comment holds", RailHold.commentStopsHold(true));
@@ -240,6 +271,26 @@ public class RailHoldTest {
     }
 
     /**
+     * #499: a hold on Like, beside the save button, ran TikTok's plain long press like where its
+     * like panel is off, so the hold liked the video. With the save-on-hold switch on that plain
+     * like is taken and does nothing; a tap still likes, and with the switch off TikTok's long
+     * press stands. The like panel and its Repost are never asked (#642, RailHoldHookTest).
+     */
+    @Test public void aHoldOnLikeNeverLikesWhileHoldsSave() {
+        boolean wasEnabled = SettingsStatus.advancedDownloadsEnabled;
+        try {
+            SettingsStatus.advancedDownloadsEnabled = true;
+            assertFalse("switched off, TikTok's long press stands", RailHold.likeHoldTaken());
+            Settings.HOLD_SAVE_TO_DOWNLOAD.save(true);
+            assertTrue("switched on, the press is taken", RailHold.likeHoldTaken());
+            SettingsStatus.advancedDownloadsEnabled = false;
+            assertFalse("not without the download patch", RailHold.likeHoldTaken());
+        } finally {
+            SettingsStatus.advancedDownloadsEnabled = wasEnabled;
+        }
+    }
+
+    /**
      * #499: some accounts only get Favorites' long press for a press on the icon or its count.
      * With the save-on-hold switch on, a press anywhere on the button counts.
      */
@@ -255,6 +306,51 @@ public class RailHoldTest {
 
             SettingsStatus.advancedDownloadsEnabled = false;
             assertFalse("nor without the download patch", RailHold.favoritesPressCounts(0));
+        } finally {
+            SettingsStatus.advancedDownloadsEnabled = wasEnabled;
+        }
+    }
+
+    /**
+     * #499: signed out, Favorites told TikTok's hold check no press was on it without looking, so
+     * a hold on it saved the video and played it at the hold speed too. With the save-on-hold
+     * switch on it looks where the press landed, and a press on the button isn't held.
+     */
+    @Test public void aSignedOutHoldOnFavoritesSavesWithoutTheHoldSpeed() {
+        boolean wasEnabled = SettingsStatus.advancedDownloadsEnabled;
+        try {
+            SettingsStatus.advancedDownloadsEnabled = true;
+            assertTrue("signed in, Favorites always looks", RailHold.favoritesChecksPress(1));
+            assertFalse("switched off, a signed-out answer stands", RailHold.favoritesChecksPress(0));
+
+            Settings.HOLD_SAVE_TO_DOWNLOAD.save(true);
+            assertTrue("switched on, a signed-out press is looked at", RailHold.favoritesChecksPress(0));
+            assertTrue("and a press it finds on the button isn't held", RailHold.favoritesStopsHold(true));
+
+            SettingsStatus.advancedDownloadsEnabled = false;
+            assertFalse("nor without the download patch", RailHold.favoritesChecksPress(0));
+        } finally {
+            SettingsStatus.advancedDownloadsEnabled = wasEnabled;
+        }
+    }
+
+    /**
+     * #499: for accounts in TikTok's interaction-area test, Favorites measured only its icon and
+     * count for the hold check while the save took a press anywhere on the button, so a hold
+     * beside the icon saved and was sped up too. With the save on, the whole button is measured.
+     */
+    @Test public void aHoldBesideTheFavoritesIconSavesWithoutTheHoldSpeed() {
+        boolean wasEnabled = SettingsStatus.advancedDownloadsEnabled;
+        try {
+            SettingsStatus.advancedDownloadsEnabled = true;
+            assertFalse("TikTok's whole-button answer stands", RailHold.favoritesIconOnly(0));
+            assertTrue("switched off, the icon-only answer stands", RailHold.favoritesIconOnly(1));
+
+            Settings.HOLD_SAVE_TO_DOWNLOAD.save(true);
+            assertFalse("switched on, the whole button is measured", RailHold.favoritesIconOnly(1));
+
+            SettingsStatus.advancedDownloadsEnabled = false;
+            assertTrue("nor without the download patch", RailHold.favoritesIconOnly(1));
         } finally {
             SettingsStatus.advancedDownloadsEnabled = wasEnabled;
         }

@@ -52,10 +52,10 @@ public class SeeThroughBottomBarTest {
         context = RuntimeEnvironment.getApplication();
         Utils.setContext(context);
         VideoOverlayHider.resolveForTests("view_rootview", CELL_ID);
-        VideoOverlayHider.resolveForTests("48.0.4:e1z", SPACER_ID);
-        VideoOverlayHider.resolveForTests("48.0.4:osm", BAR_ID);
-        VideoOverlayHider.resolveForTests("48.0.4:byp", ANCHOR_ID);
-        VideoOverlayHider.resolveForTests("48.0.4:o83", LIVE_CAPTION_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:fet", SPACER_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:q49", BAR_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:dcc", ANCHOR_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:pj4", LIVE_CAPTION_ID);
         SeeThroughBottomBar.reset();
     }
 
@@ -192,7 +192,7 @@ public class SeeThroughBottomBarTest {
             assertEquals(SeeThroughBottomBar.PILL_COLOR, pill.getColor().getDefaultColor());
             float density = activity.getResources().getDisplayMetrics().density;
             floating.setBounds(0, 0, 1080, 150);
-            assertEquals(standardPill(density), pill.getBounds());
+            assertEquals(standardPill(density, 5, 7), pill.getBounds());
             android.view.ViewGroup parent = (android.view.ViewGroup) scene.bar.getParent();
             assertFalse("the bar's parent clips the pill's top", parent.getClipChildren());
 
@@ -255,7 +255,7 @@ public class SeeThroughBottomBarTest {
             assertEquals("the glass moved the tabs", Arrays.asList(5, 6, 7, 8), padding(scene.bar));
             float density = activity.getResources().getDisplayMetrics().density;
             glass.setBounds(0, 0, 1080, 150);
-            assertEquals(standardPill(density), glass.getDrawable().getBounds());
+            assertEquals(standardPill(density, 5, 7), glass.getDrawable().getBounds());
 
             VideoOverlayHider.applyTo(activity);
             assertSame("a pass swapped the glass for a new one", glass, scene.bar.getBackground());
@@ -299,10 +299,13 @@ public class SeeThroughBottomBarTest {
         return Arrays.asList(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), view.getPaddingBottom());
     }
 
-    /** The standard pill on a 1080 x 150 bar: HushGram's side margins, 4dp above the top and a hairline under. */
-    private static Rect standardPill(float density) {
-        int side = SeeThroughBottomBar.sidePx(1080, density);
-        return new Rect(side, -Math.round(4 * density), 1080 - side, 150 - Math.round(density));
+    /**
+     * The standard pill on a 1080 x 150 bar with {@code left} and {@code right} side padding:
+     * HushGram's side margins in from the padding (#567), 4dp above the top and a hairline under.
+     */
+    private static Rect standardPill(float density, int left, int right) {
+        int side = SeeThroughBottomBar.sidePx(1080 - left - right, density);
+        return new Rect(left + side, -Math.round(4 * density), 1080 - right - side, 150 - Math.round(density));
     }
 
     /**
@@ -536,6 +539,268 @@ public class SeeThroughBottomBarTest {
     }
 
     /**
+     * Five named tabs sharing a {@code width} x 150 bar by weight, as TikTok lays them out, inside
+     * {@code padding} on each side, their names in {@code ink}.
+     */
+    private static LinearLayout tabletBar(Context context, int width, int padding, int ink) {
+        LinearLayout bar = new LinearLayout(context);
+        for (int i = 0; i < 5; i++) {
+            FrameLayout tab = new FrameLayout(context);
+            android.widget.TextView name = new android.widget.TextView(context);
+            name.setText("Tab " + i);
+            name.setTextColor(ink);
+            tab.addView(name);
+            bar.addView(tab, new LinearLayout.LayoutParams(0, 150, 1f));
+        }
+        bar.setPadding(padding, 0, padding, 0);
+        layOutBar(bar, width);
+        return bar;
+    }
+
+    private static void layOutBar(LinearLayout bar, int width) {
+        bar.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(150, View.MeasureSpec.EXACTLY));
+        bar.layout(0, 0, width, 150);
+    }
+
+    /** The lens at {@code expected}, give or take a float's rounding at the end of a slide. */
+    private static void assertLensAt(String message, android.graphics.RectF expected, android.graphics.RectF actual) {
+        assertEquals(message, expected.left, actual.left, 0.01f);
+        assertEquals(message, expected.right, actual.right, 0.01f);
+        assertEquals(message, expected.top, actual.top, 0.01f);
+        assertEquals(message, expected.bottom, actual.bottom, 0.01f);
+    }
+
+    /** Every tab of {@code bar} as drawn, inside the bar's side padding, where a LinearLayout clips. */
+    private static void assertTabsInsidePadding(LinearLayout bar) {
+        for (int k = 0; k < bar.getChildCount(); k++) {
+            View tab = bar.getChildAt(k);
+            float left = tab.getLeft() + tab.getTranslationX();
+            assertTrue("tab " + k + " went into the bar's padding, where the bar clips it",
+                    left >= bar.getPaddingLeft() && left + tab.getWidth() <= bar.getWidth() - bar.getPaddingRight());
+        }
+    }
+
+    /**
+     * TikTok's tablet bar on Inbox, Profile and its other pages keeps the bar the window's width
+     * and pads its sides, so the tabs sit in a centered group (48.2.1, #567). The pill goes over
+     * that group and the tabs spread over it without going into the padding, where the bar clips
+     * them (Home and Profile vanished), and the lens sits on the selected tab. TikTok taking the
+     * padding off with the bar the same size gives the background no new bounds, and the pill
+     * still spans the bar the way it does on a phone.
+     */
+    @Test
+    public void onATabletsPaddedBarThePillAndTheTabsStayInsideThePadding() {
+        animatorScale(0f);
+        try {
+            float density = context.getResources().getDisplayMetrics().density;
+            SeeThroughBottomBar.GlassLensBackground lens = new SeeThroughBottomBar.GlassLensBackground(density);
+            LinearLayout bar = tabletBar(context, 2560, 1000, Color.WHITE);
+            select(bar, 4);
+            bar.setBackground(lens);
+            lens.setBounds(0, 0, 2560, 150);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(
+                    android.graphics.Bitmap.createBitmap(2560, 150, android.graphics.Bitmap.Config.ARGB_8888));
+
+            lens.draw(canvas);
+            Rect pill = new Rect();
+            SeeThroughBottomBar.pillBounds(new Rect(1000, 0, 1560, 150), density, false, pill);
+            assertEquals("the pill isn't over TikTok's group of tabs", pill, lens.pillRect);
+            assertTabsInsidePadding(bar);
+            float inner = SeeThroughBottomBar.TAB_INNER_DP * density;
+            for (int k = 0; k < 5; k++) {
+                assertEquals("tab " + k, SeeThroughBottomBar.slotMiddle(pill.left + inner, pill.right - inner, 5, k),
+                        middle(bar.getChildAt(k)), 1f);
+            }
+            assertLensAt("the lens isn't on Profile", lensAt(bar, 4), lens.lensBounds());
+            View profile = bar.getChildAt(4);
+            float profileLeft = profile.getLeft() + profile.getTranslationX();
+            assertTrue("the lens isn't over Profile's place", lens.lensBounds().centerX() > profileLeft
+                    && lens.lensBounds().centerX() < profileLeft + profile.getWidth());
+
+            bar.setPadding(0, 0, 0, 0);
+            layOutBar(bar, 2560);
+            lens.draw(canvas);
+            SeeThroughBottomBar.pillBounds(new Rect(0, 0, 2560, 150), density, false, pill);
+            assertEquals("with no side padding the pill isn't a phone's", pill, lens.pillRect);
+            assertLensAt("the lens left Profile", lensAt(bar, 4), lens.lensBounds());
+        } finally {
+            animatorScale(1f);
+        }
+    }
+
+    /**
+     * A white page on a tablet (#567): TikTok inks its tabs dark there, so the plain pill and the
+     * glass go light behind them, with every tab, Home and Profile too, inside TikTok's group.
+     */
+    @Test
+    public void onAWhiteTabletPageThePillGoesLightBehindEveryTab() {
+        float density = context.getResources().getDisplayMetrics().density;
+        android.graphics.Canvas canvas = new android.graphics.Canvas(
+                android.graphics.Bitmap.createBitmap(2560, 150, android.graphics.Bitmap.Config.ARGB_8888));
+        LinearLayout bar = tabletBar(context, 2560, 1000, Color.BLACK);
+        select(bar, 0);
+
+        SeeThroughBottomBar.FloatingBackground plain = new SeeThroughBottomBar.FloatingBackground(density);
+        bar.setBackground(plain);
+        plain.setBounds(0, 0, 2560, 150);
+        plain.draw(canvas);
+        assertEquals("the pill stayed dark under TikTok's dark tabs", SeeThroughBottomBar.PILL_COLOR_ON_LIGHT,
+                ((GradientDrawable) plain.getDrawable()).getColor().getDefaultColor());
+        assertTabsInsidePadding(bar);
+
+        SeeThroughBottomBar.GlassLensBackground glass = new SeeThroughBottomBar.GlassLensBackground(density);
+        bar.setBackground(glass);
+        glass.setBounds(0, 0, 2560, 150);
+        glass.draw(canvas);
+        assertTrue("the glass stayed dark under TikTok's dark tabs", glass.onLight);
+        assertTabsInsidePadding(bar);
+        assertLensAt("the lens isn't on Home", lensAt(bar, 0), glass.lensBounds());
+    }
+
+    /**
+     * TikTok's tablet bar moves across the window between its styles: a centered floating box on
+     * Home, the window's width with padded sides on Profile (48.2.1, #567). The lens kept its place
+     * in the bar's pixels, so picking Profile slid it in from as far off as the bar moved. It slides
+     * from where it was on screen, the pill stays put, and a new lens on the moved bar does the same.
+     */
+    @Test
+    public void theLensSlidesFromWhereItWasOnScreenWhenTikTokMovesTheBar() {
+        animatorScale(1f);
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            float density = activity.getResources().getDisplayMetrics().density;
+            FrameLayout root = new FrameLayout(activity);
+            activity.setContentView(root);
+            LinearLayout bar = tabletBar(activity, 480, 0, Color.WHITE);
+            FrameLayout.LayoutParams at = new FrameLayout.LayoutParams(480, 150);
+            at.leftMargin = 300;
+            root.addView(bar, at);
+            select(bar, 0);
+            SeeThroughBottomBar.GlassLensBackground lens = new SeeThroughBottomBar.GlassLensBackground(density);
+            bar.setBackground(lens);
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            lens.setBounds(0, 0, 480, 150);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(
+                    android.graphics.Bitmap.createBitmap(1080, 150, android.graphics.Bitmap.Config.ARGB_8888));
+            lens.draw(canvas);
+            assertLensAt("the lens isn't on Home", lensAt(bar, 0), lens.lensBounds());
+            int[] window = new int[2];
+            bar.getLocationInWindow(window);
+            float homeOnScreen = window[0] + lens.lensBounds().left;
+            int pillOnScreen = window[0] + lens.pillRect.left;
+
+            // Profile: the bar takes the window's width and pads its sides around the same group.
+            at.width = 1080;
+            at.leftMargin = 0;
+            bar.setLayoutParams(at);
+            bar.setPadding(300, 0, 300, 0);
+            select(bar, 4);
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            lens.setBounds(0, 0, 1080, 150);
+            lens.draw(canvas);
+            bar.getLocationInWindow(window);
+            assertEquals("the pill moved with TikTok's style", pillOnScreen, window[0] + lens.pillRect.left);
+            assertEquals("the lens jumped across the screen as TikTok moved the bar",
+                    homeOnScreen, window[0] + lens.lensBounds().left, 0.5f);
+            frames(lens, canvas, SeeThroughBottomBar.LENS_SLIDE_MS);
+            assertLensAt("the lens didn't settle on Profile", lensAt(bar, 4), lens.lensBounds());
+            float profileOnScreen = window[0] + lens.lensBounds().left;
+
+            // Back to Home, with a new lens for the floating box.
+            at.width = 480;
+            at.leftMargin = 300;
+            bar.setLayoutParams(at);
+            bar.setPadding(0, 0, 0, 0);
+            select(bar, 0);
+            SeeThroughBottomBar.GlassLensBackground next = new SeeThroughBottomBar.GlassLensBackground(density);
+            bar.setBackground(next);
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            next.setBounds(0, 0, 480, 150);
+            next.draw(canvas);
+            bar.getLocationInWindow(window);
+            assertEquals("the new lens slid on from a spot off by the bar's move",
+                    profileOnScreen, window[0] + next.lensBounds().left, 0.5f);
+            frames(next, canvas, SeeThroughBottomBar.LENS_SLIDE_MS);
+            assertLensAt("the new lens didn't settle on Home", lensAt(bar, 0), next.lensBounds());
+        } finally {
+            animatorScale(1f);
+        }
+    }
+
+    /**
+     * The reporter's recordings (#567): a Tab S9 Ultra in landscape, 2960 px (at 2.0 here), with
+     * TikTok's tabs in a group about a third of the width in the middle, a 1040 px box on Home and
+     * the window's width with 960 px padded off each side on Profile. The recordings, from before
+     * the pill went inside the padding, show it spread over the whole width with Home and Profile
+     * cut off and the lens wandering out into the empty sides. The pill sits on the same 956 px of
+     * screen on both pages, a phone's 21dp in from the group's ends.
+     */
+    @Test
+    public void onTheRecordedTabletThePillSitsOnTikToksTabGroupOnEveryPage() {
+        float density = 2f;
+        Rect room = new Rect(), home = new Rect(), profile = new Rect();
+        SeeThroughBottomBar.pillBounds(SeeThroughBottomBar.tabRoom(new Rect(0, 0, 1040, 120), 0, 0, room),
+                density, false, home);
+        home.offset(960, 0);
+        SeeThroughBottomBar.pillBounds(SeeThroughBottomBar.tabRoom(new Rect(0, 0, 2960, 120), 960, 960, room),
+                density, false, profile);
+        assertEquals(new Rect(1002, -8, 1958, 118), profile);
+        assertEquals("the pill moved between Home and Profile", home, profile);
+    }
+
+    /**
+     * The lens on TikTok's own bar, no pill under it (#567), on the recorded tablet's Profile
+     * page: TikTok pads the bar's sides so its tabs sit in a group in the middle. The lens kept to
+     * the bar's whole width, so a finger sliding across the tabs took it out into the empty sides,
+     * over no tab, and a touch there started a slide. It stays over the group, and on a phone's
+     * bar, with no side padding, it still has the bar's whole width.
+     */
+    @Test
+    public void onATabletsPaddedBarTheLensWithoutAPillStaysOverTheTabs() {
+        animatorScale(0f);
+        try {
+            float density = 2f;
+            float inset = SeeThroughBottomBar.LENS_INSET_DP * density;
+            SeeThroughBottomBar.ColorLensBackground lens =
+                    new SeeThroughBottomBar.ColorLensBackground(Color.BLACK, false, density);
+            LinearLayout bar = tabletBar(context, 2960, 960, Color.WHITE);
+            select(bar, 4);
+            bar.setBackground(lens);
+            lens.setBounds(0, 0, 2960, 150);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(
+                    android.graphics.Bitmap.createBitmap(2960, 150, android.graphics.Bitmap.Config.ARGB_8888));
+
+            lens.draw(canvas);
+            Rect group = new Rect(960, 0, 2000, 150);
+            assertEquals("the lens's room isn't TikTok's group of tabs", group, lens.lensArea());
+            assertFalse("a touch in the empty side counted as on the tabs", lens.lensArea().contains(100, 75));
+            View profile = bar.getChildAt(4);
+            android.graphics.RectF onProfile = new android.graphics.RectF();
+            assertTrue(SeeThroughBottomBar.lensSpan(new android.graphics.RectF(profile.getLeft(), profile.getTop(),
+                    profile.getRight(), profile.getBottom()), group, 5, density, onProfile));
+            assertLensAt("the lens isn't on Profile", onProfile, lens.lens().bounds());
+
+            lens.lens().dragX = 100;
+            lens.draw(canvas);
+            assertEquals("a finger out on the empty left took the lens off the tabs",
+                    group.left + inset, lens.lens().bounds().left, 0.5f);
+            lens.lens().dragX = 2900;
+            lens.draw(canvas);
+            assertEquals("a finger out on the empty right took the lens off the tabs",
+                    group.right - inset, lens.lens().bounds().right, 0.5f);
+            lens.lens().dragX = Float.NaN;
+
+            SeeThroughBottomBar.ColorLensBackground phone =
+                    new SeeThroughBottomBar.ColorLensBackground(Color.BLACK, false, density);
+            tabBar(context, phone);
+            assertEquals("a phone's bar lost its width", new Rect(0, 0, 1080, 150), phone.lensArea());
+        } finally {
+            animatorScale(1f);
+        }
+    }
+
+    /**
      * With Hide the bottom tab names, TikTok keeps each icon where it sat above its name. The tab
      * moves so the icon sits in the pill's middle, a count badge doesn't count as the icon, and
      * the tab goes back with the switch off.
@@ -577,6 +842,48 @@ public class SeeThroughBottomBarTest {
             assertEquals("with the names back the tab, not its icon, sits in the pill's middle",
                     lens.pillRect.exactCenterY(), tab.getTop() + tab.getTranslationY() + 75f, 1f);
             assertTrue("the tab didn't go up with the pill", tab.getTranslationY() < 0f);
+        } finally {
+            Settings.HIDE_BOTTOM_TAB_LABELS.save(false);
+        }
+    }
+
+    /**
+     * With the names hidden the bottom bar's own code draws each icon in its tab's middle (#643),
+     * so the pill goes by where the icon is drawn: going by where TikTok laid it out left the icon
+     * that much below the pill's middle.
+     */
+    @Test
+    public void anIconTheBarLowersStillSitsInThePillsMiddle() {
+        Settings.HIDE_BOTTOM_TAB_LABELS.save(true);
+        try {
+            float density = context.getResources().getDisplayMetrics().density;
+            SeeThroughBottomBar.GlassLensBackground lens = new SeeThroughBottomBar.GlassLensBackground(density);
+            LinearLayout bar = new LinearLayout(context);
+            for (int i = 0; i < 4; i++) {
+                FrameLayout tab = new FrameLayout(context);
+                View icon = new View(context);
+                icon.setBackgroundColor(Color.WHITE);
+                tab.addView(icon, new FrameLayout.LayoutParams(60, 60));
+                ((FrameLayout.LayoutParams) icon.getLayoutParams()).topMargin = 20;
+                android.widget.TextView name = new android.widget.TextView(context);
+                name.setVisibility(View.GONE);
+                tab.addView(name);
+                app.morphe.extension.tiktok.navigation.BottomBarHeight.onBarCell(tab);
+                bar.addView(tab, new LinearLayout.LayoutParams(270, 150));
+            }
+            bar.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(150, View.MeasureSpec.EXACTLY));
+            bar.layout(0, 0, 1080, 150);
+            bar.setBackground(lens);
+            lens.setBounds(0, 0, 1080, 150);
+            lens.draw(new android.graphics.Canvas(
+                    android.graphics.Bitmap.createBitmap(1080, 150, android.graphics.Bitmap.Config.ARGB_8888)));
+
+            View tab = bar.getChildAt(2);
+            // Laid out 20 down, drawn (150 - 60) / 2 = 45 down: its middle is 75 down the tab.
+            assertEquals(75f, SeeThroughBottomBar.iconMiddle(tab), 0f);
+            assertEquals("the drawn icon is off the pill's middle", lens.pillRect.exactCenterY(),
+                    tab.getTop() + tab.getTranslationY() + 75f, 1f);
         } finally {
             Settings.HIDE_BOTTOM_TAB_LABELS.save(false);
         }
@@ -640,19 +947,21 @@ public class SeeThroughBottomBarTest {
                 SeeThroughBottomBar.iconMiddle(tab), 0f);
     }
 
-    /** HushGram's proportions: 5% of the width each side and at least 16dp, at any width. */
+    /** HushGram's proportions: 5% of the width each side, at least 16dp and at most 21dp. */
     @Test
     public void thePillKeepsHushGramsProportions() {
         // A 1080 px phone at 2.8125: 5% of the width.
         assertEquals(54, SeeThroughBottomBar.sidePx(1080, 2.8125f));
+        // The S22, 1080 px at 3: 5% of the width, under the 21dp cap.
+        assertEquals(54, SeeThroughBottomBar.sidePx(1080, 3f));
         // A narrow screen: at least 16dp.
         assertEquals(32, SeeThroughBottomBar.sidePx(400, 2f));
-        // A tablet in landscape, 2960 px at 2.0: still 5% a side, so the pill spans the bar the
-        // way TikTok spreads its tabs there. It stopped at 420dp, a third of the bar (#567).
-        assertEquals(148, SeeThroughBottomBar.sidePx(2960, 2f));
+        // A tablet in landscape, 2960 px at 2.0 (#567): the pill spans the bar the way TikTok
+        // spreads its tabs there, with a phone's gap a side. 5% would leave 148 px (74dp) empty.
+        assertEquals(42, SeeThroughBottomBar.sidePx(2960, 2f));
         Rect wide = new Rect();
         SeeThroughBottomBar.pillBounds(new Rect(0, 0, 2960, 120), 2f, false, wide);
-        assertEquals(2960 - 2 * 148, wide.width());
+        assertEquals(2960 - 2 * 42, wide.width());
 
         Rect out = new Rect();
         SeeThroughBottomBar.pillBounds(new Rect(0, 0, 1080, 150), 2.8125f, false, out);
@@ -1393,7 +1702,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void theFollowingFeedsBandUnderTheBarGoesAndComesBack() {
-        VideoOverlayHider.resolveForTests("48.0.4:x17", BAND_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:y_w", BAND_ID);
         Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
         try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
             Activity activity = controller.get();
@@ -1425,9 +1734,9 @@ public class SeeThroughBottomBarTest {
             VideoOverlayHider.applyTo(activity);
             assertTrue("a page without the band called the overlay hooks broken: "
                             + HookStatus.missing("overlay"),
-                    HookStatus.missing("overlay").stream().noneMatch(line -> line.contains("48.0.4:x17")));
+                    HookStatus.missing("overlay").stream().noneMatch(line -> line.contains("48.2.1:y_w")));
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:x17", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:y_w", 0);
             HookStatus.clear();
         }
     }
@@ -1454,7 +1763,8 @@ public class SeeThroughBottomBarTest {
             assertEquals("the bar stays clear",
                     Color.TRANSPARENT, ((ColorDrawable) scene.bar.getBackground()).getColor());
 
-            // Later passes leave the spacer be, until the switch is turned off and on again.
+            // Later passes leave the spacer be while this video is shown, or until the switch is
+            // turned off and on again.
             VideoOverlayHider.applyTo(activity);
             assertEquals(View.VISIBLE, scene.spacer.getVisibility());
             Settings.SEE_THROUGH_BOTTOM_BAR.save(false);
@@ -1463,6 +1773,141 @@ public class SeeThroughBottomBarTest {
             Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
             VideoOverlayHider.applyTo(activity);
             assertEquals(View.GONE, scene.spacer.getVisibility());
+        }
+    }
+
+    /** One feed cell with its spacer and caption frame, stacked in a pager page by page. */
+    private static final class Page {
+        final FrameLayout cell;
+        final View spacer;
+        final View anchor;
+
+        Page(Activity activity, FrameLayout pager) {
+            cell = new FrameLayout(activity);
+            cell.setId(CELL_ID);
+            spacer = new View(activity);
+            spacer.setId(SPACER_ID);
+            cell.addView(spacer);
+            anchor = new FrameLayout(activity);
+            anchor.setId(ANCHOR_ID);
+            cell.addView(anchor);
+            pager.addView(cell);
+        }
+    }
+
+    /** A pager of {@code count} cells under a bar at 900 to 1000, each caption clear of it. */
+    private static Page[] feed(Activity activity, int count) {
+        FrameLayout root = new FrameLayout(activity);
+        FrameLayout pager = new FrameLayout(activity);
+        root.addView(pager);
+        Page[] pages = new Page[count];
+        for (int i = 0; i < count; i++) pages[i] = new Page(activity, pager);
+        View bar = new FrameLayout(activity);
+        bar.setId(BAR_ID);
+        bar.setBackgroundColor(Color.BLACK);
+        root.addView(bar);
+        activity.setContentView(root);
+        root.layout(0, 0, 1080, 1000);
+        pager.layout(0, 0, 1080, 1000);
+        bar.layout(0, 900, 1080, 1000);
+        for (Page page : pages) {
+            page.cell.layout(0, 0, 1080, 1000);
+            page.spacer.layout(0, 864, 1080, 1000);
+            page.anchor.layout(0, 700, 1080, 880);
+        }
+        return pages;
+    }
+
+    /**
+     * Swipes to {@code shown}: it sits on the pager's top and the rest wait a page away. Two
+     * passes, the one that sees the new cell and the one its layout runs.
+     */
+    private static void swipeTo(Activity activity, Page[] pages, int shown) {
+        for (int i = 0; i < pages.length; i++) pages[i].cell.setTranslationY((i - shown) * 1000f);
+        VideoOverlayHider.applyTo(activity);
+        VideoOverlayHider.applyTo(activity);
+    }
+
+    /**
+     * The collapse carries the shown video's caption under the bar: the spacer comes back, and
+     * with it TikTok lays the caption out clear of the bar again.
+     */
+    private static void captionGoesUnder(Activity activity, Page page) {
+        assertEquals("the video didn't get the collapse", View.GONE, page.spacer.getVisibility());
+        page.anchor.layout(0, 800, 1080, 1000);
+        VideoOverlayHider.applyTo(activity);
+        assertEquals("the spacer must come back for this video", View.VISIBLE, page.spacer.getVisibility());
+        page.anchor.layout(0, 700, 1080, 880);
+        VideoOverlayHider.applyTo(activity);
+        assertEquals("the spacer stays while this video is shown", View.VISIBLE, page.spacer.getVisibility());
+    }
+
+    /**
+     * #582: one video whose caption went under the bar with the spacer collapsed kept the spacer
+     * for the rest of the session, so videos stopped above the clear tabs until TikTok was
+     * restarted or repatched. The spacer now stays for that video only, and a video that keeps
+     * the collapse starts the count toward ending it for good over.
+     */
+    @Test
+    public void oneVideoThatPutsItsCaptionUnderTheBarKeepsTheSpacerForItselfOnly() {
+        Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            Utils.setContext(activity);
+            Page[] pages = feed(activity, SeeThroughBottomBar.REFUSALS_FOR_GOOD + 1);
+
+            swipeTo(activity, pages, 0);
+            captionGoesUnder(activity, pages[0]);
+            swipeTo(activity, pages, 1);
+            assertTrue("one video ended the collapse for the session", SeeThroughBottomBar.collapseAllowed());
+            assertEquals(View.GONE, pages[1].spacer.getVisibility());
+            VideoOverlayHider.applyTo(activity);
+            assertEquals(View.GONE, pages[1].spacer.getVisibility());
+
+            // TikTok reuses the first cell for a later video. Counted from the one that kept the
+            // collapse, these are the first ones in a row again, so it carries on.
+            for (int i = 1; i < SeeThroughBottomBar.REFUSALS_FOR_GOOD; i++) {
+                swipeTo(activity, pages, i == 1 ? 0 : i);
+                captionGoesUnder(activity, pages[i == 1 ? 0 : i]);
+            }
+            int next = SeeThroughBottomBar.REFUSALS_FOR_GOOD;
+            swipeTo(activity, pages, next);
+            assertTrue("the video that kept the collapse didn't start the count over",
+                    SeeThroughBottomBar.collapseAllowed());
+            assertEquals(View.GONE, pages[next].spacer.getVisibility());
+        }
+    }
+
+    /**
+     * A layout that anchors the caption to the cell's bottom puts it under the bar on every
+     * video. That many in a row end the collapse until the switch goes off, and the bar stays clear.
+     */
+    @Test
+    public void videosInARowThatPutTheirCaptionUnderTheBarEndTheCollapseForGood() {
+        Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            Utils.setContext(activity);
+            Page[] pages = feed(activity, SeeThroughBottomBar.REFUSALS_FOR_GOOD + 1);
+            for (int i = 0; i < SeeThroughBottomBar.REFUSALS_FOR_GOOD; i++) {
+                swipeTo(activity, pages, i);
+                captionGoesUnder(activity, pages[i]);
+            }
+            int last = SeeThroughBottomBar.REFUSALS_FOR_GOOD;
+            swipeTo(activity, pages, last);
+            assertFalse("a layout that anchors the caption to the cell's bottom kept collapsing",
+                    SeeThroughBottomBar.collapseAllowed());
+            assertEquals(View.VISIBLE, pages[last].spacer.getVisibility());
+            View bar = activity.findViewById(BAR_ID);
+            assertEquals("the bar stays clear",
+                    Color.TRANSPARENT, ((ColorDrawable) bar.getBackground()).getColor());
+
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(false);
+            VideoOverlayHider.applyTo(activity);
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
+            VideoOverlayHider.applyTo(activity);
+            assertEquals("off and on again didn't give the collapse back",
+                    View.GONE, pages[last].spacer.getVisibility());
         }
     }
 
@@ -1497,7 +1942,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void theMainFeedStripGoesAndTheCaptionStaysAboveTheBar() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         VideoOverlayHider.resolveForTests("video_seek_bar", SEEK_BAR_ID);
@@ -1591,7 +2036,7 @@ public class SeeThroughBottomBarTest {
         } finally {
             Settings.FLOATING_BOTTOM_BAR.save(false);
             VideoOverlayHider.resolveForTests("video_seek_bar", 0);
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
         }
@@ -1649,7 +2094,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void aLivePreviewsCardStaysAboveTheBar() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         VideoOverlayHider.resolveForTests("tv_live_nickname", LIVE_NAME_ID);
@@ -1703,7 +2148,7 @@ public class SeeThroughBottomBarTest {
             assertEquals(View.VISIBLE, strip.getVisibility());
             assertEquals(0f, info.getTranslationY(), 0f);
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
             VideoOverlayHider.resolveForTests("tv_live_nickname", 0);
@@ -1719,7 +2164,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void aDramasInfoBesideTheWidgetLayerGoesUpWithIt() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         VideoOverlayHider.resolveForTests("tv_drama_tips", DRAMA_TIPS_ID);
@@ -1775,7 +2220,7 @@ public class SeeThroughBottomBarTest {
             assertEquals(0f, infos[0].getTranslationY(), 0f);
             assertEquals(0f, layers[0].getTranslationY(), 0f);
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
             VideoOverlayHider.resolveForTests("tv_drama_tips", 0);
@@ -1791,7 +2236,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void aCardsSwipeHintGoesUpWithTheRoom() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         VideoOverlayHider.resolveForTests("tv_swipe_up", SWIPE_HINT_ID);
@@ -1859,7 +2304,7 @@ public class SeeThroughBottomBarTest {
             assertEquals(0f, cards[0].getTranslationY(), 0f);
             assertEquals(0f, layer.getTranslationY(), 0f);
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
             VideoOverlayHider.resolveForTests("tv_swipe_up", 0);
@@ -1875,7 +2320,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void aStripTikTokShowsAgainDoesNotEndTheCollapse() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
@@ -1924,7 +2369,7 @@ public class SeeThroughBottomBarTest {
             assertEquals(-138f, layer.getTranslationY(), 0f);
             assertTrue(SeeThroughBottomBar.collapseAllowed());
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
         }
@@ -1958,7 +2403,7 @@ public class SeeThroughBottomBarTest {
      */
     @Test
     public void aCellHalfwayThroughASwipeDoesNotEndTheCollapse() {
-        VideoOverlayHider.resolveForTests("48.0.4:cuv", STRIP_ID);
+        VideoOverlayHider.resolveForTests("48.2.1:e8j", STRIP_ID);
         VideoOverlayHider.resolveForTests("viewpager_container", COLUMN_ID);
         VideoOverlayHider.resolveForTests("widget_container", LAYER_ID);
         Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
@@ -2018,7 +2463,7 @@ public class SeeThroughBottomBarTest {
                     ((View) anchors[1].getParent().getParent()).getTop() - pager.getScrollY()
                             + anchors[1].getBottom() + layers[1].getTranslationY(), 0f);
         } finally {
-            VideoOverlayHider.resolveForTests("48.0.4:cuv", 0);
+            VideoOverlayHider.resolveForTests("48.2.1:e8j", 0);
             VideoOverlayHider.resolveForTests("viewpager_container", 0);
             VideoOverlayHider.resolveForTests("widget_container", 0);
         }

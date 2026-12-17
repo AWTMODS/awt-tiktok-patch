@@ -1,7 +1,8 @@
 /*
  * Bytecode behavior adapted from kveld9/kveld-morphe-patches at
  * fcb1768620b8f98a6dd31e801074589ce9a63356 (GPL-3.0).
- * https://github.com/kveld9/kveld-morphe-patches/tree/fcb1768620b8f98a6dd31e801074589ce9a63356
+ * That commit was on GitHub. The project has since moved to
+ * https://codeberg.org/kveld9/kveld-morphe-patches
  */
 package app.morphe.patches.tiktok.misc.optimizer
 
@@ -17,6 +18,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private val reviewedSplashGateInstructionCounts = setOf(
     listOf(4, 4, 30),
     listOf(4, 4),
+    // 48.2.1: the two flag gates read the holder's static booleans (X.08hm) straight, without the holder's null check.
+    listOf(2, 2, 30),
 )
 
 internal fun isReviewedSplashGateShape(instructionCounts: List<Int>): Boolean =

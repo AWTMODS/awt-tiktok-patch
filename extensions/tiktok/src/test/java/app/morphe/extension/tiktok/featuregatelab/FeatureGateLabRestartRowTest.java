@@ -101,7 +101,10 @@ public class FeatureGateLabRestartRowTest {
             TextView row = row(lab);
             assertTrue(FeatureGateLabSession.restartNeeded());
             assertEquals("the forced gate offers no restart", View.VISIBLE, row.getVisibility());
-            assertEquals("Restart TikTok to apply this change", row.getText().toString());
+            // The same green button the settings pages show, with what's owed for a screen reader.
+            assertEquals("Tap to apply changes", row.getText().toString());
+            assertTrue(String.valueOf(row.getContentDescription())
+                    .endsWith("Restart TikTok to apply this change"));
 
             assertTrue(row.performClick());
             assertEquals(1, restarted.size());
@@ -117,7 +120,7 @@ public class FeatureGateLabRestartRowTest {
             settle();
 
             assertTrue(lab.runLabChangeForTests(() -> {
-                FeatureGateLabUndo.applyPreset("48.0.4", "hashtag_limit", catalog);
+                FeatureGateLabUndo.applyPreset("48.2.1", "hashtag_limit", catalog);
                 return "";
             }));
             settle();
@@ -167,12 +170,12 @@ public class FeatureGateLabRestartRowTest {
         return (TextView) row;
     }
 
-    /** The shipped 48.0.4 entries the hashtag preset writes, as FeatureGateCommentAndPublishPresetsTest reads them. */
+    /** The shipped 48.2.1 entries the hashtag preset writes, as FeatureGateCommentAndPublishPresetsTest reads them. */
     private static Map<String, FeatureGateCatalog.Entry> presetCatalog() throws Exception {
-        BuildNames.setRunningBuildForTests("48.0.4");
+        BuildNames.setRunningBuildForTests("48.2.1");
         Map<String, FeatureGateCatalog.Entry> catalog = new LinkedHashMap<>();
         Map<String, String> types = new LinkedHashMap<>();
-        for (FeatureGateCatalog.Entry entry : FeatureGateCatalog.readStaticCatalog("48.0.4")) {
+        for (FeatureGateCatalog.Entry entry : FeatureGateCatalog.readStaticCatalog("48.2.1")) {
             if (entry.manager.equals("abmock") && (entry.key.equals("studio_publish_limit_hashtag_switch")
                     || entry.key.equals("studio_publish_hashtag_max_limit"))) {
                 catalog.put(entry.identity(), entry);

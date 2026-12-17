@@ -41,10 +41,10 @@ public final class InboxRenderedModels {
         // The probe has a different loader. Resolve all native owners from the captured adapter.
         ClassLoader loader = adapter.getClass().getClassLoader();
         return read(adapter, new Schema(type("com.bytedance.ies.powerlist.PowerAdapter", loader),
-                type("X.08gu", loader), type("X.08hz", loader),
-                type("com.bytedance.ies.powerlist.PowerStub", loader), type("X.08hL", loader),
-                type("X.08hF", loader), type("X.08hM", loader), type("X.08gg", loader),
-                type("X.0IaS", loader), type("X.08hZ", loader)));
+                type("X.06Oa", loader), type("X.06OY", loader),
+                type("com.bytedance.ies.powerlist.PowerStub", loader), type("X.06OA", loader),
+                type("X.06OB", loader), type("X.06OE", loader), type("X.06OK", loader),
+                type("X.0M7F", loader), type("X.06OJ", loader)));
     }
 
     static Result read(Object adapter, Schema schema) throws ReflectiveOperationException {
@@ -100,15 +100,15 @@ public final class InboxRenderedModels {
                 throw invalid("loading type hierarchy changed");
             }
             this.adapter = adapter; this.stub = stub; refreshState = refresh; emptyState = empty;
-            this.diff = field(adapter, "LLLII", diff, false);
-            cached = field(diff, "LJIIJJI", List.class, false);
-            this.config = field(adapter, "LLLIIIIL", config, false);
+            this.diff = field(adapter, "LLJZIJLIL", diff, false);
+            cached = field(diff, "LJII", List.class, false);
+            this.config = field(adapter, "LLLF", config, false);
             useCache = field(config, "LJ", boolean.class, false);
-            primary = field(adapter, "LLJJJJLIIL", stub, false);
-            extras = field(adapter, "LLJJL", List.class, false);
-            stubModels = field(stub, "LLL", List.class, false);
-            loadingClass = field(adapter, "LLLIIL", Class.class, false);
-            this.loading = field(adapter, "LLJLLL", loading, false);
+            primary = field(adapter, "LLJJIJI", stub, false);
+            extras = field(adapter, "LLJJIJIIJIL", List.class, false);
+            stubModels = field(stub, "LLJZ", List.class, false);
+            loadingClass = field(adapter, "LLLFFI", Class.class, false);
+            this.loading = field(adapter, "LLJJL", loading, false);
             loadingModel = field(loading, "LLJJIJIIJIL", model, false);
             loadingState = field(model, "LIZIZ", state, false);
             this.phase = field(state, "LIZIZ", phase, false);

@@ -6,12 +6,20 @@
  */
 package app.morphe.extension.tiktok.search;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 /** Whether the search page's suggested words are asked for and shown. */
 @SuppressWarnings("unused")
 public final class SearchSuggestions {
+    /** Rewards switches already logged, so each one is logged once. */
+    private static final Set<String> REWARDS_NOTED = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
     private SearchSuggestions() {
     }
 
@@ -34,7 +42,40 @@ public final class SearchSuggestions {
      * banner is built until TikTok restarts with the switch off.
      */
     public static boolean filterRewardsLoaded(boolean loaded) {
+        SearchRewardsCensus.rewardsModuleAsked(loaded);
         return loaded && !shouldHideRewards();
+    }
+
+    /** Where TikTok notes for its hybrid pages whether the search coin's module is downloaded. */
+    static final String COIN_PLUGIN_INSTALLED = "search_coin_plugin_installed";
+    /** Where the coin's tasks show, which TikTok empties when that module isn't downloaded. */
+    static final String[] COIN_TOUCH_POINTS = {
+            "search_task_touch_point",
+            "search_task_multi_touch_point",
+            "search_periodic_task_touch_point",
+    };
+
+    /**
+     * TikTok's hybrid pages' storage, read for one key (#522). The search page's template reads
+     * from it whether the coin's module is downloaded and where its tasks show, a route its
+     * points card ("Type 12 searches to get 864 points") can take with every rewards service
+     * withheld. With `Hide search rewards` on, those keys read the way TikTok stores them when
+     * the module isn't downloaded: no module, no touch points. Null leaves the read to TikTok.
+     */
+    public static Object rewardsStorageAnswer(String key) {
+        if (key == null || !shouldHideRewards()) return null;
+        Object answer = null;
+        if (COIN_PLUGIN_INSTALLED.equals(key)) {
+            answer = Boolean.FALSE;
+        } else {
+            for (String touchPoint : COIN_TOUCH_POINTS) {
+                if (touchPoint.equals(key)) answer = "";
+            }
+        }
+        if (answer != null && REWARDS_NOTED.add(key)) {
+            Logger.printDebug(() -> "Search rewards: read " + key + " as the coin's module not downloaded");
+        }
+        return answer;
     }
 
     public static boolean filterCachedSuggestions(boolean nativeValue) {
@@ -46,7 +87,55 @@ public final class SearchSuggestions {
             if ("show_suggest_search_words".equals(key)) return Integer.valueOf(0);
             if ("is_lynx_request_suggest".equals(key)) return Boolean.FALSE;
         }
-        return nativeValue;
+        if (isRewardsSwitch(key) && shouldHideRewards()) return rewardsSwitchOff(key, nativeValue);
+        return SearchPopularLive.filter(key, nativeValue);
+    }
+
+    /**
+     * Whether a switch a search page's template asks the Lynx parameter reader for is one of its
+     * rewards switches (#522): a name with a word starting with "coin" or "incentive", named by
+     * the search page's own address or itself about search (search_coin_task_manual_search,
+     * search_incentive_task_middle_page_banner_enable). The reader fills the switches of every
+     * hybrid page's address, so the search results' cards ask it too. LIVE's and the rest of the
+     * app's coin tasks keep TikTok's answers.
+     */
+    static boolean isRewardsSwitch(String key) {
+        return SearchPopularLive.hasWordStarting(key, "coin", "incentive")
+                && (SearchPopularLive.pageNames(key) || SearchPopularLive.hasWordStarting(key, "search"));
+    }
+
+    /**
+     * Whether a rewards switch only tones the rewards down: a lighter coin task or a way to close
+     * the banner (search_coin_task_weaken_disturbance, search_incentive_task_banner_close_opt).
+     * Off would take that away from a card that still shows, so those keep TikTok's answers.
+     */
+    static boolean tonesRewardsDown(String key) {
+        return SearchPopularLive.hasWordStarting(key, "weaken", "close", "hide", "disable");
+    }
+
+    private static Object rewardsSwitchOff(String key, Object nativeValue) {
+        if (tonesRewardsDown(key)) {
+            if (REWARDS_NOTED.add(key)) {
+                Logger.printDebug(() -> "Search rewards: kept TikTok's " + key + " (" + nativeValue
+                        + "), it only tones them down");
+            }
+            return nativeValue;
+        }
+        Object off = SearchPopularLive.off(nativeValue);
+        if (REWARDS_NOTED.add(key)) {
+            Logger.printDebug(() -> "Search rewards: answered " + key + " off (TikTok said " + nativeValue + ")");
+        }
+        return off;
+    }
+
+    /** Forgets which rewards switches were logged, between tests. */
+    static void resetForTests() {
+        REWARDS_NOTED.clear();
+    }
+
+    /** The rewards switches logged so far, for a test to read. */
+    static Set<String> rewardsNotedForTests() {
+        return REWARDS_NOTED;
     }
 
     public static int filterReentryVisibility(int nativeValue) {

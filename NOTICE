@@ -11,17 +11,24 @@ Adrmodtt is built on icysymmetra/tiktok-patches-for-morphe, which is built on
 Morphe, which hard forked ReVanced. A few build files, among them the list of
 supported TikTok builds and the patch list generator, reached
 tiktok-patches-for-morphe from De-Vanced, which is licensed under the GNU
-General Public License v3.0 too. The notices below are reproduced from those
-projects. Morphe requires its text to be carried in derivative works and shown
+General Public License v3.0 too. Some patches were adapted from
+hxreborn-tiktok-patches and kveld-morphe-patches, both under the GNU General
+Public License v3.0 as well, and the files that carry their code name them in
+their headers. The patch-time math helper (PatcherMath) comes from Hushfacebook,
+also GPLv3, and names it in its header. The notices below are reproduced from those projects. Morphe
+requires its text to be carried in derivative works and shown
 to the person using the software, so it is also reachable in the app itself,
 under Settings, About, Licenses.
 
   Adrmodtt                https://github.com/SysAdminDoc/adrmodtt
   tiktok-patches-for-morphe  https://github.com/icysymmetra/tiktok-patches-for-morphe
   De-Vanced               https://github.com/RookieEnough/De-Vanced
+  hxreborn-tiktok-patches https://github.com/hxreborn/hxreborn-tiktok-patches
+  kveld-morphe-patches    https://codeberg.org/kveld9/kveld-morphe-patches
   morphe-patches          https://github.com/MorpheApp/morphe-patches
   morphe-patches-library  https://github.com/MorpheApp/morphe-patches-library
   ReVanced                https://gitlab.com/ReVanced/revanced-patches
+  Hushfacebook            https://github.com/SysAdminDoc/Hushfacebook
 
 
 Adrmodtt: Project Name Restriction

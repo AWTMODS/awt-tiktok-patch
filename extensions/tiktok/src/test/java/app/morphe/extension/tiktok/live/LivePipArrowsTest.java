@@ -19,7 +19,9 @@ import android.os.Bundle;
 import android.os.Looper;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import com.bytedance.android.livesdk.pip.PipVideoViewContainDialog;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.tiktok.playback.PictureInPicture;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import java.lang.ref.WeakReference;
@@ -97,7 +99,45 @@ public class LivePipArrowsTest {
             sent++;
         }
 
-        @Override public int getMaxNumPictureInPictureActions() { return 3; }
+        int most = 3;
+
+        @Override public int getMaxNumPictureInPictureActions() { return most; }
+
+        boolean inWindow;
+
+        @Override public boolean isInPictureInPictureMode() { return inWindow; }
+
+        /** Lays the activity out at {@code width} by {@code height} px, as Android does as the window opens or is resized. */
+        void sized(int width, int height) {
+            android.view.View decor = getWindow().getDecorView();
+            decor.measure(android.view.View.MeasureSpec.makeMeasureSpec(width, android.view.View.MeasureSpec.EXACTLY),
+                    android.view.View.MeasureSpec.makeMeasureSpec(height, android.view.View.MeasureSpec.EXACTLY));
+            decor.layout(0, 0, width, height);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+        }
+    }
+
+    /** A LIVE activity whose current fragment is the room page it shows, as LivePlayActivity's is. */
+    public static class PagedRoom extends Room {
+        RoomPage current;
+
+        public Object getCurrentFragment() { return current; }
+    }
+
+    /** A room page, holding its room and TikTok's window dialog as LivePlayFragment does. */
+    public static class RoomPage {
+        private final Activity activity;
+        final com.bytedance.android.livesdkapi.depend.model.live.Room room =
+                new com.bytedance.android.livesdkapi.depend.model.live.Room();
+        final PipVideoViewContainDialog window = new PipVideoViewContainDialog();
+
+        RoomPage(Activity activity, String id, boolean dialogUp) {
+            this.activity = activity;
+            room.idStr = id;
+            window.showing = dialogUp;
+        }
+
+        public Activity getActivity() { return activity; }
     }
 
     private Room room;
@@ -181,6 +221,175 @@ public class LivePipArrowsTest {
         assertEquals(List.of(2), room.pager.asked);
         LivePipRecord.onMove(-1);
         assertEquals(List.of(2, 1), room.pager.asked);
+    }
+
+    /**
+     * #554: after Next LIVE and Expand, the first room's window dialog stayed up over the new room
+     * as a transparent window holding its last frame, until Back. TikTok takes the dialog down only
+     * for the room the window grows back into, so a little after it grows back, the dialog of each
+     * room the arrows moved off goes, once, the way that Back took it.
+     */
+    @Test public void growingBackAfterAnArrowTakesDownTheDialogTheLastRoomLeftUp() {
+        PagedRoom paged = pagedRoom();
+        try {
+            RoomPage first = new RoomPage(paged, "1", true);
+            RoomPage second = new RoomPage(paged, "2", false);
+            paged.current = first;
+            LivePipRecord.addTo(new ArrayList<>());
+            paged.inWindow = true;
+            LivePipRecord.onMove(1);
+            assertEquals(List.of(2), paged.pager.asked);
+            paged.current = second;
+            idle(1000);
+            assertEquals("nothing comes down while the window is small", 0, first.window.dismissed);
+
+            paged.inWindow = false;
+            PictureInPicture.onModeChanged(paged, false);
+            assertEquals("not as the window grows", 0, first.window.dismissed);
+            idle(LivePipRecord.LEFT_DIALOG_CHECKS_MS[0]);
+            assertEquals(1, first.window.dismissed);
+            assertFalse(first.window.showing);
+            idle(3000);
+            assertEquals("once", 1, first.window.dismissed);
+            assertEquals("the room it grew back into has none to take down", 0, second.window.dismissed);
+        } finally {
+            LivePipRecord.forget(paged);
+        }
+    }
+
+    /**
+     * #554: the room the window grows back into keeps its dialog, which TikTok takes down itself,
+     * and so does every room while the window is small again or can't tell which room it shows.
+     */
+    @Test public void theRoomItGrewBackIntoAndAWindowSmallAgainKeepTheirDialogs() {
+        PagedRoom paged = pagedRoom();
+        try {
+            RoomPage first = new RoomPage(paged, "1", true);
+            RoomPage second = new RoomPage(paged, "2", true);
+            paged.current = first;
+            LivePipRecord.addTo(new ArrayList<>());
+            paged.inWindow = true;
+            LivePipRecord.onMove(1);
+            paged.current = second;
+            LivePipRecord.onMove(-1);
+            assertEquals(List.of(2, 1), paged.pager.asked);
+            paged.current = first;
+            idle(1000);
+
+            paged.inWindow = false;
+            PictureInPicture.onModeChanged(paged, false);
+            paged.inWindow = true;
+            idle(3000);
+            assertEquals("small again before the first look", 0, second.window.dismissed);
+
+            paged.inWindow = false;
+            paged.current = null;
+            PictureInPicture.onModeChanged(paged, false);
+            idle(3000);
+            assertEquals("no room it can tell it shows", 0, second.window.dismissed);
+
+            paged.current = first;
+            PictureInPicture.onModeChanged(paged, false);
+            idle(3000);
+            assertEquals("the room it grew back into is TikTok's to take down", 0, first.window.dismissed);
+            assertTrue(first.window.showing);
+            assertEquals(1, second.window.dismissed);
+        } finally {
+            LivePipRecord.forget(paged);
+        }
+    }
+
+    private PagedRoom pagedRoom() {
+        PagedRoom paged = Robolectric.buildActivity(PagedRoom.class).setup().get();
+        ReflectionHelpers.setStaticField(LiveRecordChip.class, "host", new WeakReference<>(paged));
+        return paged;
+    }
+
+    private static void idle(long ms) {
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms));
+    }
+
+    /**
+     * #413: a narrow window used to get two buttons, with Previous LIVE moved into the menu, and
+     * making the window bigger didn't always bring Previous back. Every window keeps all three,
+     * whatever size it's made or passes through, so there's nothing new to send as it changes.
+     */
+    @Test public void aLiveWindowKeepsPreviousWhateverItsSize() {
+        Settings.LIVE_WINDOW_SHARE.save(true);
+        try {
+            List<Object> actions = new ArrayList<>(Collections.singletonList(LivePipRecord.button(room, LivePipRecord.STOP)));
+            LivePipRecord.addTo(actions);
+            assertEquals(List.of("Previous LIVE", "Hushfeed menu", "Next LIVE"), titles(actions));
+            room.inWindow = true;
+            for (int[] size : new int[][] {{108, 216}, {216, 108}, {300, 600}, {108, 216}}) {
+                room.sized(size[0], size[1]);
+                LivePipRecord.update(room);
+                assertEquals("nothing new to send at " + size[0] + "x" + size[1], 0, room.sent);
+            }
+            assertFalse(LivePipRecord.menuHasPrevious());
+            assertTrue("Previous has a button of its own, so the menu has none",
+                    LiveWindowMenu.rows(new Object(), LivePipRecord.HIDDEN, false, null).isEmpty());
+        } finally {
+            LivePipRecord.forget(room);
+            Settings.LIVE_WINDOW_SHARE.save(Settings.LIVE_WINDOW_SHARE.defaultValue);
+        }
+    }
+
+    /**
+     * #413: a phone that allows only two buttons gets the menu and Next, since moving on is what
+     * the arrows are for, and the menu carries Previous LIVE, which goes up a room the way the
+     * arrow does.
+     */
+    @Test public void aPhoneThatAllowsTwoButtonsHasPreviousInTheMenu() {
+        Settings.LIVE_WINDOW_SHARE.save(true);
+        room.most = 2;
+        try {
+            List<Object> actions = new ArrayList<>(Collections.singletonList(LivePipRecord.button(room, LivePipRecord.STOP)));
+            LivePipRecord.addTo(actions);
+            assertEquals(List.of("Hushfeed menu", "Next LIVE"), titles(actions));
+            List<LiveWindowMenu.Row> rows = LiveWindowMenu.rows(new Object(), LivePipRecord.HIDDEN, false, null);
+            assertEquals(1, rows.size());
+            assertEquals("Previous LIVE", rows.get(0).label);
+            assertTrue("there's a room above this one", rows.get(0).enabled);
+            LiveWindowMenu.act(room, null, rows.get(0));
+            assertEquals("the menu's Previous goes up a room", List.of(0), room.pager.asked);
+        } finally {
+            LivePipRecord.forget(room);
+            Settings.LIVE_WINDOW_SHARE.save(Settings.LIVE_WINDOW_SHARE.defaultValue);
+        }
+    }
+
+    /**
+     * #413: with Keep watching in a small window off, Home leaves a LIVE with no window, so the
+     * LIVE window's Share row and the choice under it wait for that switch in the settings screen,
+     * as its other rows do. A build without the small window patch leaves the window to TikTok.
+     */
+    @Test public void theLiveWindowsShareRowsWaitForKeepWatching() {
+        try {
+            Settings.LIVE_WINDOW_SHARE.save(true);
+            assertTrue(Settings.LIVE_WINDOW_SHARE.isAvailable());
+            assertTrue(Settings.LIVE_WINDOW_SHARE_OPENS.isAvailable());
+
+            Settings.PICTURE_IN_PICTURE.save(false);
+            assertFalse(Settings.LIVE_WINDOW_SHARE.isAvailable());
+            assertEquals(List.of(Settings.PICTURE_IN_PICTURE), Settings.LIVE_WINDOW_SHARE.getParentSettings());
+            assertFalse("its choice waits for both", Settings.LIVE_WINDOW_SHARE_OPENS.isAvailable());
+            assertEquals(List.of(Settings.PICTURE_IN_PICTURE, Settings.LIVE_WINDOW_SHARE),
+                    Settings.LIVE_WINDOW_SHARE_OPENS.getParentSettings());
+
+            Settings.PICTURE_IN_PICTURE.save(true);
+            Settings.LIVE_WINDOW_SHARE.save(false);
+            assertFalse(Settings.LIVE_WINDOW_SHARE_OPENS.isAvailable());
+
+            SettingsStatus.pictureInPictureEnabled = false;
+            Settings.PICTURE_IN_PICTURE.save(false);
+            Settings.LIVE_WINDOW_SHARE.save(true);
+            assertTrue(Settings.LIVE_WINDOW_SHARE.isAvailable());
+            assertTrue(Settings.LIVE_WINDOW_SHARE.getParentSettings().isEmpty());
+            assertTrue(Settings.LIVE_WINDOW_SHARE_OPENS.isAvailable());
+        } finally {
+            Settings.LIVE_WINDOW_SHARE.save(Settings.LIVE_WINDOW_SHARE.defaultValue);
+        }
     }
 
     @Test public void onlyTheArrowsThemselvesCanChangeTheRoom() {

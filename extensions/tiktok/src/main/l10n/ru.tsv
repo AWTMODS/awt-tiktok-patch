@@ -170,7 +170,7 @@ A green square in the top corner while TikTok has the camera open, and an orange
 Type a website name to use instead of tiktok.com in links you share or copy, like vxtiktok.com. Leave empty to share TikTok's own links. Only TikTok links change, and only the website name.	Введите имя сайта, которое будет вместо tiktok.com в ссылках, которые вы отправляете или копируете, например vxtiktok.com. Оставьте пустым, чтобы отправлять обычные ссылки TikTok. Меняются только ссылки TikTok и только имя сайта.
 A small label on the feed shows the minutes or videos left of today's budget, whichever is closer to running out.	Небольшая метка в ленте показывает оставшиеся минуты или видео дневного бюджета, в зависимости от того, что ближе к концу.
 A tap on Home or on the For You tab while For You is showing no longer reloads it. The video you're on stays.	Нажатие на Главная или на вкладку Рекомендации, когда Рекомендации уже открыты, больше не перезагружает ленту. Видео, на котором вы остановились, никуда не денется.
-A video you paused stays paused when you come back to the app instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.	Видео, которое вы поставили на паузу, останется на паузе, когда вы вернётесь в приложение, вместо того чтобы начаться заново. Видео, которое проигрывалось, продолжится как обычно. Это работает на Android 10 и новее.
+A video you paused stays paused when you come back to the app or close a picture from the comments instead of starting again. One you left playing starts as usual. It works on Android 10 and newer.	Видео, которое вы поставили на паузу, останется на паузе, когда вы вернётесь в приложение или закроете картинку из комментариев, вместо того чтобы начаться заново. Видео, которое проигрывалось, продолжится как обычно. Это работает на Android 10 и новее.
 A web address someone left in a comment can be tapped instead of copied out by hand. Tapping anywhere else in the comment still does what it did.	По веб-адресу, оставленному кем-то в комментарии, можно нажать, вместо того чтобы копировать его вручную. Нажатие в любом другом месте комментария работает как раньше.
 AI-generated posts	Публикации, созданные ИИ
 A forced value applies to this copy of TikTok whichever account is signed in. It can't get past a check the server makes.	Принудительное значение действует для этой копии TikTok независимо от того, какой аккаунт выполнил вход. Проверку на стороне сервера оно обойти не может.
@@ -370,6 +370,7 @@ Pick the actions to remove from the share sheet. Names you typed by hand that Ti
 Choose what reaches your feed	Выберите, что попадает в вашу ленту
 Choose which bottom tabs stay visible.	Выберите, какие нижние вкладки остаются видимыми.
 Choose which feed tabs stay visible. If only For You is left, its tab name is hidden.	Выберите, какие вкладки ленты остаются видимыми. Если остаётся только For You, название его вкладки скрывается.
+Choose which feed tabs stay visible. For You always stays.	Выберите, какие вкладки ленты остаются видимыми. For You остаётся всегда.
 Choose which rows and controls appear	Выберите, какие строки и элементы управления отображаются
 Clear all	Очистить всё
 Clear all Lab data (overrides, switch, recordings)	Очистить все данные Lab (переопределения, переключатель, записи)
@@ -694,6 +695,8 @@ Hide sharing apps	Скрывать приложения для «Поделит�
 Hide stories tray	Скрывать панель историй
 Hide stories	Скрывать истории
 The accounts TikTok suggests you follow no longer take up rows in the Inbox.	Аккаунты, на которые TikTok предлагает подписаться, больше не занимают строки во Входящих.
+# context: Summary under Hide suggested accounts in the Inbox settings. Trending creators is the grid of accounts TikTok shows on the Following tab when that feed is empty; TikTok sends that title from its server, so no in-app label was read for this language
+The accounts TikTok suggests you follow no longer take up rows in the Inbox. An empty Following tab no longer shows Trending creators either.	Аккаунты, на которые TikTok предлагает подписаться, больше не занимают строки во Входящих. Пустая вкладка «Подписки» тоже больше не показывает популярных авторов.
 Hide suggested accounts	Скрывать предложенные аккаунты
 Hide surveys	Скрывать опросы
 Hide tabs TikTok adds later unless you allow them.	Скрывать вкладки, которые TikTok добавляет позже, если вы их не разрешили.
@@ -790,6 +793,11 @@ Keep going	Продолжить
 Keep the Favorites tab	Оставлять вкладку Избранное
 Dark Favorites popup	Тёмное окно Избранного
 When TikTok is in dark mode, the list of collections you get by holding the Favorites button is dark too instead of white.	Когда TikTok в тёмной теме, список подборок, который открывается при удержании кнопки «Избранное», тоже тёмный, а не белый.
+# context: App > Profile: a switch that adds a search field to TikTok's Add to collection sheet, shown when saving a video to a collection (#623)
+Search in Add to collection	Поиск в «Добавить в подборку»
+Adds a search field at the top of the Add to collection sheet. It shows the collections whose name has any word you type.	Добавляет поле поиска вверху панели «Добавить в подборку». Показывает подборки, в названии которых есть любое из введённых слов.
+# context: the hint inside that search field, over the list of the user's collections (#623)
+Search collections	Поиск по подборкам
 Keep the clock and status icons off the screen while TikTok is open. Swipe down from the top to peek at them.	Держать часы и значки статуса скрытыми, пока открыт TikTok. Проведите вниз от верхнего края, чтобы увидеть их.
 Keep the screen's refresh rate	Сохранять частоту обновления экрана
 Keep the speed you chose for the next video. Off, each new video starts at 1x and a manual choice lasts for that video only.	Сохранять выбранную скорость для следующего видео. При выключении каждое новое видео начинается на 1x, а ручной выбор действует только для текущего видео.
@@ -837,7 +845,6 @@ Loaded-value file export failed	Не удалось экспортировать
 Loading gates…	Загрузка переключателей…
 Creators hidden on this phone	Авторы, скрытые на этом телефоне
 Lock today's budget	Зафиксировать сегодняшний бюджет
-Logging, hook status and reports	Логирование, статус перехвата и отчёты
 Long press	Долгое нажатие
 Hold speed on Comment	Скорость удержания на «Комментарии»
 A long press on Comment plays the video at the hold speed instead of opening the emoji row. It needs Long press on TikTok default and Seek from the edges off.	Долгое нажатие на «Комментарии» воспроизводит видео на скорости удержания вместо открытия строки эмодзи. Для этого в настройке «Долгое нажатие» должно быть выбрано «Стандарт TikTok», а настройка «Перематывать от краёв экрана» должна быть выключена.
@@ -1018,6 +1025,9 @@ Remove feed ads	Убирать рекламу из ленты
 Remove feed ads, creator commission posts, paid partnerships, and branded content.	Убирать рекламу из ленты, публикации с комиссией автора, платные партнёрства и брендированный контент.
 Hide voting cards and poll results above the comments, including polls that have ended.	Скрывать карточки голосования и результаты опросов над комментариями, включая уже завершённые опросы.
 Hide the Share via row.	Скрывать строку «Поделиться через».
+# context: Share sheet page: a switch under Hide sharing apps that keeps TikTok's Repost button in the hidden Share via row (#622)
+Keep Repost	Оставлять «Репост»
+With Hide sharing apps on, Repost stays in the Share via row and only the apps go.	Когда включено «Скрывать приложения для «Поделиться»», «Репост» остаётся в строке «Поделиться через», а уходят только приложения.
 Hide the actions row of the share sheet.	Скрывать строку действий в меню «Поделиться».
 Cuts the tracking bits out of links you share.	Убирает из отправляемых ссылок части, которые нужны для слежки.
 Remove watermark	Убирать водяной знак
@@ -1776,6 +1786,10 @@ Clearing seen videos	Просмотренные видео очищаются
 Couldn't clear seen videos. Try again.	Не удалось очистить просмотренные видео. Повторите попытку.
 Keep playing in the background	Продолжать воспроизведение в фоне
 The video you're watching keeps playing to its end after you leave TikTok or turn the screen off, with TikTok's own media notification to pause it. TikTok's background play switch stays on while this is on. Restart TikTok to apply this.	Видео, которое вы смотрите, продолжает играть до конца после того, как вы покидаете TikTok или выключаете экран, с собственным медиа-уведомлением TikTok для паузы. Переключатель фонового воспроизведения TikTok остаётся включённым, пока включено это. Перезапустите TikTok, чтобы это применить.
+# context: Summary under Keep playing in the background in the Playback settings, shown only in TikTok Lite. The notification is Hushfeed's own media notification with Pause, Play and Close
+The video you're watching keeps playing after you leave TikTok Lite or turn the screen off, with a notification to pause it or close it. Restart TikTok Lite to apply this.	Видео, которое вы смотрите, продолжает играть после того, как вы покидаете TikTok Lite или выключаете экран, а уведомление позволяет поставить его на паузу или закрыть. Перезапустите TikTok Lite, чтобы это применить.
+# context: Text of Hushfeed's media notification in TikTok Lite while the video plays on after you leave the app; the paused state reuses Paused
+Playing in the background	Воспроизводится в фоне
 Replay in the background	Повтор в фоне
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	Когда видео заканчивается, пока TikTok играет в фоне, оно начинается заново, а не ждёт, пока вы нажмёте «Воспроизвести» в уведомлении. Звонок или звук другого приложения всё так же ставят его на паузу.
 Keep playing in the background is on in Adrmodtt's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	«Продолжать воспроизведение в фоне» включено в настройках воспроизведения Adrmodtt, поэтому TikTok получает значение 2 для этого ключа, и переопределение здесь не действует, пока тот переключатель не выключен.
@@ -1790,6 +1804,9 @@ When to send	Когда отправлять
 The time of day the message goes out.	Время суток, в которое отправляется сообщение.
 Message	Сообщение
 What gets sent each day.	Что отправляется каждый день.
+# context: Inbox > Keep a streak going: a switch that sends TikTok's spark (the streak button in a chat's action bar) instead of the typed message (#626)
+Send a spark instead	Отправлять искру вместо этого
+Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	Отправляет собственную искру TikTok, ту же, что кнопка серии в чате, вместо сообщения.
 Send it now	Отправить сейчас
 Sends today's message right away. The daily one then waits for tomorrow.	Отправляет сегодняшнее сообщение немедленно. Ежедневное сообщение затем ждёт до завтра.
 Turn on Keep a streak going first	Сначала включите «Поддерживать серию»
@@ -1889,7 +1906,6 @@ Comment sort and dislike styles	Сортировка комментариев и
 Message bubble colors, Inbox archive and sharing to more chats	Цвета пузырей сообщений, архив Входящих и отправка в большее число чатов
 Manage topics	Управление темами
 Visual search	Визуальный поиск
-AI Self	AI Self
 Long-press menu on every post	Меню долгого нажатия на каждой публикации
 TikTok's hold to speed up	Ускорение удержанием от TikTok
 TikTok's background play and Auto scroll	Фоновое воспроизведение и автопрокрутка от TikTok
@@ -1899,7 +1915,7 @@ Posts	Публикации
 Show exact counts	Показывать точные числа
 Show counts as full numbers, like 1,234,567 instead of 1.2M.	Показывает числа полностью, например 1 234 567 вместо 1.2M.
 Play SDR instead of HDR	Воспроизводить SDR вместо HDR
-HDR videos light the screen extra bright. This plays the standard (SDR) version instead, so the screen doesn't jump to full brightness. Videos with no standard version still play in HDR.	HDR-видео делают экран особенно ярким. Эта настройка воспроизводит обычную версию (SDR), чтобы экран не вспыхивал на полную яркость. Видео без обычной версии по-прежнему идут в HDR.
+HDR videos light the screen extra bright. This plays the standard (SDR) version instead, so the screen doesn't jump to full brightness. On Android 13 and later it also draws videos inside TikTok instead of on a layer of their own, so one with no standard version (Dolby Vision, HDR10+) stays at normal brightness. It can use a little more battery.	HDR-видео делают экран особенно ярким. Эта настройка воспроизводит обычную версию (SDR), чтобы экран не вспыхивал на полную яркость. На Android 13 и новее она ещё рисует видео внутри TikTok, а не на отдельном слое, поэтому видео без обычной версии (Dolby Vision, HDR10+) тоже остаётся на обычной яркости. Может чуть больше расходовать батарею.
 Remove story rings	Убрать кольца историй
 Take the story ring off profile pictures on the feed, in comments and on profiles. Tapping a picture opens the profile instead of the story.	Убирать кольцо истории с фото профиля в ленте, в комментариях и в профилях. Нажатие на фото открывает профиль, а не историю.
 Remove the LIVE ring	Убрать кольцо LIVE
@@ -1915,7 +1931,7 @@ Open the Story when a creator is LIVE	Открывать историю, ког�
 When a creator who's LIVE also has a Story, tapping their picture on their profile or on your chat with them in the Inbox opens the Story. Tap the picture again to join the LIVE.	Если у автора в LIVE есть и история, нажатие на его фото в профиле или в вашем чате во «Входящих» открывает историю. Нажмите на фото ещё раз, чтобы перейти в LIVE.
 Writing	Написание
 Lift text length limits	Снять ограничения длины текста
-Let comments, repost notes and your bio run past the length TikTok's app stops at. TikTok's servers can still turn down a long one.	Комментарии, заметки к репостам и описание профиля могут быть длиннее, чем позволяет приложение TikTok. Серверы TikTok всё равно могут отклонить длинный текст.
+Let comments, repost notes and your bio run past the length TikTok's app stops at, and captions carry more hashtags than its cap. TikTok's servers can still turn down a long text or a post with many hashtags.	Комментарии, заметки к репостам и описание профиля могут быть длиннее, чем позволяет приложение TikTok, а в подписях может быть больше хэштегов, чем его лимит. Серверы TikTok всё равно могут отклонить длинный текст или публикацию с большим числом хэштегов.
 Show only mutual friends on the Friends tab	Показывать во вкладке «Друзья» только взаимных друзей
 On the Friends tab, hide posts, reposts and LIVEs from accounts that aren't a mutual follow, suggested accounts included. Your own posts stay.	Во вкладке «Друзья» скрывать публикации, репосты и LIVE аккаунтов без взаимной подписки, в том числе рекомендованных. Ваши собственные публикации остаются.
 Latest first on Following	Сначала новые в «Подписках»
@@ -2301,7 +2317,6 @@ Show Thoughts on profiles and in your inbox, and the prompt to share one, for ac
 
 About Adrmodtt	О Adrmodtt
 Version, changes and licenses	Версия, изменения и лицензии
-Active	Активен
 Paused	На паузе
 Budgets and reminders	Лимиты и напоминания
 Don't auto translate these languages	Не переводить эти языки автоматически
@@ -2321,7 +2336,7 @@ Animated stickers and GIFs decode each frame as it's shown instead of a few ahea
 Stop on-device AI profiling	Остановить профилирование ИИ на устройстве
 Stop TikTok's built-in AI engine from starting, so it doesn't get a copy of everything TikTok logs about your use. TikTok works as if the engine weren't there.	Не даёт запускаться встроенному ИИ-движку TikTok, чтобы он не получал копию всего, что TikTok записывает о вашем использовании. TikTok работает так, будто этого движка нет.
 Allow voice comments	Разрешить голосовые комментарии
-Show TikTok's button for recording a spoken comment, on accounts that don't have it yet. It hasn't been tried on a real account, so it may not work.	Показывает кнопку TikTok для записи голосового комментария в аккаунтах, где её ещё нет. Это не проверялось на настоящем аккаунте, поэтому может не сработать.
+Show TikTok's button for recording a spoken comment, on accounts that don't have it yet. Other people can play what you post.	Показывает кнопку TikTok для записи голосового комментария в аккаунтах, где её ещё нет. Другие могут прослушать то, что вы опубликуете.
 Sign in without a passkey	Входить без ключа доступа
 TikTok treats your phone as one without passkeys, so signing in asks for your password or a code by email or text instead. Password managers won't hand a passkey to a patched app. If TikTok's 2-step check still wants only a passkey, add email or text as a way to verify on tiktok.com or another phone first.	TikTok считает ваш телефон устройством без ключей доступа, поэтому при входе запрашивает пароль или код по электронной почте или SMS. Менеджеры паролей не передают ключ доступа пропатченному приложению. Если двухэтапная проверка TikTok по-прежнему просит только ключ доступа, сначала добавьте электронную почту или SMS как способ подтверждения на tiktok.com или на другом телефоне.
 # context: opens the complete published changelog from the concise release summary dialog.
@@ -2428,7 +2443,6 @@ About	О приложении
 Your settings	Твои настройки
 Report a problem	Сообщить о проблеме
 Opens a GitHub report with your versions and settings filled in. Add what happened.	Открывает отчёт на GitHub, где уже указаны ваши версии и настройки. Добавьте, что произошло.
-Support Adrmodtt	Поддержать Adrmodtt
 No app on this phone opens web links	На этом телефоне нет приложения для веб-ссылок
 # context: toast after a long press hides the Quick setups card from the settings home page; the page name is the one holding the row that brings it back
 # context: row on the Backup and restore page; shows or hides the Quick setups card on the settings home page
@@ -2523,7 +2537,7 @@ Bold	Жирная
 Extra bold	Сверхжирная
 Caption height in Clear display	Высота субтитров в чистом виде
 Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.	Поднимает оставленную строку субтитров в чистом виде над её обычным местом. Укажите 0 для обычного места или до %1$d.
-Also on opened videos	Также в открытых видео
+Hide the search bar on opened videos	Скрывать строку поиска в открытых видео
 Hide the search bar at the top of videos you open from search, a profile or your watch history. The Back button stays.	Скрывать строку поиска вверху видео, открытых из поиска, профиля или истории просмотров. Кнопка «Назад» остаётся.
 Hide profile views	Скрывать просмотры профиля
 Hide the profile views button at the top of your profile. Your profile view history setting doesn't change.	Скрывать кнопку просмотров профиля вверху вашего профиля. Настройка истории просмотров профиля не меняется.
@@ -2830,6 +2844,12 @@ Hide the Create circle at the start of the story row on the Following feed and i
 The thumbs down on each comment blocks the commenter instead of disliking. Their comments leave the list right away and an undo banner follows.	Палец вниз на любом комментарии блокирует автора комментария вместо того, чтобы выразить «не нравится». Его комментарии сразу исчезают из списка, затем появляется баннер отмены.
 Hide like counts on comments	Скрывать число лайков в комментариях
 Hide the number beside the heart on each comment. The heart still works.	Скрывает число рядом с сердечком у каждого комментария. Сердечко по-прежнему работает.
+# context: Comments > Hiding: a switch that hides the Add comment bar under the comment list in the comments sheet (#622)
+Hide the comment bar	Скрывать строку комментария
+Hide the Add comment bar at the bottom of the comments, so the list fills the sheet.	Скрывает строку «Добавить комментарий» под комментариями, чтобы список занимал всю панель.
+# context: Comments > Hiding: a switch that hides the like heart, and its count, on each comment (#622)
+Hide the heart on comments	Скрывать сердечко в комментариях
+Hide the heart and the number beside it on each comment and reply. The thumbs down stays.	Скрывает сердечко и число рядом с ним у каждого комментария и ответа. Палец вниз остаётся.
 Hide the thumbs down on comments	Скрывать палец вниз в комментариях
 Hide the thumbs down beside the heart on each comment. It stays while Thumbs down blocks the commenter is on.	Скрывает палец вниз рядом с сердечком у каждого комментария. Он остаётся, пока включено «Палец вниз блокирует автора комментария».
 Hide the row of friends at the top of the share sheet and in the menu a long press on a comment opens.	Скрывает ряд друзей вверху меню «Поделиться» и в меню, которое открывается долгим нажатием на комментарий.
@@ -2877,7 +2897,6 @@ You stay off the Profile views list of people whose profile you open. Needs Ghos
 Hide typing	Скрыть набор текста
 People you chat with won't see that you're typing. Needs Ghost mode on.	Собеседники не увидят, что вы печатаете. Нужен включённый режим призрака.
 Show all settings as a list	Показать все настройки списком
-Show settings by category	Показать настройки по категориям
 Long-press Inbox for read receipts	Долгое нажатие на «Входящие» для отметок о прочтении
 Press and hold the Inbox tab to turn Hide read receipts on or off. A message says which. A tap on Inbox works as before. If holding Inbox does something for you already, this takes that press.	Нажмите и удерживайте вкладку «Входящие», чтобы включить или выключить «Скрыть отметки о прочтении». Сообщение покажет, что получилось. Обычное нажатие на «Входящие» работает как раньше. Если удержание «Входящих» у вас уже что-то делает, эта функция перехватывает это нажатие.
 Read receipts hidden	Отметки о прочтении скрыты
@@ -2907,9 +2926,9 @@ Clean up your account	Очистка аккаунта
 Remove all reposts	Удалить все репосты
 Removes every repost from your account one after another.	Удаляет все репосты с аккаунта по одному.
 Remove all likes	Удалить все лайки
-Unlikes every video one after another.	Снимает лайк с каждого видео по очереди.
+Unlikes every video one after another. A date range goes by the video's post date.	Снимает лайк с каждого видео по очереди. Период считается по дате публикации видео.
 Clear Favorites	Очистить Избранное
-Removes every video from Favorites one after another.	Убирает все видео из Избранного по очереди.
+Removes every video from Favorites one after another. A date range goes by the video's post date.	Убирает все видео из Избранного по очереди. Период считается по дате публикации видео.
 Removing all reposts in %1$d	Удаление всех репостов через %1$d
 Removing all likes in %1$d	Удаление всех лайков через %1$d
 Clearing Favorites in %1$d	Очистка Избранного через %1$d
@@ -3204,6 +3223,9 @@ Sort loaded videos in collections	Сортировать загруженные 
 Same as Favorites grids	Как в сетках «Избранное»
 Hide the summary on LIVE previews	Скрывать сводку в превью LIVE
 A LIVE in the feed can show a Summary card that sums up the stream. This keeps it hidden.	LIVE в ленте может показывать карточку «Сводка» с кратким описанием эфира. С этим она остаётся скрытой.
+# context: Playback > LIVE controls: a switch that has a LIVE preview in the feed play the stream as it is now instead of the highlight clip TikTok picked from earlier in it (#625)
+Show the LIVE itself, not its highlight	Показывать сам LIVE, а не яркий момент
+A LIVE in the feed can play a highlight from earlier in the stream, with a label over it, until you open it. This plays what's on the LIVE right now instead.	LIVE в ленте может показывать яркий момент из более ранней части трансляции с меткой поверх, пока вы его не откроете. Эта функция показывает то, что происходит в LIVE прямо сейчас.
 Look up a commenter's country	Узнать страну автора комментария
 Press and hold a comment to find Show account country in its menu. It asks TikTok where that account is based, or where its latest videos were posted from.	Нажмите и удерживайте комментарий, чтобы найти в меню пункт «Показать страну аккаунта». Он спрашивает у TikTok, где находится этот аккаунт или откуда опубликованы его последние видео.
 Show account country	Показать страну аккаунта
@@ -3234,7 +3256,7 @@ You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let tha
 Double tap to let the host see you	Двойное нажатие, чтобы ведущий вас увидел
 No eye on the video. Double tap a LIVE to let that host see you, and the next LIVE you open hides you again. Needs Watch LIVEs unseen on.	Без глаза на видео. Дважды нажмите на LIVE, чтобы ведущий вас увидел, а следующий открытый LIVE снова скроет вас. Нужна включённая функция «Смотреть LIVE незаметно».
 Keep likes on this phone	Хранить лайки на этом телефоне
-A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it and it isn't on your profile. Needs Ghost mode on.	Лайк, который вы ставите видео, остаётся на этом телефоне. Сердечко становится красным, но TikTok об этом не узнаёт, поэтому автор его не увидит и в вашем профиле его не будет. Нужен включённый режим призрака.
+A like you give a video stays on this phone. The heart turns red, but TikTok isn't told, so the creator never sees it. Your own Liked videos tab shows it first, on this phone only. Needs Ghost mode on.	Лайк, который вы ставите видео, остаётся на этом телефоне. Сердечко становится красным, но TikTok об этом не узнаёт, поэтому автор его не увидит. Видео показывается первым на вкладке понравившихся видео в вашем профиле, только на этом телефоне. Нужен включённый режим призрака.
 My likes on this phone	Мои лайки на этом телефоне
 Find and reopen the videos you liked only on this phone	Находите и снова открывайте видео, которые вы лайкнули только на этом телефоне
 Videos you like on this phone show up here	Здесь появятся видео, которые вы лайкнули на этом телефоне
@@ -3361,6 +3383,9 @@ Fade the name, date and caption	Приглушить имя, дату и под�
 Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.	Показывает имя автора, дату, подпись и строку с музыкой поверх видео на этом уровне, и на них по-прежнему можно нажимать. При 100 они следуют настройке Приглушить кнопки поверх видео. При 0 они скрыты.
 LIVE buttons in the long-press menu	Кнопки LIVE в меню долгого нажатия
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Убирает кнопки Запись и Автонажатие и глаз Режима призрака с видео и помещает их в меню, которое открывается при долгом нажатии на середину LIVE.
+# context: Playback > LIVE controls: a switch that adds a row to TikTok's own panel from a full-screen LIVE's share button; the row opens Hushfeed's menu for the LIVE (#554)
+Hushfeed menu in a LIVE's share panel	Меню Hushfeed в панели «Поделиться» LIVE
+Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	Добавляет строку «Меню Hushfeed» в панель, которую открывает кнопка «Поделиться» в LIVE. Она показывает меню маленького окна поверх комнаты, чтобы менять качество, записывать или делиться, не выходя из полноэкранного режима.
 Auto tap started	Автонажатие запущено
 Hide stories from accounts you don't follow	Скрывать истории аккаунтов, на которые вы не подписаны
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	Истории аккаунтов, на которые вы не подписаны, исчезают из панели историй. Истории аккаунтов, на которые вы подписаны, остаются.
@@ -3435,7 +3460,6 @@ Show how long a LIVE has been on	Показывать, сколько длитс
 Adds a small line to LIVE rooms with how long the host has been live, counted from when the room started. With the room ID on too, it goes under that. Tap the line to shrink it to a dot.	Добавляет в комнаты LIVE небольшую строку с тем, сколько ведущий уже в эфире, с момента начала комнаты. Если ID комнаты тоже включён, строка идёт под ним. Нажмите на строку, чтобы свернуть её в точку.
 LIVE for %1$s	В эфире %1$s
 %1$s watching	%1$s смотрят
-Open %1$s's profile	Открыть профиль %1$s
 Show exact LIVE battle scores	Показывать точные очки в битвах LIVE
 In a LIVE battle, TikTok caps the big scores viewers see while the host sees the whole number. This shows the whole score in the battle bar and the co-host windows.	В битве LIVE TikTok ограничивает большие очки, которые видят зрители, а ведущий видит полное число. Этот переключатель показывает полный счёт на полосе битвы и в окнах соведущих.
 Start LIVEs at	Начинать LIVE в качестве
@@ -3608,11 +3632,11 @@ Draws the comment sheet, the share sheet, a video's long-press menu, the profile
 # context: Settings toggle title under Show follow status: edit counts and pictures of someone else's profile, shown only on this phone
 Local edits on other profiles	Локальные правки чужих профилей
 # context: Settings toggle summary for Local edits on other profiles; Edit on this phone and Use TikTok's are button labels and must match their own rows
-Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. A cover shows only where TikTok shows a picture background. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	Добавляет кнопку «Изменить на этом телефоне» под @именем пользователя в чужом профиле. Задайте число подписчиков, подписок и лайков и выберите для аккаунта фото профиля и обложку. Обложка видна только там, где TikTok показывает фон с картинкой. Всё хранится на этом телефоне, в TikTok ничего не отправляется, а кнопка «Значения TikTok» в редакторе возвращает профиль как было.
+Adds an Edit on this phone button under the @username on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. The cover shows as a banner at the top of their profile, even if they never set one. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	Добавляет кнопку «Изменить на этом телефоне» под @именем пользователя в чужом профиле. Задайте число подписчиков, подписок и лайков и выберите для аккаунта фото профиля и обложку. Обложка показывается баннером вверху профиля, даже если человек его никогда не ставил. Всё хранится на этом телефоне, в TikTok ничего не отправляется, а кнопка «Значения TikTok» в редакторе возвращает профиль как было.
 # context: Small button under the @username on someone else's profile; opens an editor whose changes show only on this phone
 Edit on this phone	Изменить на этом телефоне
 # context: Explanation at the top of the editor for someone else's profile counts and pictures
-Leave a field empty to show TikTok's count. Only this phone shows these, and nothing is sent to TikTok.	Оставьте поле пустым, чтобы показать число из TikTok. Эти значения видны только на этом телефоне, и в TikTok ничего не отправляется.
+Leave a field empty to show TikTok's own value. Only this phone shows these, and nothing is sent to TikTok.	Оставьте поле пустым, чтобы показать значение из TikTok. Эти значения видны только на этом телефоне, и в TikTok ничего не отправляется.
 # context: Button in the editor for someone else's profile: choose a photo to show as their avatar on this phone
 Pick a profile picture	Выбрать фото профиля
 # context: Button in the editor for someone else's profile: choose a photo to show as their profile cover (background) on this phone
@@ -3743,3 +3767,419 @@ Adds Save sound next to Download when you share a video, so you can save just it
 This video has no sound to save	У видео нет звука для сохранения
 Best quality for Offline videos	Лучшее качество для офлайн-видео
 Saves offline videos in the sharpest quality TikTok has instead of the lighter one it usually picks. Each video takes more storage. Videos you already saved stay as they are.	Сохраняет офлайн-видео в самом чётком качестве, которое есть в TikTok, а не в более лёгком, которое он обычно выбирает. Каждое видео занимает больше места. Уже сохранённые видео остаются как есть.
+# context: Inbox row title: hides the Contacts row (with a Find button) that asks you to find your phone contacts on TikTok
+Hide Find your contacts	Скрыть «Найти контакты»
+# context: Summary of the row above; Contacts and Find are TikTok's labels on that Inbox row
+The Contacts row with its Find button leaves the Inbox. Your phone's contacts permission isn't changed.	Строка «Контакты» с кнопкой «Найти» исчезает из Входящих. Разрешение на доступ к контактам телефона не меняется.
+# context: Inbox row title: lets you close the alert banners that slide in over TikTok (like new messages) by swiping left or right
+Swipe alerts away sideways	Смахивать уведомления в сторону
+# context: Summary of the row above
+Swipe the alerts that slide in over TikTok, like someone sending you new messages, left or right to close them. Swiping up and tapping work as before.	Смахивайте влево или вправо уведомления, которые выезжают поверх TikTok, например о новых сообщениях, чтобы закрыть их. Свайп вверх и нажатие работают как раньше.
+# context: Feed row title: hides the Comment... bar with one-tap emoji TikTok shows under some videos, such as friends' posts
+Hide the quick comment bar	Скрыть панель быстрого комментария
+# context: Summary of the row above; Comment is the placeholder text TikTok shows in that bar
+Takes out the Comment bar with one-tap emoji that TikTok puts under some videos, like your friends' posts. The comment button on the right still opens comments.	Убирает панель «Комментарий» с эмодзи в одно касание, которую TikTok ставит под некоторыми видео, например под публикациями друзей. Кнопка комментариев справа по-прежнему открывает комментарии.
+# context: Share sheet settings row; hides TikTok's Not interested button from the share sheet's actions row (#580). Not interested is TikTok's label on that button
+Hide Not interested	Скрывать «Не интересно»
+# context: Summary of Hide Not interested; For You is TikTok's main feed tab
+Removes Not interested from the share sheet, so a stray press can't change your For You feed.	Убирает «Не интересно» из меню «Поделиться», чтобы случайное нажатие не меняло ваши Рекомендации.
+# context: Settings > Interface, a switch under Liquid glass look that lights the glass pill's rim from the top left
+Light the glass rim	Подсветка кромки стекла
+Light the main feed's glass pill from the top left, so its rim shines on the curve facing the light and stays faint where it turns away, in place of the plain bright line along the top. Needs Liquid glass look and Android 13 and up.	Освещает стеклянную плашку основной ленты сверху слева: кромка блестит на изгибе, обращённом к свету, и остаётся бледной там, где отворачивается от него, вместо простой яркой линии по верхнему краю. Нужен «Эффект жидкого стекла» и Android 13 или новее.
+# context: Settings > Interface, a switch under Liquid glass look that makes the glass pill swell and light up under a held finger and squish while the feed scrolls
+Glass bar motion	Движение стеклянной панели
+The main feed's glass pill swells a little when you press and hold anywhere on it, lighting up under your finger, and squishes while the feed scrolls, then springs back. Needs Liquid glass look and Android 13 and up.	Стеклянная плашка основной ленты слегка увеличивается, когда вы нажимаете и удерживаете её в любом месте, подсвечивается под пальцем и сплющивается, пока лента прокручивается, а потом пружинит обратно. Нужен «Эффект жидкого стекла» и Android 13 или новее.
+# context: Settings > Playback, a switch under the hold speed rows that draws TikTok's pull-down lock prompt as a dark see-through pill like the Floating bottom bar
+See-through lock prompt	Прозрачная подсказка блокировки
+Draws the prompt to pull down and lock the hold speed like the floating bottom bar, a dark see-through pill, so the video shows behind it. It still turns white once letting go locks.	Рисует подсказку потянуть вниз, чтобы закрепить скорость удержания, как плавающую нижнюю панель: тёмной прозрачной плашкой, сквозь которую видно видео. Она по-прежнему становится белой, когда отпускание закрепит скорость.
+# context: Settings > Interface, a picker under Comments beside the video: which side of the window the comments panel sits on while it's beside the video
+Comment panel side	Сторона панели комментариев
+# context: Summary of the row above
+Where the comments sit while they're beside the video.	Где находятся комментарии, когда они рядом с видео.
+# context: A choice of Comment panel side: the comments sit on the right of the window
+Right	Справа
+# context: A choice of Comment panel side: the comments sit on the left of the window
+Left	Слева
+# context: Settings > Interface, a number under Comments beside the video: the comments panel's share of the window's width, in percent
+Comment panel width	Ширина панели комментариев
+# context: Summary of the row above
+How much of the window's width the comments take while they're beside the video. Use 0 for TikTok's width, or %1$d to %2$d percent. Restart TikTok to apply this.	Какую часть ширины окна занимают комментарии, когда они рядом с видео. Используйте 0 для ширины TikTok или значение от %1$d до %2$d процентов. Перезапустите TikTok, чтобы это применить.
+# context: What Comment panel width shows when it's 0: TikTok picks the panel's width itself
+TikTok's width	Ширина TikTok
+# context: Feed tabs row title: a Search tab added after the last bottom tab that opens TikTok's search
+Search in the bottom bar	«Поиск» в нижней панели
+# context: Summary of the row above; Home, Friends, Inbox and Profile are TikTok's names for its bottom tabs, and Search instead of Home is the Feed tabs row just above this one
+Adds a Search tab after your last bottom tab. A tap opens TikTok's search, and Home, Friends, Inbox and Profile stay where they are. Search instead of Home replaces it while that's on.	Добавляет вкладку «Поиск» после последней нижней вкладки. Нажатие открывает поиск TikTok, а Главная, Друзья, Входящие и Профиль остаются на своих местах. Пока включён «Поиск вместо Главной», он заменяет эту вкладку.
+# context: Playback page row title, under Loop a story and Hold a photo story: a like count shown under the heart on other people's stories
+Show likes on stories	Показывать лайки в историях
+# context: Summary of the row above; "it" in the last sentence is the count, which goes up by one when you like the story yourself
+Show the like count under the like button on someone else's story, when TikTok sends it. Your own like adds to it.	Показывает число лайков под кнопкой лайка в чужой истории, когда TikTok присылает это число. Ваш собственный лайк тоже прибавляется.
+# context: App page row title, under Profile after Profile background: turns on TikTok's own creator playlists (TikTok's Playlists feature) for an account TikTok hasn't given them to
+Allow playlists	Разрешить плейлисты
+# context: Summary of the row above; "one" in the last sentence is a playlist, which TikTok's server may refuse to save for such an account
+Shows TikTok's own playlist option on an account TikTok hasn't offered it to yet, so you can make playlists of your videos from your profile, the post page or a video's menu. TikTok's servers may still refuse to save one.	Показывает собственную функцию плейлистов TikTok на аккаунте, которому TikTok её ещё не предложил, чтобы вы могли собирать свои видео в плейлисты в профиле, на странице публикации или в меню видео. Серверы TikTok всё равно могут отказаться его сохранить.
+# context: Inbox page section heading over the activity log rows; TikTok's own name for the green active dot and "Active 5m ago" status (same words as in Hide activity status)
+Activity status	Статус активности
+# context: Switch under that heading: keeps a log on the phone of when TikTok showed people as active
+Keep an activity log	Вести журнал активности
+# context: Summary of that switch
+Keeps the times TikTok shows people in your inbox as active, on this phone only, so you can look back at them. TikTok only shows this for people who share their activity status with you.	Сохраняет время, когда TikTok показывает людей из ваших входящих как активных, только на этом телефоне, чтобы вы могли посмотреть его позже. TikTok показывает это только для тех, кто делится с вами статусом активности.
+# context: Row that opens the log in a window
+Show the activity log	Показать журнал активности
+# context: Summary of that row; "kept" means kept in the log
+Lists the people kept and when TikTok showed them as active, newest first.	Показывает сохранённых людей и когда TikTok отмечал их как активных, сначала самые новые.
+# context: Row that empties the log at once, with no question first
+Clear the activity log	Очистить журнал активности
+# context: Summary of that row; "time" is each moment someone was seen active
+Removes every time kept so far.	Удаляет всё сохранённое время.
+# context: Title of the window that shows the log
+Activity log	Журнал активности
+# context: Short toast (two lines of 28 characters at most) when there's nothing in the log
+The activity log is empty	Журнал активности пуст
+# context: Short toast (two lines of 28 characters at most) after the log was emptied
+Activity log cleared	Журнал активности очищен
+# context: Settings > Interface, a picker under Keep the letters after the flag: whether a country's code shows two letters (US) or three (USA)
+Country code letters	Буквы в коде страны
+# context: Summary of the row above. US and USA are the codes for the United States, left as they are. Account facts is a share sheet button's name
+Two letters reads US, three reads USA. It applies by the creator's name, by a commenter's time and in Account facts.	Две буквы дают US, три дают USA. Это действует рядом с именем автора, рядом со временем комментария и в Сведениях об аккаунте.
+# context: A choice of Country code letters: codes like US
+Two letters	Две буквы
+# context: A choice of Country code letters: codes like USA
+Three letters	Три буквы
+# context: Settings > Interface, a text field under Country code letters: the countries whose code keeps two letters while Three letters is picked
+Keep two letters for	Оставить две буквы для
+# context: Summary of the row above. Three letters is a choice of Country code letters. FJ and PNG are country codes, left as they are
+Countries that keep their two letters with Three letters picked. Separate codes with commas, like FJ, PNG.	Страны, у которых остаются две буквы, когда выбрано «Три буквы». Разделяйте коды запятыми, например FJ, PNG.
+# context: Shown when Keep two letters for holds something that isn't a country code; %1$s is what was typed. FJ and FJI are Fiji's codes, left as they are
+%1$s isn't a country code. Use two or three letters, like FJ or FJI.	%1$s не код страны. Используйте две или три буквы, например FJ или FJI.
+# context: Settings > App, a picker under Appearance: the color of TikTok's buttons and red text, changed here without patching again
+Accent color	Цвет акцента
+# context: Summary of the row above. As patched is a choice of Accent color. The follow plus is the small plus on a creator's picture; the unread dots are the red dots on unread things
+The color of TikTok's buttons and red text, the follow plus and the unread dots. As patched keeps the one picked while patching.	Цвет кнопок и красного текста TikTok, плюса подписки и точек непрочитанного. Как при патчинге оставляет цвет, выбранный при патчинге.
+# context: A choice of Accent color: keeps the color picked while patching
+As patched	Как при патчинге
+# context: A choice of Accent color: TikTok's own red
+TikTok red	Красный TikTok
+# context: A choice of Accent color
+Blue	Синий
+# context: A choice of Accent color
+Green	Зелёный
+# context: A choice of Accent color
+Purple	Фиолетовый
+# context: A choice of Accent color
+Orange	Оранжевый
+# context: A choice of Accent color: a blue green
+Teal	Бирюзовый
+# context: Settings > Playback, a switch under Keep watching in a small window: shows how long a LIVE has been on and how many watch, in the small window
+LIVE time and viewers in the small window	Время и зрители LIVE в маленьком окне
+# context: Summary of the row above. Ghost mode is the switch of that name in Hushfeed settings
+A LIVE in the small window shows how long it has been on and how many people are watching beside the video, with Ghost mode off too.	LIVE в маленьком окне показывает рядом с видео, сколько длится эфир и сколько человек смотрят, и при выключенном режиме призрака.
+# context: Settings > Playback, LIVE rows: a switch that adds a Share button to the small picture-in-picture window a LIVE goes into
+Share in a LIVE's small window	Поделиться в маленьком окне LIVE
+# context: Spoken label of the Share button in a LIVE's small window
+Share this LIVE	Поделиться этим LIVE
+# context: Toast after Share in a LIVE's small window when the room it shows can't be found
+No LIVE found to share. Reopen the LIVE.	Нет LIVE, чтобы поделиться. Откройте LIVE заново.
+# context: Settings > Playback, LIVE rows: a choice under Share in a LIVE's small window, picking what the button in a LIVE's small picture-in-picture window opens
+The small window's button opens	Кнопка в маленьком окне открывает
+# context: A choice of the row above, and the name of the button in a LIVE's small window that opens Hushfeed's own menu. Hushfeed is the app's name
+Hushfeed menu	Меню Hushfeed
+# context: what a screen reader says for the menu button in a LIVE's small window while Hushfeed records that LIVE (#413)
+Hushfeed menu, recording	Меню Hushfeed, идёт запись
+# context: The other choice of that row: Android's own share menu
+Your phone's share sheet	Меню «Поделиться» телефона
+# context: Summary of the switch Share in a LIVE's small window. Ghost mode is the switch of that name in Hushfeed settings
+Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	Добавляет в маленькое окно LIVE кнопку, которая открывает меню Hushfeed или меню «Поделиться» телефона, пока LIVE продолжает идти в окне. В TikTok ничего не уходит, поэтому работает и с включённым режимом призрака.
+# context: Note under the choice row. Record is the button name (same as the existing Record string)
+Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Меню Hushfeed меняет качество трансляции, записывает, копирует имя пользователя ведущего, делится LIVE и задаёт качество записи. На Android 14 и новее в меню «Поделиться» тоже есть «Запись».
+# context: Heading in the menu a LIVE's small window opens, over the qualities the LIVE's stream comes in
+Stream quality	Качество трансляции
+# context: Heading in that menu over the qualities a LIVE recording can be saved at
+Recording quality	Качество записи
+# context: Short toast after picking a stream quality in that menu. %1$s is the quality's name, like 720p or Audio only
+Switched to %1$s	Переключено на %1$s
+# context: Short toast after picking a recording quality in that menu. %1$s is the choice's name, like 720p or Same as the room
+Recording quality: %1$s	Качество записи: %1$s
+# context: Short toast when the stream quality picked in that menu couldn't be switched to. Two lines of about 28 characters at most
+Couldn't change the quality. Reopen the LIVE.	Качество не изменилось. Откройте LIVE заново.
+# context: Short toast when the button in a LIVE's small window can't find the LIVE the window shows. Two lines of about 28 characters at most
+No LIVE found. Reopen the LIVE.	LIVE не найден. Откройте LIVE заново.
+# context: A row in the menu a video's small picture-in-picture window opens: saves the video playing there, the way Hushfeed's download button does
+Save video	Сохранить видео
+# context: Settings > Playback, a switch under Keep watching in a small window: puts a button in a video's small window that opens Hushfeed's own menu. Hushfeed is the app's name
+Hushfeed menu in the small window	Меню Hushfeed в маленьком окне
+# context: The last choice of Accent color and Lynx text color: opens an editor where any color can be typed or picked with sliders
+Custom	Свой
+# context: Settings > App, a picker under Appearance: the color of the red words on pages TikTok draws with its Lynx engine, like the search suggestions. Lynx is a name, keep it
+Lynx text color	Цвет текста Lynx
+# context: Summary of Lynx text color. As patched is one of its choices
+The red words on TikTok's Lynx pages, like the suggested searches. As patched keeps the color picked while patching.	Красные слова на страницах Lynx в TikTok, например подсказки поиска. Как при патчинге оставляет цвет, выбранный при патчинге.
+# context: Shown under the color code field when what was typed isn't a color. Keep #2D7FF9 as it is
+Type a color code of six hex digits, like #2D7FF9.	Введите код цвета из шести шестнадцатеричных цифр, например #2D7FF9.
+# context: A line under the color code field: TikTok can only show the colors patched into it, and %1$s is the color code it will show, like #2D7FF9
+TikTok shows %1$s, the closest color this build carries.	TikTok покажет %1$s, ближайший цвет из этой сборки.
+# context: Label of a slider in the color editor that moves round the color wheel, next to the Brightness slider
+Hue	Оттенок
+# context: Downloads settings row (#597); tapping it saves every sticker on TikTok's Saved stickers page to the sticker download folder
+Save all saved stickers	Сохранить все сохранённые стикеры
+# context: Summary of the Save all saved stickers row (#597); moving ones means animated stickers
+Saves every sticker on your Saved stickers page to the sticker folder, moving ones included. Ones saved here before are skipped.	Сохраняет каждый стикер со страницы сохранённых стикеров в папку для стикеров, включая анимированные. Уже сохранённые здесь пропускаются.
+# context: Downloads settings switch (#597); each sticker the user adds to TikTok's Saved stickers is also downloaded to the sticker folder
+Save stickers as you save them	Сохранять стикеры в папку сразу при сохранении
+# context: Summary of the Save stickers as you save them switch (#597); Save media is TikTok's label for saving a sticker from a chat
+A sticker you add to Saved stickers is saved to the sticker folder too, like Save media does.	Стикер, добавленный в сохранённые стикеры, сохраняется и в папку для стикеров, как при «Сохранение медиафайлов».
+# context: Toast (#597) when Save all saved stickers is tapped while a run is still going
+Already saving your stickers	Стикеры уже сохраняются
+# context: Toast (#597) while the list of saved stickers is fetched before they are downloaded
+Reading your saved stickers	Читаем сохранённые стикеры
+# context: Toast (#597) when TikTok's saved stickers list didn't load
+Couldn't read your saved stickers. Try again.	Не удалось прочитать стикеры. Попробуйте снова.
+# context: Toast (#597) when the Saved stickers page is empty
+You have no saved stickers	У вас нет сохранённых стикеров
+# context: Toast (#597) when every sticker of a Save all saved stickers run failed
+No sticker could be saved. Try again.	Стикеры не сохранились. Попробуйте снова.
+# context: Toast (#597) at the end of Save all saved stickers, one sticker saved
+Saved one sticker	Сохранён один стикер
+# context: Toast (#597) at the end of Save all saved stickers; %1$s is how many stickers were saved
+Saved %1$s stickers	Сохранено стикеров: %1$s
+Saved %1$s stickers|one	Сохранён %1$s стикер
+Saved %1$s stickers|few	Сохранено %1$s стикера
+Saved %1$s stickers|many	Сохранено %1$s стикеров
+# context: Privacy settings row title (#598) under Clean up your account; sets which items the whole-list removals take by date
+Date range	Период
+# context: Second line of the Date range row summary (#598): what each cleanup list is dated by
+Reposts and comments go by when you made them. Likes and Favorites go by the video's post date, since TikTok doesn't say when you liked or saved one.	Репосты и комментарии считаются по времени, когда вы их сделали. Лайки и Избранное считаются по дате публикации видео, потому что TikTok не сообщает, когда вы поставили лайк или сохранили видео.
+# context: Date range choice and summary (#598): the cleanups take every item, as before the setting existed
+Everything	Всё
+# context: Date range choice (#598): only items made before a picked day
+Older than a date	Старше даты
+# context: Date range choice (#598): only items made after a picked day
+Newer than a date	Новее даты
+# context: Date range choice (#598): only items made from one picked day to another, both included
+Between two dates	Между двумя датами
+# context: Date range row summary (#598); %1$s is a day in the phone's date format
+Older than %1$s	Старше %1$s
+# context: Date range row summary (#598); %1$s is a day in the phone's date format
+Newer than %1$s	Новее %1$s
+# context: Date range row summary (#598); first and last day, both included
+From %1$s to %2$s	С %1$s по %2$s
+# context: Title of the date picker for Older than a date and Newer than a date (#598)
+Pick a day	Выберите день
+# context: Title of the first date picker for Between two dates (#598)
+Pick the first day	Выберите первый день
+# context: Title of the second date picker for Between two dates (#598)
+Pick the last day	Выберите последний день
+# context: Second line of the Likes or Favorites cleanup countdown banner with a date range (#598)
+Only videos posted before %1$s	Только видео, опубликованные до %1$s
+# context: Second line of the Likes or Favorites cleanup countdown banner with a date range (#598)
+Only videos posted after %1$s	Только видео, опубликованные после %1$s
+# context: Second line of the Likes or Favorites cleanup countdown banner with a date range (#598); both days included
+Only videos posted %1$s to %2$s	Только видео, опубликованные с %1$s по %2$s
+# context: Second line of the reposts or comments cleanup countdown banner with a date range (#598)
+Only ones older than %1$s	Только старше %1$s
+# context: Second line of the reposts or comments cleanup countdown banner with a date range (#598)
+Only ones newer than %1$s	Только новее %1$s
+# context: Second line of the reposts or comments cleanup countdown banner with a date range (#598); both days included
+Only ones from %1$s to %2$s	Только с %1$s по %2$s
+# context: Reposts cleanup countdown with a date range set (#598); %1$d is seconds left
+Removing reposts in %1$d	Удаление репостов через %1$d
+# context: Likes cleanup countdown with a date range set (#598); %1$d is seconds left
+Removing likes in %1$d	Удаление лайков через %1$d
+# context: Comments cleanup countdown with a date range set (#598); %1$d is seconds left
+Removing comments in %1$d	Удаление комментариев через %1$d
+# context: Favorites cleanup countdown with a date range set (#598); %1$d is seconds left
+Removing Favorites in %1$d	Удаление из Избранного через %1$d
+# context: Toast line after a cleanup with a date range (#598): one item had no time in TikTok's list, so it stayed
+Skipped one with no date	Пропущен один элемент без даты
+# context: Toast line after a cleanup with a date range (#598): items with no time in TikTok's list stayed; %1$s is the count
+Skipped %1$s with no date	Пропущено %1$s элемента без даты
+Skipped %1$s with no date|one	Пропущен %1$s элемент без даты
+Skipped %1$s with no date|few	Пропущено %1$s элемента без даты
+Skipped %1$s with no date|many	Пропущено %1$s элементов без даты
+# context: Toast after a stream quality tap in the LIVE small window's menu when the player still plays the old quality; %1$s is the quality it plays, like 720p or Original
+The LIVE stayed at %1$s	LIVE остался на %1$s
+# context: A row under Stream quality in the menu a LIVE's small window opens, marked while TikTok picks the stream's quality on its own. TikTok's own quality picker calls it Auto
+Auto	Авто
+# context: Summary of the switch Hushfeed menu in the small window. Previous and Next are the small window's previous and next video buttons; Save video, Copy username and Share are the menu's rows
+Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Добавляет в маленькое окно видео кнопку, которая открывает меню Hushfeed с пунктами «Сохранить видео», «Копировать имя пользователя» и «Поделиться». «Предыдущее видео» переходит в меню, а при самом маленьком окне и «Следующее видео». Видео продолжает воспроизводиться в окне.
+# context: Shown over a LIVE's small window after its next or previous arrow moved to another LIVE whose video hasn't started yet; it goes once the video shows
+No picture from this LIVE yet	У этого LIVE пока нет изображения
+# context: Settings > App, a picker under Appearance: the color of the heart on a liked video, changed here without patching again
+Like color	Цвет лайка
+# context: Summary of the row above. As patched is a choice of the row
+The heart on a video you liked and its animation. As patched keeps the color picked while patching.	Сердечко на видео, которое вам понравилось, и его анимация. Как при патчинге оставляет цвет, выбранный при патчинге.
+# context: Settings > App, a picker under Appearance: the color of the bookmark on a video saved to Favorites, changed here without patching again
+Save color	Цвет сохранения
+# context: Summary of the row above. Favorites is TikTok's own name for the saved videos list
+The bookmark on a video you saved to Favorites and its animation. As patched keeps the color picked while patching.	Закладка на видео, сохранённом в Избранное, и её анимация. Как при патчинге оставляет цвет, выбранный при патчинге.
+# context: A choice of Save color: TikTok's own yellow bookmark
+TikTok yellow	Жёлтый TikTok
+# context: Settings > Downloads in TikTok Lite, summary of Remove watermark: videos saved with Lite's own download come without TikTok's watermark, and a change reaches the videos Lite loads after it
+Videos you save in TikTok Lite come without the watermark. A change applies to videos Lite loads after it.	Видео, которые вы сохраняете в TikTok Lite, сохраняются без водяного знака. Изменение действует для видео, которые Lite загрузит после него.
+# context: Toast after Use TikTok's in Edit on this phone, when the open profile already shows TikTok's own values again
+Reset to TikTok's	Сброшено
+# context: Settings > App, a switch right under Local edits on other profiles: Edit on this phone also shows under the @username, not only in the profile's share sheet
+Edit button on profiles	Кнопка изменения в профилях
+# context: Summary of the row above. The share sheet is the one a profile's share or more button opens
+Also shows Edit on this phone under the @username on someone else's profile. It's in their profile's share sheet either way.	Также показывает «Изменить на этом телефоне» под @именем пользователя в чужом профиле. В меню «Поделиться» профиля кнопка есть в любом случае.
+# context: Summary of Local edits on other profiles in builds where Edit on this phone sits in a profile's share sheet
+Adds Edit on this phone to the share sheet on someone else's profile. Set their follower, following and likes counts, and pick a profile picture and a cover for them. The cover shows as a banner at the top of their profile, even if they never set one. It's all kept on this phone, nothing is sent to TikTok, and Use TikTok's in the editor puts a profile back.	Добавляет «Изменить на этом телефоне» в меню «Поделиться» чужого профиля. Задайте число подписчиков, подписок и лайков и выберите для аккаунта фото профиля и обложку. Обложка показывается баннером вверху профиля, даже если человек его никогда не ставил. Всё хранится на этом телефоне, в TikTok ничего не отправляется, а кнопка «Значения TikTok» в редакторе возвращает профиль как было.
+# context: Settings home, a switch right under Animated text: its moving colors also go on the text of comments
+Animated comments	Анимированные комментарии
+# context: Settings home, a switch right under Animated comments: its moving colors also go on the like, comment, save and share counts under a video's buttons (the Counts under the buttons of the right column) and on the view counts of profile grids
+Animated counts	Анимированные счётчики
+# context: Summary of Animated comments
+Moves Animated text's colors along the text of comments too.	Двигает цвета «Анимированного текста» и по тексту комментариев.
+# context: Summary of Animated counts in builds with both the video's buttons and profile grid counts
+Moves Animated text's colors along the counts under a video's buttons, and along the view counts on profile grids.	Двигает цвета «Анимированного текста» по счётчикам под кнопками видео и по числу просмотров в сетках профилей.
+# context: Summary of Animated counts in builds with only the video's buttons
+Moves Animated text's colors along the counts under a video's buttons.	Двигает цвета «Анимированного текста» по счётчикам под кнопками видео.
+# context: Summary of Animated counts in builds with only profile grid counts
+Moves Animated text's colors along the view counts on profile grids.	Двигает цвета «Анимированного текста» по числу просмотров в сетках профилей.
+# context: Settings, Search group, a switch right under Hide suggestions on the search page: hides TikTok's Popular LIVE section (accounts that are live right now, each with its photo) on the search page before you type
+Hide Popular LIVE on the search page	Скрыть «Популярные LIVE» на странице поиска
+# context: Summary of Hide Popular LIVE on the search page
+Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.	Скрывать список «Популярные LIVE» с аккаунтами, которые сейчас в эфире, на странице поиска TikTok, пока вы ничего не ввели. История поиска сохраняется.
+# context: Settings main page, the title of the notice card at the top about what using Hushfeed means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
+About your TikTok account	О вашем аккаунте TikTok
+# context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
+TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	Правила TikTok не разрешают изменённые версии его приложения, такие как эта, но пока никто не сообщал о блокировке аккаунта из-за Hushfeed. Переключатели с красным ! меняют то, что приложение сообщает ByteDance, компании, которой принадлежит TikTok, поэтому она видит, когда они включены. Если не хотите рисковать, не включайте их.
+# context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
+TikTok can see this.	TikTok это видит.
+# context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
+Content	Контент
+# context: Settings main page, a group label over the Playback and Downloads tiles
+Media and storage	Медиа и хранилище
+# context: Settings main page, a group label (a noun: how the app looks) over the Interface and Colors and language tiles
+Look	Оформление
+# context: Settings main page, a category tile holding the theme, Animated text and the language picker
+Colors and language	Цвета и язык
+# context: Summary under the Colors and language tile
+Theme, animated text and language	Тема, анимированный текст и язык
+# context: Settings main page, a category tile holding Pause Hushfeed, logging and the hook status
+Pause and diagnostics	Пауза и диагностика
+# context: Summary under the Pause and diagnostics tile
+Pause Hushfeed, logging, hook status and reports	Пауза Hushfeed, логирование, статус перехвата и отчёты
+# context: Settings main page row that puts the category tiles back after Show all settings as a list
+Show categories as a grid	Показать категории сеткой
+# context: Green button shown while a change waits for TikTok to restart. Tapping it restarts TikTok
+Tap to apply changes	Нажмите, чтобы применить изменения
+# context: Last row on each settings page. It puts that page's switches and choices back to how they started
+Reset to defaults	Вернуть значения по умолчанию
+# context: Notice after Reset to defaults when nothing on the page was changed
+This page is already at its defaults	На этой странице уже значения по умолчанию
+# context: Banner after Reset to defaults, with an Undo button beside it
+Page reset to defaults	Страница сброшена к значениям по умолчанию
+# context: Settings main page row that saves every Hushfeed setting to a file
+Export settings	Экспорт настроек
+# context: Settings main page row that loads Hushfeed settings from a file
+Import settings	Импорт настроек
+# context: Settings main page row that opens the steps below it in place
+If your account gets suspended	Если ваш аккаунт заблокируют
+# context: Title of the row of steps under If your account gets suspended
+What to do	Что делать
+# context: The steps under What to do. Appeal is the button on TikTok's ban notice; Settings and privacy and Report a problem are TikTok's own menu and row
+Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.	Откройте уведомление о блокировке в TikTok и нажмите «Обжаловать». Если его нет, откройте «Настройки и конфиденциальность», затем «Сообщить о проблеме» и попросите пересмотреть решение. Пока ждёте, поставьте Hushfeed на паузу.
+# context: Link row under What to do, opens TikTok's help article on support.tiktok.com
+TikTok's help page for banned accounts	Справка TikTok о заблокированных аккаунтах
+# context: Settings, About: the summary of the row that shows the risk notice (About your TikTok account) again, in a dialog, after Got it took it off the top of Hushfeed settings
+Read the warning from the top of these settings again	Прочитать ещё раз предупреждение из начала этих настроек
+# context: Settings, App page, Posting: the title of the switch that shows TikTok's own Schedule row on the post page (D#364)
+Schedule posts	Отложенные публикации
+# context: Settings, App page, Posting: the description of Schedule posts. Schedule is the name of TikTok's own row on the post page
+Shows TikTok's own Schedule option on the post page, so you can pick a date and time for a post. TikTok's servers still decide whether a scheduled post goes up.	Показывает собственную функцию TikTok для отложенной публикации на странице публикации, чтобы вы могли выбрать дату и время поста. Выйдет ли запланированный пост, по-прежнему решают серверы TikTok.
+# context: Settings, Privacy page, Ghost mode: the title of the switch that takes who shared a TikTok link off it before TikTok opens it (#613)
+Open shared links privately	Открывать присланные ссылки приватно
+# context: Settings, Privacy page, Ghost mode: the description of Open shared links privately. Short links are vm.tiktok.com, vt.tiktok.com and tiktok.com/t/ links
+A TikTok link you open from another app loses the parts that say who shared it, so TikTok isn't told whose share you opened. Short links are opened on this phone first, without your account. Needs Ghost mode on.	Ссылка TikTok, которую вы открываете из другого приложения, теряет части, указывающие, кто ею поделился, поэтому TikTok не узнаёт, чью ссылку вы открыли. Короткие ссылки сначала открываются на этом телефоне, без вашего аккаунта. Нужен включённый режим призрака.
+# context: Toast, Open shared links privately: a short TikTok link couldn't be opened on the phone, so TikTok opened it itself, the way it does without the switch (#613)
+Link opened the usual way	Ссылка открыта как обычно
+# context: LIVE host card (a LIVE watched unseen, the host's picture tapped): the button that opens the host's profile page in TikTok (#554)
+Open profile	Открыть профиль
+# context: LIVE watched unseen: what a screen reader says for the host's picture and name at the top left, which open Hushfeed's card for the host; %1$s is the host's name (#554)
+Show %1$s's profile card	Показать карточку профиля %1$s
+# context: Inbox page: title of a pick for what the stories trays at the top of the Inbox and the Following feed show (#449)
+Stories tray shows	Что показывает панель историй
+# context: Inbox page, Stories tray shows: the choice that keeps both story circles and LIVE circles in the trays, TikTok's own behavior (#449)
+Stories and LIVEs	Истории и трансляции
+# context: Inbox page, Stories tray shows: the choice that takes the LIVE circles out of the trays (#449)
+Stories only	Только истории
+# context: Inbox page, Stories tray shows: the choice that takes the story circles out of the trays, all but your own (#449)
+LIVEs only	Только трансляции
+# context: Inbox page, Stories tray shows: the line under the chosen value, saying which trays it covers (#449)
+The trays at the top of the Inbox and the Following feed. Your own circle always stays.	Панели вверху «Входящих» и ленты «Подписки». Ваш собственный кружок всегда остаётся.
+# context: Inbox page: title of a pick for how big the circles in the stories trays at the top of the Inbox and the Following feed are (#449)
+Story circle size	Размер кружков историй
+# context: Inbox page, Story circle size: the line under the chosen value; only the circles change size, the account names under them don't (#449)
+The circles in the trays at the top of the Inbox and the Following feed. The names under them keep their size.	Кружки на панелях вверху «Входящих» и ленты «Подписки». Имена под ними сохраняют свой размер.
+# context: Inbox page: title of a pick for the color of the ring TikTok draws around a story the viewer hasn't watched yet (#449)
+Story ring color	Цвет кольца историй
+# context: Inbox page, note under Story ring color: only the ring of an unwatched story changes, watched ones keep TikTok's gray ring, and the pick takes effect after a restart (#449)
+The ring around a story you haven't watched yet. Rings around stories you've seen stay gray.	Кольцо вокруг истории, которую вы ещё не посмотрели. Кольца вокруг просмотренных историй остаются серыми.
+# context: Inbox page: switch that hides the Thoughts circles (accounts' note bubbles) in the stories tray at the top of the Inbox (#449). Thoughts is TikTok's feature name; follow the existing 'Hide Thoughts on profiles' entry
+Hide Thoughts in the Inbox	Скрывать Thoughts во Входящих
+# context: Inbox page: note under 'Hide Thoughts in the Inbox' (#449). 'Hide Thoughts on profiles' is another Hushfeed switch's title; use its translation
+The Thoughts circles in the stories tray go, note bubbles and all. Hide Thoughts on profiles covers the bubble above a profile picture.	Кружки Thoughts в панели историй исчезают вместе с пузырями заметок. Пузырь над фото профиля скрывает переключатель «Скрывать Thoughts в профилях».
+Count my likes and follows	Считать мои лайки и подписки
+After each like or follow you send, a short note says how many you've sent in the last 24 hours. Unlikes and unfollows don't count. The count stays on this phone.	После каждого лайка или подписки короткая заметка показывает, сколько вы отправили за последние 24 часа. Снятые лайки и отписки не считаются. Счёт хранится на этом телефоне.
+Daily like limit	Дневной лимит лайков
+Daily follow limit	Дневной лимит подписок
+Wait between likes and follows	Пауза между лайками и подписками
+A reminder you set for yourself, not one from TikTok. The note after each like says when you're close to it and when you've reached it, and the like still goes through. It needs Count my likes and follows on.	Напоминание, которое вы ставите себе сами, а не лимит TikTok. Заметка после каждого лайка говорит, когда вы близко к нему и когда достигли его, а лайк всё равно проходит. Нужно включить «Считать мои лайки и подписки».
+A reminder you set for yourself, not one from TikTok. The note after each follow says when you're close to it and when you've reached it, and the follow still goes through. It needs Count my likes and follows on.	Напоминание, которое вы ставите себе сами, а не лимит TikTok. Заметка после каждой подписки говорит, когда вы близко к нему и когда достигли его, а подписка всё равно проходит. Нужно включить «Считать мои лайки и подписки».
+# context: Wait between likes and follows: the note under the picker; Follow is TikTok's own Follow button (#619)
+A like from the heart or a double tap, or a tap on Follow, that comes sooner than this after your last like or follow doesn't go through, and a note asks you to wait. Unlikes and unfollows aren't held.	Лайк сердечком или двойным касанием или нажатие «Подписаться», которое приходит раньше этого времени после вашего последнего лайка или подписки, не проходит, и заметка просит подождать. Снятие лайка и отписка не задерживаются.
+%1$d likes a day	%1$d лайков в день
+%1$d follows a day	%1$d подписок в день
+1 second	1 секунда
+2 seconds	2 секунды
+3 seconds	3 секунды
+5 seconds	5 секунд
+# context: Count my likes and follows: toast after a like or follow with no daily limit set; the counts cover the last 24 hours (#619)
+Likes today: %1$d, follows: %2$d	Лайков сегодня: %1$d, подписок: %2$d
+%1$d of %2$d likes today. Limit reached.	%1$d из %2$d лайков сегодня. Лимит достигнут.
+%1$d of %2$d follows today. Limit reached.	%1$d из %2$d подписок сегодня. Лимит достигнут.
+%1$d of %2$d likes today. Close to your limit.	%1$d из %2$d лайков сегодня. Лимит уже близко.
+%1$d of %2$d follows today. Close to your limit.	%1$d из %2$d подписок сегодня. Лимит уже близко.
+%1$d of %2$d likes today	%1$d из %2$d лайков сегодня
+%1$d of %2$d follows today	%1$d из %2$d подписок сегодня
+# context: Wait between likes and follows: toast when a like or follow tap comes too soon and is held (#619)
+Wait a moment before your next like or follow	Подождите перед следующим лайком или подпиской
+# context: Inbox > Streak: missed messages, a time and a message per chat (#637)
+A different time for each chat	Своё время для каждого чата
+Each chat gets a random time of its own in the window, so the messages don't all go out at once.	Каждый чат получает своё случайное время в окне, чтобы сообщения не уходили все сразу.
+A different message for each chat	Своё сообщение для каждого чата
+Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.	Раз в день выбирает для каждого чата сообщение из строк в «Сообщение». Пишите каждое сообщение с новой строки.
+Add built-in messages	Добавить встроенные сообщения
+Adds a few short emoji messages that come with Hushfeed to the ones it picks from.	Добавляет к вариантам для выбора несколько коротких сообщений с эмодзи, которые идут с Hushfeed.
+Missed messages	Пропущенные сообщения
+Each try that didn't go through, newest first, with the chat and why.	Каждая неудачная попытка, сначала новые, с чатом и причиной.
+Nothing was missed	Ничего не пропущено
+Try %1$d of %2$d.	Попытка %1$d из %2$d.
+No more tries that day.	Больше попыток в тот день не будет.
+The chat didn't turn up on this account.	Чат не нашёлся в этом аккаунте.
+Nobody was signed in to TikTok.	В TikTok никто не вошёл.
+A different account was signed in.	Был выполнен вход в другой аккаунт.
+TikTok's messages didn't start in time.	Сообщения TikTok не запустились вовремя.
+TikTok may have taken it. Delivery isn't confirmed.	Возможно, TikTok его принял. Доставка не подтверждена.
+TikTok didn't take the message.	TikTok не принял сообщение.
+# context: Inbox: hide the banner at the top of the Inbox that says Subscribe to get emails when people interact with your account (#641)
+Hide the email prompt	Скрывать предложение подписаться на письма
+The banner at the top of the Inbox that asks you to subscribe to emails about your account stops showing, and doesn't come back after a few days.	Баннер вверху Входящих с предложением подписаться на письма о вашем аккаунте больше не показывается и не возвращается через несколько дней.
+# context: Comments: hide the sticker sets TikTok itself puts in the sticker panel of comments and chats, which can't be removed there (#640)
+Hide TikTok's sticker sets	Скрыть наборы стикеров TikTok
+The sticker sets TikTok adds to the sticker panel in comments and chats, the ones you can't remove, stop showing. Sets you made or added stay.	Наборы стикеров, которые TikTok добавляет в панель стикеров в комментариях и чатах и которые нельзя удалить, больше не показываются. Наборы, которые вы создали или добавили, остаются.
+# context: Inbox page: switch that hides the full-page prompt to post your own story that TikTok can add after the last story in the full-screen story viewer (#449). Not the Create circle in the tray; follow the existing 'Hide the Create circle in story rows' wording for Create
+Hide the Create a story page	Скрывать страницу «Создать историю»
+# context: Inbox page: note under 'Hide the Create a story page' (#449). The last sentence matches the existing 'Restart TikTok to apply this' entry
+The page asking you to post a story that TikTok can add after the last story when you swipe through them full screen. Restart TikTok to apply this.	Страница с предложением опубликовать историю, которую TikTok может добавить после последней истории, когда вы листаете истории в полноэкранном режиме. Перезапустите TikTok, чтобы это применить.
+# context: Feed screen page, Gestures section: one switch that shows a short are-you-sure sheet before Not interested, an unfollow or a block goes through (#639). Not interested follows the existing 'Not interested in this video' wording; Block follows 'Block this creator'
+Ask before Not interested, Unfollow and Block	Спрашивать перед «Не интересно», отпиской и блокировкой
+# context: Feed screen page: note under 'Ask before Not interested, Unfollow and Block' (#639). Cancel is the sheet's existing 'Cancel' button; Following is TikTok's own label on the follow button for an account you follow
+A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	Небольшое окно спрашивает, уверены ли вы, прежде чем «Не интересно», отписка или блокировка будут выполнены. «Отмена» ничего не отправляет. Это касается кнопок «Не интересно» и «Заблокировать» в Hushfeed, пункта «Не интересно» в меню «Поделиться» и долгого нажатия TikTok, а также кнопки «Вы подписаны», которую TikTok показывает для аккаунтов, на которые вы подписаны.
+# context: Ask before sheet title, asked before Not interested is sent for the video on screen (#639). Same wording as 'Not interested in this video', as a question
+Not interested in this video?	Не интересно это видео?
+# context: Ask before sheet title, asked before Hushfeed blocks a creator (#639). Same wording as 'Block this creator', as a question
+Block this creator?	Заблокировать этого автора?
+# context: Ask before sheet title, asked before TikTok's Following button unfollows an account (#639)
+Unfollow this account?	Отписаться от этого аккаунта?

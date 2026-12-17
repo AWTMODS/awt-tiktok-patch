@@ -25,6 +25,8 @@ public class User {
     public String secUid;
     /** pay_grade in the profile response. */
     public UserHonor userHonor;
+    /** honor_info: the LIVE honor level alone, which a feed video's author model carries. */
+    public HonorStruct honorStruct;
     /** A UrlModel in TikTok; here anything with a urlList, which is all the avatar saver reads. */
     public Object avatar300;
     /** The other picture sizes, UrlModels in TikTok, as account facts reads them. */
@@ -33,10 +35,21 @@ public class User {
     public Object avatarLarger;
     /** cover_url: a list of UrlModels. */
     public java.util.List<Object> coverUrls;
+    /** The banner an account set, TikTok's profile background picture: plain addresses. */
+    public java.util.List<String> profileBackgroundImageUrlList;
+    public int profileBackgroundMediaType;
 
     public String getUid() { return uid; }
     public String getUniqueId() { return uniqueId; }
     public String getNickname() { return nickname; }
     public int getFollowStatus() { return followStatus; }
     public int getFollowerStatus() { return followerStatus; }
+
+    /** The setters TikTok's chat block uses to build the account its block event carries. */
+    private boolean block;
+    public void setUid(String uid) { this.uid = uid; }
+    public void setSecUid(String secUid) { this.secUid = secUid; }
+    public void setNickname(String nickname) { this.nickname = nickname; }
+    public void setBlock(boolean block) { this.block = block; }
+    public boolean isBlock() { return block; }
 }

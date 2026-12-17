@@ -63,6 +63,27 @@ internal object VideoDownloadUriFingerprint : Fingerprint(
     strings = listOf("/", "/Camera", "/Camera/", "video/mp4"),
 )
 
+/**
+ * The step of TikTok's photo post video (Download as video) that copies the finished video to the
+ * gallery and then looks for the copy in DCIM/Camera (#605). The download path redirect puts it
+ * in the video folder instead, so the look found nothing and TikTok reported a failure.
+ */
+internal object PhotoVideoGalleryCopyFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    strings = listOf("copyToMediaGallery path=", "copyToMediaGallery empty or canceled path="),
+    custom = { method, classDef -> method.isGalleryCopyBody(classDef.type) },
+)
+
+/**
+ * The copy's own body: the callable's call(), or on 48.2.1, where R8 merged callables into one class
+ * whose call() switches on a tag, the static call$N it switches to, which takes the callable.
+ */
+internal fun Method.isGalleryCopyBody(owner: String): Boolean {
+    val parameters = parameterTypes.map(CharSequence::toString)
+    return name == "call" && parameters.isEmpty() ||
+        name.startsWith("call$") && AccessFlags.STATIC.isSet(accessFlags) && parameters == listOf(owner)
+}
+
 internal object AwemeGetVideoFingerprint : Fingerprint(
     definingClass = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;",
     name = "getVideo",
@@ -155,7 +176,7 @@ internal object PhotoMediaStoreInsertFingerprint : Fingerprint(
 /**
  * The copy that puts a saved image or video into the gallery.
  *
- * <p>It was `LX/0NvD;` and it delegated to `LX/1Qje;`, both written here. They are `LX/0NEU;` and
+ * <p>It was `LX/0NvD;` and it delegated to `LX/1LPw;`, both written here. They are `LX/0NEU;` and
  * `LX/0LEM;` on 46.8.3. The six-parameter signature and the three media types together name one
  * method on all three builds without either, and what is left of the delegation check is that the
  * two MediaStore inserts it calls are on one class, whatever that class is called.
@@ -236,7 +257,7 @@ internal object StickerPreviewSourceFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;"),
     // TikTok 47.8.3 inlined the sticker preview (`LX/0MG8;->LJI(String, StickerItem, View, ...)`
     // on 47.7.3) into the comment sticker tap's coroutine, CommentImageComponent's
-    // bindListStickerOnClick (`LX/0s2Z;` there). The StickerItem is no longer a parameter: the
+    // bindListStickerOnClick (`LX/0Juf;` there). The StickerItem is no longer a parameter: the
     // coroutine builds it from its CommentStickerStruct (see [stickerPreviewSource]). What holds
     // is that it calls the preview bind, by that bind's shape rather than by its name.
     //

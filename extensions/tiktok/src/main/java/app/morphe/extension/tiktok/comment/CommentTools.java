@@ -14,6 +14,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceIdCache;
@@ -26,7 +27,9 @@ import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.blockauthor.VideoAuthor;
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.tiktok.SignedInUser;
+import app.morphe.extension.tiktok.interaction.AskBefore;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.preference.AnimatedText;
 import app.morphe.extension.tiktok.settings.preference.SettingsUi;
 import app.morphe.extension.tiktok.settings.L10n;
 
@@ -242,18 +245,23 @@ public final class CommentTools {
     }
 
     private static final String POLL_HOOK_FAMILY = "comment polls";
-    private static final String[] DISLIKE_BUTTON_IDS = {"48.0.4:k6l"};
+    private static final String[] DISLIKE_BUTTON_IDS = {"48.2.1:lij"};
 
     /** One log line for a cell with no thumbs down, not a verdict on the build. */
     private static boolean warnedNoDislikeControl;
-    private static final String[] DISLIKE_ICON_IDS = {"48.0.4:moe"};
+    private static final String[] DISLIKE_ICON_IDS = {"48.2.1:o14"};
     private static final String[] LIKE_COUNT_IDS = {"tv_like_count"};
+    /**
+     * The box holding the heart and the count beside it (#622). The thumbs down sits in a box of its
+     * own beside it, so it stays.
+     */
+    private static final String[] LIKE_BUTTON_IDS = {"48.2.1:or0"};
     /**
      * The frame holding the commenter's picture, in comments and replies alike (#352). The name
      * is placed after it, and the text and the row under it line up with the name, so with the
      * frame gone they all move over to the row's own padding.
      */
-    private static final String[] AVATAR_IDS = {"48.0.4:iqr"};
+    private static final String[] AVATAR_IDS = {"48.2.1:k45"};
     /**
      * Faded enough to read as blocked, still readable. At 0.35 the comment text dropped to about
      * 3:1 on the sheet, which is below the floor for text of that size.
@@ -324,12 +332,12 @@ public final class CommentTools {
     }
 
     /**
-     * Takes the like count and the thumbs down off a row (#314, #317). Posted because TikTok writes
+     * Takes the like count, the heart and the thumbs down off a row (#314, #317, #622). Posted because TikTok writes
      * both during the same bind. Thumbs down blocks the commenter keeps its button whatever the
      * other switch says, since that's the button it blocks with.
      */
     private static void hideRowControls(View itemView) {
-        if (!hidesLikeCount() && !hidesThumbsDown() && !hidesAvatars()) return;
+        if (!hidesLikeCount() && !hidesLikeButton() && !hidesThumbsDown() && !hidesAvatars()) return;
         itemView.post(() -> {
             hideControlsNow(itemView);
             if (HELD_ROWS.add(itemView)) {
@@ -349,6 +357,7 @@ public final class CommentTools {
      */
     private static boolean hideControlsNow(View itemView) {
         boolean hid = hidesLikeCount() && hideControl(commentControl(itemView, LIKE_COUNT_IDS));
+        hid = (hidesLikeButton() && hideControl(commentControl(itemView, LIKE_BUTTON_IDS))) || hid;
         hid = (hidesAvatars() && hideControl(commentControl(itemView, AVATAR_IDS))) || hid;
         return (hidesThumbsDown() && hideControl(commentControl(itemView, DISLIKE_BUTTON_IDS))) || hid;
     }
@@ -367,6 +376,10 @@ public final class CommentTools {
 
     private static boolean hidesLikeCount() {
         return Settings.HIDE_COMMENT_LIKE_COUNT.get();
+    }
+
+    private static boolean hidesLikeButton() {
+        return Settings.HIDE_COMMENT_LIKE_BUTTON.get();
     }
 
     private static boolean hidesThumbsDown() {
@@ -399,6 +412,7 @@ public final class CommentTools {
         // before the row's first layout instead of a frame after it.
         if (hidesAvatars()) hideControl(commentControl(itemView, AVATAR_IDS));
         hideRowControls(itemView);
+        if (AnimatedText.offered(Settings.ANIMATED_TEXT_COMMENTS)) animateCommentText(itemView, manager);
 
         boolean block = Settings.BLOCK_FROM_COMMENT.get();
         if (!block) {
@@ -1039,15 +1053,23 @@ public final class CommentTools {
         // One request per commenter at a time: a second tap on the same row sent a second block
         // or unblock. Another commenter's request doesn't wait on this one.
         String flight = flightKey(author);
-        if (!IN_FLIGHT.add(flight)) {
+        if (author.uid != null && BLOCKED_UIDS.contains(blockKey(author.uid))) {
+            if (!IN_FLIGHT.add(flight)) {
+                return;
+            }
+            cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            unblock(cell, author, flight);
+            return;
+        }
+        if (IN_FLIGHT.contains(flight)) {
             return;
         }
         cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-        if (author.uid != null && BLOCKED_UIDS.contains(blockKey(author.uid))) {
-            unblock(cell, author, flight);
-        } else {
-            block(cell, user, author, flight);
-        }
+        // Ask before (#639) asks first; a Cancel sends nothing. A request for this commenter
+        // that started while the sheet was up is the one that goes.
+        AskBefore.askFirst("Block this creator?", () -> {
+            if (IN_FLIGHT.add(flight)) block(cell, user, author, flight);
+        });
     }
 
     /** The commenter as the account signed in now sees them, for the in-flight set. */
@@ -1284,6 +1306,29 @@ public final class CommentTools {
     /* Classes the bind handed over as the comment itself rather than as a holder of one. */
     private static final Set<Class<?>> COMMENT_TYPES =
             Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Class<?>, Boolean>());
+
+    /**
+     * Animated comments (#606): the comment's own words wear Animated text's pick. Posted like
+     * the links and the fold, the text isn't set during the bind, and ahead of them, since the
+     * fold no longer carries the whole comment.
+     */
+    private static void animateCommentText(View cell, Object manager) {
+        try {
+            Object comment = findComment(manager);
+            String raw = comment == null ? null : Reflect.string(comment, "getText", "text");
+            if (raw == null || raw.trim().isEmpty()) return;
+            cell.post(() -> {
+                try {
+                    TextView words = CommentFold.commentText(cell, raw);
+                    if (words != null) AnimatedText.wearChosen(words, AnimatedText.COMMENTS);
+                } catch (Throwable ex) {
+                    Logger.printException(() -> "Could not animate a comment's text", ex);
+                }
+            });
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Could not animate a comment's text", ex);
+        }
+    }
 
     /**
      * The bound comment: the object itself when it answers to {@code getCid} and {@code getUser}

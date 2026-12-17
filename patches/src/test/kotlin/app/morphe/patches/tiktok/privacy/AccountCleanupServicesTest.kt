@@ -6,6 +6,7 @@ package app.morphe.patches.tiktok.privacy
 
 import app.morphe.BridgeTypeFlow
 import app.morphe.Fixtures
+import app.morphe.util.addInstructions
 import app.morphe.util.cloneMutable
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -35,8 +36,8 @@ import org.junit.Test
 
 private const val MANAGER = "Lcom/ss/android/ugc/aweme/framework/services/ServiceManager;"
 private const val FACTORY = "Lcom/bytedance/ies/ugc/aweme/network/IRetrofitFactory;"
-private const val CLIENT = "LX/06Az;"
-private const val SERVICE = "LX/1Z8N;"
+private const val CLIENT = "LX/0Acr;"
+private const val SERVICE = "LX/1SqC;"
 
 /**
  * What Account cleanup (#332) bridges to, held to each declared build: one liked videos list
@@ -93,6 +94,54 @@ class AccountCleanupServicesTest {
     }
 
     @Test
+    fun `each build's Reposts tab request is read whole and its bridges make the same calls`() {
+        Fixtures.forEachDeclared { apk ->
+            val version = Fixtures.versionOf(apk)
+            val classes = mutableMapOf<String, ClassDef>()
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            for (entry in container.dexEntryNames) {
+                for (classDef in container.getEntry(entry)!!.dexFile.classes) classes[classDef.type] = classDef
+            }
+            val request = repostsTabRequest(classes.getValue(REPOSTS_TAB_VIEW_MODEL)) { classes[it] }
+            assertEquals(version, "MY_UPVOTE_TAB", request.ownTab.name)
+            assertEquals(version, request.ownTab.type, request.sceneNumber.definingClass)
+            assertTrue("$version: the carrier types and the experiment flags are two calls",
+                request.carriers != request.experiments)
+            // The bridges sit in the extension's package, so all they name has to be public.
+            val owner = classes.getValue(request.ownTab.definingClass)
+            assertTrue("$version: the scene list is public", AccessFlags.PUBLIC.isSet(owner.accessFlags))
+            assertTrue("$version: its own tab is public", owner.fields.single { it.name == request.ownTab.name }.let {
+                AccessFlags.PUBLIC.isSet(it.accessFlags) && AccessFlags.STATIC.isSet(it.accessFlags)
+            })
+            for (call in listOf(request.sceneNumber, request.carriers, request.experiments)) {
+                val type = classes.getValue(call.definingClass)
+                val declared = type.methods.single { method ->
+                    method.name == call.name && method.parameterTypes.isEmpty() && method.returnType == call.returnType
+                }
+                assertTrue("$version: ${call.definingClass}->${call.name} is public",
+                    AccessFlags.PUBLIC.isSet(type.accessFlags) && AccessFlags.PUBLIC.isSet(declared.accessFlags))
+            }
+            for ((name, returns, smali) in listOf(
+                Triple("ownRepostsTabScene", "I", request.sceneSmali()),
+                Triple("repostsTabCarriers", "Ljava/lang/String;", callSmali(request.carriers)),
+                Triple("repostsTabExperiments", "Ljava/lang/String;", callSmali(request.experiments)),
+            )) {
+                val stub = ImmutableMethod(
+                    ACCOUNT_CLEANUP_SOURCES, name, listOf(), returns,
+                    AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null,
+                    ImmutableMethodImplementation(1, listOf(
+                        ImmutableInstruction11n(Opcode.CONST_4, 0, 0),
+                        ImmutableInstruction11x(if (returns == "I") Opcode.RETURN else Opcode.RETURN_OBJECT, 0),
+                    ), null, null),
+                )
+                val bridge = stub.cloneMutable(additionalRegisters = 1)
+                bridge.addInstructions(0, smali)
+                assertEquals("$version $name", emptyList<BridgeTypeFlow.Problem>(), BridgeTypeFlow.check(bridge))
+            }
+        }
+    }
+
+    @Test
     fun `TikTok's own way of making a service is read whole`() {
         val recipes = serviceRecipes(maker())
         assertEquals(1, recipes.size)
@@ -100,7 +149,7 @@ class AccountCleanupServicesTest {
         assertEquals(SERVICE, service)
         assertEquals("$FACTORY->LIZ", recipe.factory.definingClass + "->" + recipe.factory.name)
         assertEquals(Opcode.INVOKE_INTERFACE, recipe.factoryCall)
-        assertEquals("LX/04Bq;->LIZJ", recipe.host.definingClass + "->" + recipe.host.name)
+        assertEquals("LX/08YZ;->LIZJ", recipe.host.definingClass + "->" + recipe.host.name)
         assertEquals("$CLIENT->create", recipe.create.definingClass + "->" + recipe.create.name)
         assertEquals(Opcode.INVOKE_INTERFACE, recipe.createCall)
         checkBridge("hand-built", service, recipe)
@@ -109,7 +158,7 @@ class AccountCleanupServicesTest {
     @Test
     fun `a maker missing a step is not taken`() {
         assertEquals("the host isn't a String", emptyList<Any>(),
-            serviceRecipes(maker(host = ImmutableFieldReference("LX/04Bq;", "LIZJ", "LX/04Bq;"))))
+            serviceRecipes(maker(host = ImmutableFieldReference("LX/08YZ;", "LIZJ", "LX/08YZ;"))))
         assertEquals("the factory isn't from ServiceManager", emptyList<Any>(), serviceRecipes(maker(fromManager = false)))
         assertEquals("the class handed to create isn't the one loaded", emptyList<Any>(),
             serviceRecipes(maker(createRegisters = 1 to 1)))
@@ -119,7 +168,7 @@ class AccountCleanupServicesTest {
     fun `a general request service that changed shape is not taken`() {
         val get = "doGet" to listOf("Z", "I", "Ljava/lang/String;", "Ljava/util/Map;", "Ljava/util/List;", "Ljava/lang/Object;")
         val post = "doPost" to listOf("I", "Ljava/lang/String;", "Ljava/util/Map;", "Ljava/util/Map;", "Ljava/util/List;", "Ljava/lang/Object;")
-        assertTrue("48.0.4's shape", isNetworkApi(networkApi(get, post)))
+        assertTrue("48.2.1's shape", isNetworkApi(networkApi(get, post)))
         assertFalse("no doPost", isNetworkApi(networkApi(get)))
         assertFalse("a second doGet", isNetworkApi(networkApi(get, post, "doGet" to listOf("Ljava/lang/String;"))))
         assertFalse("doGet without its first flag", isNetworkApi(networkApi("doGet" to get.second.drop(1), post)))
@@ -133,7 +182,7 @@ class AccountCleanupServicesTest {
         NETWORK_API, flags, "Ljava/lang/Object;", null, null, null, null,
         methods.map { (name, parameters) ->
             ImmutableMethod(NETWORK_API, name, parameters.map { ImmutableMethodParameter(it, null, null) },
-                "LX/06QX;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
+                "LX/09pZ;", AccessFlags.PUBLIC.value or AccessFlags.ABSTRACT.value, null, null, null)
         },
     )
 
@@ -185,7 +234,7 @@ class AccountCleanupServicesTest {
 
     /** The liked list service's maker as 47.6.3 has it, cut down to the steps that make it. */
     private fun maker(
-        host: ImmutableFieldReference = ImmutableFieldReference("LX/04Bq;", "LIZJ", "Ljava/lang/String;"),
+        host: ImmutableFieldReference = ImmutableFieldReference("LX/08YZ;", "LIZJ", "Ljava/lang/String;"),
         fromManager: Boolean = true,
         createRegisters: Pair<Int, Int> = 1 to 0,
     ): Method {
@@ -211,7 +260,7 @@ class AccountCleanupServicesTest {
             ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0),
         )
         return ImmutableMethod(
-            "LX/1Z8M;", "make", listOf(), "Ljava/lang/Object;",
+            "LX/1SqB;", "make", listOf(), "Ljava/lang/Object;",
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null,
             ImmutableMethodImplementation(2, instructions, null, null),
         )

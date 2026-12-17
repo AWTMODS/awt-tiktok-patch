@@ -4,9 +4,11 @@
  */
 package app.morphe.patches.tiktok.interaction.ghostmode
 
+import app.morphe.BridgeTypeFlow
 import app.morphe.Fixtures
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patches.tiktok.interaction.live.ENTER_ROOM_CONFIG
 import app.morphe.patches.tiktok.interaction.live.LIVE_PLAY_FRAGMENT
 import app.morphe.takes
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -18,6 +20,7 @@ import com.android.tools.smali.dexlib2.iface.MethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -228,6 +231,106 @@ class LiveEnterHoldTest {
     @Test
     fun `a lancet without the send stops the patch`() {
         assertThrows(PatchException::class.java) { planLiveEnterHold(emptyLancet()) }
+    }
+
+    /**
+     * #554: TikTok's small window pauses the room's activity, so a room its arrows move to never
+     * resumes and the eye's line lost it. On each declared build the room page takes the pager's
+     * shown hint, and the line hears of it first, with the page and the hint as an int, while
+     * TikTok's own code runs on unchanged.
+     */
+    @Test
+    fun `each declared build tells the eye's line which LIVE room the pager moved onto`() {
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val byType = container.dexEntryNames.asSequence()
+                .flatMap { container.getEntry(it)!!.dexFile.classes.asSequence() }.associateBy { it.type }
+            val shown = liveRoomPageShown { byType[it] }
+            assertEquals(LIVE_PLAY_FRAGMENT, shown.definingClass)
+            assertTrue("${apk.name}: instance method, p0 is the page", !AccessFlags.STATIC.isSet(shown.accessFlags))
+            assertTrue("${apk.name}: a path lands on the first instruction", 0 !in branchTargets(shown.implementation!!))
+            fun kind(opcode: Opcode) = if (opcode == Opcode.GOTO_16 || opcode == Opcode.GOTO_32) Opcode.GOTO else opcode
+            val mutable = MutableMethod(shown)
+            val stock = mutable.implementation!!.instructions.map { kind(it.opcode) }.filter { it != Opcode.NOP }
+
+            mutable.noteLiveRoomPageShown()
+            val code = mutable.implementation!!.instructions.toList()
+            val hook = code.first()
+            assertEquals(Opcode.INVOKE_STATIC_RANGE, hook.opcode)
+            // p0 and p1 are the last two of the method's registers.
+            assertEquals(mutable.implementation!!.registerCount - 2, (hook as RegisterRangeInstruction).startRegister)
+            assertEquals(2, hook.registerCount)
+            assertEquals(
+                "$LIVE_UNSEEN_BUTTON_EXTENSION->notePageShown(Ljava/lang/Object;I)V",
+                (hook as ReferenceInstruction).reference.toString(),
+            )
+            assertEquals("${apk.name}: TikTok's hint changed", stock,
+                code.drop(1).map { kind(it.opcode) }.filter { it != Opcode.NOP })
+        }
+    }
+
+    /**
+     * #554: a room opened from the For You page's LIVE button named no host, and with its enter
+     * held TikTok never filled one in, so the bar showed no pill. On each declared build one
+     * static enter takes the list of LIVEs a room opens from and casts its items to TikTok's LIVE
+     * feed items, and a caller of it marks the enter as the top LIVE's and reads the first room's
+     * owner off that list: the list's rooms carry their hosts. The list goes to the bar's host
+     * lookup first, with nothing branching past it, while TikTok's own code runs on unchanged.
+     */
+    @Test
+    fun `each declared build hands the LIVE list a room opens from to the bar's host lookup`() {
+        val feedItem = "Lcom/bytedance/android/livesdk/model/FeedItem;"
+        val room = "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;"
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val classes = container.dexEntryNames.flatMap { container.getEntry(it)!!.dexFile.classes }
+            val taken = classes.flatMap { classDef ->
+                classDef.methods.filter { LiveListEnterFingerprint.takes(it, classDef) }
+            }
+            assertEquals("${apk.name}: enters for a LIVE opened from a list", 1, taken.size)
+            val enter = taken.single()
+            assertTrue("${apk.name}: static, p0 is the list", AccessFlags.STATIC.isSet(enter.accessFlags))
+            val stockCode = enter.implementation!!.instructions.toList()
+            assertTrue("${apk.name}: the list's items are LIVE feed items",
+                stockCode.any { it.opcode == Opcode.CHECK_CAST && (it as ReferenceInstruction).reference.toString() == feedItem })
+
+            val called = "${enter.definingClass}->${enter.name}(${enter.parameterTypes.joinToString("")})${enter.returnType}"
+            fun refs(method: Method) = method.implementation?.instructions
+                ?.mapNotNull { (it as? ReferenceInstruction)?.reference?.toString() }?.toSet() ?: emptySet()
+            val topLive = classes.flatMap { it.methods }.filter { called in refs(it) }.filter { caller ->
+                val read = refs(caller)
+                "${ENTER_ROOM_CONFIG.dropLast(1)}\$RoomsData;->fromClickTopLive:Z" in read &&
+                    "$feedItem->getRoom()$room" in read &&
+                    "$room->getOwner()Lcom/bytedance/android/live/base/model/user/User;" in read
+            }
+            assertTrue("${apk.name}: the top LIVE's enter reads the list's first host", topLive.isNotEmpty())
+
+            assertTrue("${apk.name}: a path lands on the first instruction", 0 !in branchTargets(enter.implementation!!))
+            fun kind(opcode: Opcode) = if (opcode == Opcode.GOTO_16 || opcode == Opcode.GOTO_32) Opcode.GOTO else opcode
+            val mutable = MutableMethod(enter)
+            val stock = mutable.implementation!!.instructions.map { kind(it.opcode) }.filter { it != Opcode.NOP }
+            val known = BridgeTypeFlow.check(enter).map { it.message }.toSet()
+
+            mutable.noteLiveList()
+            val code = mutable.implementation!!.instructions.toList()
+            val hook = code.first()
+            assertEquals(Opcode.INVOKE_STATIC_RANGE, hook.opcode)
+            val parameterRegisters = enter.parameterTypes.sumOf { if (it.toString() == "J" || it.toString() == "D") 2L else 1L }.toInt()
+            assertEquals("${apk.name}: p0, the list",
+                mutable.implementation!!.registerCount - parameterRegisters, (hook as RegisterRangeInstruction).startRegister)
+            assertEquals(1, hook.registerCount)
+            assertEquals("$LIVE_UNSEEN_BAR_EXTENSION->noteLiveList(Ljava/lang/Object;)V",
+                (hook as ReferenceInstruction).reference.toString())
+            assertEquals("${apk.name}: TikTok's enter changed", stock,
+                code.drop(1).map { kind(it.opcode) }.filter { it != Opcode.NOP })
+            assertEquals("${apk.name}: register types", emptyList<String>(),
+                BridgeTypeFlow.check(mutable).map { it.message }.filter { it !in known })
+        }
+    }
+
+    @Test
+    fun `a room page without the pager's shown hint stops the patch`() {
+        assertThrows(PatchException::class.java) { liveRoomPageShown { null } }
     }
 
     private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction.isSend() =

@@ -109,7 +109,7 @@ public class SettingsSearchQueryTest {
         assertEquals("a settings page disappeared from the searchable catalogue",
                 java.util.Set.of("FEED_FILTER", "FEED_NAVIGATION", "INTERFACE", "PLAYBACK",
                         "SCREEN_TIME", "COMMENTS", "DOWNLOADS", "SHARE", "INBOX", "PRIVACY",
-                        "REGION", "BEHAVIOR", "DIAGNOSTICS", "BACKUP"), sections);
+                        "REGION", "BEHAVIOR", "LOOK", "DIAGNOSTICS", "BACKUP"), sections);
     }
 
     @Test public void filteredSettingsExposeAndAnnounceTheirResultCount() throws Exception {
@@ -301,10 +301,10 @@ public class SettingsSearchQueryTest {
     @Test public void handIndexedRowsAreFoundAndNameTheirPage() throws Exception {
         TikTokPreferenceFragment search = attachSearch();
         assertTrue("Build details is not indexed", search(search, "build details").contains("Build details"));
-        assertEquals("About Adrmodtt", category(search, "Build details"));
-        assertEquals("About Adrmodtt", category(search, "Adrmodtt"));
-        // Pause sits on the home page, so its line names the heading it's under there.
-        assertEquals("Adrmodtt", category(search, "Pause Adrmodtt"));
+        assertEquals("About Hushfeed", category(search, "Build details"));
+        assertEquals("About Hushfeed", category(search, "Hushfeed"));
+        // Pause sits on Pause and diagnostics, so its line names that page.
+        assertEquals("Pause and diagnostics", category(search, "Pause Hushfeed"));
     }
 
     /**

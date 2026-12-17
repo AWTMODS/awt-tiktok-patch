@@ -15,6 +15,7 @@ import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.tiktok.captions.CaptionStyle;
 import app.morphe.extension.tiktok.cleardisplay.RememberClearDisplayPatch;
 import app.morphe.extension.tiktok.feed.BurnInGuard;
+import app.morphe.extension.tiktok.feed.AuthorRegion;
 import app.morphe.extension.tiktok.feed.FeedTextSize;
 import app.morphe.extension.tiktok.feed.GridSort;
 import app.morphe.extension.tiktok.interaction.GestureActions;
@@ -23,6 +24,7 @@ import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
+import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.PopupLabelChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
@@ -47,6 +49,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     /** Whether this page has anything on it. The row into it asks the same question. */
     public static boolean isAvailable() {
         return SettingsStatus.videoOverlaysEnabled
+                || SettingsStatus.liteFeedOverlaysEnabled
                 || SettingsStatus.musicDiscSpinEnabled
                 || SettingsStatus.feedTextSizeEnabled
                 || SettingsStatus.hideFeedFollowButtonEnabled
@@ -74,7 +77,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.advancedDownloadsEnabled
                 || SettingsStatus.hideSoundPageButtonsEnabled
                 || SettingsStatus.automaticClearDisplayEnabled
+                || SettingsStatus.liteClearDisplayEnabled
                 || SettingsStatus.doubleTapEnabled
+                || SettingsStatus.liteDoubleTapEnabled
                 || SettingsStatus.swipeLeftEnabled
                 || SettingsStatus.longPressEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
@@ -100,8 +105,29 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
         addGestures(context);
     }
 
+    /**
+     * One row over the six hides and the counts. Six rows that each said "Hide the ... button"
+     * read the same choice seven times over; the row's second line says what is hidden at a
+     * glance.
+     */
+    private void addRightColumnHides(Context context) {
+        List<SwitchListPreference.Item> hides = new ArrayList<>();
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Avatar and follow button"), Settings.HIDE_RAIL_FOLLOW));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Like"), Settings.HIDE_RAIL_LIKE));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Comments"), Settings.HIDE_RAIL_COMMENTS));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Save"), Settings.HIDE_RAIL_FAVOURITE));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Share"), Settings.HIDE_RAIL_SHARE));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Music disc"), Settings.HIDE_RAIL_MUSIC));
+        hides.add(new SwitchListPreference.Item(L10n.t(context, "Counts under the buttons"), Settings.HIDE_RAIL_COUNTS));
+        addPreference(new SwitchListPreference(context, "feed_right_column_hides",
+                "Hide buttons in the right column",
+                "Pick the buttons to take off the column. The rest stay where they are.",
+                hides));
+    }
+
     private void addRightColumn(Context context) {
         boolean any = SettingsStatus.videoOverlaysEnabled
+                || SettingsStatus.liteFeedOverlaysEnabled
                 || SettingsStatus.musicDiscSpinEnabled
                 || SettingsStatus.hideFeedFollowButtonEnabled
                 || SettingsStatus.hideFeedSaveButtonEnabled
@@ -110,22 +136,13 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.storyOverLiveEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Right column"));
+        // TikTok Lite (#628) gets the same hides on its own feed cells, and none of the column's
+        // other rows.
+        if (SettingsStatus.liteFeedOverlaysEnabled && !SettingsStatus.videoOverlaysEnabled) {
+            addRightColumnHides(context);
+        }
         if (SettingsStatus.videoOverlaysEnabled) {
-            // One row over the six hides and the counts. Six rows that each said "Hide the ...
-            // button" read the same choice seven times over; the row's second line says what
-            // is hidden at a glance.
-            List<SwitchListPreference.Item> hides = new ArrayList<>();
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Avatar and follow button"), Settings.HIDE_RAIL_FOLLOW));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Like"), Settings.HIDE_RAIL_LIKE));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Comments"), Settings.HIDE_RAIL_COMMENTS));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Save"), Settings.HIDE_RAIL_FAVOURITE));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Share"), Settings.HIDE_RAIL_SHARE));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Music disc"), Settings.HIDE_RAIL_MUSIC));
-            hides.add(new SwitchListPreference.Item(L10n.t(context, "Counts under the buttons"), Settings.HIDE_RAIL_COUNTS));
-            addPreference(new SwitchListPreference(context, "feed_right_column_hides",
-                    "Hide buttons in the right column",
-                    "Pick the buttons to take off the column. The rest stay where they are.",
-                    hides));
+            addRightColumnHides(context);
             addPreference(new TogglePreference(
                     context,
                     "Hide the right column",
@@ -314,7 +331,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.authorRegionEnabled
                 || SettingsStatus.engagementRateEnabled
                 || SettingsStatus.feedTextSizeEnabled
-                || SettingsStatus.videoOverlaysEnabled;
+                || SettingsStatus.videoOverlaysEnabled
+                || SettingsStatus.liteFeedOverlaysEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Video info"));
         if (SettingsStatus.feedTextSizeEnabled) {
@@ -396,8 +414,10 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 ));
             }
         }
-        // TikTok Lite's Always show publish date has no profile grid hooks (#502).
-        if (SettingsStatus.alwaysShowPublishDateEnabled && SettingsStatus.publishDateGridsEnabled) {
+        // TikTok Lite's profile grids are its own: its cell takes the dates, lengths and hidden
+        // counts (#588), but none of the corner, gap or sort hooks below (#502).
+        if (SettingsStatus.alwaysShowPublishDateEnabled
+                && (SettingsStatus.publishDateGridsEnabled || SettingsStatus.liteGridDatesEnabled)) {
             addPreference(new TogglePreference(
                     context,
                     "Show dates on profile grids",
@@ -426,6 +446,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Takes the view count and its play icon off each video on profile grids. Dates, lengths and the engagement rate you turned on move up in its place.",
                     Settings.HIDE_GRID_VIEW_COUNT
             ));
+        }
+        if (SettingsStatus.alwaysShowPublishDateEnabled && SettingsStatus.publishDateGridsEnabled) {
             addPreference(new TogglePreference(
                     context,
                     "Round the corners on profile grids",
@@ -548,6 +570,17 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.",
                     Settings.REGION_FLAG_WITH_CODE
             ));
+            addPreference(new ChoicePreference(context, "Country code letters", Settings.REGION_CODE_LETTERS,
+                    new String[]{"Two letters", "Three letters"},
+                    new String[]{AuthorRegion.LETTERS_TWO, AuthorRegion.LETTERS_THREE})
+                    .withNote("Two letters reads US, three reads USA. It applies by the creator's name, by a commenter's time and in Account facts."));
+            addPreference(new InputTextPreference(
+                    context,
+                    "Keep two letters for",
+                    "Countries that keep their two letters with Three letters picked. Separate codes with commas, like FJ, PNG.",
+                    Settings.REGION_CODE_KEEP_TWO)
+                    .withCheck(AuthorRegion::keepTwoProblem)
+                    .withNameKeyboard());
         }
         // TikTok Lite (#502) only adds the country after the date by the creator's name.
         if (SettingsStatus.authorRegionEnabled && SettingsStatus.authorRegionFullRowEnabled) {
@@ -592,13 +625,15 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     Settings.SHOW_ENGAGEMENT_RATE
             ));
         }
-        if (SettingsStatus.videoOverlaysEnabled) {
+        if (SettingsStatus.videoOverlaysEnabled || SettingsStatus.liteFeedOverlaysEnabled) {
             addPreference(new TogglePreference(
                     context,
                     "Hide the caption",
                     "Hide the description under the creator's name on the feed.",
                     Settings.HIDE_FEED_CAPTION
             ));
+        }
+        if (SettingsStatus.videoOverlaysEnabled) {
             addPreference(new TogglePreference(
                     context,
                     "Hide the music line",
@@ -614,7 +649,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                 || SettingsStatus.hideFeedSidebarButtonEnabled
                 || SettingsStatus.feedSidebarSwipeEnabled
                 || SettingsStatus.hideFeedSearchButtonEnabled
-                || SettingsStatus.feedFilterEnabled;
+                || SettingsStatus.feedFilterEnabled
+                || SettingsStatus.liteFeedOverlaysEnabled;
         if (!any) return;
         addPreference(new SectionHeadingPreference(context, "Around the video"));
         if (SettingsStatus.videoOverlaysEnabled || SettingsStatus.hideFeedLiveButtonEnabled) {
@@ -651,21 +687,22 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the magnifying glass at the top right of the feed and the one over the video while comments are open. Search in Inbox and suggestions above comments stay unchanged.",
                     Settings.HIDE_FEED_SEARCH_BUTTON
             ));
-            // The overlay hider's layout pass takes the box away, so the row needs that patch too.
-            if (SettingsStatus.videoOverlaysEnabled) {
-                addPreference(new TogglePreference(
-                        context,
-                        "Also on opened videos",
-                        "Hide the search bar at the top of videos you open from search, a profile or your watch history. The Back button stays.",
-                        Settings.HIDE_OPENED_VIDEO_SEARCH
-                ));
-                addPreference(new TogglePreference(
-                        context,
-                        "Hide the Back button there too",
-                        "Hide the Back button beside that search bar as well. Your phone's back gesture or button still takes you back.",
-                        Settings.HIDE_OPENED_VIDEO_BACK
-                ));
-            }
+        }
+        // The overlay hider's layout pass takes the box away. Its own switch since #456, so the
+        // feed's search button, a restart switch, can stay.
+        if (SettingsStatus.videoOverlaysEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the search bar on opened videos",
+                    "Hide the search bar at the top of videos you open from search, a profile or your watch history. The Back button stays.",
+                    Settings.HIDE_OPENED_VIDEO_SEARCH
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the Back button there too",
+                    "Hide the Back button beside that search bar as well. Your phone's back gesture or button still takes you back.",
+                    Settings.HIDE_OPENED_VIDEO_BACK
+            ));
         }
         if (SettingsStatus.videoOverlaysEnabled) {
             addPreference(new TogglePreference(
@@ -758,6 +795,14 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                         Settings.HIDE_REPOST_CHIP
                 ));
             }
+            if (SettingsStatus.quickCommentBarEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Hide the quick comment bar",
+                        "Takes out the Comment bar with one-tap emoji that TikTok puts under some videos, like your friends' posts. The comment button on the right still opens comments.",
+                        Settings.HIDE_QUICK_COMMENT_BAR
+                ));
+            }
             addPreference(new TogglePreference(
                     context,
                     "Hide Search this image prompts",
@@ -769,6 +814,17 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     "Hide the comment bar on opened videos",
                     "Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.",
                     Settings.HIDE_DETAIL_COMMENT_BAR
+            ));
+        }
+        // TikTok Lite hides its search suggestion line on each feed cell (#628), so the row
+        // stands there without the full feed filter that hides TikTok's strip.
+        boolean fullFeedFilter = SettingsStatus.feedFilterEnabled && SettingsStatus.fullFeedFilterEnabled;
+        if (SettingsStatus.liteFeedOverlaysEnabled && !fullFeedFilter) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the search bar below videos",
+                    "Hide the suggested-search strip above the bottom tabs and let video details and side controls use its space. The top search button and comments stay unchanged.",
+                    Settings.HIDE_BOTTOM_SEARCH_BAR
             ));
         }
         // Feed filter rows that hide things drawn around a video rather than videos.
@@ -945,7 +1001,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
     }
 
     private void addClearDisplay(Context context) {
-        if (SettingsStatus.automaticClearDisplayEnabled || SettingsStatus.videoOverlaysEnabled) {
+        if (SettingsStatus.automaticClearDisplayEnabled || SettingsStatus.videoOverlaysEnabled
+                || SettingsStatus.liteClearDisplayEnabled) {
             addPreference(new SectionHeadingPreference(context, "Clear display"));
         }
         if (SettingsStatus.automaticClearDisplayEnabled) {
@@ -982,7 +1039,8 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
             ));
         }
         // #232: below the controls row, which stays right under the automatic switch for #84.
-        if (SettingsStatus.automaticClearDisplayEnabled) {
+        // TikTok Lite (#630) gets this row alone: its clear mode ends at each swipe otherwise.
+        if (SettingsStatus.automaticClearDisplayEnabled || SettingsStatus.liteClearDisplayEnabled) {
             addPreference(new TogglePreference(context, "Keep Clear display across videos",
                     "Clear display you turn on stays on as you swipe to the next video. Off, each new video starts with its controls showing.",
                     Settings.REMEMBER_CLEAR_DISPLAY_ON_SCROLL));
@@ -1108,6 +1166,18 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Light the glass rim",
+                    "Light the main feed's glass pill from the top left, so its rim shines on the curve facing the light and stays faint where it turns away, in place of the plain bright line along the top. Needs Liquid glass look and Android 13 and up.",
+                    Settings.GLASS_EDGE_LIGHT
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Glass bar motion",
+                    "The main feed's glass pill swells a little when you press and hold anywhere on it, lighting up under your finger, and squishes while the feed scrolls, then springs back. Needs Liquid glass look and Android 13 and up.",
+                    Settings.GLASS_BAR_MOTION
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Glass sheets and menus",
                     "Draws the comment sheet, the share sheet, a video's long-press menu, the profile's side menu and Hushfeed's own windows as glass in their own color, with a thin bright edge. On Android 12 and up what's behind them is blurred. Glass opacity and Pill corners set how solid and how round they are. A LIVE room's own panels stay as they are.",
                     Settings.GLASS_SHEETS
@@ -1137,6 +1207,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
 
     private void addGestures(Context context) {
         boolean any = SettingsStatus.doubleTapEnabled || SettingsStatus.longPressEnabled
+                || SettingsStatus.liteDoubleTapEnabled
                 || SettingsStatus.swipeLeftEnabled
                 || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.disableLongPressQuickShareEnabled
@@ -1224,6 +1295,11 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     Settings.DOUBLE_TAP_BOTTOM_LEFT_ACTION, tapLabelArray, tapValueArray));
             addPreference(new ChoicePreference(context, "Bottom right double tap",
                     Settings.DOUBLE_TAP_BOTTOM_RIGHT_ACTION, tapLabelArray, tapValueArray));
+        } else if (SettingsStatus.liteDoubleTapEnabled) {
+            // TikTok Lite (#631): its own like or nothing. The other actions reach TikTok's
+            // classes, which Lite doesn't have, and the same key keeps an exported choice.
+            addPreference(new ChoicePreference(context, "Double tap", Settings.DOUBLE_TAP_ACTION,
+                    new String[]{"TikTok default", "Do nothing"}, new String[]{"default", "nothing"}));
         }
         if (SettingsStatus.swipeLeftEnabled) {
             addPreference(new ChoicePreference(context, "Swipe left", Settings.SWIPE_LEFT_ACTION,
@@ -1354,6 +1430,49 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                     L10n.f(context, "Tap Repost on the bar under a video twice within %1$d seconds. A repost with a note is left alone.",
                             TapConfirmation.CONFIRM_WINDOW_SECONDS),
                     Settings.CONFIRM_QUICK_REPOST));
+            // #639: one switch for a short "are you sure" sheet before the actions that are hard to undo.
+            addPreference(new TogglePreference(context, "Ask before Not interested, Unfollow and Block",
+                    "A short sheet asks if you're sure before Not interested, unfollowing or blocking goes "
+                            + "through. Cancel sends nothing. It covers Hushfeed's Not interested and Block "
+                            + "buttons, Not interested in TikTok's share and long press menu, and the Following "
+                            + "button TikTok shows for accounts you follow.",
+                    Settings.ASK_BEFORE_ACTIONS));
+            // #619: a count of what went out today, the reader's own limits, and a wait between taps.
+            addPreference(new TogglePreference(context, "Count my likes and follows",
+                    "After each like or follow you send, a short note says how many you've sent in the last "
+                            + "24 hours. Unlikes and unfollows don't count. The count stays on this phone.",
+                    Settings.COUNT_LIKES_FOLLOWS));
+            addPreference(new ChoicePreference(context, "Daily like limit", Settings.DAILY_LIKE_LIMIT,
+                    limitLabels(context, true), LIMIT_VALUES)
+                    .withNote("A reminder you set for yourself, not one from TikTok. The note after each like "
+                            + "says when you're close to it and when you've reached it, and the like still goes "
+                            + "through. It needs Count my likes and follows on."));
+            addPreference(new ChoicePreference(context, "Daily follow limit", Settings.DAILY_FOLLOW_LIMIT,
+                    limitLabels(context, false), LIMIT_VALUES)
+                    .withNote("A reminder you set for yourself, not one from TikTok. The note after each follow "
+                            + "says when you're close to it and when you've reached it, and the follow still goes "
+                            + "through. It needs Count my likes and follows on."));
+            addPreference(new ChoicePreference(context, "Wait between likes and follows", Settings.LIKE_FOLLOW_WAIT,
+                    new String[]{"Off", "1 second", "2 seconds", "3 seconds", "5 seconds"},
+                    new String[]{"0", "1", "2", "3", "5"})
+                    .withNote("A like from the heart or a double tap, or a tap on Follow, that comes sooner than "
+                            + "this after your last like or follow doesn't go through, and a note asks you to wait. "
+                            + "Unlikes and unfollows aren't held."));
         }
+    }
+
+    /** The daily limits' values, "0" for none; Count my likes and follows reads them. */
+    private static final String[] LIMIT_VALUES = {"0", "100", "200", "300", "500", "1000"};
+
+    /** Each daily limit's choices: Off, then each count worded for likes or for follows. */
+    private static String[] limitLabels(Context context, boolean likes) {
+        String[] labels = new String[LIMIT_VALUES.length];
+        labels[0] = "Off";
+        for (int index = 1; index < LIMIT_VALUES.length; index++) {
+            int count = Integer.parseInt(LIMIT_VALUES[index]);
+            labels[index] = likes ? L10n.f(context, "%1$d likes a day", count)
+                    : L10n.f(context, "%1$d follows a day", count);
+        }
+        return labels;
     }
 }

@@ -10,7 +10,6 @@ import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.packageMetadata
-import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.colorOption
@@ -19,11 +18,12 @@ import app.morphe.patches.tiktok.misc.branding.readXml
 import app.morphe.patches.tiktok.misc.diagnostics.BUILD_DETAILS_ASSET
 import app.morphe.patches.tiktok.misc.diagnostics.BuildDetails
 import app.morphe.patches.tiktok.misc.diagnostics.buildDetailsPatch
+import app.morphe.patches.tiktok.misc.settings.configurableResourcePatch as resourcePatch
+import app.morphe.patches.tiktok.shared.PatcherMath
 import app.morphe.util.releaseResourceTable
 import java.io.File
 import java.util.Locale
 import java.util.zip.CRC32
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -45,14 +45,16 @@ internal val ACCENT_PRESETS: Map<String, String> = linkedMapOf(
 )
 
 @Suppress("unused")
-val accentColorPatch = patch(
+val accentColorPatch = resourcePatch(
     name = "Accent color",
     description = "Swaps the red of TikTok's main buttons and red text for blue, green, purple, " +
         "orange, teal or a color code you type in this patch's options, or for the color of the " +
         "phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. " +
         "Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save " +
-        "bookmark can take colors of their own. It's built in while patching, so only patching " +
-        "again without it undoes it.",
+        "bookmark can take colors of their own. The buttons and red text can switch between " +
+        "TikTok's red, the five colors and a color of your own later in Hushfeed settings > App, " +
+        "without patching again, and so can the follow plus, the unread dots, the like heart, the " +
+        "save bookmark and the text on Lynx pages.",
     default = false,
 ) {
     category("Interface")
@@ -92,8 +94,32 @@ val accentColorPatch = patch(
             "Android 11 and older keep TikTok's red. The soft see-through reds stay as they are.",
         required = false,
     )
-    // The text on Lynx pages, the search page's suggested words among them, carries its own colors (#163).
-    dependsOn(lynxTextAccentPatch { followWallpaper == true || solidAccent(accent) != TIKTOK_ACCENT })
+    val inAppPicker by booleanOption(
+        key = "inAppPicker",
+        default = true,
+        title = "Picker in Hushfeed settings",
+        description = "Adds Accent color, Lynx text color, Like color and Save color to Hushfeed " +
+            "settings > App, so the buttons, the red text, the follow plus, the unread dots, the text " +
+            "on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five " +
+            "colors or a color of your own without patching again. Turn this off if a 32-bit Morphe " +
+            "Manager runs out of memory: the colors above then stay.",
+        required = false,
+    )
+    // The text on Lynx pages, the search page's suggested words among them, carries its own colors
+    // (#163). With the picker its hooks are in whatever was picked here, for Lynx text color (#591).
+    dependsOn(lynxTextAccentPatch { followWallpaper == true || solidAccent(accent) != TIKTOK_ACCENT || inAppPicker != false })
+    // The picker in Hushfeed settings rides AMOLED dark mode's theme hooks (#591).
+    dependsOn(accentPickSwitchPatch { inAppPicker != false })
+    // The like heart, the save bookmark, the follow plus and the unread badges aren't theme tokens,
+    // so the picker recolors their files as TikTok loads them, from the colors patched here (#591).
+    dependsOn(reactionPickPatch({ inAppPicker != false }) { version ->
+        reactionPickFacts(
+            version,
+            checkedAccent(likeColor, "Like color"),
+            checkedAccent(saveColor, "Save color"),
+            if (followWallpaper == true) null else checkedAccent(accent),
+        )
+    })
     execute {
         // Checked before anything is read or written, so a refused color changes nothing.
         val target = checkedAccent(accent)
@@ -110,6 +136,8 @@ val accentColorPatch = patch(
             isDecoded = { name -> name in decodable || decodedRoots.any { it.resolve(name).isFile } },
         )
         if (collisions.isNotEmpty()) throw PatchException(renamedPathsRefusal(collisions.size, "Accent color"))
+        // The picker's tokens, read before anything is written (#591): a refusal changes nothing.
+        val pickTokens = if (inAppPicker != false) checkAccentPick() else null
         // The like heart and the save bookmark (#369), recolored in memory before anything is written.
         val reactionPictures = mutableListOf<Pair<File, ByteArray>>()
         for (reaction in reactionRecolors(packageMetadata.versionName, likeTarget, saveTarget)) {
@@ -141,7 +169,8 @@ val accentColorPatch = patch(
                 reactionPictures += animation to json.toByteArray(Charsets.UTF_8)
             }
         }
-        if (wallpaper || target != TIKTOK_ACCENT) {
+        val recolor = wallpaper || target != TIKTOK_ACCENT
+        if (recolor) {
             // This build's accent tokens, or a refusal: a name carried over from another build is a guess.
             val tokens = accentTokens(packageMetadata.versionName)
             val iconNames = accentIcons(packageMetadata.versionName)
@@ -186,6 +215,8 @@ val accentColorPatch = patch(
             val (lynxPlain, lynxSystem) = lynxColorEntries(wallpaper, target)
             for (file in files) {
                 document(file.relativeTo(resourceFile(".")).invariantSeparatorsPath).use {
+                    // The picker's shades come from TikTok's own values, so they go in before the recolor.
+                    if (pickTokens != null) addAccentPickSiblings(it, pickTokens)
                     recolorAccentItems(it, tokens, accentRecolor(wallpaper, target, wallpaperLiterals))
                 }
             }
@@ -210,6 +241,14 @@ val accentColorPatch = patch(
             appendColorEntries(lynxFiles.first, lynxPlain)
             if (lynxSystem != null) appendColorEntries(lynxFiles.second, lynxSystem)
         }
+        if (pickTokens != null) {
+            if (!recolor) {
+                for (file in accentStyleFiles()) {
+                    document(file.relativeTo(resourceFile(".")).invariantSeparatorsPath).use { addAccentPickSiblings(it, pickTokens) }
+                }
+            }
+            writeAccentPickResources(pickTokens)
+        }
         for ((file, bytes) in reactionPictures) file.writeBytes(bytes)
         BuildDetails.applied(resourceFile(BUILD_DETAILS_ASSET), "accentColor")
         releaseResourceTable()
@@ -218,22 +257,22 @@ val accentColorPatch = patch(
 
 /**
  * The accent tokens per build, by the name TikTok's TUX token table gives each (the method that
- * returns an attr id per token name maps "UIShapePrimary" to attr a13 on 48.0.2): its dark palette
+ * returns an attr id per token name maps "UIShapePrimary" to attr a1g on 48.2.1): its dark palette
  * literal, then its light one. The semantic attrs point at `?attr/<dark>` in the dark themes and
- * `?attr/<light>` in the light ones, and a few themes send UIShapePrimary and UITextPrimaryDisplay
- * to `?attr/ea`, a green of their own that stays. UIShapeDanger is red too and isn't listed:
+ * `?attr/<light>` in the light ones. Through 48.1.3 a few themes sent UIShapePrimary and
+ * UITextPrimaryDisplay to `?attr/ea`, a green of their own that stays; 48.2.1 has none. UIShapeDanger is red too and isn't listed:
  * warnings keep it. Every name moves a place or three from one build to the next.
  * AccentColorPaletteTest holds each declared build's fixture to its entry here.
  */
 internal val ACCENT_TOKENS: Map<String, Map<String, Pair<String, String>>> = linkedMapOf(
-    "48.0.4" to linkedMapOf(
-        "UIShapePrimary" to ("ahd" to "awp"),
-        "UIShapePrimary2" to ("ahe" to "awq"),
-        "UIShapePrimary3" to ("ahf" to "awr"),
-        "UIShapePrimary4" to ("ahg" to "aws"),
-        "UIShapePrimary5" to ("ahh" to "awt"),
-        "UITextPrimary" to ("aj6" to "ayh"),
-        "UITextPrimaryDisplay" to ("aj7" to "ayi"),
+    "48.2.1" to linkedMapOf(
+        "UIShapePrimary" to ("ahs" to "ax5"),
+        "UIShapePrimary2" to ("aht" to "ax6"),
+        "UIShapePrimary3" to ("ahu" to "ax7"),
+        "UIShapePrimary4" to ("ahv" to "ax8"),
+        "UIShapePrimary5" to ("ahw" to "ax9"),
+        "UITextPrimary" to ("ajk" to "ayx"),
+        "UITextPrimaryDisplay" to ("ajl" to "ayy"),
     ),
 )
 
@@ -254,13 +293,13 @@ internal fun unreadAccentRefusal(versionName: String?): String {
 
 /**
  * Drawables with TikTok's red drawn into their pixels, per build, which the palette rewrite can't
- * reach. On 48.0.2 `bta` is the follow plus under each feed avatar (FeedAvatarDefaultAssem sets it
+ * reach. On 48.2.1 `bw_` is the follow plus under each feed avatar (FeedAvatarDefaultAssem sets it
  * as an icon res, or as a TuxIcon behind a flag) and on a DM's profile card (#84). Each is a
  * palette PNG of TikTok's red, white and the blends between them, so only its palette changes.
  * AccentColorPaletteTest holds each declared build's fixture to its entry here.
  */
 internal val ACCENT_ICONS: Map<String, List<String>> = linkedMapOf(
-    "48.0.4" to listOf("bta"),
+    "48.2.1" to listOf("bw_"),
 )
 
 /** The drawables to recolor on this build, or a refusal. */
@@ -274,14 +313,14 @@ internal fun missingAccentIconRefusal(name: String): String =
 /**
  * The unread badges per build: shape drawables filled with TikTok's red through a color that many
  * other views use, warnings among them, so the palette rewrite can't reach them and the color itself
- * can't change. On 48.0.2 `buv` is the count pill the bottom bar puts on the Inbox tab (the tab
- * logic builds it in code and loads it through PreDrawableInflate) and `bw1` is the plain dot on a
+ * can't change. On 48.2.1 `bxu` is the count pill the bottom bar puts on the Inbox tab (the tab
+ * logic builds it in code and loads it through PreDrawableInflate) and `bz0` is the plain dot on a
  * tab or beside a list row. The LIVE bubble over the Inbox tab reads UIShapePrimary, so without
  * these it took the accent while the count under it stayed red (#192). AccentColorPaletteTest holds
  * each declared build's fixture to its entry here.
  */
 internal val ACCENT_BADGES: Map<String, List<String>> = linkedMapOf(
-    "48.0.4" to listOf("buv", "bw1"),
+    "48.2.1" to listOf("bxu", "bz0"),
 )
 
 /** The badge drawables to recolor on this build, or a refusal. */
@@ -468,7 +507,7 @@ internal fun redBlend(rgb: Int): Double? {
     if ((rgb shr 16 and 0xff) < 240) return null
     val green = (255 - (rgb shr 8 and 0xff)).toDouble() / (255 - (red shr 8 and 0xff))
     val blue = (255 - (rgb and 0xff)).toDouble() / (255 - (red and 0xff))
-    if (abs(green - blue) > 0.12) return null
+    if (PatcherMath.abs(green - blue) > 0.12) return null
     return ((green + blue) / 2).coerceIn(0.0, 1.0)
 }
 
@@ -544,7 +583,7 @@ internal val WALLPAPER_STEPS: List<Pair<Int, Int>> = listOf(
 internal fun wallpaperStep(literal: String): Int {
     val base = hsl(TIKTOK_ACCENT.substring(1).toInt(16)).l
     val tone = 50 + (hsl(literalRgb(literal) ?: throw IllegalArgumentException("not a color literal: $literal")).l - base) * 100
-    return WALLPAPER_STEPS.minByOrNull { abs(it.first - tone) }!!.second
+    return WALLPAPER_STEPS.minByOrNull { PatcherMath.abs(it.first - tone) }!!.second
 }
 
 /** Whether the literal has no transparency: six digits, or eight starting with ff. */
@@ -700,7 +739,7 @@ internal fun hsl(rgb: Int): Hsl {
     val l = (max + min) / 2
     val d = max - min
     if (d == 0.0) return Hsl(0.0, 0.0, l)
-    val s = d / (1 - abs(2 * l - 1))
+    val s = d / (1 - PatcherMath.abs(2 * l - 1))
     val h = when (max) {
         r -> 60 * ((g - b) / d)
         g -> 60 * ((b - r) / d + 2)
@@ -710,9 +749,9 @@ internal fun hsl(rgb: Int): Hsl {
 }
 
 internal fun rgb(color: Hsl): Int {
-    val chroma = (1 - abs(2 * color.l - 1)) * color.s
+    val chroma = (1 - PatcherMath.abs(2 * color.l - 1)) * color.s
     val sector = color.h / 60
-    val x = chroma * (1 - abs(sector % 2 - 1))
+    val x = chroma * (1 - PatcherMath.abs(sector % 2 - 1))
     val (r, g, b) = when {
         sector < 1 -> Triple(chroma, x, 0.0)
         sector < 2 -> Triple(x, chroma, 0.0)

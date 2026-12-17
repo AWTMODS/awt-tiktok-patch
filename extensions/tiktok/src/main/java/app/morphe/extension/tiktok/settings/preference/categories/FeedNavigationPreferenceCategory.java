@@ -29,7 +29,7 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
     public static boolean isAvailable() {
         return SettingsStatus.feedNavigationEnabled || SettingsStatus.bottomTabLabelsEnabled
                 || SettingsStatus.discoverTabEnabled || SettingsStatus.bottomTabIconsEnabled
-                || SettingsStatus.bottomBarHeightEnabled;
+                || SettingsStatus.bottomBarHeightEnabled || SettingsStatus.liteFeedTabsEnabled;
     }
 
     @Override
@@ -39,6 +39,12 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
 
     @Override
     public void addPreferences(Context context) {
+        // TikTok Lite (#629) gets the two tab filters and nothing else from this page: its tab
+        // lists are the only hooks it has here, and it never hides a lone For You's name.
+        if (SettingsStatus.liteFeedTabsEnabled && !SettingsStatus.feedNavigationEnabled) {
+            addLiteTabFilters(context);
+            return;
+        }
         addPreference(new TogglePreference(
                 context,
                 "Filter feed tabs",
@@ -142,6 +148,14 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                             + "Inbox is hidden, so the feed doesn't play when you open it.",
                     Settings.SEARCH_INSTEAD_OF_HOME
             ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Search in the bottom bar",
+                    "Adds a Search tab after your last bottom tab. A tap opens TikTok's search, and "
+                            + "Home, Friends, Inbox and Profile stay where they are. Search instead of "
+                            + "Home replaces it while that's on.",
+                    Settings.SEARCH_BOTTOM_TAB
+            ));
         }
         addPreference(new TogglePreference(
                 context,
@@ -240,6 +254,42 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                         + "the Ask Tako button on the search page, the Ask Tako tab on search results "
                         + "and the Tako bar above comments.",
                 Settings.HIDE_TAKO_AI
+        ));
+    }
+
+    private void addLiteTabFilters(Context context) {
+        addPreference(new TogglePreference(
+                context,
+                "Filter feed tabs",
+                "Choose which feed tabs stay visible. For You always stays.",
+                Settings.FEED_NAVIGATION
+        ));
+        addPreference(new TabSelectionPreference(
+                context,
+                Settings.FEED_NAVIGATION_TABS
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Block new feed tabs",
+                "Hide tabs TikTok adds later unless you allow them.",
+                Settings.FEED_NAVIGATION_BLOCK_NEW_TABS
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Filter bottom tabs",
+                "Choose which bottom tabs stay visible.",
+                Settings.BOTTOM_NAVIGATION
+        ));
+        addPreference(new TabSelectionPreference(
+                context,
+                Settings.BOTTOM_NAVIGATION_TABS,
+                true
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Block new bottom tabs",
+                "Hide bottom tabs TikTok adds later unless you allow them.",
+                Settings.BOTTOM_NAVIGATION_BLOCK_NEW_TABS
         ));
     }
 

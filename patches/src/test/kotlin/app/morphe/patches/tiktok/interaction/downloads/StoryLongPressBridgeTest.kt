@@ -47,40 +47,40 @@ class StoryLongPressBridgeTest {
     fun theSaveTakesThePanelsPlaceAfterTikToksPause() {
         // Clean 46.2.3 LX/0Qet.LIZ, including its monitor/interceptor branches. 47.7.3's
         // LX/0754 is the same body under other names.
-        val method = method("LX/0QVg;", "LIZ", 4, """
-            iget-object v1, p0, LX/0QVg;->LL:LX/0SA8;
-            iget-object v0, v1, LX/0SA8;->LLJIJIL:LX/0ScQ;
+        val method = method("LX/0UKM;", "LIZ", 4, """
+            iget-object v1, p0, LX/0UKM;->LL:LX/0VDz;
+            iget-object v0, v1, LX/0VDz;->LLJIJIL:LX/0aa3;
             const/4 v2, 0x1
             if-eqz v0, :listener
-            iput-boolean v2, v1, LX/0SA8;->LLJJ:Z
-            invoke-interface { v0 }, LX/0ScQ;->Mf()V
-            iget-object v0, p0, LX/0QVg;->LL:LX/0SA8;
+            iput-boolean v2, v1, LX/0VDz;->LLJJ:Z
+            invoke-interface { v0 }, LX/0aa3;->Mf()V
+            iget-object v0, p0, LX/0UKM;->LL:LX/0VDz;
             invoke-virtual { v0 }, Landroid/view/View;->getParent()Landroid/view/ViewParent;
             move-result-object v0
             if-eqz v0, :listener
             invoke-interface { v0, v2 }, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
             :listener
-            iget-object v1, p0, LX/0QVg;->LL:LX/0SA8;
-            iget-object v0, v1, LX/0SA8;->LLIZLLLIL:LX/0r3G;
+            iget-object v1, p0, LX/0UKM;->LL:LX/0VDz;
+            iget-object v0, v1, LX/0VDz;->LLIZLLLIL:LX/0ULK;
             if-eqz v0, :done
-            iget-object v0, v1, LX/0SA8;->LLJILJIL:LX/0QZi;
+            iget-object v0, v1, LX/0VDz;->LLJILJIL:LX/0UHS;
             if-eqz v0, :notify
-            invoke-interface { v0 }, LX/0QZi;->gi()Z
+            invoke-interface { v0 }, LX/0UHS;->gi()Z
             move-result v0
             if-eqz v0, :notify
             return-void
             :notify
-            iget-object v0, p0, LX/0QVg;->LL:LX/0SA8;
+            iget-object v0, p0, LX/0UKM;->LL:LX/0VDz;
             invoke-virtual { v0 }, Landroid/view/View;->getParent()Landroid/view/ViewParent;
             move-result-object v0
             if-eqz v0, :coordinates
             invoke-interface { v0, v2 }, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
             :coordinates
-            iget-object v0, p0, LX/0QVg;->LL:LX/0SA8;
-            iget-object v2, v0, LX/0SA8;->LLIZLLLIL:LX/0r3G;
-            iget v1, v0, LX/0SA8;->LL:F
-            iget v0, v0, LX/0SA8;->LLILLL:F
-            invoke-interface { v2, v1, v0 }, LX/0r3G;->LIZ(FF)V
+            iget-object v0, p0, LX/0UKM;->LL:LX/0VDz;
+            iget-object v2, v0, LX/0VDz;->LLIZLLLIL:LX/0ULK;
+            iget v1, v0, LX/0VDz;->LL:F
+            iget v0, v0, LX/0VDz;->LLILLL:F
+            invoke-interface { v2, v1, v0 }, LX/0ULK;->LIZ(FF)V
             :done
             return-void
         """)
@@ -91,7 +91,7 @@ class StoryLongPressBridgeTest {
 
         val pause = method.interceptStoryLongPress()
 
-        assertEquals("LX/0ScQ;", pause.definingClass)
+        assertEquals("LX/0aa3;", pause.definingClass)
         assertEquals("Mf", pause.name)
         val instructions = method.implementation!!.instructions.toList()
         assertEquals(4, method.implementation!!.registerCount)

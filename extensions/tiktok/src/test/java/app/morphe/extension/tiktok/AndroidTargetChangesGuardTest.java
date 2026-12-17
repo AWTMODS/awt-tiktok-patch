@@ -87,6 +87,9 @@ public class AndroidTargetChangesGuardTest {
      * instance field is not one.
      */
     private static final List<ReviewedWrites> REVIEWED_WRITES = Arrays.asList(
+            new ReviewedWrites("blockauthor/TikTokBlockEvent.java", 1,
+                    "safe: writes the account into a block event this class just built with "
+                            + "newInstance, and accountField() drops static and final fields"),
             new ReviewedWrites("comment/CommentTools.java", 1,
                     "safe: writes pollInfo on a comment model instance, and skips static fields "
                             + "where it reads them"),
@@ -201,9 +204,13 @@ public class AndroidTargetChangesGuardTest {
                 "not fetched or opened: only its length is counted, so Report a problem's link "
                         + "still fits once GitHub's sign-in page wraps it");
         REVIEWED_ADDRESSES.put("https://ko-fi.com/X8K126YVER",
-                "not fetched: the Support Adrmodtt row, opened in the reader's browser");
-        REVIEWED_ADDRESSES.put("https://api.github.com/repos/SysAdminDoc/AdrModTT/releases/latest",
-                "fetched: the update check, only with Check for Adrmodtt updates on, at most "
+                "not fetched: the Support row, opened in the reader's browser");
+        REVIEWED_ADDRESSES.put("https://support.tiktok.com/en/safety-hc/account-and-user-safety/"
+                        + "content-violations-and-bans",
+                "not fetched: TikTok's help page for banned accounts under If your account gets "
+                        + "suspended, opened in the reader's browser");
+        REVIEWED_ADDRESSES.put("https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest",
+                "fetched: the update check, only with Check for Hushfeed updates on, at most "
                         + "once a day, one GET with no redirect followed; GitHub's certificates "
                         + "are publicly logged, so CT enforcement passes it (#377)");
         REVIEWED_ADDRESSES.put("https://amp.shazam.com/discovery/v5/en/US/android/-/tag/",
@@ -291,8 +298,8 @@ public class AndroidTargetChangesGuardTest {
         // Tap to remove's fixed-list grid copy on 2026-11-17, Group likes per comment's folded rows
         // the same day, and the profile background queue's session switch for #292. The Following
         // row's LIVE order for #511 on 2026-11-23. Fix Spotify login's sign-in client hold for #569
-        // on 2026-11-29.
-        assertEquals("the audit counted thirty-one reflective writes on 2026-11-29", 31, total);
+        // on 2026-11-29. TikTok's block event after a Hushfeed block for #449 on 2026-12-05.
+        assertEquals("the audit counted thirty-two reflective writes on 2026-12-05", 32, total);
     }
 
     @Test

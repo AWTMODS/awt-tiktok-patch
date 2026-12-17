@@ -31,13 +31,15 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.profile.FollowLists;
+import app.morphe.extension.tiktok.profile.ProfileBackground;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 /**
- * Save whole profile in a profile's share sheet (#549): the profile picture, the cover, a
- * details file and the first posts of the grid, in one folder named for the account.
+ * Save whole profile in a profile's share sheet (#549): the profile picture, the cover, the
+ * banner when the account set one, a details file and the first posts of the grid, in one folder
+ * named for the account.
  *
  * <p>The posts are the ones TikTok's grid loads. When it holds fewer than asked for, the grid is
  * scrolled by {@link ScrollLoader}, so TikTok's own load-more asks for the rest at a person's
@@ -53,7 +55,7 @@ public final class WholeProfileSave {
     /** The queue label, which is also the kind the start after a closed TikTok names. */
     static final String LABEL = "whole profile";
     /** How long the share sheet gets to close before the save gives up. */
-    static final long SHEET_WAIT_MS = 15_000L;
+    public static final long SHEET_WAIT_MS = 15_000L;
     /** The "same" choice of Whole profile video quality. */
     static final String SAME_QUALITY = "same";
 
@@ -97,9 +99,10 @@ public final class WholeProfileSave {
 
     /**
      * Back to the sheet's own window, which closes a dialog or a popup the way the Back button
-     * does. The profile's window is never sent one, so the profile stays open.
+     * does. The profile's window is never sent one, so the profile stays open. Edit on this phone
+     * in the same sheet closes it this way too (#599).
      */
-    private static void closeSheet(View sheet) {
+    public static void closeSheet(View sheet) {
         sheet.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK));
         sheet.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK));
     }
@@ -224,7 +227,7 @@ public final class WholeProfileSave {
                 Reflect.string(user, "getNickname", "nickname"), Reflect.string(user, "getUid", "uid"), "profile");
     }
 
-    /** The run's files in order: the picture, the cover, the details, then each post. */
+    /** The run's files in order: the picture, the cover, the banner, the details, then each post. */
     static List<Object> items(Object user, List<Object> posts, long savedAt) {
         List<Object> items = new ArrayList<>();
         String name = DownloadFilenameFormatter.creatorFolder(accountName(user));
@@ -232,6 +235,9 @@ public final class WholeProfileSave {
         if (!avatar.isEmpty()) items.add(new Picture(new ArrayList<>(avatar), name + "_profile"));
         String cover = coverUrl(user);
         if (cover != null) items.add(new Picture(Collections.singletonList(cover), name + "_cover"));
+        // The banner some accounts set, TikTok's profile background picture (#549).
+        String banner = ProfileBackground.bannerUrl(user);
+        if (banner != null) items.add(new Picture(Collections.singletonList(banner), name + "_banner"));
         items.add(new Details(details(user, savedAt), name + "_details.json"));
         items.addAll(posts);
         return items;
@@ -357,6 +363,7 @@ public final class WholeProfileSave {
         field(out, first, "bio_email", blankless(Reflect.string(user, "getBioEmail", "bioEmail")));
         field(out, first, "avatar_url", avatar.isEmpty() ? null : avatar.get(0));
         field(out, first, "cover_url", coverUrl(user));
+        field(out, first, "banner_url", ProfileBackground.bannerUrl(user));
         field(out, first, "followers", number(Reflect.property(user, "getFollowerCount", "followerCount")));
         field(out, first, "following", number(Reflect.property(user, "getFollowingCount", "followingCount")));
         field(out, first, "friends", number(Reflect.property(user, "getFriendCount", "friendCount")));

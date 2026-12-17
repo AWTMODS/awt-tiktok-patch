@@ -25,6 +25,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -45,6 +46,7 @@ import app.morphe.extension.tiktok.seekbar.SeekbarTime;
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.preference.AnimatedText;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
@@ -108,84 +110,84 @@ public final class VideoOverlayHider {
     // TikTok's own ids are looked up under the running package, which a cloned build renames
     // along with its resource table (#59). Feature modules keep their original names there.
     private static final String SEARCH_MODULE_PACKAGE = "com.zhiliaoapp.musically.df_search_biz";
-    private static final String[] VISUAL_SEARCH_LAYER_IDS = {"48.0.4:jh"};
-    private static final String[] VISUAL_SEARCH_PILL_IDS = {"48.0.4:go"};
-    private static final String[] LIVE_ENTRANCE_IDS = {"48.0.4:kf4"};
+    private static final String[] VISUAL_SEARCH_LAYER_IDS = {"48.2.1:p3"};
+    private static final String[] VISUAL_SEARCH_PILL_IDS = {"48.2.1:l3"};
+    private static final String[] LIVE_ENTRANCE_IDS = {"48.2.1:ls5"};
     /**
      * The block under a LIVE preview in the main feed: the "Tap to watch LIVE" line, the badges,
      * the host's name and the title (47.5.3, read off the Flip7's tree). A LIVE cell has no
      * widget layer and no spacer, so nothing else lifts it over the see-through bar.
      */
-    private static final String[] LIVE_CAPTION_IDS = {"48.0.4:o83"};
+    private static final String[] LIVE_CAPTION_IDS = {"48.2.1:pj4"};
 
     /** The caption under the creator's name. */
     private static final String[] CAPTION_IDS = {"desc"};
     /** VideoMusicTitleAssem's label container, including ordinary and matched-song titles. */
-    private static final String[] MUSIC_IDS = {"48.0.4:oan"};
+    private static final String[] MUSIC_IDS = {"48.2.1:pmn"};
     /**
      * The rail column: the avatar, like, comment, save and share wrappers, with the music row
      * along its bottom. Not mud, a strip at the top of the cell from the same component.
      */
-    private static final String[] ACTION_BAR_IDS = {"48.0.4:lkv"};
-    private static final String[] SURVEY_IDS = {"48.0.4:feu"};
+    private static final String[] ACTION_BAR_IDS = {"48.2.1:mxr"};
+    private static final String[] SURVEY_IDS = {"48.2.1:grr"};
     /**
      * The root of the Not interested and Interested buttons' own layout (#293). Hide surveys
      * already drops the component in the factory that builds it; this takes the row away if
      * it gets drawn some other way.
      */
-    private static final String[] INTEREST_BUTTONS_IDS = {"48.0.4:lm3"};
-    private static final String[] TAB_STRIP_IDS = {"48.0.4:v3t"};
+    private static final String[] INTEREST_BUTTONS_IDS = {"48.2.1:myz"};
+    private static final String[] TAB_STRIP_IDS = {"48.2.1:wdw"};
     /**
      * The bottom tab bar (Home, Friends, the create button, Inbox, Profile). TikTok takes it away
      * when Clear display starts, but the automatic path can switch the mode on before the bar is
      * laid out after a cold start, and then the bar stays over the first video (#84). It sits
      * outside the cells, under the feed.
      */
-    private static final String[] BOTTOM_TABS_IDS = {"48.0.4:osm"};
+    private static final String[] BOTTOM_TABS_IDS = {"48.2.1:q49"};
     /**
      * The hairline along the tab bar's top edge. It's the bar's sibling in the main layout, not
      * its child, and TikTok puts it away with the bar only when its own clear lands, so taking
      * the bar alone left a thin line across the bottom of each video until then (#84).
      */
-    private static final String[] BOTTOM_TABS_DIVIDER_IDS = {"48.0.4:cv1"};
+    private static final String[] BOTTOM_TABS_DIVIDER_IDS = {"48.2.1:e8p"};
     /**
      * TikTok's loading line, the thin bar along the bottom of each video that grows from the
      * middle while it buffers. With the Clear display controls hidden it was the one bar left at
      * the bottom of a cleared screen (#84). TikTok shows and animates it on every buffer, so the
      * frame that holds it goes see-through instead of the line itself.
      */
-    private static final String[] LOADING_LINE_IDS = {"48.0.4:ngf"};
+    private static final String[] LOADING_LINE_IDS = {"48.2.1:osm"};
     /**
      * The story-count button is a sibling of the main feed, outside its tab strip and cells. It's
      * the folded LIVE row's pill, so the LIVE row switch takes it too (#262).
      */
-    private static final String[] FOLLOWING_STORY_IDS = {"48.0.4:x18"};
+    private static final String[] FOLLOWING_STORY_IDS = {"48.2.1:y_x"};
     /**
      * The Following tab's LIVE and stories row: the root of feed_skylight_container_layout, which
      * holds the row of circles (#262). Hidden only by its switch, whose hook already keeps the row
      * folded; this takes away a row that was open before. The pill is wsy, beside it.
      */
-    private static final String[] SKYLIGHT_IDS = {"48.0.4:ii3"};
+    private static final String[] SKYLIGHT_IDS = {"48.2.1:jvo"};
     /**
      * The bar TikTok shows only while Clear display is on: its round close button and the
      * pause and speed pill beside it, with the progress bar above them (#97). The main feed keeps
      * them in its seek bar mask and an opened video in its pager column, outside the cells on both.
      */
-    private static final String[] CLEAR_EXIT_IDS = {"48.0.4:efy"};
-    private static final String[] CLEAR_PLAYBACK_IDS = {"48.0.4:l85"};
+    private static final String[] CLEAR_EXIT_IDS = {"48.2.1:fte"};
+    private static final String[] CLEAR_PLAYBACK_IDS = {"48.2.1:mjy"};
     private static final String[] CLEAR_SEEK_BAR_IDS = {"video_seek_bar"};
     /**
      * A photo post's Clear display has no such bar, only this close button at the bottom right,
      * inside the cell. TikTok takes it and its parent away as Clear display ends.
      */
-    private static final String[] CLEAR_PHOTO_EXIT_IDS = {"48.0.4:v5o"};
+    private static final String[] CLEAR_PHOTO_EXIT_IDS = {"48.2.1:wfq"};
     /**
      * The anchor row under the caption: a related search, a place, a product or a template.
      * Clear display only fades it, so it stayed tappable while out of sight and a tap near the
      * bottom of the picture opened a search (#84). It goes invisible rather than gone, which
      * takes it out of reach without moving the caption above it.
      */
-    private static final String[] ANCHOR_IDS = {"48.0.4:byp"};
+    private static final String[] ANCHOR_IDS = {"48.2.1:dcc"};
     /**
      * The spinning music disc at the bottom right, beside the rail's column. On 47.1.4 the
      * anchor's frame above also holds the caption and the music row, and neither sits in the
@@ -198,7 +200,7 @@ public final class VideoOverlayHider {
      * frame, so neither the fade nor Clear display reached it (S22, 2026-10-08). The music disc
      * is laid out above it, which is how its name is found on each build.
      */
-    private static final String[] SEARCH_BAR_IDS = {"48.0.4:lkj"};
+    private static final String[] SEARCH_BAR_IDS = {"48.2.1:mxf"};
     /**
      * What {@link #beforeClearDisplay} notes before TikTok's Clear display: the wrappers the rail's
      * buttons and the search bar sit in, and the frames the anchor row and the music disc sit in.
@@ -210,14 +212,14 @@ public final class VideoOverlayHider {
      * The blank TikTok keeps above the video on tall screens, as tall as the status bar, so the
      * bar never covers the picture. With the bar hidden it's only a black strip (#97).
      */
-    private static final String[] STATUS_BAR_SPACER_IDS = {"48.0.4:e2e"};
+    private static final String[] STATUS_BAR_SPACER_IDS = {"48.2.1:ff9"};
     /**
      * The black band TikTok lays over the top of each feed cell, as tall as the status bar. It
      * sat over the spacer, so nobody saw it until the spacer went: the video then went up under
      * it and the strip under the clock stayed black (#145, S22). It goes with the spacer,
      * invisible rather than gone, so nothing laid out against it moves.
      */
-    private static final String[] STATUS_BAR_SCRIM_IDS = {"48.0.4:wso"};
+    private static final String[] STATUS_BAR_SCRIM_IDS = {"48.2.1:y2e"};
     /**
      * The player in each feed cell, around the video's surface. With the spacer and the band gone
      * a 9:16 video still sat centered in it with black above and below, so the see-through status
@@ -229,7 +231,7 @@ public final class VideoOverlayHider {
      * theme. It is the cell's last child (dux first, the video area between), and the reason the
      * picture stops above the bar. See-through bottom bar collapses it (#145).
      */
-    private static final String[] BOTTOM_SPACER_IDS = {"48.0.4:e1z"};
+    private static final String[] BOTTOM_SPACER_IDS = {"48.2.1:fet"};
     /**
      * The band at the foot of the Following and Friends feeds, outside the cells. TikTok sizes it
      * to the bottom bar's height from FeedFollowFragment, with the theme's background, so with
@@ -237,14 +239,14 @@ public final class VideoOverlayHider {
      * clear bar (#232, S22). The For You feed keeps its own at 0 high. It goes invisible rather
      * than gone, so TikTok's height writes still land and nothing laid out against it moves.
      */
-    private static final String[] FOLLOWING_BAND_IDS = {"48.0.4:x17"};
+    private static final String[] FOLLOWING_BAND_IDS = {"48.2.1:y_w"};
     /**
      * The search bar across the top of a video opened from search or a profile, and the gradient
      * under it. The fade never reached them: they sit outside the cells and TikTok's Clear display
      * leaves them up (#84). Only ever faded, never hidden.
      */
-    private static final String[] TOP_SEARCH_BAR_IDS = {"48.0.4:j87"};
-    private static final String[] TOP_SEARCH_SCRIM_IDS = {"48.0.4:gcf"};
+    private static final String[] TOP_SEARCH_BAR_IDS = {"48.2.1:kk_"};
+    private static final String[] TOP_SEARCH_SCRIM_IDS = {"48.2.1:hq_"};
     /**
      * The search box in that bar, beside the Back button (#158). It is the root of the layout
      * TikTok's DetailFeedSearchHelper inflates into the bar on every page it serves: a video
@@ -252,21 +254,21 @@ public final class VideoOverlayHider {
      * sound. Another page's layout reuses the name, so only a child of the bar counts. It goes
      * invisible, so Back keeps its place.
      */
-    private static final String[] DETAIL_SEARCH_BOX_IDS = {"48.0.4:ocp"};
+    private static final String[] DETAIL_SEARCH_BOX_IDS = {"48.2.1:pop"};
     /**
      * The Back button in that bar, its first child in all three of 47.5.3's detail page layouts
      * (#251). Many other layouts reuse the name, so it too counts only as a child of the bar.
      */
-    private static final String[] DETAIL_BACK_BUTTON_IDS = {"48.0.4:c09"};
-    private static final String[] DETAIL_COMMENT_BAR_IDS = {"48.0.4:qtf"};
-    private static final String[] DETAIL_COMMENT_STRIP_IDS = {"48.0.4:cuv"};
+    private static final String[] DETAIL_BACK_BUTTON_IDS = {"48.2.1:ddr"};
+    private static final String[] DETAIL_COMMENT_BAR_IDS = {"48.2.1:s54"};
+    private static final String[] DETAIL_COMMENT_STRIP_IDS = {"48.2.1:e8j"};
     /**
      * The slot the "Message..." bar goes in on a mutual friend's opened video, where the comment
      * bar would be, over the same strip (#153, a reporter's layout recording on 47.1.4). It goes
      * with the comment bar. TikTok's quick DM fragment puts the bar in this slot, and the bottom
      * container around it also holds other pages' bars, so only the slot is hidden.
      */
-    private static final String[] DETAIL_MESSAGE_BAR_IDS = {"48.0.4:l0p"};
+    private static final String[] DETAIL_MESSAGE_BAR_IDS = {"48.2.1:mcr"};
     /**
      * The red "Use sound" bar a post opened from a sound's page has over the strip in place of
      * the comment bar, in the same bottom container (#153, a reporter's layout recording on
@@ -274,7 +276,7 @@ public final class VideoOverlayHider {
      * posts (a template's, a sticker's) fill the same frame. Only ever read, never hidden: while
      * it shows the strip stays under it.
      */
-    private static final String[] DETAIL_SOUND_BAR_IDS = {"48.0.4:cpn"};
+    private static final String[] DETAIL_SOUND_BAR_IDS = {"48.2.1:e3f"};
     /**
      * The feed cell root. Furniture is only hidden underneath one: Hide feed surveys used to
      * take every survey card id in the window, and on the profile that is the Favorites tab's whole
@@ -304,7 +306,7 @@ public final class VideoOverlayHider {
      * left that row standing as a hole between the avatar and the comments (Login2, 2026-10-18,
      * #190), so collapseRailWrappers takes the row away once it holds nothing that shows.
      */
-    private static final String RAIL_SLOT_ID = "48.0.4:f4l";
+    private static final String RAIL_SLOT_ID = "48.2.1:gga";
     /** How far up from a button the slot may be; a button with no slot that close is left alone. */
     private static final int RAIL_SLOT_DEPTH = 3;
     /** Wrappers collapseWrappers hid, so the pass keeps looking them up until they're back. */
@@ -348,19 +350,19 @@ public final class VideoOverlayHider {
         return true;
     };
     /** The row under each rail button holding its count, without the button itself. */
-    private static final String[] LIKE_COUNT_ROW_IDS = {"48.0.4:gfb"};
-    private static final String[] COMMENT_COUNT_ROW_IDS = {"48.0.4:er0"};
-    private static final String[] FAVORITE_COUNT_ROW_IDS = {"48.0.4:id5"};
-    private static final String[] SHARE_COUNT_ROW_IDS = {"48.0.4:wfq"};
+    private static final String[] LIKE_COUNT_ROW_IDS = {"48.2.1:ht6"};
+    private static final String[] COMMENT_COUNT_ROW_IDS = {"48.2.1:g4d"};
+    private static final String[] FAVORITE_COUNT_ROW_IDS = {"48.2.1:jqu"};
+    private static final String[] SHARE_COUNT_ROW_IDS = {"48.2.1:xpn"};
     private static final String[][] RAIL_COUNT_ROW_IDS = {
             LIKE_COUNT_ROW_IDS, COMMENT_COUNT_ROW_IDS,
             FAVORITE_COUNT_ROW_IDS, SHARE_COUNT_ROW_IDS
     };
     /** The numeric text inside each row, retained by layouts that replace the row wrapper. */
-    private static final String[] LIKE_COUNT_TEXT_IDS = {"48.0.4:gfa"};
-    private static final String[] COMMENT_COUNT_TEXT_IDS = {"48.0.4:eqz"};
-    private static final String[] FAVORITE_COUNT_TEXT_IDS = {"48.0.4:id4"};
-    private static final String[] SHARE_COUNT_TEXT_IDS = {"48.0.4:wfp"};
+    private static final String[] LIKE_COUNT_TEXT_IDS = {"48.2.1:ht5"};
+    private static final String[] COMMENT_COUNT_TEXT_IDS = {"48.2.1:g4c"};
+    private static final String[] FAVORITE_COUNT_TEXT_IDS = {"48.2.1:jqt"};
+    private static final String[] SHARE_COUNT_TEXT_IDS = {"48.2.1:xpm"};
     private static final String[][] RAIL_COUNT_TEXT_IDS = {
             LIKE_COUNT_TEXT_IDS, COMMENT_COUNT_TEXT_IDS,
             FAVORITE_COUNT_TEXT_IDS, SHARE_COUNT_TEXT_IDS
@@ -373,12 +375,12 @@ public final class VideoOverlayHider {
      */
     private static final int[] RAIL_COUNT_BUTTON_INDEX = {1, 2, 3, 5};
     /** The six buttons inside the action column, in the order they are stacked. */
-    private static final String[] AVATAR_BUTTON_IDS = {"48.0.4:ifn"};
-    private static final String[] LIKE_BUTTON_IDS = {"48.0.4:gf_"};
-    private static final String[] COMMENT_BUTTON_IDS = {"48.0.4:ex0"};
-    private static final String[] FAVORITE_BUTTON_IDS = {"48.0.4:ie6"};
-    private static final String[] MUSIC_BUTTON_IDS = {"48.0.4:pss"};
-    private static final String[] SHARE_BUTTON_IDS = {"48.0.4:wjj"};
+    private static final String[] AVATAR_BUTTON_IDS = {"48.2.1:jtc"};
+    private static final String[] LIKE_BUTTON_IDS = {"48.2.1:ht4"};
+    private static final String[] COMMENT_BUTTON_IDS = {"48.2.1:g_f"};
+    private static final String[] FAVORITE_BUTTON_IDS = {"48.2.1:jrv"};
+    private static final String[] MUSIC_BUTTON_IDS = {"48.2.1:r4l"};
+    private static final String[] SHARE_BUTTON_IDS = {"48.2.1:xtg"};
     private static final String[][] RAIL_BUTTON_IDS = {
             AVATAR_BUTTON_IDS, LIKE_BUTTON_IDS, COMMENT_BUTTON_IDS,
             FAVORITE_BUTTON_IDS, MUSIC_BUTTON_IDS, SHARE_BUTTON_IDS
@@ -559,6 +561,10 @@ public final class VideoOverlayHider {
     private static final FrontWindow FRONT = new FrontWindow(true, new FrontWindow.Listener() {
         @Override public void onFront(Activity activity) {
             installNow(activity);
+            // Back from Hushfeed's settings nothing has to lay out, so a switch turned off there
+            // (Pages under the bar) left its look until the next layout (#582). One pass now.
+            View root = activity.findViewById(android.R.id.content);
+            if (root != null) root.post(VideoOverlayHider::refresh);
         }
 
         @Override public void onGone(Activity activity) {
@@ -780,10 +786,10 @@ public final class VideoOverlayHider {
             View openedBar = VideoFit.fillsScreen() ? openedCommentBar(activity) : null;
             boolean liftForStrip = seeThroughBar || fillUnderBar;
             boolean counts = Settings.HIDE_RAIL_COUNTS.get();
-            // The search box at the top of an opened video goes with the feed's search button,
-            // when its own row says so too (#158).
-            boolean detailSearchBox = Settings.HIDE_FEED_SEARCH_BUTTON.get()
-                    && Settings.HIDE_OPENED_VIDEO_SEARCH.get();
+            // Animated counts (#606) finds the counts through the same walk, in every cell.
+            boolean animatedCounts = AnimatedText.offered(Settings.ANIMATED_TEXT_COUNTS);
+            // The search box at the top of an opened video (#158), on its own switch (#456).
+            boolean detailSearchBox = Settings.HIDE_OPENED_VIDEO_SEARCH.get();
             // Back beside it goes along when its row under that one says so (#251).
             boolean detailBackButton = detailSearchBox && Settings.HIDE_OPENED_VIDEO_BACK.get();
             boolean[] rail = TRAVERSAL.rail;
@@ -816,7 +822,7 @@ public final class VideoOverlayHider {
                     || statusBar || seeThroughStatusBar || SeeThroughStatusBar.anyFilled()
                     || seeThroughBar || lensBarNow || fillUnderBar || SeeThroughBottomBar.holdsBackground()
                     || openedBar != null || VideoUnderGestureBar.holdsAny() || PageUnderBar.holds()
-                    || anyRail || !HIDDEN_HERE.isEmpty() || !FADED_HERE.isEmpty() || !WIDGETS_LIFTED.isEmpty()
+                    || anyRail || animatedCounts || !HIDDEN_HERE.isEmpty() || !FADED_HERE.isEmpty() || !WIDGETS_LIFTED.isEmpty()
                     || !MUSIC_WRAPPERS_SQUEEZED.isEmpty()
                     || !SEEK_BARS_LIFTED.isEmpty()
                     || !LIVE_CAPTIONS_LIFTED.isEmpty()
@@ -907,6 +913,7 @@ public final class VideoOverlayHider {
                 int cellId = identifier(activity, activity.getPackageName(), CELL_ROOT_ID);
                 try {
                     collect(root, table, needsCell, found, cellId, cellId == 0);
+                    if (animatedCounts) wearCounts(found);
                     // Only a strip this class hid is ever put back, and that one was the
                     // column's, so the column is looked up only while the strip is wanted.
                     if (detailCommentBar || stripForBar || fillUnderBar) {
@@ -939,8 +946,11 @@ public final class VideoOverlayHider {
                             !feedInFront);
                     // Over a page that still stops at the bar's top, the strip the pill stands in
                     // is painted, so the pill stays inside the bottom area (#436). Over the feed's
-                    // video, or a page that runs on under the bar, it stays clear.
-                    SeeThroughBottomBar.paintRiseStrip(tabs, rise > 0 && !feedInFront && !pageUnder);
+                    // video, or a page that runs on under the bar, it stays clear: the user's own
+                    // profile runs under it by TikTok's layout, switch or not (#582).
+                    SeeThroughBottomBar.paintRiseStrip(tabs, rise > 0 && !feedInFront && !pageUnder
+                            && !PageUnderBar.runsUnder(bottomTabs, cellId));
+                    GlassBarMotion.followFeed(tabs, feedPagerUnder(tabs, activity, root, cellId));
                     // The feed goes on under the gesture bar too, while it's the page in front: the
                     // tab host's other pages keep the room TikTok gives them (#408), but for one
                     // that runs on under the bar.
@@ -1268,6 +1278,25 @@ public final class VideoOverlayHider {
         int count = 0;
         for (String[] candidates : targets) count += candidates.length;
         return count;
+    }
+
+    /**
+     * Animated counts (#606): the like, comment, save and share counts the walk found, in every
+     * cell the feed keeps, wear Animated text's pick. Its loop leaves the ones off the screen be.
+     */
+    private static void wearCounts(List<List<View>> found) {
+        for (int i = 0; i < RAIL_COUNT_TEXT_IDS.length; i++) {
+            int at = firstCandidate(COUNT_TEXT_TARGET_START + i);
+            for (int c = 0; c < RAIL_COUNT_TEXT_IDS[i].length; c++) {
+                List<View> views = found.get(at + c);
+                for (int v = 0, n = views.size(); v < n; v++) {
+                    View view = views.get(v);
+                    if (view instanceof TextView) {
+                        AnimatedText.wearChosen((TextView) view, AnimatedText.FEED_COUNTS);
+                    }
+                }
+            }
+        }
     }
 
     /** Where a target's candidates start in the per-candidate arrays. */
@@ -1673,8 +1702,9 @@ public final class VideoOverlayHider {
      * Checks, with the spacer under each video collapsed, that the caption frame and the buttons'
      * column did not move under the bar. They sit in the same cell and TikTok may anchor them to
      * its bottom, in which case the collapse would put them behind the tabs: the spacer is then
-     * put back for good (until the switch is turned off) and only the bar's background is left
-     * clear. Before the collapse the same call notes which of them sit clear of the bar.
+     * put back and only the bar's background is left clear, for that video, or for good (until
+     * the switch is turned off) once several in a row do it (#582). Before the collapse the same
+     * call notes which of them sit clear of the bar.
      */
     private static void guardBottomSpacer(boolean[] hidden, List<List<View>> found, int[] selected,
             boolean seeThroughBar, int cellId) {
@@ -1711,6 +1741,11 @@ public final class VideoOverlayHider {
                 if (inSettledCell(overlay, cellId)) overlays.add(overlay);
             }
         }
+        // A spacer kept for one video's sake goes again for the next (#582: it used to stay until
+        // a restart); the layout asked for here runs the pass that collapses it.
+        if (!overlays.isEmpty() && SeeThroughBottomBar.settledOn(cellOf(overlays.get(0), cellId))) {
+            for (View bar : bars) bar.requestLayout();
+        }
         boolean refused = false;
         for (View bar : bars) {
             refused |= SeeThroughBottomBar.judge(bar, overlays, collapsed);
@@ -1726,8 +1761,9 @@ public final class VideoOverlayHider {
                 }
             }
             String detail = SeeThroughBottomBar.blamed() + strips + ", layers lifted " + WIDGETS_LIFTED.values();
-            Logger.printDebug(() -> "See-through bottom bar: the collapse put the caption or buttons under the bar, spacer kept ("
-                    + detail + ")");
+            String kept = SeeThroughBottomBar.refusedForGood() ? "spacer kept for good" : "spacer kept for this video";
+            Logger.printDebug(() -> "See-through bottom bar: the collapse put the caption or buttons under the bar, "
+                    + kept + " (" + detail + ")");
         }
     }
 
@@ -2009,17 +2045,32 @@ public final class VideoOverlayHider {
      * sit off screen beside it (#436). With no cell id resolved, the answer is yes, as before.
      */
     static boolean feedCellOnScreen(View root, int cellId) {
-        if (cellId == 0) return true;
+        return cellId == 0 || shownFeedCell(root, cellId) != null;
+    }
+
+    /** The first feed cell under {@code root} on screen at least half the window wide, or null. */
+    static View shownFeedCell(View root, int cellId) {
+        if (cellId == 0) return null;
         List<View> cells = new ArrayList<>();
         collectCells(root, cellId, 0, cells);
         Rect shown = new Rect();
         for (View cell : cells) {
             if (cell.isShown() && cell.getGlobalVisibleRect(shown) && shown.height() > 0
                     && shown.width() * 2 >= root.getWidth()) {
-                return true;
+                return cell;
             }
         }
-        return false;
+        return null;
+    }
+
+    /**
+     * Glass bar motion (#573): the main feed's pager under {@code tabs}, the glass pill, so the
+     * glass squishes while it scrolls; null when the feed isn't in front or the switch is off.
+     */
+    private static View feedPagerUnder(View tabs, Activity activity, View root, int cellId) {
+        if (tabs == null || !glassBarNow || !GlassBarMotion.wanted() || !FeedVisibility.isOnFeed(activity)) return null;
+        View cell = shownFeedCell(root, cellId);
+        return cell != null && cell.getParent() instanceof View ? (View) cell.getParent() : null;
     }
 
     /** The feed's cells under [view], looked for a few levels down as the widget layers are. */
@@ -2677,7 +2728,13 @@ public final class VideoOverlayHider {
                         // invisible controls take them to 0 as well: the button stays findable.
                         if (target == FOLLOWING_STORY_TARGET) StoriesPillGlass.apply(view, storiesGlassNow);
                         setFaded(view, wanted ? 100 : ghostNow ? 0 : Math.max(NAVIGATION_FADE_FLOOR, fadeLevel));
-                        setHidden(view, wanted);
+                        // The bottom bar goes INVISIBLE, never GONE (#456). Taken on a cold start
+                        // before its first layout, a gone bar never lays out its tabs, and TikTok
+                        // places its Inbox bubble from the Inbox tab's spot: at x 0 with no width
+                        // it landed at the screen's far left. Invisible, the tabs keep their real
+                        // slots, so the bubble stands over Inbox as it does in normal mode. The bar
+                        // sits in a FrameLayout, so keeping its space moves nothing.
+                        setHidden(view, wanted, target == BOTTOM_TABS_TARGET ? View.INVISIBLE : View.GONE);
                     } else if (target == MUSIC_TARGET) {
                         setHidden(view, wanted);
                         squeezeMusicWrapper(view, wanted);

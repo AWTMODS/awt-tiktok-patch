@@ -23,8 +23,8 @@ import org.junit.Test
 class SearchSuggestionsNativeHooksTest {
     @Test
     fun `both native first-screen branches pass their actual result through the hook`() {
-        val method = method("LX/17v9;", "LIZ", emptyList(), "Z", 3, true, """
-            sget v2, LX/17v9;->LIZIZ:I
+        val method = method("LX/07PO;", "LIZ", emptyList(), "Z", 3, true, """
+            sget v2, LX/07PO;->LIZIZ:I
             const/4 v1, 0x1
             if-eq v2, v1, :result
             const/4 v0, 0x2
@@ -50,11 +50,11 @@ class SearchSuggestionsNativeHooksTest {
 
     @Test
     fun `initial parameter hook receives the original key and object without losing native work`() {
-        val method = method("LX/0Eb4;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
-            invoke-static {}, LX/09TR;->LJ()LX/09TR;
+        val method = method("LX/0FgD;", "LIZ", listOf("Ljava/lang/String;"), "Ljava/lang/Object;", 3, true, """
+            invoke-static {}, LX/06bX;->LJ()LX/06bX;
             move-result-object v1
             const/4 v0, 0x0
-            invoke-virtual {v1, p0, v0}, LX/09TR;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
+            invoke-virtual {v1, p0, v0}, LX/06bX;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
             move-result-object v0
             return-object v0
         """)
@@ -76,6 +76,52 @@ class SearchSuggestionsNativeHooksTest {
         }
     }
 
+    /**
+     * Issue #610: the search page's address reaches the extension on both of the reader's
+     * returns (the cached one and the freshly read one), and the reader returns what the
+     * extension hands back, with the native read still done once.
+     */
+    @Test
+    fun `search page address passes through the Popular LIVE note on every return`() {
+        val method = method("LX/0Ez0;", "LIZ", emptyList(), "Ljava/lang/String;", 3, true, """
+            sget v2, LX/0Ez0;->LIZIZ:I
+            const/4 v1, 0x1
+            if-eq v2, v1, :cached
+            invoke-static {}, LX/06bX;->LJ()LX/06bX;
+            move-result-object v1
+            const-string v2, "search_intermediate_schema"
+            const/4 v0, 0x0
+            invoke-virtual {v1, v2, v0}, LX/06bX;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
+            move-result-object v0
+            return-object v0
+            :cached
+            invoke-static {}, LX/06bX;->LJ()LX/06bX;
+            move-result-object v1
+            const-string v2, "search_intermediate_schema"
+            const/4 v0, 0x0
+            invoke-virtual {v1, v2, v0}, LX/06bX;->LJIIJJI(Ljava/lang/String;Z)Ljava/lang/Object;
+            move-result-object v0
+            return-object v0
+        """)
+        method.hookMiddlePageSchema()
+        for (cached in 0..1) for (address in listOf(null, "", "aweme://lynxview/?ab_params=show_popular_live")) {
+            for (override in listOf(false, true)) {
+                val replacement = "aweme://lynxview/?ab_params=replaced"
+                var hookCalls = 0
+                val result = run(method, cacheSetting = cached, nativeValue = address,
+                    initial = mapOf(2 to MIDDLE_PAGE_SCHEMA_KEY)) { name, args ->
+                    assertEquals("noteMiddlePageSchema", name)
+                    assertEquals(listOf(address), args)
+                    hookCalls++
+                    if (override) replacement else args.single()
+                }
+                assertEquals(if (override) replacement else address, result)
+                assertEquals("the address skipped the note or met it twice", 1, hookCalls)
+            }
+        }
+        assertEquals(3, method.implementation!!.registerCount)
+    }
+
     @Test
     fun `reentry filters the returned integer before the native payload write`() {
         // Exact 46.2.3 GS boundary registers, including the 21-register native frame.
@@ -84,11 +130,11 @@ class SearchSuggestionsNativeHooksTest {
             "Lcom/ss/android/ugc/aweme/search/middle/DynamicSingleIntermediateFragmentNew;", "GS",
             listOf("Lcom/ss/android/ugc/aweme/search/middle/SearchStartViewModel;", "Ljava/lang/Boolean;"),
             "V", 21, false, """
-                invoke-static {}, LX/0Da7;->LJIIIZ()LX/0Da7;
+                invoke-static {}, LX/0F7f;->LJIIIZ()LX/0F7f;
                 move-result-object v8
                 const/16 v0, 0x7c00
                 const-string v1, "show_suggest_search_words"
-                invoke-virtual {v8, v0, v13, v1, v5}, LX/0Da7;->LJIIJJI(IILjava/lang/String;Z)I
+                invoke-virtual {v8, v0, v13, v1, v5}, LX/0F7f;->LJIIJJI(IILjava/lang/String;Z)I
                 move-result v0
                 invoke-virtual {v2, v1, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
                 const-string v1, "is_lynx_request_suggest"
@@ -168,10 +214,11 @@ class SearchSuggestionsNativeHooksTest {
                     }
                     val args = indices.map { registers[it] }
                     pending = when (target.definingClass) {
-                        "Lapp/morphe/extension/tiktok/search/SearchSuggestions;" -> filter(target.name, args)
-                        "LX/09TR;", "LX/0Da7;" -> if (target.name == "LJIIJJI") {
+                        "Lapp/morphe/extension/tiktok/search/SearchSuggestions;",
+                        "Lapp/morphe/extension/tiktok/search/SearchPopularLive;" -> filter(target.name, args)
+                        "LX/06bX;", "LX/0F7f;" -> if (target.name == "LJIIJJI") {
                             assertEquals(1, ++nativeReads)
-                            assertEquals(if (target.definingClass == "LX/09TR;") initial[2]
+                            assertEquals(if (target.definingClass == "LX/06bX;") initial[2]
                                 else "show_suggest_search_words", args[args.size - 2])
                             nativeValue
                         } else Any()

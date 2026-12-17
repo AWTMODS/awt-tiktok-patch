@@ -1,5 +1,14 @@
 {
   "patches": {
+    "Accent color": [
+      "ACCENT_PICK",
+      "LYNX_TEXT_PICK",
+      "LIKE_PICK",
+      "SAVE_PICK"
+    ],
+    "Activity status log": [
+      "ACTIVITY_LOG"
+    ],
     "Advanced downloads": [
       "DOWNLOAD_BUTTON",
       "HOLD_SAVE_TO_DOWNLOAD",
@@ -169,6 +178,7 @@
       "HIDE_COMMENT_LIKE_COUNT",
       "HIDE_COMMENT_DISLIKE",
       "HIDE_COMMENT_AVATARS",
+      "HIDE_COMMENT_LIKE_BUTTON",
       "COMMENT_SEARCH",
       "COMMENT_EXPORT",
       "COMMENT_SEARCH_FOLDED",
@@ -182,6 +192,7 @@
       "HIDE_COMMENT_REPLY_PREVIEWS",
       "HIDE_COMMENT_SURVEYS",
       "HIDE_COMMENT_BOX_BUTTONS",
+      "HIDE_COMMENT_BAR",
       "SHOW_POLL_RESULTS",
       "CAPTION_OPENS_COMMENTS",
       "CAPTION_ABOVE_COMMENTS",
@@ -200,7 +211,12 @@
       "CONFIRM_LIKE",
       "CONFIRM_COMMENT_LIKE",
       "CONFIRM_STORY_LIKE",
-      "CONFIRM_QUICK_REPOST"
+      "CONFIRM_QUICK_REPOST",
+      "ASK_BEFORE_ACTIONS",
+      "COUNT_LIKES_FOLLOWS",
+      "DAILY_LIKE_LIMIT",
+      "DAILY_FOLLOW_LIMIT",
+      "LIKE_FOLLOW_WAIT"
     ],
     "Copy bio and IDs": [
       "COPY_IDS",
@@ -219,6 +235,7 @@
       "ACCOUNT_FACTS_HIDE_USERNAME_CHANGE",
       "ACCOUNT_FACTS_HIDE_NAME_CHANGE",
       "ACCOUNT_FACTS_HIDE_PRIVATE",
+      "ACCOUNT_FACTS_HIDE_USER_ID",
       "ACCOUNT_FACTS_HIDE_SEC_UID",
       "ACCOUNT_FACTS_HIDE_PICTURES",
       "ACCOUNT_FACTS_HIDE_COVER",
@@ -277,6 +294,7 @@
       "DOWNLOAD_UNMETERED_ONLY",
       "DOWNLOAD_STICKER_FORMAT",
       "DM_STICKER_SAVE_BOX",
+      "SAVE_NEW_SAVED_STICKERS",
       "DOWNLOAD_VIDEO_PATH",
       "DOWNLOAD_PHOTO_PATH",
       "DOWNLOAD_STICKER_PATH",
@@ -288,6 +306,9 @@
     ],
     "Drop the animated image cache": [
       "DROP_ANIMATED_IMAGE_CACHE"
+    ],
+    "Enable creator playlists": [
+      "CREATOR_PLAYLISTS"
     ],
     "Enable voice comments": [
       "ENABLE_VOICE_COMMENTS"
@@ -387,6 +408,7 @@
       "PROFILE_TAB_SWITCHES_ACCOUNTS",
       "INBOX_TAB_FLIPS_READ_RECEIPTS",
       "SEARCH_INSTEAD_OF_HOME",
+      "SEARCH_BOTTOM_TAB",
       "START_PAGE",
       "EXIT_WITH_ONE_BACK",
       "SHOW_FEED_BUTTONS",
@@ -411,7 +433,9 @@
     ],
     "Foldable split comment view": [
       "FOLDABLE_SPLIT_VIEW",
-      "FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP"
+      "FOLDABLE_SPLIT_VIEW_MIN_WIDTH_DP",
+      "FOLDABLE_SPLIT_VIEW_PANEL_SIDE",
+      "FOLDABLE_SPLIT_VIEW_PANEL_WIDTH"
     ],
     "Freeze TikTok's experiments": [
       "FREEZE_REMOTE_CONFIG"
@@ -424,7 +448,8 @@
       "GHOST_HIDE_TYPING",
       "GHOST_HIDE_LIVE_VIEWS",
       "GHOST_LIVE_DOUBLE_TAP",
-      "GHOST_LOCAL_LIKES"
+      "GHOST_LOCAL_LIKES",
+      "GHOST_PRIVATE_LINKS"
     ],
     "Group likes per comment": [
       "BUNDLE_ACTIVITY_LIKES"
@@ -470,9 +495,15 @@
       "HIDE_INBOX_SUGGESTED_LIVES",
       "HIDE_INBOX_SUGGESTED_STORIES",
       "HIDE_INBOX_WIDGET_GUIDE",
+      "HIDE_INBOX_THOUGHTS",
+      "HIDE_STORY_UPLOAD_CARD",
+      "STORY_TRAY_SHOWS",
+      "STORY_CIRCLE_SIZE",
+      "STORY_RING_COLOR",
       "HIDE_INBOX_NEW_FOLLOWERS",
       "HIDE_INBOX_ACTIVITY",
       "HIDE_INBOX_ARCHIVE",
+      "HIDE_INBOX_CONTACTS",
       "HIDE_INBOX_TAKO",
       "HIDE_INBOX_SHOP",
       "HIDE_INBOX_BULLETIN_BOARDS",
@@ -484,6 +515,7 @@
       "INBOX_LOADED_SEARCH",
       "HIDE_INBOX_ACTIVITY_STATUS",
       "HIDE_INBOX_GROUP_CHAT_BANNER",
+      "HIDE_INBOX_EMAIL_BANNER",
       "HIDE_CHAT_CALL_BUTTONS",
       "HIDE_CHAT_STICKER_BANNER",
       "TURN_OFF_CHAT_DOUBLE_TAP",
@@ -513,6 +545,7 @@
     "Hide search suggestions": [
       "HIDE_SEARCH_REWARDS",
       "HIDE_SEARCH_SUGGESTIONS",
+      "HIDE_SEARCH_POPULAR_LIVE",
       "DISCOVER_SEARCH_BAR_ONLY"
     ],
     "Hide sound page buttons": [
@@ -524,6 +557,9 @@
     ],
     "Hide the launcher shortcuts": [
       "HIDE_LAUNCHER_SHORTCUTS"
+    ],
+    "Hide TikTok's sticker sets": [
+      "HIDE_TIKTOK_STICKER_SETS"
     ],
     "Hide video overlays": [
       "SWIPE_LEVELS",
@@ -542,6 +578,7 @@
       "HIDE_FOLLOWING_ALL_BUTTON",
       "HIDE_STORY_CREATE",
       "HIDE_REPOST_CHIP",
+      "HIDE_QUICK_COMMENT_BAR",
       "HIDE_DETAIL_COMMENT_BAR",
       "HIDE_CLEAR_DISPLAY_CONTROLS",
       "KEEP_CLEAR_DISPLAY_SEEK_BAR",
@@ -560,6 +597,8 @@
       "GLASS_SHEETS",
       "GLASS_VIDEO_BLUR",
       "GLASS_REFRACTION",
+      "GLASS_EDGE_LIGHT",
+      "GLASS_BAR_MOTION",
       "GLASS_BLUR_STRENGTH",
       "GLASS_OPACITY",
       "GLASS_BAR_HEIGHT",
@@ -612,7 +651,11 @@
       "AUTO_STREAK_MINUTE",
       "AUTO_STREAK_RANDOM",
       "AUTO_STREAK_LATEST_MINUTE",
-      "AUTO_STREAK_MESSAGE"
+      "AUTO_STREAK_RANDOM_EACH",
+      "AUTO_STREAK_MESSAGE",
+      "AUTO_STREAK_MIX",
+      "AUTO_STREAK_BUILT_IN",
+      "AUTO_STREAK_SPARK"
     ],
     "Keep playing in the background": [
       "BACKGROUND_PLAY",
@@ -627,7 +670,8 @@
     ],
     "Keep the Favorites tab": [
       "KEEP_FAVORITES_TAB",
-      "DARK_QUICK_FAVORITES"
+      "DARK_QUICK_FAVORITES",
+      "COLLECTION_SHEET_SEARCH"
     ],
     "Keep the screen's brightness in the camera": [
       "KEEP_CAMERA_BRIGHTNESS"
@@ -645,6 +689,7 @@
       "STOP_LIVE_AUTO_ENTER",
       "HIDE_LIVE_SERVICE_PLUS",
       "HIDE_LIVE_AI_SUMMARY",
+      "LIVE_PREVIEW_NO_HIGHLIGHT",
       "SHOW_EXACT_LIVE_VIEWERS",
       "SHOW_EXACT_BATTLE_SCORES",
       "LIVE_ROOM_INFO",
@@ -679,6 +724,9 @@
       "LIVE_AUTO_TAP",
       "LIVE_AUTO_TAP_RATE",
       "LIVE_BUTTONS_IN_MENU",
+      "LIVE_SHARE_MENU",
+      "LIVE_WINDOW_SHARE",
+      "LIVE_WINDOW_SHARE_OPENS",
       "LIVE_BUTTON_SIZE",
       "LIVE_AUDIO_ONLY",
       "LIVE_NAME_ALERTS",
@@ -738,7 +786,8 @@
       "HIDE_FOLLOWER_NOTIFICATIONS",
       "TURN_OFF_PUSH_NOTIFICATIONS",
       "HIDE_MESSAGE_STREAKS",
-      "HIDE_STREAK_POPUPS"
+      "HIDE_STREAK_POPUPS",
+      "SWIPE_IN_APP_ALERTS_AWAY"
     ],
     "Open external links directly": [
       "OPEN_EXTERNAL_LINKS"
@@ -747,7 +796,9 @@
       "COMMENTS_FULL_HEIGHT"
     ],
     "Picture-in-picture": [
-      "PICTURE_IN_PICTURE"
+      "PICTURE_IN_PICTURE",
+      "PICTURE_IN_PICTURE_MENU",
+      "LIVE_WINDOW_LINE"
     ],
     "Play original audio": [
       "ORIGINAL_AUDIO"
@@ -772,6 +823,7 @@
       "HOLD_SPEED_SLIDE_AXIS",
       "HOLD_SPEED_HUD_SIZE",
       "HIDE_SPEED_TOASTS",
+      "SEE_THROUGH_LOCK_PROMPT",
       "REMEMBERED_SPEED"
     ],
     "Prefer H.264 playback": [
@@ -828,11 +880,16 @@
       "EXPAND_SHORT_SHARE_LINKS",
       "SANITIZE_SHARING_LINKS"
     ],
+    "Schedule posts": [
+      "SCHEDULE_POSTS"
+    ],
     "Settings": [
       "MORPHE_LANGUAGE",
       "HUSHFEED_LANGUAGE",
       "SETTINGS_THEME",
       "ANIMATED_TEXT",
+      "ANIMATED_TEXT_COMMENTS",
+      "ANIMATED_TEXT_COUNTS",
       "SHOW_MENU_ICONS",
       "HIDE_SETTINGS_ROW",
       "SETTINGS_ROW_PICKS",
@@ -847,7 +904,9 @@
     ],
     "Share sheet tools": [
       "HIDE_SHARE_CHANNELS",
+      "KEEP_SHARE_REPOST",
       "HIDE_SHARE_ACTIONS",
+      "HIDE_SHARE_NOT_INTERESTED",
       "SHARE_BLOCK_AUTHOR",
       "HIDE_SHARE_CONTACTS",
       "SHARE_TAP_COPIES_LINK",
@@ -861,6 +920,8 @@
       "SHOW_AUTHOR_REGION",
       "REGION_AS_FLAG",
       "REGION_FLAG_WITH_CODE",
+      "REGION_CODE_LETTERS",
+      "REGION_CODE_KEEP_TWO",
       "COUNTRY_DATE_UNDER_CAPTION",
       "COUNTRY_DATE_TEXT_SIZE",
       "COUNTRY_DATE_OPACITY",
@@ -870,6 +931,8 @@
     "Show commenter handle and region": [
       "REGION_AS_FLAG",
       "REGION_FLAG_WITH_CODE",
+      "REGION_CODE_LETTERS",
+      "REGION_CODE_KEEP_TWO",
       "SHOW_COMMENTER_HANDLE",
       "SHOW_COMMENTER_REGION",
       "COLOR_COMMENTER_NAMES"
@@ -888,6 +951,7 @@
       "YELLOW_PRIVATE_LISTS",
       "LOCAL_PROFILE_COUNTS",
       "LOCAL_OTHER_PROFILES",
+      "LOCAL_OTHER_PROFILE_BUTTON",
       "LOCAL_PROFILE_VERIFIED_BADGE",
       "HIDE_OWN_PROFILE_RESTRICTION_NOTICE",
       "LOCAL_PROFILE_COUNT_VALUES",
@@ -960,7 +1024,8 @@
     ],
     "Story controls": [
       "STORY_LOOP",
-      "STORY_PHOTO_HOLD"
+      "STORY_PHOTO_HOLD",
+      "STORY_LIKE_COUNT"
     ],
     "Subtitle tools": [
       "DOWNLOAD_SUBTITLES",
@@ -1013,22 +1078,26 @@
       "UI_SCALE_PERCENT"
     ],
     "Account cleanup": [
-      "TAP_TO_REMOVE"
+      "TAP_TO_REMOVE",
+      "ACCOUNT_CLEANUP_RANGE"
     ]
   },
   "excluded": {
     "CAPTION_REGULAR_WEIGHT": "Runtime state or legacy migration data; not a configurable feature default.",
     "LIVE_LISTEN_SOUND_IGNORED": "Runtime state or legacy migration data; not a configurable feature default.",
     "RECENT_SETTINGS_SEARCHES": "Runtime state or legacy migration data; not a configurable feature default.",
+    "RISK_NOTICE_DISMISSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "LAUNCHER_SHORTCUTS_REMOVED": "Runtime state or legacy migration data; not a configurable feature default.",
     "REMOTE_CONFIG_STAMP": "Runtime state or legacy migration data; not a configurable feature default.",
     "AUTO_STREAK_STATE": "Runtime state or legacy migration data; not a configurable feature default.",
+    "AUTO_STREAK_MISSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "AMOLED_SWITCH_BUILT_IN": "Runtime state or legacy migration data; not a configurable feature default.",
     "LIVE_ROOM_INFO_COLLAPSED": "Runtime state or legacy migration data; not a configurable feature default.",
     "FEED_NAVIGATION_OBSERVED_TABS": "Runtime state or legacy migration data; not a configurable feature default.",
     "BOTTOM_NAVIGATION_OBSERVED_TABS": "Runtime state or legacy migration data; not a configurable feature default.",
     "COMMENT_TRANSLATE_BUTTON_TURNED_ON": "Runtime state or legacy migration data; not a configurable feature default.",
     "COMMENT_TRANSLATION_TURNED_OFF": "Runtime state or legacy migration data; not a configurable feature default.",
+    "ORIGINAL_AUDIO_TURNED_DUBBING_OFF": "Runtime state or legacy migration data; not a configurable feature default.",
     "COMMENTS_LEFT_EXPANDED": "Runtime state or legacy migration data; not a configurable feature default.",
     "DOWNLOAD_PATH": "Runtime state or legacy migration data; not a configurable feature default.",
     "DOWNLOAD_PATHS_MIGRATED": "Runtime state or legacy migration data; not a configurable feature default.",

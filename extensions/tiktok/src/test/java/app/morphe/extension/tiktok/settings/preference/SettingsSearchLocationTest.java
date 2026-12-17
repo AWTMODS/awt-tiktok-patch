@@ -232,7 +232,9 @@ public class SettingsSearchLocationTest {
         row = visible(list, position(list, Settings.BLOCK_ADVERTISING_ID.key));
         assertTrue(row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, null));
         settle();
-        assertFalse(row.isAttachedToWindow());
+        // It left the list. A row the list keeps to reuse still says it's attached, so the
+        // stale action has to be refused by the missing list, not by the window.
+        assertNull("the located row is still in the list", row.getParent());
         assertFalse(row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, null));
         assertFalse(Settings.BLOCK_ADVERTISING_ID.get());
     }
@@ -315,6 +317,39 @@ public class SettingsSearchLocationTest {
         assertFalse(Settings.AUTO_ADVANCE_SEARCH.get());
     }
 
+    /**
+     * #413: Share in a LIVE's small window waits on Keep watching in a small window. The Playback
+     * page greys it and says so, and its search result read as a row ready to use and said
+     * nothing. The result is greyed with the same line, and still opens the page with that switch.
+     */
+    @Test
+    public void aWaitingResultIsGreyedAndNamesTheSwitchToTurnOnFirst() throws Exception {
+        boolean oldWindow = Settings.PICTURE_IN_PICTURE.savedValue();
+        Settings.PICTURE_IN_PICTURE.save(false);
+        try {
+            TikTokPreferenceFragment search = search("share in a live");
+            String title = L10n.t(owner.get(), "Share in a LIVE's small window");
+            String note = L10n.f(owner.get(), "Turn on %1$s first.",
+                    L10n.t(owner.get(), "Keep watching in a small window"));
+            Preference result = resultByTitle(search, title);
+            assertTrue(String.valueOf(result.getSummary()), String.valueOf(result.getSummary()).endsWith(" " + note));
+            ListView list = list(search);
+            View row = visible(list, positionByTitle(list, title));
+            assertFalse("greyed as on its page", row.findViewById(android.R.id.title).isEnabled());
+            assertFalse(row.findViewById(android.R.id.summary).isEnabled());
+            assertTrue("still a row to tap", list.getAdapter().isEnabled(positionByTitle(list, title)));
+
+            assertTrue(result.getOnPreferenceClickListener().onPreferenceClick(result));
+            settle();
+            Preference original = page().findPreference(Settings.LIVE_WINDOW_SHARE.key);
+            assertNotNull(original);
+            assertFalse(original.isEnabled());
+            assertTrue(String.valueOf(original.getSummary()), String.valueOf(original.getSummary()).endsWith(note));
+        } finally {
+            Settings.PICTURE_IN_PICTURE.save(oldWindow);
+        }
+    }
+
     @Test
     public void aResultDeepInFeedScreenLandsOnItsRow() throws Exception {
         // On the S22 these opened Feed screen at its top, 5 to 15 swipes above the row.
@@ -381,7 +416,16 @@ public class SettingsSearchLocationTest {
                     View highlighted =
                             original.getChildAt(target - original.getFirstVisiblePosition());
                     assertTrue(hasOverlay(highlighted));
-                    int other = Math.min(target + 1, original.getCount() - 1);
+                    // Another row of the found row's kind, which the list hands its view to.
+                    android.widget.ListAdapter rows = original.getAdapter();
+                    int other = -1;
+                    for (int candidate = 0; candidate < original.getCount() && other < 0; candidate++) {
+                        if (candidate != target
+                                && rows.getItemViewType(candidate) == rows.getItemViewType(target)) {
+                            other = candidate;
+                        }
+                    }
+                    assertTrue("no other row of the found row's kind", other >= 0);
                     recycled[0] = original.getAdapter().getView(other, highlighted, original);
                     assertSame(highlighted, recycled[0]);
                     assertFalse(hasOverlay(recycled[0]));

@@ -1,14 +1,14 @@
 # App and patch development map
 
-This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-11-29. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
+This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-12-12. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
 
 ## What Adrmodtt ships
 
 Adrmodtt is a Morphe patch bundle, not a TikTok APK. Morphe Manager takes a TikTok APK chosen by the user, applies the selected patches, and signs the result with the user's existing key. The patch definitions and the runtime code they inject live in separate Gradle modules.
 
-Source snapshot: version 0.86.0, 159 patch entries. Those come from gradle.properties and patches-list.json.
+Source snapshot: version 0.88.0, 163 patch entries. Those come from gradle.properties and patches-list.json.
 
-Published bundle: version 0.86.0, 159 patches. Those come from patches-bundle.json and the release it names.
+Published bundle: version 0.88.0, 163 patches. Those come from patches-bundle.json and the release it names.
 
 The source runs ahead of the published bundle until the next release ships. The index moves only after a new bundle is published and verified, which is the release sequence described in CONTRIBUTING.md. Do not hand-edit the index to make the two match.
 
@@ -20,8 +20,8 @@ Keep every Unreleased bullet under a `###` group. The release cutter preserves t
 | --- | --- |
 | App | Global TikTok |
 | Package | com.zhiliaoapp.musically |
-| Supported version | 48.0.4 |
-| Version code | 2024800040 |
+| Supported version | 48.2.1 |
+| Version code | 2024802010 |
 | APK signer SHA-256 | 9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba |
 | Extension minimum Android API | 23 |
 
@@ -90,15 +90,15 @@ The Morphe Gradle plugin and the default extension namespace are configured in s
 
 The runtime code is grouped by feature under extensions/tiktok/src/main/java/app/morphe/extension/tiktok/. Current package folders are accountmanagement, blockauthor, captions, capture, cleardisplay, comment, commentsort, diagnostics, download, externalbrowser, favorites, featurecontrols, featuregatelab, feed, feedfilter, foldable, follow, font, ghostmode, inbox, interaction, live, misc, navigation, network, notinterested, offline, playback, popups, privacy, profile, publishdate, repost, search, seekbar, seen, settings, share, speed, spoof, storage, telemetry, theme, translation, upload, and wellbeing. Search the generated patch catalog by display name first, then follow its dependencies into the Kotlin and Java sources.
 
-The current catalog's 159 patches are grouped as follows:
+The current catalog's 163 patches are grouped as follows:
 
 | Manager category | Patches |
 | --- | ---: |
-| Comments | 16 |
+| Comments | 17 |
 | Downloads | 5 |
 | Feed | 21 |
-| Inbox | 12 |
-| Interaction | 19 |
+| Inbox | 13 |
+| Interaction | 21 |
 | Interface | 15 |
 | Performance | 11 |
 | Playback | 22 |
@@ -177,15 +177,15 @@ The tabbed concept puts Region beside Privacy. Its Tools tab owns App, maintenan
 
 ### Native implementation
 
-TikTokPreferenceFragment.createMasterMenu builds the home page. Each heading is a compact SectionHeadingPreference, added only once one of its pages is available from the installed patches, so a small patch selection never shows an empty heading. Every Section gets one compact SettingsMenuPreference row. The rows carry no count of changed settings any more; that badge went with the group pages it was shown on. The Hub enum is down to About Adrmodtt, the one page that isn't a section. SettingsHeaderPreference holds the title and compact status, with SettingsSearchEntryPreference beneath it. Every page opens one level from home, and Back returns there. A restart marker written by an older build that names one of the removed groups (`hub:FEED_LAYOUT` and the rest) opens the home page, since forPage no longer knows those names.
+TikTokPreferenceFragment.createMasterMenu builds the home page. Each heading is a compact SectionHeadingPreference, added only once one of its pages is available from the installed patches, so a small patch selection never shows an empty heading. Every Section gets one compact SettingsMenuPreference row. The rows carry no count of changed settings any more; that badge went with the group pages it was shown on. The Hub enum is down to About Hushfeed, the one page that isn't a section. SettingsHeaderPreference is the bar pinned above the list, with the back arrow, the logo and the title, and SettingsSearchEntryPreference is the first row under it. A category's row opens its page in place of the home page, with chips for every category under the bar, and Back returns home. About Hushfeed still folds open under its row. A restart marker written by an older build that names one of the removed groups (`hub:FEED_LAYOUT` and the rest) opens the home page, since forPage no longer knows those names.
 
-Search still indexes individual controls and checklist members, including retained aliases for renamed settings. A result opens the existing page and scrolls to the matching row. A Pause result opens the home page scrolled to the Pause row. This is a navigation change. It leaves persisted setting keys, defaults, dependency explanations, backup and undo behavior in their existing owners.
+Search still indexes individual controls and checklist members, including retained aliases for renamed settings. A result opens the existing page and scrolls to the matching row. A Pause result opens Pause and diagnostics scrolled to the Pause row. This is a navigation change. It leaves persisted setting keys, defaults, dependency explanations, backup and undo behavior in their existing owners.
 
-The home uses a black base, 40 dp pink icon tiles and one grouped list. Settings panels use 18 dp corners, fields use 16 dp corners, and switches have pill tracks. Page titles use 34 sp with the existing large-text and word-fitting rules. At 390 by 844 the home shows search, Quick setups and the first page row without scrolling. Shared overlay geometry stays independent of settings geometry.
+Rows sit on cards inset 18 dp from both sides, with 14 dp corners where a card starts and ends. Each category row leads with a 30 dp tile in that category's colour, and an open page starts with the same tile at 44 dp beside its name, which stays on one line. Switches are 52 by 32 dp pills. At 390 by 844 the home shows search, Quick setups and the first page row without scrolling. Shared overlay geometry stays independent of settings geometry.
 
 The mockups use a 480 by 960 logical frame. The native pages keep a slightly denser rhythm, and the Lab uses a compact toolbar so search and filters leave room for the gate list. Action rows retain their actual behavior: Reset and Undo do not gain navigation chevrons. The creator dialog wraps its content on a device; the offscreen capture uses a full-height host.
 
-The compact status has Active, Paused and Restart pending text states. Tapping it scrolls the home page down to the full status card under the Adrmodtt heading, which holds the detailed status and recovery actions, with Pause right below it. The Pause description and paused summary say that Adrmodtt's switches pause while saved settings and the changes made when patching, like the app's name or icon, stay. They no longer describe Pause as an unpatched app. Mockup switch positions are examples, not captured device settings. No protection score or battery-saving claim is part of the design.
+The full status card near the end of the home page holds the detailed status and recovery actions, and tapping it opens Pause and diagnostics, where Pause is the first row. The Pause description and paused summary say that Hushfeed's switches pause while saved settings and the changes made when patching, like the app's name or icon, stay. They no longer describe Pause as an unpatched app. Mockup switch positions are examples, not captured device settings. No protection score or battery-saving claim is part of the design.
 
 The mockups establish hierarchy and category coverage. They are not evidence of native layout or device acceptance. Use the implementation's rendered screenshots and recorded checks for font scaling, accessibility, interaction and localization. Rendered checks cover both themes, navigation, translated text, twice the text size and right-to-left layout.
 

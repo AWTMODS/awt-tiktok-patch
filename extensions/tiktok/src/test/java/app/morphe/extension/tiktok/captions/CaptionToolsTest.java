@@ -74,8 +74,8 @@ public class CaptionToolsTest {
         // the fixture says what they stand for here rather than repeating this build's numbers.
         int textId = View.generateViewId();
         int backgroundId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", backgroundId);
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", backgroundId);
         FrameLayout root = new FrameLayout(Utils.getContext());
         TextView text = new TextView(Utils.getContext());
         text.setId(textId);
@@ -108,8 +108,8 @@ public class CaptionToolsTest {
     @Test public void chosenCaptionBackgroundKeepsTikToksRoundedCorners() {
         int textId = View.generateViewId();
         int backgroundId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", backgroundId);
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", backgroundId);
         FrameLayout root = new FrameLayout(Utils.getContext());
         FrameLayout strip = new FrameLayout(Utils.getContext());
         strip.setId(backgroundId);
@@ -156,8 +156,8 @@ public class CaptionToolsTest {
     @Test public void chosenCaptionBackgroundUsesTikToksCornersWhateverShapeItCopies() {
         int textId = View.generateViewId();
         int backgroundId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", backgroundId);
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", backgroundId);
         FrameLayout root = new FrameLayout(Utils.getContext());
         FrameLayout strip = new FrameLayout(Utils.getContext());
         strip.setId(backgroundId);
@@ -406,15 +406,15 @@ public class CaptionToolsTest {
     @Test public void aBuildWithoutTheCaptionIdsSaysSoOnTheHookStatusRow() {
         HookStatus.clear();
         // What a reshuffled resource table looks like from here: the names resolve to nothing.
-        CaptionStyle.resolveForTests("48.0.4:dui", 0);
-        CaptionStyle.resolveForTests("48.0.4:dub", 0);
+        CaptionStyle.resolveForTests("48.2.1:f8b", 0);
+        CaptionStyle.resolveForTests("48.2.1:f85", 0);
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
         CaptionStyle.apply(new FrameLayout(Utils.getContext()));
 
         assertTrue(HookStatus.anyMissing());
-        assertEquals(java.util.Arrays.asList("view id '48.0.4:dui'", "view id '48.0.4:dub'"),
+        assertEquals(java.util.Arrays.asList("view id '48.2.1:f8b'", "view id '48.2.1:f85'"),
                 HookStatus.missing("captions"));
         assertTrue(String.join(" ", HookStatus.report()).contains("captions"));
         HookStatus.clear();
@@ -431,8 +431,8 @@ public class CaptionToolsTest {
         CaptionStyle.resetLookupsForTests();
         // The ids resolve, which is what tells this apart from the case above. They just are
         // not the views in this container.
-        CaptionStyle.resolveForTests("48.0.4:dui", View.generateViewId());
-        CaptionStyle.resolveForTests("48.0.4:dub", View.generateViewId());
+        CaptionStyle.resolveForTests("48.2.1:f8b", View.generateViewId());
+        CaptionStyle.resolveForTests("48.2.1:f85", View.generateViewId());
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
@@ -444,7 +444,7 @@ public class CaptionToolsTest {
         assertTrue("a build where neither caption view is reachable says nothing",
                 HookStatus.anyMissing());
         assertEquals(java.util.Arrays.asList(
-                        "view caption container#48.0.4:dui", "view caption container#48.0.4:dub"),
+                        "view caption container#48.2.1:f8b", "view caption container#48.2.1:f85"),
                 HookStatus.missing("captions"));
         HookStatus.clear();
         CaptionStyle.resetLookupsForTests();
@@ -460,8 +460,8 @@ public class CaptionToolsTest {
     @Test public void anEmptyRendererIsNotAMissHoweverManyTimesItArrives() {
         HookStatus.clear();
         CaptionStyle.resetLookupsForTests();
-        CaptionStyle.resolveForTests("48.0.4:dui", View.generateViewId());
-        CaptionStyle.resolveForTests("48.0.4:dub", View.generateViewId());
+        CaptionStyle.resolveForTests("48.2.1:f8b", View.generateViewId());
+        CaptionStyle.resolveForTests("48.2.1:f85", View.generateViewId());
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
@@ -480,8 +480,8 @@ public class CaptionToolsTest {
         CaptionStyle.resetLookupsForTests();
         int textId = View.generateViewId();
         int backgroundId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", backgroundId);
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", backgroundId);
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
@@ -520,8 +520,8 @@ public class CaptionToolsTest {
         HookStatus.clear();
         CaptionStyle.resetLookupsForTests();
         int textId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", View.generateViewId());
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", View.generateViewId());
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
@@ -536,7 +536,7 @@ public class CaptionToolsTest {
                 text.getTextSize() > 16);
         assertEquals("the half of the build that works was reported as broken, or the half "
                         + "that does not was not reported at all",
-                java.util.Collections.singletonList("view caption container#48.0.4:dub"),
+                java.util.Collections.singletonList("view caption container#48.2.1:f85"),
                 HookStatus.missing("captions"));
         HookStatus.clear();
         CaptionStyle.resetLookupsForTests();
@@ -553,8 +553,8 @@ public class CaptionToolsTest {
         CaptionStyle.resetLookupsForTests();
         int textId = View.generateViewId();
         int backgroundId = View.generateViewId();
-        CaptionStyle.resolveForTests("48.0.4:dui", textId);
-        CaptionStyle.resolveForTests("48.0.4:dub", backgroundId);
+        CaptionStyle.resolveForTests("48.2.1:f8b", textId);
+        CaptionStyle.resolveForTests("48.2.1:f85", backgroundId);
         Settings.CAPTION_TEXT_SIZE.save(32);
         Settings.CAPTION_BACKGROUND.save("black");
 
@@ -685,7 +685,7 @@ public class CaptionToolsTest {
             activity.setContentView(content);
             owner.windowFocusChanged(true);
             app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
-                    activity.getPackageName(), "48.0.4:ose", home.getId());
+                    activity.getPackageName(), "48.2.1:q41", home.getId());
             try {
                 Settings.KEEP_CAPTIONS_CLEAR_DISPLAY.save(true);
                 CaptionTools.onVideoChanged("cleared-video");
@@ -731,7 +731,63 @@ public class CaptionToolsTest {
                         View.GONE, caption.getVisibility());
             } finally {
                 app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
-                        activity.getPackageName(), "48.0.4:ose", 0);
+                        activity.getPackageName(), "48.2.1:q41", 0);
+            }
+        }
+    }
+
+    /**
+     * In clear display the comments open from a gesture (double tap), and their sheet is part of
+     * the feed's window, so the kept line sat on top of the comment list (#456). It goes while the
+     * sheet covers the feed and comes back once TikTok parks the sheet below the screen.
+     */
+    @Test public void theKeptCaptionStaysOffTheCommentSheet() {
+        try (var owner = Robolectric.buildActivity(CaptionActivity.class).setup().visible()) {
+            var activity = owner.get();
+            Utils.setContext(activity);
+            FrameLayout content = new FrameLayout(activity);
+            FrameLayout source = new FrameLayout(activity);
+            content.addView(source);
+            activity.setContentView(content);
+            owner.windowFocusChanged(true);
+            FrameLayout sheet = new FrameLayout(activity);
+            sheet.setId(View.generateViewId());
+            TextView title = new TextView(activity);
+            title.setId(View.generateViewId());
+            sheet.addView(title, new FrameLayout.LayoutParams(200, 80));
+            app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
+                    activity.getPackageName(), "48.2.1:rby", sheet.getId());
+            app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
+                    activity.getPackageName(), "48.2.1:y4z", title.getId());
+            try {
+                Settings.KEEP_CAPTIONS_CLEAR_DISPLAY.save(true);
+                CaptionTools.onVideoChanged("double-tapped");
+                CaptionTools.onCaption(source, "double-tapped", "EXPANDED", "Spoken over the comments");
+                CaptionTools.onClear(new Video("double-tapped"), true);
+                View decor = activity.getWindow().getDecorView();
+                TextView caption = find(decor, "Spoken over the comments");
+                assertNotNull(caption);
+                assertEquals(View.VISIBLE, caption.getVisibility());
+
+                // The double tap opens the comments: TikTok adds its sheet over the feed.
+                content.addView(sheet, new FrameLayout.LayoutParams(-1, -1));
+                lay(decor);
+                decor.getViewTreeObserver().dispatchOnPreDraw();
+                assertEquals("the kept caption covered the comment sheet", View.GONE, caption.getVisibility());
+                CaptionTools.onCaption(source, null, "EXPANDED", "Still talking");
+                assertEquals("a new cue brought the line back over the comments", View.GONE, caption.getVisibility());
+
+                // Closed, the sheet stays inflated below the screen.
+                sheet.setTranslationY(content.getHeight() + 100f);
+                decor.getViewTreeObserver().dispatchOnPreDraw();
+                assertEquals("the kept caption didn't come back after the comments closed",
+                        View.VISIBLE, caption.getVisibility());
+                assertEquals("Still talking", caption.getText().toString());
+            } finally {
+                app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
+                        activity.getPackageName(), "48.2.1:rby", 0);
+                app.morphe.extension.tiktok.blockauthor.FeedVisibility.resolveForTests(
+                        activity.getPackageName(), "48.2.1:y4z", 0);
             }
         }
     }
@@ -747,7 +803,7 @@ public class CaptionToolsTest {
             var activity = owner.get();
             Utils.setContext(activity);
             int stripId = View.generateViewId();
-            CaptionStyle.resolveForTests("48.0.4:dub", stripId);
+            CaptionStyle.resolveForTests("48.2.1:f85", stripId);
             FrameLayout source = new FrameLayout(activity);
             FrameLayout strip = new FrameLayout(activity);
             strip.setId(stripId);
@@ -806,7 +862,7 @@ public class CaptionToolsTest {
             var activity = owner.get();
             Utils.setContext(activity);
             int stripId = View.generateViewId();
-            CaptionStyle.resolveForTests("48.0.4:dub", stripId);
+            CaptionStyle.resolveForTests("48.2.1:f85", stripId);
             FrameLayout source = new FrameLayout(activity);
             FrameLayout strip = new FrameLayout(activity);
             strip.setId(stripId);
@@ -864,7 +920,7 @@ public class CaptionToolsTest {
             var activity = owner.get();
             Utils.setContext(activity);
             int stripId = View.generateViewId();
-            CaptionStyle.resolveForTests("48.0.4:dub", stripId);
+            CaptionStyle.resolveForTests("48.2.1:f85", stripId);
             FrameLayout source = new FrameLayout(activity);
             FrameLayout strip = new FrameLayout(activity);
             strip.setId(stripId);
@@ -1044,7 +1100,7 @@ public class CaptionToolsTest {
             var activity = owner.get();
             Utils.setContext(activity);
             int stripId = View.generateViewId();
-            CaptionStyle.resolveForTests("48.0.4:dub", stripId);
+            CaptionStyle.resolveForTests("48.2.1:f85", stripId);
             FrameLayout source = new FrameLayout(activity);
             FrameLayout strip = new FrameLayout(activity);
             strip.setId(stripId);

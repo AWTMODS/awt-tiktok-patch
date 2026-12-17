@@ -4,10 +4,10 @@
  */
 package app.morphe.patches.tiktok.misc.absettings
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.PackageMetadata
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -75,7 +75,7 @@ internal val APP_AB_TYPED_SHAPES = APP_AB_SHAPES - APP_AB_RAW
  * parameters (so the same key registers) but no raw one, reads through a store of its own, and is
  * where nearly every gate read lands: on 47.9.1 `Lwq4/m;` took about 6,300 int reads and 7,200 boolean
  * reads to `LX/03JE;`'s four and four. 47.1.4 has `LX/032I;` beside `LX/02yF;`, 47.7.3 `LX/03OH;`
- * beside `LX/07IQ;`. A hook on the main class alone never saw `basic_vv_batch_size`, the Favorites
+ * beside `LX/06VU;`. A hook on the main class alone never saw `basic_vv_batch_size`, the Favorites
  * gates or the surface view gate.
  */
 internal enum class AppAbRole { MAIN, TWIN }
@@ -113,14 +113,18 @@ private val resolved = WeakHashMap<PackageMetadata, AppAbClasses>()
 /**
  * The app AB classes in the build being patched, found by the getters they carry.
  *
- * <p>Walked once per patch run and remembered, because several patches ask and the walk visits
- * every class. Each run has its own package metadata, which is what tells the runs apart.
+ * <p>Looked up once per patch run and remembered, because several patches ask. Each run has its
+ * own package metadata, which is what tells the runs apart.
  */
 private fun appAbClasses(): AppAbClasses = synchronized(resolved) {
     resolved.getOrPut(packageMetadata) {
         val main = mutableListOf<String>()
         val twins = mutableListOf<String>()
-        classDefForEach { classDef ->
+        // Both kinds carry the double getter, so only the classes the patcher's index has
+        // declaring a method of its signature are read, not every class (#608).
+        val declaring = Fingerprint(returnType = APP_AB_DOUBLE.returnType, parameters = APP_AB_DOUBLE.parameters)
+            .matchAllOrNull().orEmpty().map { it.originalClassDef }.distinctBy { it.type }
+        for (classDef in declaring) {
             when (appAbRole(classDef)) {
                 AppAbRole.MAIN -> main += classDef.type
                 AppAbRole.TWIN -> twins += classDef.type

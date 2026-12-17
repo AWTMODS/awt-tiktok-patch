@@ -6,11 +6,13 @@ package app.morphe.patches.tiktok.interaction.live
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.tiktok.misc.optimizer.isBranchTarget
 import app.morphe.util.addInstructions
 import app.morphe.util.findMutableMethodOf
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -29,6 +31,24 @@ private const val BATTLE_SCORE_VIEW = "Lcom/bytedance/tux/input/TuxTextView;"
  */
 internal const val HIGH_SCORE_CONTROL_CFG =
     "Lcom/bytedance/android/livesdkapi/depend/model/live/match/HighScoreControlCfg;"
+
+/** The rule's wire decoder, real-named on every build like the rule itself. */
+internal const val HIGH_SCORE_CONTROL_CFG_DECODER =
+    "Lcom/bytedance/android/livesdkapi/depend/model/live/match/_HighScoreControlCfg_ProtoDecoder;"
+
+/**
+ * Where the high score rule is read off the wire (_HighScoreControlCfg_ProtoDecoder.LIZLLL on
+ * 48.2.1), for every battle message and response that carries one: the battle info, the battle
+ * message and the supporters' (LinkMicBattleArmiesMessage). The supporters list is a Lynx page
+ * handed those decoded messages whole, and it reads normal_control_applied itself, so the rule is
+ * cleared here, before anything reads it (#552). The only writer of the field in the app.
+ */
+internal object HighScoreRuleDecodeFingerprint : Fingerprint(
+    definingClass = HIGH_SCORE_CONTROL_CFG_DECODER,
+    returnType = HIGH_SCORE_CONTROL_CFG,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ -> method.parameterTypes.size == 1 },
+)
 
 /**
  * Where a battle's score bar takes the server's high score rule (X.18G8.LJIILL on 48.0.2). It
@@ -77,9 +97,13 @@ internal data class BattleFlag(val index: Int, val register: Int)
 
 private fun Method.code() = implementation?.instructions?.toList() ?: emptyList()
 
-/** The type of the (capped, threshold) class the rule method builds with a (ZJ)V constructor. */
-internal fun battleScoreCapType(rule: Method): String {
-    val types = rule.code().mapNotNull { instruction ->
+/**
+ * The type of the (capped, threshold) class the rule method builds with a (ZJ)V constructor. 48.2.1
+ * builds it in a static helper the rule hands the rule to (X.1ADx.LJIIJ), so when the rule builds
+ * none itself, the static calls it makes with the rule as their first argument are read instead.
+ */
+internal fun battleScoreCapType(rule: Method, resolve: (MethodReference) -> Method? = { null }): String {
+    fun built(method: Method) = method.code().mapNotNull { instruction ->
         if (instruction.opcode != Opcode.INVOKE_DIRECT) return@mapNotNull null
         val call = (instruction as ReferenceInstruction).reference as MethodReference
         call.definingClass.takeIf {
@@ -87,6 +111,13 @@ internal fun battleScoreCapType(rule: Method): String {
                 call.parameterTypes.map(CharSequence::toString) == listOf("Z", "J")
         }
     }.distinct()
+    val types = built(rule).ifEmpty {
+        rule.code().mapNotNull { instruction ->
+            if (instruction.opcode != Opcode.INVOKE_STATIC) return@mapNotNull null
+            ((instruction as ReferenceInstruction).reference as MethodReference)
+                .takeIf { it.parameterTypes.firstOrNull()?.toString() == HIGH_SCORE_CONTROL_CFG }
+        }.distinct().mapNotNull(resolve).flatMap(::built).distinct()
+    }
     return types.singleOrNull()
         ?: throw PatchException("LIVE controls: expected one battle score cap in the high score rule, found ${types.size}")
 }
@@ -124,6 +155,20 @@ internal fun highScoreRuleRead(method: Method): BattleFlag? {
     }
     val at = reads.singleOrNull() ?: return null
     return BattleFlag(at + 1, (code[at] as TwoRegisterInstruction).registerA)
+}
+
+/** The decoder's store of normalControlApplied: the hook goes right before it, on its register. */
+internal fun highScoreRuleWrite(decoder: Method): BattleFlag {
+    val code = decoder.code()
+    val writes = code.indices.filter { index ->
+        code[index].opcode == Opcode.IPUT_BOOLEAN &&
+            ((code[index] as ReferenceInstruction).reference as FieldReference).let {
+                it.definingClass == HIGH_SCORE_CONTROL_CFG && it.name == "normalControlApplied"
+            }
+    }
+    val at = writes.singleOrNull()
+        ?: throw PatchException("LIVE controls: expected one high score rule store in its decoder, found ${writes.size}")
+    return checked(decoder, BattleFlag(at, (code[at] as TwoRegisterInstruction).registerA))
 }
 
 /** The bar writer's "show it whole" parameter, its last: the hook goes first thing. */
@@ -170,12 +215,18 @@ internal fun MutableMethod.hookBattleFlag(flag: BattleFlag, call: String) {
  * bar, the co-host windows and the supporter chips show "1M+" (or the threshold with a "+") while
  * the host sees the number. Each of TikTok's own answers is handed to the extension before it's
  * used: whether the cap applies (the cap class's constructor and the high score notice), and
- * whether a writer shows the score whole. Off, every answer comes back as TikTok gave it.
- * Everything is found and checked before anything is written.
+ * whether a writer shows the score whole. The rule itself is handed over as it's decoded too,
+ * since the supporters list reads it from the decoded messages (#552). Off, every answer comes
+ * back as TikTok gave it. Everything is found and checked before anything is written.
  */
 internal fun installBattleScoreHooks() {
+    val decoder = HighScoreRuleDecodeFingerprint.originalMethod
+    val decodedRule = highScoreRuleWrite(decoder)
     val rule = BattleHighScoreRuleFingerprint.originalMethod
-    val capType = battleScoreCapType(rule)
+    val capType = battleScoreCapType(rule) { call ->
+        classDefByOrNull(call.definingClass)?.methods?.firstOrNull { it.name == call.name &&
+            it.parameterTypes.map(CharSequence::toString) == call.parameterTypes.map(CharSequence::toString) && it.returnType == call.returnType }
+    }
     val cap = mutableClassDefBy(capType)
     val capInit = battleScoreCapInit(cap)
     val capStore = battleScoreCapStore(capInit)
@@ -188,6 +239,7 @@ internal fun installBattleScoreHooks() {
     val coHostWriter = CoHostScoreTextFingerprint.originalMethod
     val coHostWhole = coHostScoreWholeRead(coHostWriter)
 
+    HighScoreRuleDecodeFingerprint.method.hookBattleFlag(decodedRule, "battleScoreCap")
     cap.findMutableMethodOf(capInit).hookBattleFlag(capStore, "battleScoreCap")
     BattleHighScoreNoticeFingerprint.method.hookBattleFlag(noticeRead, "battleScoreCap")
     BattleScoreTextFingerprint.method.hookBattleFlag(barWhole, "battleScoreWhole")

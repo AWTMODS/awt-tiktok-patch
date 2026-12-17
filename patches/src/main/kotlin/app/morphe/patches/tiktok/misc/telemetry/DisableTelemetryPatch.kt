@@ -4,8 +4,9 @@
  * (GPL-3.0, a fork of tiktok-patches-for-morphe). Its header cites a ReVanced path that never
  * held this file.
  * Npth task coverage adapted from kveld9/kveld-morphe-patches at
- * fcb1768620b8f98a6dd31e801074589ce9a63356 (GPL-3.0):
- * https://github.com/kveld9/kveld-morphe-patches/tree/fcb1768620b8f98a6dd31e801074589ce9a63356
+ * fcb1768620b8f98a6dd31e801074589ce9a63356 (GPL-3.0).
+ * That commit was on GitHub. The project has since moved to
+ * https://codeberg.org/kveld9/kveld-morphe-patches
  */
 package app.morphe.patches.tiktok.misc.telemetry
 
@@ -76,7 +77,7 @@ val disableTelemetryPatch = bytecodePatch(
     name = "Disable telemetry",
     description = "Stops TikTok sending usage statistics and crash reports to TikTok and the " +
         "tracking services it uses, so less of what you do in the app leaves your phone. Starts " +
-        "off. Turn it on in Adrmodtt settings > Privacy.",
+        "off. Turn it on in Hushfeed settings > Privacy. TikTok can see this one.",
 ) {
     category("Privacy")
     dependsOn(

@@ -1,6 +1,8 @@
 package app.morphe.patches.tiktok.interaction.gesture
 
 import app.morphe.Fixtures
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.takes
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -11,11 +13,16 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,6 +49,49 @@ class RailHoldAnchorsTest {
             assertTrue("${apk.name}: the hold check no longer asks Comment", check.railHitTests(COMMENT_ABILITY).isNotEmpty())
             assertTrue("${apk.name}: the hold check no longer asks Share", check.railHitTests(SHARE_ABILITY).isNotEmpty())
             assertTrue("${apk.name}: the hold check no longer asks Favorites", check.railHitTests(FAVORITES_ABILITY).isNotEmpty())
+        }
+    }
+
+    /**
+     * #661: one switch stands in front of the hold check's Share, Comment and Like asks, and a
+     * yes from it skips all three, so a hold on one of those buttons is sped up. It is the App
+     * AB boolean feed_speed_up_increase_priority, which the patch reads as off.
+     */
+    @Test
+    fun `one switch skips the hold check's Share, Comment and Like asks, and it reads the hold-first test, on every fixture`() {
+        for (apk in Fixtures.apks()) {
+            val build = Build(apk)
+            val edge = build.byType.getValue("Lcom/ss/android/ugc/aweme/feed/longvideo/edgespeedup/EdgeSpeedupAssem;")
+            val check = edge.methods.single { method ->
+                method.returnType == "Z" && method.parameterTypes.map(CharSequence::toString) == listOf("F", "F") &&
+                    method.accessFlags == (AccessFlags.PUBLIC.value or AccessFlags.FINAL.value)
+            }
+            val code = check.implementation!!.instructions.toList()
+            val like = "Lcom/ss/android/ugc/feed/platform/cell/ability/VideoDiggAssemAbility;"
+            // The switch in front of an ask: the last call taking nothing and answering yes or no
+            // before it whose answer, when yes, jumps to where the ask's own "not on it" goes.
+            fun switchBefore(ability: String): String {
+                val moveAt = check.railHitTests(ability).single()
+                val past = code.targetOf((moveAt + 1 until code.size).first { code[it] is OffsetInstruction })
+                val gates = (2 until moveAt).filter { index ->
+                    code[index].opcode == Opcode.IF_NEZ && code.targetOf(index) == past &&
+                        code[index - 1].opcode == Opcode.MOVE_RESULT && code[index - 2].opcode == Opcode.INVOKE_STATIC &&
+                        code[index - 2].getReference<MethodReference>()!!.let { it.returnType == "Z" && it.parameterTypes.isEmpty() }
+                }
+                assertEquals("${apk.name}: switches that skip the $ability ask", 1, gates.size)
+                return code[gates.single() - 2].getReference<MethodReference>()!!.definingClass
+            }
+            val holder = switchBefore(SHARE_ABILITY)
+            assertEquals("${apk.name}: Comment's ask is skipped by another switch", holder, switchBefore(COMMENT_ABILITY))
+            assertEquals("${apk.name}: Like's ask is skipped by another switch", holder, switchBefore(like))
+            // The holder keeps its answer in a lazy, whose function is made in its class init.
+            val reader = build.byType.getValue(holder).methods.single { it.name == "<clinit>" }
+                .implementation!!.instructions.first { it.opcode == Opcode.NEW_INSTANCE }
+                .let { (it as ReferenceInstruction).reference.toString() }
+            val keys = build.byType.getValue(reader).methods.flatMap { method ->
+                method.implementation?.instructions?.mapNotNull { it.getReference<StringReference>()?.string } ?: emptyList()
+            }
+            assertEquals("${apk.name}: what the switch in front of the asks reads", listOf("feed_speed_up_increase_priority"), keys)
         }
     }
 
@@ -151,6 +201,72 @@ class RailHoldAnchorsTest {
         }
     }
 
+    /**
+     * #499: Favorites' answer to TikTok's hold check was no without looking where the press landed
+     * when signed out, and measured only the icon and its count for some accounts, so a hold the
+     * save took was sped up too. Its sign-in answer and its area check go through the extension,
+     * and TikTok's own code runs on unchanged.
+     */
+    @Test
+    fun `Favorites' hit test hands its sign-in answer and its area check to the extension, on every fixture`() {
+        for (apk in Fixtures.apks()) {
+            val build = Build(apk)
+            val hitTest = favoritesHitTest { build.byType[it] }
+            assertEquals(VIDEO_FAVORITE_ASSEM, hitTest.definingClass)
+            val stockCode = hitTest.implementation!!.instructions.toList()
+            val signInAt = hitTest.favoritesSignedInAnswer()
+            val areaAt = hitTest.favoritesIconOnlyAnswer()
+            assertTrue("${apk.name}: the sign-in answer no longer comes before the area check", signInAt < areaAt)
+            // Signed out, the stock code turns the press down at its first branch.
+            val signedIn = (stockCode[signInAt] as OneRegisterInstruction).registerA
+            val signedOut = stockCode.drop(signInAt + 1).first { it is OffsetInstruction }
+            assertTrue("${apk.name}: the sign-in answer isn't branched on next",
+                signedOut.opcode in listOf(Opcode.IF_EQZ, Opcode.IF_NEZ))
+            assertEquals(signedIn, (signedOut as OneRegisterInstruction).registerA)
+            // Yes measures the icon and its count, found by id; no measures the whole button.
+            val iconOnly = (stockCode[areaAt] as OneRegisterInstruction).registerA
+            val areaBranch = (areaAt + 1 until stockCode.size).first { stockCode[it] is OffsetInstruction }
+            assertEquals("${apk.name}: the area check isn't branched on next", Opcode.IF_EQZ, stockCode[areaBranch].opcode)
+            assertEquals(iconOnly, (stockCode[areaBranch] as OneRegisterInstruction).registerA)
+            val wholeButton = stockCode.targetOf(areaBranch)
+            assertTrue("${apk.name}: yes no longer finds the icon",
+                stockCode.subList(areaBranch + 1, wholeButton).any { it.getReference<MethodReference>()?.name == "findViewById" })
+            assertTrue("${apk.name}: no no longer measures the button's view",
+                stockCode.drop(wholeButton).take(8).any { instruction ->
+                    instruction.opcode == Opcode.INVOKE_STATIC && instruction.getReference<MethodReference>()?.let {
+                        it.returnType == "Landroid/graphics/Rect;" && it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/View;")
+                    } == true
+                })
+
+            fun kind(opcode: Opcode) = if (opcode == Opcode.GOTO_16 || opcode == Opcode.GOTO_32) Opcode.GOTO else opcode
+            val mutable = MutableMethod(hitTest)
+            val stock = mutable.implementation!!.instructions.map { kind(it.opcode) }.filter { it != Opcode.NOP }
+            mutable.letFavoritesHitTestSignedOut()
+            mutable.letFavoritesHitTestTakeTheButton()
+            val code = mutable.implementation!!.instructions.toList()
+            fun assertHook(at: Int, register: Int, call: String) {
+                val hook = code[at]
+                assertEquals(Opcode.INVOKE_STATIC_RANGE, hook.opcode)
+                assertEquals(register, (hook as RegisterRangeInstruction).startRegister)
+                assertEquals(1, hook.registerCount)
+                assertEquals("$RAIL_HOLD_EXTENSION->$call", (hook as ReferenceInstruction).reference.toString())
+                assertEquals(Opcode.MOVE_RESULT, code[at + 1].opcode)
+                assertEquals(register, (code[at + 1] as OneRegisterInstruction).registerA)
+            }
+            assertHook(signInAt + 1, signedIn, "favoritesChecksPress(I)Z")
+            // The sign-in hook's two instructions come first.
+            assertHook(areaAt + 3, iconOnly, "favoritesIconOnly(I)Z")
+            val hooks = setOf(signInAt + 1, signInAt + 2, areaAt + 3, areaAt + 4)
+            assertEquals("${apk.name}: TikTok's hit test changed", stock,
+                code.filterIndexed { index, _ -> index !in hooks }.map { kind(it.opcode) }.filter { it != Opcode.NOP })
+        }
+    }
+
+    @Test
+    fun `a Favorites assem without its one hit test stops the patch`() {
+        assertThrows(PatchException::class.java) { favoritesHitTest { null } }
+    }
+
     private fun List<Instruction>.address(index: Int) = take(index).sumOf { it.codeUnits }
 
     private fun List<Instruction>.targetOf(index: Int): Int {
@@ -204,6 +320,99 @@ class RailHoldAnchorsTest {
         }
     }
 
+    /**
+     * #499: a hold on Like, beside the save button, ran TikTok's long press like. It's one method,
+     * with a local for the take's answer, and a timer marks the press long before calling it, so a
+     * press it answers as handled never ends as a tap.
+     */
+    @Test
+    fun `Like's long press is one method a timer calls after marking the press long, on every fixture`() {
+        for (apk in Fixtures.apks()) {
+            val build = Build(apk)
+            val taken = build.methods.filter { (classDef, method) -> LikeLongPressFingerprint.takes(method, classDef) }.toList()
+            assertEquals("${apk.name}: ${taken.map { it.second.name }}", 1, taken.size)
+            val press = taken.single().second
+            val implementation = press.implementation!!
+            assertTrue("${apk.name}: ${press.name} has no local for the answer",
+                implementation.registerCount > press.parameterTypes.size + 1)
+            val timers = build.methods.filter { (classDef, method) ->
+                method.name == "run" && "Ljava/lang/Runnable;" in classDef.interfaces &&
+                    method.implementation?.instructions?.toList()?.let { instructions ->
+                        val call = instructions.indexOfFirst { instruction ->
+                            instruction.getReference<MethodReference>()?.let {
+                                it.definingClass == DIGG_CLASS && it.name == press.name &&
+                                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/View;")
+                            } == true
+                        }
+                        call > 0 && instructions.take(call).any {
+                            it.opcode == Opcode.IPUT_BOOLEAN && it.getReference<FieldReference>()?.definingClass == DIGG_CLASS
+                        }
+                    } == true
+            }.toList()
+            assertTrue("${apk.name}: no timer marks the press long before ${press.name}", timers.isNotEmpty())
+        }
+    }
+
+    /**
+     * #642: holding Like opens TikTok's like panel, which carries Repost, and a take at the top of
+     * the press shut it while holds saved. The take sits on the plain like TikTok falls back to
+     * where the panel is off, so on every fixture the panel is reached from the press's first
+     * instruction without running the take, and the plain like's log line only through it.
+     */
+    @Test
+    fun `the Like take guards only the plain like, never the way to the like panel, on every fixture`() {
+        for (apk in Fixtures.apks()) {
+            val build = Build(apk)
+            val press = build.methods.single { (classDef, method) -> LikeLongPressFingerprint.takes(method, classDef) }.second
+            val mutable = MutableMethod(press)
+            mutable.takeLikeHoldWhenSaving()
+            val code = mutable.implementation!!.instructions.toList()
+            val takes = code.indices.filter { index ->
+                code[index].getReference<MethodReference>()?.let {
+                    it.definingClass == RAIL_HOLD_EXTENSION && it.name == "likeHoldTaken"
+                } == true
+            }
+            assertEquals("${apk.name}: the take is asked ${takes.size} times", 1, takes.size)
+            fun loads(text: String) = code.indices.filter { code[it].getReference<StringReference>()?.string == text }
+            val panel = loads("long_press_like_panel")
+            val plain = loads(LIKE_LONG_PRESS_ROLLBACK)
+            assertEquals("${apk.name}: the like panel's source", 1, panel.size)
+            assertEquals("${apk.name}: the plain like's log line", 1, plain.size)
+            val everywhere = code.reachedFrom(0, skipping = -1)
+            val withoutTheTake = code.reachedFrom(0, skipping = takes.single())
+            assertTrue("${apk.name}: the plain like is never reached", plain.single() in everywhere)
+            assertTrue("${apk.name}: the like panel can't open without the take", panel.single() in withoutTheTake)
+            assertTrue("${apk.name}: the plain like runs past the take", plain.single() !in withoutTheTake)
+        }
+    }
+
+    /** The instructions control flow reaches from [start] without running [skipping], handlers aside. */
+    private fun List<Instruction>.reachedFrom(start: Int, skipping: Int): Set<Int> {
+        val addresses = runningFold(0) { address, instruction -> address + instruction.codeUnits }
+        val indexAt = addresses.withIndex().associate { it.value to it.index }
+        val ends = setOf(
+            Opcode.RETURN, Opcode.RETURN_VOID, Opcode.RETURN_OBJECT, Opcode.RETURN_WIDE, Opcode.THROW,
+            Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32,
+        )
+        val reached = HashSet<Int>()
+        val queue = ArrayDeque(listOf(start))
+        while (queue.isNotEmpty()) {
+            val index = queue.removeFirst()
+            if (index == skipping || index !in indices || !reached.add(index)) continue
+            val instruction = this[index]
+            if (instruction is OffsetInstruction) {
+                val target = indexAt.getValue(addresses[index] + instruction.codeOffset)
+                if (instruction.opcode == Opcode.PACKED_SWITCH || instruction.opcode == Opcode.SPARSE_SWITCH) {
+                    (this[target] as SwitchPayload).switchElements.forEach { queue.add(indexAt.getValue(addresses[index] + it.offset)) }
+                } else {
+                    queue.add(target)
+                }
+            }
+            if (instruction.opcode !in ends) queue.add(index + 1)
+        }
+        return reached
+    }
+
     @Test
     fun `the patch answers the three asks and skips each button's menu`() {
         val root = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
@@ -214,6 +423,8 @@ class RailHoldAnchorsTest {
         assertTrue("Favorites' icon check is not answered", source.contains(".letFavoritesPressAnywhere()"))
         assertTrue("Favorites' plain click gets no hold", source.contains("FavoritesBindFingerprint.method.giveFavoritesItsOwnHold()"))
         assertTrue("a dropped hold doesn't forget its passes", source.contains("HoldTouchFingerprint.method.routeHoldDrops()"))
+        assertTrue("TikTok's hold-first test still reads as it came",
+            source.contains("hookAppAbBooleanBoundary(RAIL_HOLD_EXTENSION, \"buttonsBeforeHold\")"))
         assertTrue("Share's long presses are not wrapped", source.contains("ShareViewCreatedFingerprint.method.routeLongClicks(\"setShareLongClick\")"))
     }
 

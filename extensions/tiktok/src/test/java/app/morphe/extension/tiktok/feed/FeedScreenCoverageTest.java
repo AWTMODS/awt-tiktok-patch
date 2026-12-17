@@ -224,6 +224,9 @@ public class FeedScreenCoverageTest {
         put("region_as_flag", YES, YES, NONE);
         // The letters kept after that flag (#547), the same label again.
         put("region_flag_with_code", YES, YES, NONE);
+        // How many letters that code has, and the countries that keep two (#592), the same label again.
+        put("region_code_letters", YES, YES, NONE);
+        put("region_code_keep_two", YES, YES, NONE);
         // The same row's country and date, moved under the caption beside it (#410).
         put("country_date_under_caption", YES, YES, NONE);
         // How that line looks, so it reaches where the line does (#500).
@@ -262,6 +265,8 @@ public class FeedScreenCoverageTest {
         put("glass_stories_pill", YES, NONE, NONE);
         // The chip is a cell component, and the feed and the detail pager build the same cell (#319).
         put("hide_repost_chip", YES, YES, NONE);
+        // The quick comment bar's triggers sit in the same cell's bottom button container (#576).
+        put("hide_quick_comment_bar", YES, YES, NONE);
         put("hide_visual_search", YES, YES, NONE);
         // The bar is an opened post's: the detail pager's videos and, on 47.1.4, a photo from
         // search in the main activity. The main feed has the tabs there.
@@ -339,6 +344,10 @@ public class FeedScreenCoverageTest {
         put("glass_video_blur", YES, NONE, NONE);
         // And of the bent edge of that blur (#231).
         put("glass_refraction", YES, NONE, NONE);
+        // And of that pill's lit rim (#573).
+        put("glass_edge_light", YES, NONE, NONE);
+        // And of that pill moving under a finger and with the feed's scroll (#573).
+        put("glass_bar_motion", YES, NONE, NONE);
         // The pill's height, corners, opacity and blur strength, and the lens's slide and ticks.
         put("glass_bar_height", YES, NONE, NONE);
         put("glass_corners", YES, NONE, NONE);
@@ -397,6 +406,16 @@ public class FeedScreenCoverageTest {
         // The story viewer only.
         put("confirm_story_like", NONE, NONE, NONE);
         put("confirm_quick_repost", YES, UNCHECKED, NONE);
+        // The share and long press menu is the same sheet over either window, and the LIVE room's
+        // Block button asks too (#639).
+        put("ask_before_actions", YES, YES, YES);
+        // Counted where TikTok sends the like or follow, whichever window it came from, a LIVE
+        // room's Follow included (#619).
+        put("count_likes_follows", YES, YES, YES);
+        put("daily_like_limit", YES, YES, YES);
+        put("daily_follow_limit", YES, YES, YES);
+        // The wait holds the heart, a double tap and Follow, which a LIVE room doesn't have.
+        put("like_follow_wait", YES, YES, NONE);
     }
 
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();
@@ -541,14 +560,14 @@ public class FeedScreenCoverageTest {
         int cellId = 0x7f0a1c01;
         Map<String, Integer> ids = new LinkedHashMap<>();
         ids.put("desc", 0x7f0a1c02);
-        ids.put("48.0.4:oan", 0x7f0a1c03);
-        ids.put("48.0.4:lkv", 0x7f0a1c04);
-        ids.put("48.0.4:feu", 0x7f0a1c05);
+        ids.put("48.2.1:pmn", 0x7f0a1c03);
+        ids.put("48.2.1:mxr", 0x7f0a1c04);
+        ids.put("48.2.1:grr", 0x7f0a1c05);
         Map<BooleanSetting, String> switches = new LinkedHashMap<>();
         switches.put(Settings.HIDE_FEED_CAPTION, "desc");
-        switches.put(Settings.HIDE_FEED_MUSIC, "48.0.4:oan");
-        switches.put(Settings.HIDE_FEED_ACTION_BAR, "48.0.4:lkv");
-        switches.put(Settings.HIDE_FEED_SURVEYS, "48.0.4:feu");
+        switches.put(Settings.HIDE_FEED_MUSIC, "48.2.1:pmn");
+        switches.put(Settings.HIDE_FEED_ACTION_BAR, "48.2.1:mxr");
+        switches.put(Settings.HIDE_FEED_SURVEYS, "48.2.1:grr");
         for (BooleanSetting setting : switches.keySet()) {
             Coverage coverage = TABLE.get(setting.key);
             assertNotNull(setting.key, coverage);

@@ -4,8 +4,9 @@
  * (GPL-3.0, a fork of tiktok-patches-for-morphe). Its header cites a ReVanced path that never
  * held this file.
  * Npth task selectors adapted from kveld9/kveld-morphe-patches at
- * fcb1768620b8f98a6dd31e801074589ce9a63356 (GPL-3.0):
- * https://github.com/kveld9/kveld-morphe-patches/tree/fcb1768620b8f98a6dd31e801074589ce9a63356
+ * fcb1768620b8f98a6dd31e801074589ce9a63356 (GPL-3.0).
+ * That commit was on GitHub. The project has since moved to
+ * https://codeberg.org/kveld9/kveld-morphe-patches
  */
 package app.morphe.patches.tiktok.misc.telemetry
 
@@ -227,7 +228,7 @@ internal object AppLogSendPackFingerprint : Fingerprint(
  * The AppLog forward send. The forward worker reads the events flagged for forwarding out of
  * its own table, deletes them, and posts each pack to the forward hosts straight through the
  * SDK's network client, never through the pack send above. On 47.0.3 it is
- * LX/08hP;->LJII(I, List, JSONObject)V. Named by its own log line, which the SDK has kept
+ * LX/07ku;->LJII(I, List, JSONObject)V. Named by its own log line, which the SDK has kept
  * across builds, and by its shape.
  */
 internal object AppLogForwardSendFingerprint : Fingerprint(

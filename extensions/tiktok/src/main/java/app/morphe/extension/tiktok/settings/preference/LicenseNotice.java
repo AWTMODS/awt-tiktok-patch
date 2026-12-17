@@ -39,17 +39,24 @@ public final class LicenseNotice {
             "Morphe, which hard forked ReVanced. A few build files, among them the list of\n" +
             "supported TikTok builds and the patch list generator, reached\n" +
             "tiktok-patches-for-morphe from De-Vanced, which is licensed under the GNU\n" +
-            "General Public License v3.0 too. The notices below are reproduced from those\n" +
-            "projects. Morphe requires its text to be carried in derivative works and shown\n" +
+            "General Public License v3.0 too. Some patches were adapted from\n" +
+            "hxreborn-tiktok-patches and kveld-morphe-patches, both under the GNU General\n" +
+            "Public License v3.0 as well, and the files that carry their code name them in\n" +
+            "their headers. The patch-time math helper (PatcherMath) comes from Hushfacebook,\n" +
+            "also GPLv3, and names it in its header. The notices below are reproduced from those projects. Morphe\n" +
+            "requires its text to be carried in derivative works and shown\n" +
             "to the person using the software, so it is also reachable in the app itself,\n" +
             "under Settings, About, Licenses.\n" +
             "\n" +
             "  Adrmodtt                https://github.com/SysAdminDoc/adrmodtt\n" +
             "  tiktok-patches-for-morphe  https://github.com/icysymmetra/tiktok-patches-for-morphe\n" +
             "  De-Vanced               https://github.com/RookieEnough/De-Vanced\n" +
+            "  hxreborn-tiktok-patches https://github.com/hxreborn/hxreborn-tiktok-patches\n" +
+            "  kveld-morphe-patches    https://codeberg.org/kveld9/kveld-morphe-patches\n" +
             "  morphe-patches          https://github.com/MorpheApp/morphe-patches\n" +
             "  morphe-patches-library  https://github.com/MorpheApp/morphe-patches-library\n" +
             "  ReVanced                https://gitlab.com/ReVanced/revanced-patches\n" +
+            "  Hushfacebook            https://github.com/SysAdminDoc/Hushfacebook\n" +
             "\n" +
             "\n" +
             "Adrmodtt: Project Name Restriction\n" +

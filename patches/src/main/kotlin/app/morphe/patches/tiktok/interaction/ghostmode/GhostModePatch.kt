@@ -17,9 +17,13 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tiktok.interaction.live.ENTER_ROOM_CONFIG
 import app.morphe.patches.tiktok.interaction.live.LIVE_PLAY_FRAGMENT
 import app.morphe.patches.tiktok.interaction.live.LivePlayFragmentResumeFingerprint
+import app.morphe.patches.tiktok.interaction.publishdate.LikedListRequestFingerprint
+import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
+import app.morphe.patches.tiktok.misc.navigation.MainNewIntentFingerprint
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.isTikTokLite
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
@@ -35,11 +39,17 @@ import app.morphe.util.getReference
 import app.morphe.util.numberOfParameterRegisters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction10t
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11x
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction3rc
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 // The classes each reporter lives in, a suffix like /Name;, shared by its fingerprint and the
 // narrowed search below.
@@ -165,6 +175,117 @@ internal object LiveRoomEnterFingerprint : Fingerprint(
     strings = listOf("param_live_enter_room_api_start_time", "pre_enter_cache"),
 )
 
+internal const val LIVE_UNSEEN_BAR_EXTENSION = "Lapp/morphe/extension/tiktok/ghostmode/LiveUnseenRoomBar;"
+internal const val LIVE_FEED_EXTRA = "Lcom/bytedance/android/live/base/model/feed/FeedExtra;"
+
+/**
+ * The enter TikTok builds for a LIVE opened from a list of LIVEs (#554). The For You page's LIVE
+ * button hands it the LIVE feed's items as TikTok loaded them, with the feed's extra, the enter's
+ * source, a time and its log fields, and it builds the first room's enter config. Its caller then
+ * reads the first room's host for the follow status it passes along, so the list's rooms carry
+ * their hosts, while the room page they open names none until its enter is answered. Static, and
+ * the only method of that shape loading its live_square and related_live_tag log keys on 48.2.1.
+ */
+internal object LiveListEnterFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = ENTER_ROOM_CONFIG,
+    parameters = listOf("Ljava/util/List;", LIVE_FEED_EXTRA, "Ljava/lang/String;", "J", "Ljava/util/Map;"),
+    strings = listOf("live_square", "related_live_tag"),
+)
+
+/** Hands the LIVE list (p0) to the bar's host lookup first (#554); nothing is read back. */
+internal fun MutableMethod.noteLiveList() {
+    addInstruction(
+        0,
+        "invoke-static/range {p0 .. p0}, $LIVE_UNSEEN_BAR_EXTENSION->noteLiveList(Ljava/lang/Object;)V",
+    )
+}
+
+internal const val LIVE_UNSEEN_INBOX_EXTENSION = "Lapp/morphe/extension/tiktok/ghostmode/LiveUnseenInbox;"
+internal const val INBOX_LIVE_NOTICE = "Lcom/ss/android/ugc/aweme/inbox/response/InboxLiveNotice;"
+internal const val LIVE_HANDOVER_CONFIG = "Lcom/ss/android/ugc/aweme/ab/LiveCrossScenePlayerHandoverExp\$Config;"
+internal const val INBOX_HANDOVER_SWITCH = "enableInbox"
+
+/**
+ * The Inbox's open of a LIVE from the LIVE row at its top (#620): static, with the Context, the
+ * row's notice, its place in the row, an enter config (null, and then built from the notice), the
+ * row's view and when it was shown. Before it opens the room it reads whether TikTok's player
+ * handover experiment covers the Inbox, and with it on it plays the room's stream in a player of
+ * the Inbox's own and hands that player to the room page. Its log key for a player host that
+ * couldn't be set up is only here on 48.2.1.
+ */
+internal object InboxLiveOpenFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;", INBOX_LIVE_NOTICE, "I", ENTER_ROOM_CONFIG, "Landroid/view/View;", "J",
+    ),
+    strings = listOf("inbox_host_prepare_failed"),
+)
+
+/** Whether [this] reads the handover experiment's Inbox switch. */
+internal fun Instruction.readsInboxHandoverSwitch(): Boolean =
+    opcode == Opcode.IGET_BOOLEAN && getReference<FieldReference>()?.let {
+        it.definingClass == LIVE_HANDOVER_CONFIG && it.name == INBOX_HANDOVER_SWITCH && it.type == "Z"
+    } == true
+
+/** Where the Inbox reads its handover switch: the read, the register it reads into, and the config's. */
+internal class InboxHandover(val index: Int, val flag: Int, val config: Int)
+
+/**
+ * Finds the Inbox's first read of its handover switch, which is the one its handover hangs on,
+ * and the register holding the enter config there. The config parameter (p3) is moved to a low
+ * register first thing, and a null one is replaced, in that same register, with the config the
+ * Inbox builds from the notice. Throws by name when the read is gone, when the config is moved
+ * some other way or written with anything else before the read, or when either register is past
+ * v15, so a moved open fails Ghost mode with nothing written.
+ */
+internal fun planInboxHandover(method: Method): InboxHandover {
+    val code = method.implementation?.instructions?.toList()
+        ?: throw PatchException("Ghost mode: the Inbox's LIVE open has no body.")
+    val index = code.indexOfFirst { it.readsInboxHandoverSwitch() }
+    if (index < 0) throw PatchException("Ghost mode: the Inbox's LIVE open no longer reads its handover switch.")
+    val flag = (code[index] as TwoRegisterInstruction).registerA
+
+    val parameter = method.implementation!!.registerCount - method.numberOfParameterRegisters + 3
+    val moves = (0 until index).filter {
+        code[it].opcode in OBJECT_MOVES && (code[it] as TwoRegisterInstruction).registerB == parameter
+    }
+    val move = moves.singleOrNull()
+        ?: throw PatchException("Ghost mode: expected the Inbox's LIVE open to move its config once, found ${moves.size}.")
+    val config = (code[move] as TwoRegisterInstruction).registerA
+    for (i in move + 1 until index) {
+        val instruction = code[i]
+        if (instruction !is OneRegisterInstruction || !instruction.opcode.setsRegister()) continue
+        val written = instruction.registerA == config ||
+            (instruction.opcode.setsWideRegister() && instruction.registerA + 1 == config)
+        if (!written) continue
+        val built = instruction.opcode == Opcode.MOVE_RESULT_OBJECT &&
+            code[i - 1].getReference<MethodReference>()?.returnType == ENTER_ROOM_CONFIG
+        if (!built) throw PatchException("Ghost mode: the Inbox's LIVE open writes something else over its config.")
+    }
+    if (flag > 15 || config > 15) {
+        throw PatchException("Ghost mode: the Inbox's handover switch (v$flag) or config (v$config) is past v15.")
+    }
+    return InboxHandover(index, flag, config)
+}
+
+private val OBJECT_MOVES = setOf(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16)
+
+/**
+ * Right after the read, the switch goes through the extension with the config, which turns it
+ * off for a room Ghost mode hides (#620). The Inbox then opens that room the way a profile does.
+ */
+internal fun MutableMethod.openHiddenInboxLivesWithoutHandover(handover: InboxHandover) {
+    addInstructions(
+        handover.index + 1,
+        """
+            invoke-static {v${handover.config}, v${handover.flag}}, $LIVE_UNSEEN_INBOX_EXTENSION->handover(Ljava/lang/Object;I)I
+            move-result v${handover.flag}
+        """,
+    )
+}
+
 /** The room page's reset of an enter still pending, which cancels it and logs the room. */
 internal object LiveRoomEnterResetFingerprint : Fingerprint(
     definingClass = LIVE_PLAY_FRAGMENT,
@@ -172,6 +293,28 @@ internal object LiveRoomEnterResetFingerprint : Fingerprint(
     parameters = listOf(),
     strings = listOf("resetEnterRoom -> roomId="),
 )
+
+/**
+ * The LIVE room page's setUserVisibleHint, which the room pager calls with true on the page it
+ * moves onto. In TikTok's small window the room's activity stays paused, so a room the window's
+ * arrows move to never resumes, and this is how the eye's line learns of it (#554).
+ */
+internal fun liveRoomPageShown(classDefByOrNull: (String) -> ClassDef?): Method {
+    val page = classDefByOrNull(LIVE_PLAY_FRAGMENT)
+        ?: throw PatchException("Ghost mode: the LIVE room page $LIVE_PLAY_FRAGMENT is gone")
+    return page.methods.singleOrNull { method ->
+        method.name == "setUserVisibleHint" && method.returnType == "V" && method.implementation != null &&
+            method.parameterTypes.map(CharSequence::toString) == listOf("Z")
+    } ?: throw PatchException("Ghost mode: the LIVE room page no longer takes the pager's shown hint")
+}
+
+/** Hands the page and its hint to the eye's line first, as an int (a hook never takes Z). */
+internal fun MutableMethod.noteLiveRoomPageShown() {
+    addInstruction(
+        0,
+        "invoke-static/range {p0 .. p1}, $LIVE_UNSEEN_BUTTON_EXTENSION->notePageShown(Ljava/lang/Object;I)V",
+    )
+}
 
 /** What the eye's second enter is made of, all read off the page's own room enter (#420). */
 internal class LiveReEnter(
@@ -414,6 +557,59 @@ internal fun MutableMethod.noteLikeChanges() {
     addInstructions(0, "invoke-static {p0, p1}, $LOCAL_LIKES_EXTENSION->setUserDigg(Ljava/lang/Object;I)V")
 }
 
+internal const val KEPT_LIKES_TAB_EXTENSION = "Lapp/morphe/extension/tiktok/ghostmode/KeptLikesTab;"
+private const val KEPT_LIKES_FEED_LIST = "Lcom/ss/android/ugc/aweme/feed/model/FeedItemList;"
+private const val KEPT_LIKES_DATE_JUMP = "Lapp/morphe/extension/tiktok/feed/LikedJump;"
+
+/**
+ * TikTok's Liked list request for kept likes on your own Liked tab (#615), on a declared build
+ * always and elsewhere where it's found. Throws by name when the request no longer returns its
+ * list, so nothing is written for a moved one.
+ */
+internal fun <M : Method> planKeptLikesTab(request: M?): M? {
+    if (request == null) return null
+    val code = request.implementation?.instructions?.toList()
+        ?: throw PatchException("Ghost mode: TikTok's Liked list request has no body.")
+    if (code.none { it.opcode == Opcode.RETURN_OBJECT }) {
+        throw PatchException("Ghost mode: TikTok's Liked list request returns no list.")
+    }
+    return request
+}
+
+/**
+ * Kept likes on your own Liked tab (#615). The Liked list request hands what it was asked for to
+ * the extension at its start, after Jump to a date's cursor where that's in, so the extension
+ * reads the cursor the request goes out with. Its p1 to p9 are the user id, the secure user id,
+ * the type, the wide cursor, the count, the two invalid-item counts and whether TikTok calls the
+ * page your own, a boolean taken as an int. Each `return-object` becomes a goto to one trailing
+ * block per register, past every try range, that hands the list to the extension, which puts the
+ * kept likes first in place, and returns it, so every label and handler stays where it was.
+ */
+internal fun MutableMethod.showKeptLikesOnLikedTab() {
+    val code = implementation ?: throw PatchException("Ghost mode: TikTok's Liked list request has no body.")
+    val returns = code.instructions.withIndex()
+        .filter { it.value.opcode == Opcode.RETURN_OBJECT }
+        .map { it.index to (it.value as OneRegisterInstruction).registerA }
+    val merge = ImmutableMethodReference(KEPT_LIKES_TAB_EXTENSION, "likedList", listOf(KEPT_LIKES_FEED_LIST), "V")
+    val blocks = returns.map { it.second }.distinct().associateWith { register ->
+        val block = code.instructions.size
+        code.addInstruction(BuilderInstruction3rc(Opcode.INVOKE_STATIC_RANGE, register, 1, merge))
+        code.addInstruction(BuilderInstruction11x(Opcode.RETURN_OBJECT, register))
+        block
+    }
+    returns.forEach { (index, register) ->
+        code.replaceInstruction(index, BuilderInstruction10t(Opcode.GOTO, code.newLabelForIndex(blocks.getValue(register))))
+    }
+    val instructions = code.instructions.toList()
+    val jumped = instructions.getOrNull(0)?.takeIf { it.opcode == Opcode.INVOKE_STATIC_RANGE }
+        ?.getReference<MethodReference>()?.let { it.definingClass == KEPT_LIKES_DATE_JUMP && it.name == "cursor" } == true &&
+        instructions.getOrNull(1)?.opcode == Opcode.MOVE_RESULT_WIDE
+    addInstructions(
+        if (jumped) 2 else 0,
+        "invoke-static/range { p1 .. p9 }, $KEPT_LIKES_TAB_EXTENSION->likedListAsked(Ljava/lang/String;Ljava/lang/String;IJIIII)V",
+    )
+}
+
 /**
  * The two coroutine bodies that send TikTok's activity status report (/tiktok/v1/activity_status/
  * report, the call that lights the green dot and "Active now" for your friends). The regular
@@ -477,9 +673,10 @@ val ghostModePatch = bytecodePatch(
     name = "Ghost mode",
     description = "Stops TikTok telling people you viewed their story or profile, or that " +
         "you're typing. What TikTok already recorded stays. Each of the three has its own switch " +
-        "under it, and separate ones hide your online status, let you watch LIVEs unseen and " +
-        "keep your likes on the phone. " +
-        "Starts off. Turn it on in Hushfeed settings > Privacy.",
+        "under it, and separate ones hide your online status, let you watch LIVEs unseen, " +
+        "keep your likes on the phone and open shared links without saying who shared them. " +
+        "Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see all of these but " +
+        "keeping your likes on the phone.",
 ) {
     category("Privacy")
     dependsOn(settingsPatch, sharedExtensionPatch)
@@ -503,6 +700,13 @@ val ghostModePatch = bytecodePatch(
         // Checked here so nothing is written for a moved send; planned again once the hold is in.
         planLocalLikeAnswer(lancet)
         val (likeRead, likeWrite) = planLikeState(mutableClassDefBy(AWEME).methods)
+        val likedList = planKeptLikesTab(
+            if (packageMetadata.versionName in declaredVersions()) LikedListRequestFingerprint.method
+            else LikedListRequestFingerprint.methodOrNull,
+        )
+        if (likedList == null) {
+            println("[Ghost mode] Kept likes stay off the Liked tab on ${packageMetadata.versionName}: no Liked list request found.")
+        }
         val roomResume = LivePlayFragmentResumeFingerprint.method
         val roomLeave = LiveRoomLeaveFingerprint.method
         val roomEnters = LiveRoomEnterFingerprint.matchAllOrNull().orEmpty().map { it.method }
@@ -512,10 +716,24 @@ val ghostModePatch = bytecodePatch(
                 "Ghost mode: expected one LIVE room enter and one enter reset, found ${roomEnters.size} and ${roomResets.size}.",
             )
         }
+        val liveLists = LiveListEnterFingerprint.matchAllOrNull().orEmpty().map { it.method }
+        if (liveLists.size != 1) {
+            throw PatchException("Ghost mode: expected one enter for a LIVE opened from a list, found ${liveLists.size}.")
+        }
+        val inboxOpen = if (packageMetadata.versionName in declaredVersions()) InboxLiveOpenFingerprint.method
+        else InboxLiveOpenFingerprint.methodOrNull
+        val inboxHandover = inboxOpen?.let(::planInboxHandover)
+        if (inboxOpen == null) {
+            println("[Ghost mode] LIVEs opened from the Inbox keep TikTok's player handover on ${packageMetadata.versionName}: no Inbox LIVE open found.")
+        }
         val reEnter = planLiveReEnter(roomEnters.single(), roomResets.single()) { classDefByOrNull(it) }
         val unseen = mutableClassDefBy(LIVE_UNSEEN_EXTENSION)
         val reEnterStub = unseen.methods.filter { it.name == "enterAgain" }
             .singleOrPatchException("Ghost mode: extension bridge enterAgain")
+        // Open shared links privately (#613): the startup check and TikTok's link screen.
+        val startupLinkCheck = StartupLinkCheckFingerprint.method
+        val linkScreenCreate = LinkScreenCreateFingerprint.method
+        val linkScreenNewIntent = LinkScreenNewIntentFingerprint.method
 
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
@@ -600,6 +818,8 @@ val ghostModePatch = bytecodePatch(
         lancet.answerLikesLocally(planLocalLikeAnswer(lancet))
         likeRead.readKeptLikes()
         likeWrite.noteLikeChanges()
+        // And your own Liked tab shows the kept likes first, on this phone only (#615).
+        likedList?.showKeptLikesOnLikedTab()
         // TikTok takes the held enter as a failed one and leaves the room for the next LIVE.
         // The page stays when the failed enter was one Ghost mode held for its room.
         roomLeave.guardAtEntry(
@@ -618,6 +838,28 @@ val ghostModePatch = bytecodePatch(
         roomResume.addInstruction(
             0,
             "invoke-static/range {p0 .. p0}, $LIVE_UNSEEN_BUTTON_EXTENSION->noteRoomFragment(Ljava/lang/Object;)V",
+        )
+        // And each room the pager moves onto, since one the small window moves to never resumes (#554).
+        val roomShown = liveRoomPageShown { classDefByOrNull(it) }
+        mutableClassDefBy(roomShown.definingClass).findMutableMethodOf(roomShown).noteLiveRoomPageShown()
+        // The hosts of the LIVE list a room opens from, for a room page that names none (#554).
+        liveLists.single().noteLiveList()
+        // A hidden room opened from the Inbox's LIVE row opens the way a profile opens it, with
+        // no handover of the Inbox's own player to the room page (#620).
+        if (inboxOpen != null && inboxHandover != null) inboxOpen.openHiddenInboxLivesWithoutHandover(inboxHandover)
+
+        // Open shared links privately (#613). A link from outside gets the extension before
+        // TikTok reads it: the startup check, which sends a cold start's short link to TikTok's
+        // link service early, ends at once for one (p1 is the start's Intent); the link screen's
+        // onCreate and onNewIntent, and the main screen's onNewIntent, hand theirs over first
+        // thing. The main screen's onCreate is the shared extension hook's, after the task guard.
+        startupLinkCheck.holdStartupLinks()
+        linkScreenCreate.handLinksOverFirst(ON_LINK_SCREEN_CREATE)
+        linkScreenNewIntent.handLinksOverFirst(ON_NEW_LINK)
+        MainNewIntentFingerprint.method.handLinksOverFirst(ON_NEW_LINK)
+        SettingsStatusLoadFingerprint.method.addInstruction(
+            0,
+            "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableGhostModePrivateLinks()V",
         )
     }
 }

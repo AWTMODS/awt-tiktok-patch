@@ -38,8 +38,20 @@ public final class SharePreferenceCategory extends ConditionalPreferenceCategory
     public void addPreferences(Context context) {
         if (SettingsStatus.shareSheetEnabled) {
             addPreference(new TogglePreference(context, "Hide sharing apps", "Hide the Share via row.", Settings.HIDE_SHARE_CHANNELS));
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep Repost",
+                    "With Hide sharing apps on, Repost stays in the Share via row and only the apps go.",
+                    Settings.KEEP_SHARE_REPOST
+            ));
             addPreference(new ShareAppPickerPreference(context));
             addPreference(new TogglePreference(context, "Hide video actions", "Hide the actions row of the share sheet.", Settings.HIDE_SHARE_ACTIONS));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide Not interested",
+                    "Removes Not interested from the share sheet, so a stray press can't change your For You feed.",
+                    Settings.HIDE_SHARE_NOT_INTERESTED
+            ));
             addPreference(new TogglePreference(context, "Block this creator", null, Settings.SHARE_BLOCK_AUTHOR));
             addPreference(new TogglePreference(
                     context,

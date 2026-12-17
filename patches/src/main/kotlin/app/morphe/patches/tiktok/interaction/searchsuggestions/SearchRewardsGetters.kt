@@ -26,7 +26,7 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 private const val EXTENSION = "Lapp/morphe/extension/tiktok/search/SearchSuggestions;"
 private const val PLUGGABLE_SPI = "Lcom/ss/android/ugc/aweme/framework/services/PluggableExtentionKt;"
 /** TikTok's feature check takes (Fragment, String, Z). */
-private val FEATURE_CHECK_PARAMETERS = listOf("Landroidx/fragment/app/Fragment;", "Ljava/lang/String;", "Z")
+internal val FEATURE_CHECK_PARAMETERS = listOf("Landroidx/fragment/app/Fragment;", "Ljava/lang/String;", "Z")
 
 /** The two downloadable features the search rewards services live in. */
 internal val SEARCH_REWARDS_FEATURES = setOf("coin", "incentive")
@@ -144,8 +144,10 @@ private fun Method.sameSignatureAs(other: Method) = name == other.name && return
 /** With search rewards hidden, hands the call to TikTok's switched-off service and returns its answer. */
 internal fun MutableMethod.answerLikeTheSwitchedOffHotWordService() {
     val parameters = parameterTypes.map(CharSequence::toString)
+    // The plain call names v0 and the arguments, whose last register is the frame's last; a method
+    // without arguments names only v0, so its frame can be any size (48.2.1's LJII has 21).
     if (AccessFlags.STATIC.isSet(accessFlags) || parameters.size > 4 || parameters.any { it == "J" || it == "D" } ||
-        returnType == "J" || returnType == "D" || implementation!!.registerCount > 16
+        returnType == "J" || returnType == "D" || parameters.isNotEmpty() && implementation!!.registerCount > 16
     ) {
         throw PatchException("Hide search suggestions: the coin hot-word service's $name no longer fits a plain call.")
     }

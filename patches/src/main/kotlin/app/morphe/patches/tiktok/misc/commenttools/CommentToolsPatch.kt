@@ -7,6 +7,7 @@
 package app.morphe.patches.tiktok.misc.commenttools
 
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.Fingerprint
 import app.morphe.util.addInstruction
@@ -157,7 +158,7 @@ internal fun MutableMethod.resolveCommentSuggestionGate(): CommentToolsWrite {
 }
 
 /**
- * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/0q9g;`
+ * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/163C;`
  * on 46.2.3, `LX/0lNa;` on 46.8.3), but the line its bind logs is the same on every build and in
  * no other method of the app.
  */
@@ -304,7 +305,9 @@ val commentToolsPatch = bytecodePatch(
             {
                 // Share any comment (#481): a comment TikTok won't let you send to a chat or share
                 // carries the refusal in two getters, and every share check reads them, so both
-                // answer 0 first while the switch is on.
+                // answer 0 first while the switch is on. An account TikTok leaves at 0 on the
+                // App AB gates comment_share_expose_revamp and long_press_to_share_comment has no
+                // share button and no chat row at all (D#632), so those two answer 1 as well.
                 val dm = CommentDmShareBlockFingerprint.method
                 val acl = CommentShareAclCodeFingerprint.method
                 dm.requireLocals("Comment tools", 1)
@@ -312,6 +315,7 @@ val commentToolsPatch = bytecodePatch(
                 val write: CommentToolsWrite = {
                     dm.answerShareable()
                     acl.answerShareable()
+                    hookAppAbIntBoundary(SHARE_ANY_COMMENT_CLASS_DESCRIPTOR, "shareGate")
                 }
                 write
             },
@@ -335,6 +339,11 @@ val commentToolsPatch = bytecodePatch(
                 // input's setup stores them. The bar's click listeners say which field is which.
                 val fields = commentBoxButtonFields(FakeInputViewCreatedFingerprint.method) { classDefByOrNull(it) }
                 CommentInputViewCreatedFingerprint.method.resolveCommentBoxButtons(fields)
+            },
+            {
+                // The "Add comment..." bar under the comment list goes to Hide the comment bar as
+                // its view is made (#622).
+                CommentPanelFakeInputViewCreatedFingerprint.method.resolveCommentBar()
             },
             {
                 // The row over the keyboard is its own assem, which wires and stores its own icons.
@@ -514,6 +523,23 @@ val commentToolsPatch = bytecodePatch(
             {
                 CommentSheetExpandClickFingerprint.method
                     .resolveRememberExpandedComments(mutableClassDefBy(COMMENT_PAGE_CONTAINER).methods)
+            },
+            // The tap Remember expanded comments makes stretches the sheet with no animation, so
+            // the comments don't show at half height first (#558).
+            { CommentSheetExpandClickFingerprint.method.resolveInstantStretch() },
+            // A stretched sheet left the video shrunk into the strip above it, a tiny box under
+            // the status bar (#556): the feed's shrink reads it as closed instead.
+            {
+                val ability = classDefByOrNull(VIDEO_SHRINK_ABILITY)
+                    ?: throw PatchException("Comment tools: the video shrink ability is gone.")
+                val report = ability.sheetShownReport()
+                val owners = mutableListOf<ClassDef>()
+                classDefForEach { if (VIDEO_SHRINK_ABILITY in it.interfaces) owners += it }
+                val writes = sheetShownReports(owners, report).map { found ->
+                    mutableClassDefBy(found.definingClass).findMutableMethodOf(found).resolveStretchedSheetVideo()
+                }
+                val write: CommentToolsWrite = { writes.forEach { it() } }
+                write
             },
         )
     }

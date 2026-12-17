@@ -19,6 +19,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.interaction.blockauthor.blockAuthorPatch
+import app.morphe.patches.tiktok.misc.absettings.hookAppAbBooleanBoundary
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.shared.requireLocals
@@ -212,6 +213,10 @@ val longPressPatch = bytecodePatch(
         // press the check let through, until TikTok drops the hold it meant to start.
         EdgeSpeedupEligibilityFingerprint.method.answerRailHitTests()
         HoldTouchFingerprint.method.routeHoldDrops()
+        // Accounts in TikTok's feed_speed_up_increase_priority test get a hold check that skips
+        // its Share, Comment and Like asks, so a hold on one of them opened its menu and sped
+        // the video up under it (#661). The test reads as off, and every account is asked.
+        hookAppAbBooleanBoundary(RAIL_HOLD_EXTENSION, "buttonsBeforeHold")
         CommentMenuFingerprint.method.skipCommentMenuWhenHeld()
         FavoritesMenuFingerprint.method.skipFavoritesMenuWhenHeld()
         // Hold TikTok's save button to download counts a hold anywhere on the button, past
@@ -224,6 +229,18 @@ val longPressPatch = bytecodePatch(
         // Signed out, in the landscape feed and on a post still going out, TikTok gives Favorites
         // only a click and no long press at all, so the hold save brings one of its own (#499).
         FavoritesBindFingerprint.method.giveFavoritesItsOwnHold()
+        // Signed out, Favorites told the hold check a press was never on it, and some accounts
+        // measure only its icon, so a hold the save took was held at the hold speed too (#499).
+        // With the hold save on, it looks where the press is, across the whole button.
+        val favoritesHit = favoritesHitTest { classDefByOrNull(it) }
+        mutableClassDefBy(favoritesHit.definingClass).findMutableMethodOf(favoritesHit).apply {
+            letFavoritesHitTestSignedOut()
+            letFavoritesHitTestTakeTheButton()
+        }
+        // A hold on Like, beside the save button, ran TikTok's plain long press like where its
+        // like panel is off. With the hold save on, that plain like does nothing (#499); the
+        // panel, which carries Repost, stays TikTok's (#642).
+        LikeLongPressFingerprint.method.takeLikeHoldWhenSaving()
         ShareViewCreatedFingerprint.method.routeLongClicks("setShareLongClick")
         // A creator's videos can get For You's full long-press menu instead of the small sheet (#120).
         LongPressSceneFingerprint.method.aliasProfileLongPressScene()

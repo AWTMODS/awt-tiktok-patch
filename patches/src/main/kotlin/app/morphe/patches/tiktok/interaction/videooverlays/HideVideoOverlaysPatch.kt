@@ -22,6 +22,7 @@ import app.morphe.patches.tiktok.misc.absettings.hookAppAbIntBoundary
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.inbox.MainActivityOnCreateFingerprint
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
+import app.morphe.patches.tiktok.misc.settings.isTikTokLite
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.patches.tiktok.shared.guardAtEntry
@@ -62,15 +63,28 @@ val hideVideoOverlaysPatch = bytecodePatch(
     name = "Hide video overlays",
     description = "Lets you hide clutter over videos, like the caption, the music line, " +
         "buttons on the right, surveys and location labels, so you see more of the video. It can " +
-        "also make the music disc spin again or keep it still. Each has its own switch. Starts " +
-        "off. Turn it on in Adrmodtt settings > Feed screen.",
+        "also make the music disc spin again or keep it still. Each has its own switch. In TikTok " +
+        "Lite, it can hide the buttons on the right, their counts, the caption and the search " +
+        "suggestion under a video. Starts off. Turn it on in Hushfeed settings > Feed screen.",
 ) {
     category("Feed")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
-    compatibleWith(*AppCompatibilities.tiktok())
+    compatibleWith(*AppCompatibilities.tiktokAndLite())
 
     execute {
+        // TikTok Lite (#628) draws each feed video in a cell of its own and has none of the hooks
+        // below: each cell hands its root to the extension, which hides the views by the same
+        // switches as TikTok's.
+        if (isTikTokLite(packageMetadata.packageName)) {
+            liteFeedCells(LiteFeedCellFingerprint.matchAllOrNull().orEmpty().map { it.method })
+                .forEach { it.hookLiteFeedCell() }
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableLiteFeedOverlays()V",
+            )
+            return@execute
+        }
         val status = SettingsStatusLoadFingerprint.method
         val activity = MainActivityOnCreateFingerprint.method
         val detail = DetailActivityOnCreateFingerprint.method
@@ -135,6 +149,38 @@ val hideVideoOverlaysPatch = bytecodePatch(
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[$PATCH_NAME] Left out the interest buttons on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The same buttons from the feed's bottom button container (#439), the relation buttons:
+        // required where RelationButtonsAnchorsTest holds the trigger, its reader and the check
+        // beside it, left out with a note anywhere else.
+        val relationButtons = try {
+            resolveRelationButtons(PATCH_NAME, RelationButtonTriggerFingerprint.method) { type ->
+                mutableClassDefByOrNull(type)?.methods
+            }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the relation buttons on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The onboarding survey's two pills in the same container (#439, 0.86.0), the same way:
+        // required where RelationButtonsAnchorsTest holds the early feedback trigger's answer.
+        val earlyFeedbackButtons = try {
+            val base = classDefByOrNull(CELL_TRIGGER) ?: throw PatchException("$PATCH_NAME: $CELL_TRIGGER isn't in this TikTok.")
+            resolveEarlyFeedbackButtons(PATCH_NAME, base) { type -> mutableClassDefByOrNull(type)?.methods }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the early feedback buttons on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The quick comment bar under friends' videos (#576), the same way: required where
+        // QuickCommentBarAnchorsTest holds each trigger's answer, left out with a note anywhere else.
+        val quickCommentBar = try {
+            val base = classDefByOrNull(CELL_TRIGGER) ?: throw PatchException("$PATCH_NAME: $CELL_TRIGGER isn't in this TikTok.")
+            resolveQuickCommentBar(PATCH_NAME, base) { type -> mutableClassDefByOrNull(type)?.methods }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the quick comment bar on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
         // The chip saying someone you follow reposted the video (#319), the same way: required where
@@ -263,6 +309,15 @@ val hideVideoOverlaysPatch = bytecodePatch(
         // The interest buttons go with Hide surveys; the switch decides in the extension.
         interestButtons?.dropInterestButtons(PATCH_NAME)
         interestButtons?.reportFeedComponents()
+        relationButtons?.dropRelationButtons(PATCH_NAME)
+        earlyFeedbackButtons?.dropEarlyFeedbackButtons(PATCH_NAME)
+        if (quickCommentBar != null) {
+            quickCommentBar.dropQuickCommentBar(PATCH_NAME)
+            status.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableQuickCommentBar()V",
+            )
+        }
         if (repostChip != null) {
             repostChip.dropRepostChip(PATCH_NAME)
             repostBar?.dropRepostBar()

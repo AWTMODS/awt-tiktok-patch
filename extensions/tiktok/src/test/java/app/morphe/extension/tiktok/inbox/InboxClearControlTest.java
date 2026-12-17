@@ -37,8 +37,8 @@ import org.robolectric.shadows.ShadowToast;
 @Config(sdk = 28, qualifiers = "en")
 @LooperMode(LooperMode.Mode.PAUSED)
 public class InboxClearControlTest {
-    private static final String[] RESOURCE_NAMES = {"48.0.4:osf", "48.0.4:l93", "48.0.4:q8z", "48.0.4:u_4", "48.0.4:g65",
-            "48.0.4:x1u", "user_name", "48.0.4:v5x", "48.0.4:bzf", "48.0.4:wak", "48.0.4:fo_", "48.0.4:kup", "48.0.4:l95"};
+    private static final String[] RESOURCE_NAMES = {"48.2.1:q42", "48.2.1:mmp", "48.2.1:rjq", "48.2.1:vk4", "48.2.1:hiz",
+            "48.2.1:yaf", "user_name", "48.2.1:wfy", "48.2.1:dcz", "48.2.1:xkm", "48.2.1:h0v", "48.2.1:m7l", "48.2.1:mky"};
     private ActivityController<Activity> owner;
     private Activity activity;
     private LinearLayout rows;
@@ -85,7 +85,7 @@ public class InboxClearControlTest {
         for (String name : RESOURCE_NAMES) {
             InboxFilter.resolveForTests(packageName, name, id(name));
         }
-        FeedVisibility.resolveForTests(packageName, "48.0.4:osf", id("48.0.4:osf"));
+        FeedVisibility.resolveForTests(packageName, "48.2.1:q42", id("48.2.1:q42"));
         openInbox();
         ShadowToast.reset();
     }
@@ -477,18 +477,18 @@ public class InboxClearControlTest {
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
         View tab = new View(activity);
-        tab.setId(id("48.0.4:osf"));
+        tab.setId(id("48.2.1:q42"));
         tab.setSelected(true);
         root.addView(tab, new LinearLayout.LayoutParams(-1, 48));
         rows = new LinearLayout(activity);
-        rows.setId(id("48.0.4:l93"));
+        rows.setId(id("48.2.1:mmp"));
         rows.setOrientation(LinearLayout.VERTICAL);
         root.addView(rows, new LinearLayout.LayoutParams(-1, -1));
         header = new RecordingHeader(activity);
-        header.setId(id("48.0.4:q8z"));
+        header.setId(id("48.2.1:rjq"));
         header.setOrientation(LinearLayout.HORIZONTAL);
         TextView title = new TextView(activity);
-        title.setId(id("48.0.4:u_4"));
+        title.setId(id("48.2.1:vk4"));
         title.setText("Suggested accounts");
         title.setTextColor(Color.WHITE);
         LinearLayout nativeTitle = new LinearLayout(activity);
@@ -506,7 +506,7 @@ public class InboxClearControlTest {
     private View addAccount(String account, boolean removeAfterClick) {
         LinearLayout row = new LinearLayout(activity);
         View button = new View(activity);
-        button.setId(id("48.0.4:g65"));
+        button.setId(id("48.2.1:hiz"));
         button.setContentDescription(description(account));
         button.setOnClickListener(view -> {
             dismissed.add(account);

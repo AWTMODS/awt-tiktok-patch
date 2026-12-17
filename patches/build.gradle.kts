@@ -253,6 +253,11 @@ object BundleRelease {
      * way to move compressed bytes across without decoding them. That makes the output differ from
      * what the plugin first wrote, which does not matter: what matters is that two runs of this
      * produce the same bytes, and they do, because nothing here reads a clock.
+     *
+     * <p>Every entry also gets the manifest entry's time. Gradle writes all of the jar's entries
+     * at one fixed time, but the patches plugin (2.2.0 and later) adds
+     * META-INF/morphe/patch-classes to the finished jar stamped with the clock, which kept the
+     * build time in the bundle and gave two builds of one commit different hashes.
      */
     fun pinBundleTimestamp(bundle: File, epochSeconds: Long, sourceFacts: Map<String, String>) {
         val stampMillis = epochSeconds * 1000L
@@ -281,13 +286,14 @@ object BundleRelease {
         manifest.mainAttributes.putValue("Timestamp", stampMillis.toString())
         for ((name, value) in sourceFacts) manifest.mainAttributes.putValue(name, value)
         contents[manifestName] = ByteArrayOutputStream().also { manifest.write(it) }.toByteArray()
+        val entryTime = times.getValue(manifestName)
 
         val rebuilt = ByteArrayOutputStream()
         ZipOutputStream(rebuilt).use { out ->
             for (name in names) {
                 val bytes = contents.getValue(name)
                 val entry = ZipEntry(name)
-                entry.time = times.getValue(name)
+                entry.time = entryTime
                 entry.method = methods.getValue(name)
                 if (entry.method == ZipEntry.STORED) {
                     entry.size = bytes.size.toLong()
@@ -307,7 +313,7 @@ group = "app.morphe"
 patches {
     about {
         name = "Hushfeed"
-        description = "Hushfeed patches for TikTok 48.0.4 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
+        description = "Hushfeed patches for TikTok 48.2.1 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
         source = "https://github.com/SysAdminDoc/hushfeed"
         author = "SysAdminDoc"
         contact = "https://github.com/SysAdminDoc/adrmodtt/issues"
@@ -450,7 +456,18 @@ tasks.withType<Test>().configureEach {
     dependsOn(verifyBouncyCastleBuildGraph)
 }
 
+// The patch list generator writes each option's KType, which reads "boolean (Kotlin reflection is
+// not available)" without kotlin-reflect. Patcher 2.7.0 stopped bringing it, so the generator
+// gets it on a classpath of its own and the bundle stays without it. 2.4.21 is the Kotlin the
+// software.morphe.patches settings plugin brings; move it with the plugin's kotlin-gradle-plugin.
+val patchListGeneratorRuntime: Configuration = configurations.create("patchListGeneratorRuntime") {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
 dependencies {
+    patchListGeneratorRuntime("org.jetbrains.kotlin:kotlin-reflect:2.4.21")
+
     compileOnly(libs.morphe.patcher)
 
     // Used by JsonGenerator.
@@ -720,6 +737,7 @@ val extensionClasses = listOf(
     "app/morphe/patches/tiktok/interaction/downloads/StickerSourceFixturesTest.class",
     "app/morphe/patches/tiktok/interaction/downloads/StoryHoldFixturesTest.class",
     "app/morphe/patches/tiktok/interaction/gesture/LikePressAnchorsTest.class",
+    "app/morphe/patches/tiktok/interaction/originalaudio/OriginalAudioStubsTest.class",
     "app/morphe/patches/tiktok/interaction/publishdate/LikedJumpHooksTest.class",
     "app/morphe/patches/tiktok/interaction/publishdate/SoundGridSortHooksTest.class",
     "app/morphe/patches/tiktok/interaction/seekbar/SoundSeekbarBridgesTest.class",
@@ -991,7 +1009,7 @@ tasks {
         // build/libs/patches-<version>.mpp, which jar produces.
         dependsOn(jar)
 
-        classpath = sourceSets["main"].runtimeClasspath
+        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorRuntime
         mainClass.set("app.morphe.util.PatchListGeneratorKt")
         args(project.version.toString())
     }

@@ -38,7 +38,9 @@ public class ShareModelFilterTest {
     @After public void reset() {
         Settings.SHARE_HIDDEN_ITEMS.save("");
         Settings.HIDE_SHARE_CHANNELS.save(false);
+        Settings.KEEP_SHARE_REPOST.save(false);
         Settings.HIDE_SHARE_ACTIONS.save(false);
+        Settings.HIDE_SHARE_NOT_INTERESTED.save(false);
         Settings.HIDE_SHARE_CONTACTS.save(false);
         Settings.SHARE_ACTION_CATALOG.save("");
         Settings.SHARE_HIDDEN_ITEMS_PROFILE.save(Settings.SHARE_HIDDEN_ITEMS_FOLLOW_VIDEO);
@@ -90,6 +92,47 @@ public class ShareModelFilterTest {
         Settings.HIDE_SHARE_CONTACTS.save(true);
         assertFalse(ShareModelFilter.contacts(true));
         assertFalse(ShareModelFilter.contacts(false));
+    }
+
+    /** Keep Repost leaves only TikTok's Repost in a hidden Share via row, on a video, a LIVE or a comment (#622). */
+    @Test public void keepRepostLeavesOnlyRepostInTheHiddenRow() {
+        Object repost = new Item("repost"), liveRepost = new Item("live_repost"), commentRepost = new Item("comment_repost");
+        Object whatsapp = new Item("whatsapp"), copy = new Item("copy"), unknown = new Object();
+        List<?> input = Arrays.asList(whatsapp, repost, copy, liveRepost, unknown, commentRepost);
+
+        Settings.KEEP_SHARE_REPOST.save(true);
+        assertSame("Keep Repost alone changes nothing", input, ShareModelFilter.channels(input));
+
+        Settings.HIDE_SHARE_CHANNELS.save(true);
+        assertEquals(List.of(repost, liveRepost, commentRepost), ShareModelFilter.channels(input));
+        assertEquals(6, input.size());
+
+        Settings.SHARE_HIDDEN_ITEMS.save("repost");
+        assertEquals("a Repost hidden by name still goes", List.of(liveRepost, commentRepost), ShareModelFilter.channels(input));
+
+        Settings.SHARE_HIDDEN_ITEMS.save("");
+        Settings.KEEP_SHARE_REPOST.save(false);
+        assertTrue(ShareModelFilter.channels(input).isEmpty());
+    }
+
+    /** Hide Not interested takes TikTok's dislike action out of the row and leaves the rest (#580). */
+    @Test public void notInterestedLeavesTheActionsRowOnItsOwnSwitch() {
+        Object save = new Item("save"), dislike = new Item("dislike"), report = new Item("report");
+        Object unknown = new Object();
+        List<?> input = Arrays.asList(save, dislike, report, unknown);
+        assertSame("off by default, the row is TikTok's own", input, ShareModelFilter.actions(input));
+
+        Settings.HIDE_SHARE_NOT_INTERESTED.save(true);
+        assertEquals(Arrays.asList(save, report, unknown), ShareModelFilter.actions(input));
+        assertEquals("TikTok's list is never changed", 4, input.size());
+        List<?> others = Arrays.asList(save, report);
+        assertSame("a row without it stays the same list", others, ShareModelFilter.actions(others));
+
+        Settings.SHARE_HIDDEN_ITEMS.save("report");
+        assertEquals(Arrays.asList(save, unknown), ShareModelFilter.actions(input));
+
+        Settings.HIDE_SHARE_NOT_INTERESTED.save(false);
+        assertEquals(Arrays.asList(save, dislike, unknown), ShareModelFilter.actions(input));
     }
 
     /** A list that behaves the way TikTok's own model does not, to prove the boundary holds. */

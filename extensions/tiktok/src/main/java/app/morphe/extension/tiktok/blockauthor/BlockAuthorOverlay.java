@@ -32,6 +32,7 @@ import app.morphe.extension.tiktok.download.OriginalPhotos;
 import app.morphe.extension.tiktok.feed.Notices;
 import app.morphe.extension.tiktok.feed.VideoOverlayHider;
 import app.morphe.extension.tiktok.feedfilter.SoundIdentity;
+import app.morphe.extension.tiktok.interaction.AskBefore;
 import app.morphe.extension.tiktok.interaction.GestureActions;
 import app.morphe.extension.tiktok.interaction.Haptics;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -698,8 +699,16 @@ public final class BlockAuthorOverlay {
         button.setBackground(SettingsUi.overlayControl(activity, SettingsUi.RADIUS_OVERLAY, glyph));
         button.setOnClickListener(view -> {
             view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            NotInterested.submit();
-            AlsoFilter.offer(activity);
+            // The video the tap was on, so a sheet asking first (#639) sends it for that one.
+            Object video = CurrentVideoAuthor.getAweme();
+            if (video == null) {
+                NotInterested.submit(null);
+                return;
+            }
+            AskBefore.askFirst("Not interested in this video?", () -> {
+                NotInterested.submit(video);
+                AlsoFilter.offer(activity, video);
+            });
         });
         installDrag(button);
         return button;
@@ -1126,7 +1135,14 @@ public final class BlockAuthorOverlay {
             Utils.showToastShort(L10n.t("No creator to block on this video"));
             return;
         }
+        AskBefore.askFirst("Block this creator?", () -> blockNow(author));
+    }
 
+    /** The block itself, right after the tap or after a Yes when Ask before is on (#639). */
+    private static void blockNow(VideoAuthor author) {
+        if (requestInFlight) {
+            return;
+        }
         requestInFlight = true;
         setButtonEnabled(false);
         dismissUndo();
@@ -1135,7 +1151,11 @@ public final class BlockAuthorOverlay {
         BlockAuthorService.block(author, result -> {
             requestInFlight = false;
             setButtonEnabled(true);
-            if (result == BlockAuthorService.Result.CONFIRMED && advance != null) advance.advance();
+            if (result == BlockAuthorService.Result.CONFIRMED) {
+                // TikTok's own clean-up after a block: the account's other videos leave the feed (#449).
+                TikTokBlockEvent.post(author);
+                if (advance != null) advance.advance();
+            }
             reportBlockResult(author, result);
         });
     }
@@ -1190,7 +1210,7 @@ public final class BlockAuthorOverlay {
     }
 
     /**
-     * Blocking is immediate and has no confirmation, so the undo banner is the safety net
+     * Blocking is immediate unless Ask before is on (#639), so the undo banner is the safety net
      * for a mis-tap while scrolling.
      */
     private static void showUndo(VideoAuthor author) {
@@ -1223,6 +1243,7 @@ public final class BlockAuthorOverlay {
             BlockAuthorService.unblock(author, result -> {
                 requestInFlight = false;
                 setButtonEnabled(true);
+                if (result == BlockAuthorService.Result.CONFIRMED) TikTokBlockEvent.postUnblock(author);
                 reportUnblockResult(author, result);
             });
         });

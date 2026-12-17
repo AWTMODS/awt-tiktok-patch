@@ -16,6 +16,7 @@ import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.preference.AccountCleanupPreference;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
+import app.morphe.extension.tiktok.settings.preference.CleanupRangePreference;
 import app.morphe.extension.tiktok.settings.preference.CommentPickerPreference;
 import app.morphe.extension.tiktok.settings.preference.DeviceIdentityPreference;
 import app.morphe.extension.tiktok.settings.preference.GhostModePreference;
@@ -160,11 +161,22 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                         context,
                         "Keep likes on this phone",
                         "A like you give a video stays on this phone. The heart turns red, but TikTok "
-                                + "isn't told, so the creator never sees it and it isn't on your "
-                                + "profile. Needs Ghost mode on.",
+                                + "isn't told, so the creator never sees it. Your own Liked videos "
+                                + "tab shows it first, on this phone only. Needs Ghost mode on.",
                         Settings.GHOST_LOCAL_LIKES
                 ));
                 addPreference(new LocalLikesPreference(context));
+            }
+            if (SettingsStatus.ghostModePrivateLinksEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Open shared links privately",
+                        "A TikTok link you open from another app loses the parts that say who "
+                                + "shared it, so TikTok isn't told whose share you opened. Short links "
+                                + "are opened on this phone first, without your account. Needs Ghost "
+                                + "mode on.",
+                        Settings.GHOST_PRIVATE_LINKS
+                ));
             }
             HookStatusPreference diagnostics = new HookStatusPreference(context);
             diagnostics.setKey("action_ghost_mode_diagnostics");
@@ -336,6 +348,8 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
         if (SettingsStatus.accountCleanupEnabled) {
             // Actions, not switches: each tap counts down with Cancel, then runs (#332).
             addPreference(new SectionHeadingPreference(context, "Clean up your account"));
+            // Which items the whole-list removals take, by date (#598).
+            addPreference(new CleanupRangePreference(context));
             addPreference(new AccountCleanupPreference(context, Kind.REPOSTS));
             addPreference(new AccountCleanupPreference(context, Kind.LIKES));
             addPreference(new AccountCleanupPreference(context, Kind.FAVORITES));

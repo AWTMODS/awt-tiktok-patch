@@ -4,10 +4,13 @@
  */
 package app.morphe.extension.tiktok.feed;
 
+import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -15,17 +18,25 @@ import android.text.style.DynamicDrawableSpan;
 import android.text.style.ImageSpan;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.WeakHashMap;
+
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.tiktok.download.SavedVideoMark;
 import app.morphe.extension.tiktok.publishdate.AlwaysShowPublishDatePatch;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.preference.AnimatedText;
 
 /**
  * What a profile grid cell shows for its view count. The grid adapter's bind and the cell holder's
- * own bind both ask here right after TikTok formats the count, and Show engagement rate,
+ * own bind both ask here right after TikTok formats the count, as does TikTok Lite's own cell
+ * (#588), and Show engagement rate,
  * Always show publish date and Advanced downloads each add their part while their switch is on:
  * the rate after the count ("12.3K · 4.2%"), the date and the video's length on a line of their
  * own under it ("Oct 7 · 0:42"; Where the date goes on grids can put the date after the count or
@@ -37,6 +48,10 @@ import app.morphe.extension.tiktok.settings.SettingsStatus;
  * <p>Hide view counts on profile grids (#449) drops the count and, through {@link #show}, the play
  * icon in front of it. Whatever else is on moves up to the first line, and a cell with nothing
  * else to show is left blank.
+ *
+ * <p>The cells on screen follow those switches as they change (#588). A profile left open under
+ * settings never binds its cells again, so each cell drawn here is kept in mind with its count and
+ * video and redrawn in place when a switch that shapes the label changes.
  */
 public final class ProfileGridCount {
     private static final String SEPARATOR = " · ";
@@ -44,10 +59,52 @@ public final class ProfileGridCount {
     static final String SPOT_BESIDE = "beside";
     static final String SPOT_ABOVE = "above";
 
+    /** A cell as it was last drawn here: what from, the label it got and the bind's own icons. */
+    private static final class Drawn {
+        final String count;
+        final Object item;
+        final boolean lite;
+        /** TikTok's icons as its bind left them, before a date's line or a hidden count moved them. */
+        final Drawable[] icons;
+        /** Lite's play icon's visibility before a hidden count took it away, or -1 when it's untouched. */
+        final int iconWas;
+        final String shown;
+
+        Drawn(String count, Object item, boolean lite, Drawable[] icons, int iconWas, String shown) {
+            this.count = count;
+            this.item = item;
+            this.lite = lite;
+            this.icons = icons;
+            this.iconWas = iconWas;
+            this.shown = shown;
+        }
+    }
+
+    /** Every cell drawn here and what from, until its view goes. Main thread. */
+    private static final Map<TextView, Drawn> DRAWN = new WeakHashMap<>();
+    /** The label {@link #text} answered last and what from, for the show call right after it. */
+    private static String answered;
+    private static String answeredCount;
+    private static Object answeredItem;
+    /** The store the switches are watched in. The app has one; tests hand each test its own. */
+    private static SharedPreferences watched;
+    /** Held here, since SharedPreferences keeps its listeners weakly. */
+    private static final SharedPreferences.OnSharedPreferenceChangeListener FLIPPED = (preferences, key) -> {
+        if (shapesLabel(key)) redrawSoon();
+    };
+
     private ProfileGridCount() {
     }
 
     public static String text(String count, Object item) {
+        String label = label(count, item);
+        answered = label;
+        answeredCount = count;
+        answeredItem = item;
+        return label;
+    }
+
+    private static String label(String count, Object item) {
         if (count == null) {
             return null;
         }
@@ -80,9 +137,12 @@ public final class ProfileGridCount {
      * past one line gets a bar tall enough for it.
      */
     public static void show(TextView view, CharSequence text) {
+        Drawable[] icons = view.getCompoundDrawablesRelative();
         boolean hide = hidesViews();
         boolean lines = text != null && TextUtils.indexOf(text, '\n') >= 0;
         view.setText(!hide && lines ? iconOnCountLine(view, text) : text);
+        remember(view, text, false, icons, -1);
+        animate(view);
         if (hide || lines) {
             fitBar(view);
         }
@@ -94,6 +154,120 @@ public final class ProfileGridCount {
         } catch (Throwable ex) {
             Logger.printException(() -> "Could not take the play icon off a grid cell", ex);
         }
+    }
+
+    /**
+     * Stands in for the setText of TikTok Lite's grid cell (#588). Lite's play icon is a view of
+     * its own, right before the count in the cell, so a hidden count takes that view away. Lite
+     * shows it again on every bind, so a recycled cell gets it back once the switch is off. The
+     * count's view sits at the bottom of the cell and grows upward, so a second line needs no
+     * room made for it.
+     */
+    public static void showOnLite(TextView view, CharSequence text) {
+        view.setText(text);
+        int iconWas = -1;
+        try {
+            View icon = hidesViews() ? liteIcon(view) : null;
+            if (icon != null) {
+                iconWas = icon.getVisibility();
+                icon.setVisibility(View.GONE);
+            }
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Could not take the play icon off a TikTok Lite grid cell", ex);
+        }
+        remember(view, text, true, null, iconWas);
+        animate(view);
+    }
+
+    /** Lite's play icon: the image view right before the count in its cell, if there is one. */
+    private static View liteIcon(TextView view) {
+        if (!(view.getParent() instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup cell = (ViewGroup) view.getParent();
+        int at = cell.indexOfChild(view);
+        View icon = at > 0 ? cell.getChildAt(at - 1) : null;
+        return icon instanceof ImageView ? icon : null;
+    }
+
+    /**
+     * Keeps {@code view} in mind with the count and video {@link #text} answered for it, when
+     * {@code text} is that answer (#588). Anything else on the view now isn't ours to redraw.
+     */
+    private static void remember(TextView view, CharSequence text, boolean lite, Drawable[] icons, int iconWas) {
+        try {
+            // The same object, not an equal label: the hooks hand the answer straight to the view.
+            if (text == null || text != answered) {
+                DRAWN.remove(view);
+                return;
+            }
+            DRAWN.put(view, new Drawn(answeredCount, answeredItem, lite, icons, iconWas, view.getText().toString()));
+            watch();
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Could not note a grid cell for redrawing", ex);
+        } finally {
+            answered = null;
+            answeredCount = null;
+            answeredItem = null;
+        }
+    }
+
+    /** Whether {@code key} is a switch the grid's label reads, or every key at once (null). */
+    static boolean shapesLabel(String key) {
+        return key == null || key.startsWith("publish_date_")
+                || key.equals(Settings.VIDEO_LENGTH_ON_GRID.key) || key.equals(Settings.HIDE_GRID_VIEW_COUNT.key)
+                || key.equals(Settings.SHOW_ENGAGEMENT_RATE.key) || key.equals(Settings.MARK_SAVED_VIDEOS.key)
+                || key.equals(Settings.CHECK_SAVED_VIDEOS.key);
+    }
+
+    /**
+     * Redraws once the store is done telling its listeners, so the settings page's own listener
+     * has moved a flipped switch's value into its setting first. Main thread.
+     */
+    private static void redrawSoon() {
+        new Handler(Looper.getMainLooper()).post(ProfileGridCount::redraw);
+    }
+
+    /**
+     * Draws every cell still showing what was drawn here again from its count and video, with
+     * TikTok's icons from its bind put back first (#588). A cell TikTok has hidden or set other
+     * text on since is left to its next bind. Main thread.
+     */
+    static void redraw() {
+        int redrawn = 0;
+        for (Map.Entry<TextView, Drawn> entry : new ArrayList<>(DRAWN.entrySet())) {
+            TextView view = entry.getKey();
+            Drawn drawn = entry.getValue();
+            if (view == null || drawn == null) continue;
+            if (view.getVisibility() != View.VISIBLE || !drawn.shown.equals(view.getText().toString())) {
+                DRAWN.remove(view);
+                continue;
+            }
+            try {
+                if (drawn.lite) {
+                    View icon = drawn.iconWas >= 0 ? liteIcon(view) : null;
+                    if (icon != null) icon.setVisibility(drawn.iconWas);
+                    showOnLite(view, text(drawn.count, drawn.item));
+                } else {
+                    Drawable[] icons = drawn.icons;
+                    view.setCompoundDrawablesRelative(icons[0], icons[1], icons[2], icons[3]);
+                    show(view, text(drawn.count, drawn.item));
+                }
+                redrawn++;
+            } catch (Throwable ex) {
+                Logger.printException(() -> "Could not redraw a grid cell", ex);
+            }
+        }
+        int count = redrawn;
+        if (count > 0) Logger.printDebug(() -> "Profile grids: redrew " + count + " cells for a changed grid switch");
+    }
+
+    private static void watch() {
+        SharedPreferences store = Setting.preferences.preferences;
+        if (store == watched) return;
+        if (watched != null) watched.unregisterOnSharedPreferenceChangeListener(FLIPPED);
+        store.registerOnSharedPreferenceChangeListener(FLIPPED);
+        watched = store;
     }
 
     /**
@@ -162,6 +336,24 @@ public final class ProfileGridCount {
 
     static boolean hidesViews() {
         return SettingsStatus.alwaysShowPublishDateEnabled && Settings.HIDE_GRID_VIEW_COUNT.get();
+    }
+
+    /** Whether this build hooks the grid's count, so Animated counts can reach it (#606). */
+    public static boolean hooked() {
+        return SettingsStatus.engagementRateEnabled || SettingsStatus.alwaysShowPublishDateEnabled
+                || SettingsStatus.advancedDownloadsEnabled;
+    }
+
+    /**
+     * Animated counts (#606). Every cell is noted, so the switch reaches the grid on screen as it
+     * changes; a cell wears the look only while the switch is on and a look is picked.
+     */
+    private static void animate(TextView view) {
+        try {
+            AnimatedText.wearChosen(view, AnimatedText.GRID_COUNTS);
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Could not animate a grid cell's count", ex);
+        }
     }
 
     /**

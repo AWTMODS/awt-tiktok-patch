@@ -38,6 +38,9 @@ public final class LaunchCrashCleanup {
             app.morphe.extension.tiktok.feed.LiteVideoRegion.PREFS_NAME,
             app.morphe.extension.tiktok.inbox.PushDeliveryReport.PREFS_NAME,
             app.morphe.extension.tiktok.offline.OfflineVideoQuality.PREFS_NAME,
+            app.morphe.extension.tiktok.inbox.ActivityLog.PREFS_NAME,
+            app.morphe.extension.tiktok.download.SavedStickerSaves.PREFS_NAME,
+            app.morphe.extension.tiktok.interaction.LikeFollowCount.PREFS_NAME,
     };
 
     private LaunchCrashCleanup() {

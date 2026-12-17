@@ -9,16 +9,19 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Looper;
 import android.text.Spanned;
 import android.text.style.ImageSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -44,6 +47,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.util.ReflectionHelpers.ClassParameter;
@@ -272,6 +276,146 @@ public class GridViewCountTest {
         ProfileGridCount.show(view, "1K");
         assertEquals(BAR_HEIGHT, barOf(view).getLayoutParams().height);
         assertEquals(0, barOf(view).getMinimumHeight());
+    }
+
+    /**
+     * #588: TikTok Lite's grid cell has its play icon as a view of its own, right before the
+     * count, which Lite shows again on every bind. A hidden count takes it away; otherwise the
+     * cell is left as Lite drew it, a date's line included.
+     */
+    @Test public void tikTokLiteLosesItsOwnPlayIconOnlyWhileTheCountIsHidden() {
+        FrameLayout cell = new FrameLayout(RuntimeEnvironment.getApplication());
+        View cover = new View(RuntimeEnvironment.getApplication());
+        ImageView icon = new ImageView(RuntimeEnvironment.getApplication());
+        TextView view = new TextView(RuntimeEnvironment.getApplication());
+        cell.addView(cover);
+        cell.addView(icon);
+        cell.addView(view);
+
+        ProfileGridCount.showOnLite(view, "1K\nOct 7, 2025");
+        assertEquals("1K\nOct 7, 2025", view.getText().toString());
+        assertEquals(View.VISIBLE, icon.getVisibility());
+        assertEquals(View.VISIBLE, cover.getVisibility());
+
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        ProfileGridCount.showOnLite(view, "Oct 7, 2025");
+        assertEquals("Oct 7, 2025", view.getText().toString());
+        assertEquals(View.GONE, icon.getVisibility());
+        assertEquals("only the icon goes", View.VISIBLE, cover.getVisibility());
+
+        // Lite's next bind shows the icon again before the count is set.
+        Settings.HIDE_GRID_VIEW_COUNT.save(false);
+        icon.setVisibility(View.VISIBLE);
+        ProfileGridCount.showOnLite(view, "1K");
+        assertEquals("1K", view.getText().toString());
+        assertEquals(View.VISIBLE, icon.getVisibility());
+
+        // A count without a cell around it, or the first view in it, is just set.
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        TextView alone = new TextView(RuntimeEnvironment.getApplication());
+        ProfileGridCount.showOnLite(alone, "");
+        assertEquals("", alone.getText().toString());
+        FrameLayout first = new FrameLayout(RuntimeEnvironment.getApplication());
+        TextView lead = new TextView(RuntimeEnvironment.getApplication());
+        first.addView(lead);
+        first.addView(new ImageView(RuntimeEnvironment.getApplication()));
+        ProfileGridCount.showOnLite(lead, "");
+        assertEquals(View.VISIBLE, first.getChildAt(1).getVisibility());
+    }
+
+    private static void idle() {
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+    }
+
+    /**
+     * #588: a grid switch changed in settings reached a profile left open under them only at its
+     * next bind, which it never got, so the cells looked unchanged until a restart. The cells on
+     * screen are redrawn as the switch changes, TikTok's play icon handed back as its bind set it.
+     */
+    @Test public void aGridSwitchRedrawsTikToksCellsOnScreen() {
+        Cell item = new Cell();
+        TextView view = countInBar();
+        Drawable icon = new ColorDrawable(0xFFFFFFFF);
+        icon.setBounds(0, 0, 24, 24);
+        view.setCompoundDrawablesRelative(icon, null, null, null);
+        ProfileGridCount.show(view, ProfileGridCount.text("1K", item));
+        assertEquals("1K", view.getText().toString());
+
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        String date = AlwaysShowPublishDatePatch.gridDate(item);
+        assertNotNull(date);
+        idle();
+        assertEquals("the icon moves into the count's line", " 1K\n" + date, view.getText().toString());
+        assertNull(view.getCompoundDrawablesRelative()[0]);
+
+        Settings.PUBLISH_DATE_ON_GRID.save(false);
+        idle();
+        assertEquals("1K", view.getText().toString());
+        assertEquals("TikTok's icon is back where its bind put it", icon, view.getCompoundDrawablesRelative()[0]);
+
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        idle();
+        assertEquals("", view.getText().toString());
+        assertArrayEquals(new Drawable[4], view.getCompoundDrawablesRelative());
+        Settings.HIDE_GRID_VIEW_COUNT.save(false);
+        idle();
+        assertEquals("1K", view.getText().toString());
+        assertEquals(icon, view.getCompoundDrawablesRelative()[0]);
+
+        // A view TikTok has set another count on since is left to its next bind.
+        view.setText("2K");
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        idle();
+        assertEquals("2K", view.getText().toString());
+
+        // A label TikTok set without asking here first isn't redrawn either.
+        TextView unasked = countInBar();
+        ProfileGridCount.show(unasked, "3K");
+        Settings.PUBLISH_DATE_ON_GRID.save(false);
+        idle();
+        assertEquals("3K", unasked.getText().toString());
+
+        assertTrue(ProfileGridCount.shapesLabel(Settings.PUBLISH_DATE_GRID_SPOT.key));
+        assertTrue(ProfileGridCount.shapesLabel(Settings.VIDEO_LENGTH_ON_GRID.key));
+        assertFalse("the corners and gaps change no label", ProfileGridCount.shapesLabel(Settings.GRID_GAP.key));
+    }
+
+    /** #588: TikTok Lite's Show dates on profile grids turned off took a restart to show. */
+    @Test public void aGridSwitchRedrawsTikTokLiteCellsAndGivesTheIconBack() {
+        Context context = RuntimeEnvironment.getApplication();
+        FrameLayout cell = new FrameLayout(context);
+        ImageView icon = new ImageView(context);
+        TextView view = new TextView(context);
+        cell.addView(new View(context));
+        cell.addView(icon);
+        cell.addView(view);
+        Cell item = new Cell();
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        String date = AlwaysShowPublishDatePatch.gridDate(item);
+        assertNotNull(date);
+        ProfileGridCount.showOnLite(view, ProfileGridCount.text("1K", item));
+        assertEquals("1K\n" + date, view.getText().toString());
+
+        Settings.PUBLISH_DATE_ON_GRID.save(false);
+        idle();
+        assertEquals("the date goes without a restart", "1K", view.getText().toString());
+
+        Settings.HIDE_GRID_VIEW_COUNT.save(true);
+        idle();
+        assertEquals("", view.getText().toString());
+        assertEquals(View.GONE, icon.getVisibility());
+        Settings.HIDE_GRID_VIEW_COUNT.save(false);
+        idle();
+        assertEquals("1K", view.getText().toString());
+        assertEquals("the icon comes back with the count", View.VISIBLE, icon.getVisibility());
+
+        // A cell Lite hid since (a story or a private video) stays as Lite left it.
+        view.setVisibility(View.GONE);
+        icon.setVisibility(View.GONE);
+        Settings.PUBLISH_DATE_ON_GRID.save(true);
+        idle();
+        assertEquals("1K", view.getText().toString());
+        assertEquals(View.GONE, icon.getVisibility());
     }
 
     @Test public void pauseAndAMissingPatchKeepTheCount() {

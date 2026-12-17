@@ -6,6 +6,9 @@
 
 package app.morphe.extension.tiktok.settings;
 
+import app.morphe.extension.shared.diagnostics.HookStatus;
+import app.morphe.extension.tiktok.download.SavedStickerSaves;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -18,6 +21,10 @@ public class SettingsStatus {
     public static void enableNetworkProxy() { networkProxyEnabled = true; }
     public static boolean foldableSplitViewEnabled;
     public static void enableFoldableSplitView() { foldableSplitViewEnabled = true; }
+    public static boolean splitPanelSideEnabled;
+    public static void enableSplitPanelSide() { splitPanelSideEnabled = true; }
+    public static boolean splitPanelWidthEnabled;
+    public static void enableSplitPanelWidth() { splitPanelWidthEnabled = true; }
     public static boolean subtitleToolsEnabled;
     public static void enableSubtitleTools() { subtitleToolsEnabled = true; }
     public static boolean captionsAvailableEnabled;
@@ -103,6 +110,9 @@ public class SettingsStatus {
     public static boolean uiScaleEnabled = false;
     public static boolean turnOffHapticsEnabled = false;
     public static boolean amoledDarkModeEnabled = false;
+    public static boolean accentPickEnabled = false;
+    public static boolean lynxTextPickEnabled = false;
+    public static boolean reactionPickEnabled = false;
     public static boolean liteDarkModeEnabled = false;
     public static boolean screenTransitionsEnabled = false;
     public static boolean appIconPickerEnabled = false;
@@ -131,12 +141,43 @@ public class SettingsStatus {
     public static void enableBackgroundPlay() {
         backgroundPlayEnabled = true;
     }
+    /** TikTok Lite's own background play (#611): one switch, no replay or menu row. */
+    public static boolean liteBackgroundPlayEnabled = false;
+
+    public static void enableLiteBackgroundPlay() {
+        liteBackgroundPlayEnabled = true;
+    }
+    /** Double-tap controls hooked TikTok Lite's feed double taps (#631): TikTok default or nothing. */
+    public static boolean liteDoubleTapEnabled = false;
+
+    public static void enableLiteDoubleTap() {
+        liteDoubleTapEnabled = true;
+    }
+    /** Remember clear display keeps TikTok Lite's clear mode on across a swipe (#630). */
+    public static boolean liteClearDisplayEnabled = false;
+
+    public static void enableLiteClearDisplay() {
+        liteClearDisplayEnabled = true;
+    }
+    /** Feed tab navigation hooked TikTok Lite's top and bottom tab lists (#629). */
+    public static boolean liteFeedTabsEnabled = false;
+
+    public static void enableLiteFeedTabs() {
+        liteFeedTabsEnabled = true;
+    }
+    /** Hide video overlays reaches TikTok Lite's feed cells (#628): the right column, caption and related search. */
+    public static boolean liteFeedOverlaysEnabled = false;
+
+    public static void enableLiteFeedOverlays() {
+        liteFeedOverlaysEnabled = true;
+    }
     public static boolean inboxFilterEnabled = false;
     public static boolean inboxFilterTabsEnabled = false;
     public static boolean messageSearchRebuildEnabled = false;
     public static boolean pinMoreChatsEnabled = false;
     public static boolean messageTimesEnabled = false;
     public static boolean keepChatPlaceEnabled = false;
+    public static boolean activityLogEnabled = false;
     public static boolean videoFitEnabled = false;
     public static boolean refreshRateEnabled = false;
     public static boolean cameraBrightnessEnabled = false;
@@ -342,6 +383,14 @@ public class SettingsStatus {
         downloadEnabled = true;
     }
 
+    /** Downloads put in the saved stickers read and the hook on a sticker added to Saved (#597). */
+    public static boolean savedStickerSavesEnabled = false;
+
+    public static void enableSavedStickerSaves() {
+        savedStickerSavesEnabled = true;
+        HookStatus.bound(SavedStickerSaves.HOOK_FAMILY, "add to Saved hooked");
+    }
+
     /** Downloads found the Share to sheet TikTok opens after its own saves and hooked it. */
     public static boolean postDownloadShareSheetEnabled = false;
 
@@ -436,6 +485,13 @@ public class SettingsStatus {
 
     public static void enableHoldSpeedSlide() {
         holdSpeedSlideEnabled = true;
+    }
+
+    /** The pull-down lock prompt's show and fill go through the extension, so it can be see-through (#587). */
+    public static boolean seeThroughLockPromptEnabled = false;
+
+    public static void enableSeeThroughLockPrompt() {
+        seeThroughLockPromptEnabled = true;
     }
 
     /** TikTok's pull-down lock state takes the sideways slide too, so the slide can run up and down. */
@@ -572,6 +628,18 @@ public class SettingsStatus {
         amoledDarkModeEnabled = true;
     }
 
+    public static void enableAccentPick() {
+        accentPickEnabled = true;
+    }
+
+    public static void enableLynxTextPick() {
+        lynxTextPickEnabled = true;
+    }
+
+    public static void enableReactionPick() {
+        reactionPickEnabled = true;
+    }
+
     public static void enableLiteDarkMode() {
         liteDarkModeEnabled = true;
     }
@@ -593,6 +661,26 @@ public class SettingsStatus {
 
     public static void enablePublishDateGrids() {
         publishDateGridsEnabled = true;
+    }
+
+    /**
+     * Always show publish date hooked TikTok Lite's own profile grid cell (#588): its dates,
+     * lengths and hidden counts, without TikTok's corners, gaps and sorting.
+     */
+    public static boolean liteGridDatesEnabled = false;
+
+    public static void enableLiteGridDates() {
+        liteGridDatesEnabled = true;
+    }
+
+    /**
+     * Downloads hooked TikTok Lite's readers of a video's download permissions (#588). Lite saves
+     * with its own downloader, so of the Downloads page only Remove watermark reaches it.
+     */
+    public static boolean liteDownloadsEnabled = false;
+
+    public static void enableLiteDownloads() {
+        liteDownloadsEnabled = true;
     }
 
     /**
@@ -750,12 +838,24 @@ public class SettingsStatus {
         keepChatPlaceEnabled = true;
     }
 
+    /** TikTok's reads of a response of activity statuses were found and hooked (#594). */
+    public static void enableActivityLog() {
+        activityLogEnabled = true;
+    }
+
     public static void enableCommentTools() {
         commentToolsEnabled = true;
     }
 
     public static void enableHideCommentEggs() {
         hideCommentEggsEnabled = true;
+    }
+
+    /** Hide TikTok's sticker sets found the sticker panel's curated sets section and hooked it. */
+    public static boolean hideTikTokStickerSetsEnabled = false;
+
+    public static void enableHideTikTokStickerSets() {
+        hideTikTokStickerSetsEnabled = true;
     }
 
     public static void enableCommentSortControls() {
@@ -786,6 +886,13 @@ public class SettingsStatus {
 
     public static void enableGhostModeLocalLikes() {
         ghostModeLocalLikesEnabled = true;
+    }
+
+    /** Ghost mode opens shared links privately (#613). TikTok Lite takes its links elsewhere. */
+    public static boolean ghostModePrivateLinksEnabled = false;
+
+    public static void enableGhostModePrivateLinks() {
+        ghostModePrivateLinksEnabled = true;
     }
 
     public static void enableDisableTelemetry() {
@@ -952,6 +1059,13 @@ public class SettingsStatus {
         repostChipEnabled = true;
     }
 
+    /** Hide video overlays found the quick comment bar's triggers and hooked them (#576). */
+    public static boolean quickCommentBarEnabled = false;
+
+    public static void enableQuickCommentBar() {
+        quickCommentBarEnabled = true;
+    }
+
     /** Hide video overlays found the music disc's two animation settings on this build and hooked them (#68). */
     public static boolean musicDiscSpinEnabled = false;
 
@@ -965,6 +1079,13 @@ public class SettingsStatus {
 
     public static void enableGroupChatBanner() {
         groupChatBannerEnabled = true;
+    }
+
+    /** Hide inbox items found the email sign-up banner's resume on this build and hooked it. */
+    public static boolean inboxEmailBannerEnabled = false;
+
+    public static void enableInboxEmailBanner() {
+        inboxEmailBannerEnabled = true;
     }
 
     /** Hide inbox items found the stories tray's On this day cell on this build and hooked its bind. */
@@ -993,6 +1114,34 @@ public class SettingsStatus {
 
     public static void enableInboxWidgetGuide() {
         inboxWidgetGuideEnabled = true;
+    }
+
+    /** Hide inbox items found the stories tray's Thoughts cell on this build and hooked its bind. */
+    public static boolean inboxThoughtsEnabled = false;
+
+    public static void enableInboxThoughts() {
+        inboxThoughtsEnabled = true;
+    }
+
+    /** Hide inbox items found where TikTok keeps the story viewer's "Create a story" card and hooked it. */
+    public static boolean storyUploadCardEnabled = false;
+
+    public static void enableStoryUploadCard() {
+        storyUploadCardEnabled = true;
+    }
+
+    /** Hide inbox items hooked the trays' story and LIVE cells, so Stories tray shows and Story circle size work. */
+    public static boolean storyTrayLayoutEnabled = false;
+
+    public static void enableStoryTrayLayout() {
+        storyTrayLayoutEnabled = true;
+    }
+
+    /** Hide inbox items found the story ring's colors and their resolver on this build and hooked both. */
+    public static boolean storyRingColorEnabled = false;
+
+    public static void enableStoryRingColor() {
+        storyRingColorEnabled = true;
     }
 
     /** Hide profile shortcuts found the profile picture's Thoughts bubble on this build and hooked it. */
@@ -1122,6 +1271,20 @@ public class SettingsStatus {
 
     public static void enableProfileBackground() {
         profileBackgroundEnabled = true;
+    }
+
+    /** Enable creator playlists put its switch in front of TikTok's playlist permission read. */
+    public static boolean creatorPlaylistsEnabled = false;
+
+    public static void enableCreatorPlaylists() {
+        creatorPlaylistsEnabled = true;
+    }
+
+    /** Schedule posts put its switch in front of the post page's non-shop schedule check. */
+    public static boolean schedulePostsEnabled = false;
+
+    public static void enableSchedulePosts() {
+        schedulePostsEnabled = true;
     }
 
     /** Show commenter handle and region hooked the comment cell's name, reply label and time. */

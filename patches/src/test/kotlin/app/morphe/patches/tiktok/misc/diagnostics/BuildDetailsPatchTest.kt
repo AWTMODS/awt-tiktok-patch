@@ -27,7 +27,7 @@ import org.junit.rules.TemporaryFolder
 
 class BuildDetailsPatchTest {
     @get:Rule val temporary = TemporaryFolder()
-    private val target = packageMetadata("com.zhiliaoapp.musically", "48.0.4", "2024800040")
+    private val target = packageMetadata("com.zhiliaoapp.musically", "48.2.1", "2024802010")
     private val fingerprint = "A1234567890123456789B" + "c".repeat(43)
 
     @Test fun `bundle manifest paths preserve plus spaces percent and unicode and release the jar`() {
@@ -324,7 +324,8 @@ class BuildDetailsPatchTest {
 
     // Patcher metadata is public at the JVM boundary but its constructor is Kotlin-internal. Patcher
     // 2.4.0 hands it the bundle's OBB files after the signature block; a context with no APK has none.
+    // 2.7.0 adds whether the app runs its DEX from the APK and the manifest's minSdk (null: none read).
     private fun packageMetadata(name: String, version: String, code: String) =
-        PackageMetadata::class.java.constructors.single { it.parameterCount == 5 }
-            .newInstance(name, version, code, null, emptyMap<String, File>()) as PackageMetadata
+        PackageMetadata::class.java.constructors.single { it.parameterCount == 7 }
+            .newInstance(name, version, code, null, emptyMap<String, File>(), false, null) as PackageMetadata
 }

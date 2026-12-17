@@ -35,6 +35,7 @@ import android.view.Window;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.tiktok.navigation.BottomBarHeight;
 import app.morphe.extension.tiktok.settings.Settings;
 
 import java.lang.ref.WeakReference;
@@ -53,7 +54,7 @@ import java.util.WeakHashMap;
  * a clear one and puts the original back, and it judges whether the collapse still pushed the
  * caption or the buttons under the bar.
  */
-final class SeeThroughBottomBar {
+public final class SeeThroughBottomBar {
     /** How far an overlay may reach into the bar, in pixels, before it counts as under it. */
     private static final float SLACK_PX = 2f;
 
@@ -64,10 +65,13 @@ final class SeeThroughBottomBar {
         }
     }
 
-    /** The floating pill's fill: dark and see-through, so the video shows behind the tabs. */
-    static final int PILL_COLOR = 0x99000000;
+    /**
+     * The floating pill's fill: dark and see-through, so the video shows behind the tabs. The
+     * see-through lock prompt wears it too (#587).
+     */
+    public static final int PILL_COLOR = 0x99000000;
     /** The pill's hairline, light enough to find the pill's edge over a dark video. */
-    static final int PILL_EDGE_COLOR = 0x40FFFFFF;
+    public static final int PILL_EDGE_COLOR = 0x40FFFFFF;
     /**
      * The pill where TikTok draws its tabs for a light bar, dark ink as on Home's Community grid
      * (#436): pale, so the dark tabs read, with a dark hairline to find its edge on white.
@@ -75,12 +79,13 @@ final class SeeThroughBottomBar {
     static final int PILL_COLOR_ON_LIGHT = 0xD9FFFFFF, PILL_EDGE_ON_LIGHT = 0x1F000000;
     /**
      * The floating pill's proportions, HushGram's glass tab bar's: 5% of the bar's width clear on
-     * each side and at least 16dp. There's no cap on a wide screen: TikTok spreads its tabs over a
-     * tablet's whole width, and a pill held to a phone's 420dp sat in the middle with the bar
-     * empty on both sides (#567).
+     * each side, at least 16dp and at most 21dp, 5% of a 420dp phone. There's no cap on the pill's
+     * width: TikTok spreads its tabs over a tablet's whole width, and a pill held to a phone's
+     * 420dp sat in the middle with the bar empty on both sides. 5% of a tablet's width still left
+     * about 74dp of empty bar a side in landscape, so the side stops at a phone's gap (#567).
      */
     static final float PILL_SIDE_SHARE = 0.05f;
-    static final int PILL_MIN_SIDE_DP = 16;
+    static final int PILL_MIN_SIDE_DP = 16, PILL_MAX_SIDE_DP = 21;
     /** The clear space under the pill, in dp: a hairline. */
     static final int PILL_GAP_DP = 1;
     /**
@@ -97,8 +102,9 @@ final class SeeThroughBottomBar {
     /** How far the pill keeps from each side of a bar {@code width} pixels wide. */
     static int sidePx(int width, float density) {
         int minimum = Math.round(PILL_MIN_SIDE_DP * density);
+        int maximum = Math.round(PILL_MAX_SIDE_DP * density);
         int byShare = Math.round(width * PILL_SIDE_SHARE);
-        return Math.max(minimum, byShare);
+        return Math.max(minimum, Math.min(maximum, byShare));
     }
 
     /**
@@ -117,6 +123,22 @@ final class SeeThroughBottomBar {
             inset = Math.max(0, Math.min(Math.round(COMPACT_INSET_DP * density), room));
         }
         out.set(bar.left + side, bar.top - rise + inset, bar.right - side, bar.bottom - gap - inset);
+    }
+
+    /**
+     * The room {@code bounds} leaves a bar's tabs with {@code left} and {@code right} side padding,
+     * put in {@code out}. TikTok's tablet bar (48.2.1) has two styles. On the video tabs it
+     * narrows the bar itself into a centered floating box; on Inbox, Profile and its other pages
+     * it keeps the bar the window's width and pads its sides, so the tabs sit in a centered group
+     * 464 to 608dp wide. A pill over the whole padded bar spread the tabs into the padding, where
+     * the bar clips them: Home and Profile vanished and the lens sat over nothing (#567). Inside
+     * the padding is where TikTok lays the tabs out, so the pill goes there, the same width and
+     * place in both styles. A phone's bar has no side padding and keeps its pill.
+     */
+    static Rect tabRoom(Rect bounds, int left, int right, Rect out) {
+        int from = bounds.left + Math.max(0, left);
+        out.set(from, bounds.top, Math.max(from, bounds.right - Math.max(0, right)), bounds.bottom);
+        return out;
     }
 
     /** The gap kept between the feed's progress line and the pill's top, in dp. */
@@ -226,7 +248,8 @@ final class SeeThroughBottomBar {
      * <p>The pill stands above the bar ({@link #PILL_RISE_DP}), so each tab also moves up to sit
      * in the pill's middle. With Hide the bottom tab names the name under each icon is gone, but
      * TikTok keeps the icon where it sat above the name, so the icons rode high in the pill with
-     * the empty room under them. Then the icon, not the tab, goes in the pill's middle.
+     * the empty room under them. Then the icon, not the tab, goes in the pill's middle, measured
+     * where it's drawn once Bottom bar height has drawn it lower in its tab (#643).
      */
     static void placeTabs(ViewGroup bar, Rect pill, float density) {
         if (pill.isEmpty()) return;
@@ -294,7 +317,10 @@ final class SeeThroughBottomBar {
         return Float.isNaN(drawn) ? middle : drawn;
     }
 
-    /** Every shown view in {@code view} that isn't text and draws something, with where it sits in the tab. */
+    /**
+     * Every shown view in {@code view} that isn't text and draws something, with where it sits in
+     * the tab, counting what Bottom bar height drew lower.
+     */
     private static void pictures(View view, float left, float top, List<View> out, List<PointF> at, int depth) {
         if (view.getVisibility() != View.VISIBLE || depth > 8) return;
         if (view instanceof ViewGroup && ((ViewGroup) view).getChildCount() > 0) {
@@ -302,7 +328,8 @@ final class SeeThroughBottomBar {
             for (int i = 0; i < group.getChildCount(); i++) {
                 View child = group.getChildAt(i);
                 pictures(child, left + child.getLeft() + child.getTranslationX(),
-                        top + child.getTop() + child.getTranslationY(), out, at, depth + 1);
+                        top + child.getTop() + child.getTranslationY() + BottomBarHeight.drawnTop(child),
+                        out, at, depth + 1);
             }
             return;
         }
@@ -456,6 +483,9 @@ final class SeeThroughBottomBar {
         final Rect pillRect = new Rect();
         /** The Pill height and Pill corners the pill was last laid out with. */
         private String height, corners;
+        /** The bar's side padding the pill was last laid out inside ({@link #tabRoom}, #567). */
+        private int padLeft, padRight;
+        private final Rect room = new Rect();
         /** True while the pill is painted for TikTok's light bar ({@link #tabsOnLight}, #436). */
         boolean onLight;
         /**
@@ -490,11 +520,17 @@ final class SeeThroughBottomBar {
             layOut(bounds);
         }
 
-        /** Places the pill in {@code bounds} by the Pill height and Pill corners picked. */
+        /**
+         * Places the pill in {@code bounds}, inside the bar's side padding, by the Pill height and
+         * Pill corners picked.
+         */
         private void layOut(Rect bounds) {
             height = Settings.GLASS_BAR_HEIGHT.get();
             corners = Settings.GLASS_CORNERS.get();
-            pillBounds(bounds, density, "compact".equals(height), pillRect);
+            ViewGroup bar = bar();
+            padLeft = bar == null ? 0 : bar.getPaddingLeft();
+            padRight = bar == null ? 0 : bar.getPaddingRight();
+            pillBounds(tabRoom(bounds, padLeft, padRight, room), density, "compact".equals(height), pillRect);
             Drawable inner = getDrawable();
             if (inner instanceof GradientDrawable) {
                 ((GradientDrawable) inner).setCornerRadius(cornerPx(corners, false, pillRect.height(), density));
@@ -502,12 +538,20 @@ final class SeeThroughBottomBar {
             inner.setBounds(pillRect);
         }
 
+        /**
+         * True when the pill was laid out with another Pill height, Pill corners or side padding
+         * than {@code bar} has now. TikTok switches its tablet bar's style by its padding, which
+         * gives the background no new bounds when the bar keeps its size (#567).
+         */
+        private boolean laidOutStale(ViewGroup bar) {
+            return !Settings.GLASS_BAR_HEIGHT.get().equals(height) || !Settings.GLASS_CORNERS.get().equals(corners)
+                    || bar != null && (bar.getPaddingLeft() != padLeft || bar.getPaddingRight() != padRight);
+        }
+
         @Override
         public void draw(Canvas canvas) {
-            if (!Settings.GLASS_BAR_HEIGHT.get().equals(height) || !Settings.GLASS_CORNERS.get().equals(corners)) {
-                layOut(getBounds());
-            }
             ViewGroup bar = bar();
+            if (laidOutStale(bar)) layOut(getBounds());
             if (bar != null) {
                 watch.on(bar);
                 // Also here, so the first frame already has them in place.
@@ -519,8 +563,31 @@ final class SeeThroughBottomBar {
                 stripPaint.setColor(strip);
                 canvas.drawRect(bounds.left, pillRect.top, bounds.right, bounds.top, stripPaint);
             }
+            int moved = moveGlass(canvas, bar);
             drawBehindPill(canvas);
             super.draw(canvas);
+            drawOverPill(canvas, bar);
+            if (moved >= 0) canvas.restoreToCount(moved);
+        }
+
+        /**
+         * Moves {@code canvas} for the pill and what's drawn over it, and answers what to restore
+         * it to, or -1 when the pill sits as it is: the plain pill never moves.
+         */
+        int moveGlass(Canvas canvas, ViewGroup bar) {
+            return -1;
+        }
+
+        /** What goes over the pill, moved with it: nothing for the plain one. */
+        void drawOverPill(Canvas canvas, ViewGroup bar) {
+        }
+
+        /**
+         * Before a frame of {@code bar}'s: whether the pill moves on its own and has to draw
+         * again. The plain pill never does.
+         */
+        boolean pillMoving(ViewGroup bar) {
+            return false;
         }
 
         void setStrip(int color) {
@@ -567,9 +634,12 @@ final class SeeThroughBottomBar {
                 watch.off();
                 return true;
             }
+            boolean stale = laidOutStale(bar);
+            if (stale) layOut(getBounds());
             placeTabs(bar, pillRect, density);
+            boolean moving = pillMoving(bar);
             // A tab's new ink redraws the tab alone, never the bar's background under it.
-            if (followTabs(bar)) invalidateSelf();
+            if (followTabs(bar) || stale || moving) invalidateSelf();
             return true;
         }
 
@@ -587,21 +657,30 @@ final class SeeThroughBottomBar {
         }
     }
 
-    /** The glass pill's dark tint, light enough that the video shows through, dark enough for white icons. */
-    static final int GLASS_TINT = 0x4D000000;
-    /** The white frost over the tint, brighter at the top. */
-    static final int GLASS_FROST_TOP = 0x33FFFFFF, GLASS_FROST_BOTTOM = 0x0DFFFFFF;
+    /**
+     * The glass pill's dark tint, light enough that the video shows through, dark enough for white
+     * icons. Half what it was, with the frost and sheen below cut back with it: over a dark video
+     * the pill read as a gray slab behind the tabs and over a bright one as a white one (#573).
+     * Glass opacity still makes it denser.
+     */
+    static final int GLASS_TINT = 0x26000000;
+    /** The white frost over the tint, a breath at the top and gone by the bottom. */
+    static final int GLASS_FROST_TOP = 0x14FFFFFF, GLASS_FROST_BOTTOM = 0x00FFFFFF;
     /** The sheen over the upper half, fading out by the middle. */
-    static final int GLASS_SHEEN = 0x40FFFFFF;
-    /** The rim: bright along the top edge where the light catches it, faint on the sides, a little back at the bottom. */
-    static final int GLASS_RIM_TOP = 0x99FFFFFF, GLASS_RIM_SIDE = 0x26FFFFFF, GLASS_RIM_BOTTOM = 0x4DFFFFFF;
+    static final int GLASS_SHEEN = 0x1AFFFFFF;
+    /**
+     * The rim: brightest along the top edge where the light catches it, faint on the sides, a
+     * little back at the bottom. Fainter than it was, so it reads as an edge, not a frame (#573).
+     */
+    static final int GLASS_RIM_TOP = 0x59FFFFFF, GLASS_RIM_SIDE = 0x1AFFFFFF, GLASS_RIM_BOTTOM = 0x2EFFFFFF;
     /**
      * The glass over TikTok's light bar (#436): a white tint for its dark tabs, and a dark rim,
      * faint along the top and a little deeper at the bottom, since a white one vanishes on white.
+     * Both lighter than they were, so the page shows through it too (#573).
      */
-    static final int GLASS_TINT_ON_LIGHT = 0x99FFFFFF;
-    static final int GLASS_RIM_TOP_ON_LIGHT = 0x14000000, GLASS_RIM_SIDE_ON_LIGHT = 0x1F000000,
-            GLASS_RIM_BOTTOM_ON_LIGHT = 0x33000000;
+    static final int GLASS_TINT_ON_LIGHT = 0x66FFFFFF;
+    static final int GLASS_RIM_TOP_ON_LIGHT = 0x0F000000, GLASS_RIM_SIDE_ON_LIGHT = 0x14000000,
+            GLASS_RIM_BOTTOM_ON_LIGHT = 0x24000000;
 
     /**
      * Liquid glass look (#218): the floating pill drawn as glass, in the same place. A view can
@@ -634,6 +713,31 @@ final class SeeThroughBottomBar {
                         cornerPx(Settings.GLASS_CORNERS.get(), false, pillRect.height(), density));
             }
         }
+
+        /** Glass bar motion (#573): the glass squishes with the feed and swells under a held finger. */
+        @Override
+        int moveGlass(Canvas canvas, ViewGroup bar) {
+            return bar == null ? -1 : GlassBarMotion.transform(canvas, bar, pillRect, SystemClock.uptimeMillis());
+        }
+
+        /** And lights up under that finger. */
+        @Override
+        void drawOverPill(Canvas canvas, ViewGroup bar) {
+            if (bar == null) return;
+            GlassBarMotion.glow(canvas, bar, pillRect,
+                    cornerPx(Settings.GLASS_CORNERS.get(), false, pillRect.height(), density), onLight,
+                    getDrawable().getAlpha(), SystemClock.uptimeMillis());
+        }
+
+        /**
+         * With Glass bar motion the bar's window hands a finger on the pill to the glass even
+         * without a lens, and the glass reads the feed's scroll before each frame.
+         */
+        @Override
+        boolean pillMoving(ViewGroup bar) {
+            if (GlassBarMotion.wanted()) TabLens.keepSlide(bar);
+            return GlassBarMotion.frame(bar, SystemClock.uptimeMillis(), density);
+        }
     }
 
     static final class GlassPill extends Drawable {
@@ -649,6 +753,8 @@ final class SeeThroughBottomBar {
         private int alpha = 255;
         /** True for the white glass over TikTok's light bar (#436). */
         private boolean onLight;
+        /** The lit rim, made the first time Light the glass rim is on. */
+        private GlassEdgeLight edgeLight;
 
         GlassPill(float density) {
             this(density, true);
@@ -707,6 +813,11 @@ final class SeeThroughBottomBar {
             box.inset(in, in);
             canvas.drawRoundRect(box, Math.max(0f, radius - in), Math.max(0f, radius - in), sheen);
             box.set(bounds);
+            // Light the glass rim (#573) on the bar's dark glass; the plain rim where it can't.
+            if (forBar && !onLight && GlassEdgeLight.wanted()) {
+                if (edgeLight == null) edgeLight = new GlassEdgeLight();
+                if (edgeLight.draw(canvas, box, radius, density, alpha)) return;
+            }
             box.inset(rim / 2f, rim / 2f);
             canvas.drawRoundRect(box, Math.max(0f, radius - rim / 2f), Math.max(0f, radius - rim / 2f), edge);
         }
@@ -744,8 +855,13 @@ final class SeeThroughBottomBar {
     static final int LENS_FILL = 0x40FFFFFF;
     /** The bubble's sheen, from its top edge fading down inside it. */
     static final int LENS_SHEEN = 0x40FFFFFF;
-    /** The bubble's rim: bright along its top where the light catches it, faint along its bottom. */
-    static final int LENS_RIM_TOP = 0xB0FFFFFF, LENS_RIM_BOTTOM = 0x28FFFFFF;
+    /**
+     * The bubble's rim: bright along its top where the light catches it, faint along its bottom.
+     * Fainter and thinner than it was, like the pill's (#573).
+     */
+    static final int LENS_RIM_TOP = 0x73FFFFFF, LENS_RIM_BOTTOM = 0x1AFFFFFF;
+    /** How wide the bubble's rim is, in dp. */
+    static final float LENS_RIM_DP = 1f;
     /**
      * The lens on TikTok's own bar (#483): a thin line and nothing inside, white at 80% on a dark
      * bar and dark on a light one, since the frosted bubble looked like a heavy frame on a flat bar.
@@ -851,7 +967,7 @@ final class SeeThroughBottomBar {
     /** The lens's fill on a light bar, where the white one wouldn't show. */
     static final int LENS_FILL_ON_LIGHT = 0x1A000000;
     /** The bubble's rim on a light bar: darker along its top, faint along its bottom. */
-    static final int LENS_RIM_TOP_ON_LIGHT = 0x40000000, LENS_RIM_BOTTOM_ON_LIGHT = 0x14000000;
+    static final int LENS_RIM_TOP_ON_LIGHT = 0x2E000000, LENS_RIM_BOTTOM_ON_LIGHT = 0x0F000000;
 
     /** A bar background that carries the lens behind the selected tab (#231, #416). */
     interface LensCarrier {
@@ -912,6 +1028,9 @@ final class SeeThroughBottomBar {
         private float drawnLeft = Float.NaN, drawnRight = Float.NaN;
         /** Where the slide runs from and to, and when it began. */
         private float fromLeft, fromRight, toLeft, toRight;
+        /** How far across its window the bar sat at the last draw that found a tab. */
+        private int drawnBarX;
+        private final int[] barAt = new int[2];
         private long slideStart;
         /** When this lens last drew itself, 0 before its first lens. */
         private long lastDraw;
@@ -951,7 +1070,7 @@ final class SeeThroughBottomBar {
                     Shader.TileMode.CLAMP));
             for (Paint rim : new Paint[]{bubbleRim, bubbleRimOnLight}) {
                 rim.setStyle(Paint.Style.STROKE);
-                rim.setStrokeWidth(Math.max(1f, density * 1.25f));
+                rim.setStrokeWidth(Math.max(1f, density * LENS_RIM_DP));
             }
             bubbleRim.setShader(new LinearGradient(0, 0, 0, 1, LENS_RIM_TOP, LENS_RIM_BOTTOM,
                     Shader.TileMode.CLAMP));
@@ -975,6 +1094,21 @@ final class SeeThroughBottomBar {
             float left = target.left, right = target.right;
             float inset = LENS_INSET_DP * density;
             long now = SystemClock.uptimeMillis();
+            // The lens's places are in the bar's pixels, but TikTok's tablet bar moves across the
+            // window between its two styles: a centered floating box on the video tabs, the
+            // window's width on the others (#567). A slide from a place kept in the old bar's
+            // pixels started off by as much as the bar moved, so the lens jumped. Kept places move
+            // with the bar, and the slide runs from where the lens was on screen.
+            bar.getLocationInWindow(barAt);
+            int barX = barAt[0];
+            if (!Float.isNaN(drawnLeft) && barX != drawnBarX) {
+                float moved = drawnBarX - barX;
+                fromLeft += moved;
+                fromRight += moved;
+                toLeft += moved;
+                toRight += moved;
+            }
+            drawnBarX = barX;
             holdOverStall(now);
             if (Float.isNaN(dragX) && !Float.isNaN(pressX) && Settings.GLASS_LIQUID_HOLD.get()) {
                 // Held (#440): the lens goes to the finger, sliding there as it would to a tab.
@@ -996,11 +1130,12 @@ final class SeeThroughBottomBar {
                 toLeft = left;
                 toRight = right;
                 bubbleFrom = 1f;
+                float moved = last == null ? 0f : last.barX - barX;
                 if (last != null && now - last.at < LENS_MEMORY_MS
-                        && (last.left != left || last.right != right)) {
+                        && (last.left + moved != left || last.right + moved != right)) {
                     // A lens this bar showed moments ago: carry on from where that one was.
-                    fromLeft = last.left;
-                    fromRight = last.right;
+                    fromLeft = last.left + moved;
+                    fromRight = last.right + moved;
                     slideStart = now;
                 } else {
                     // The first tab found, or the first in a while: no slide in from nowhere.
@@ -1032,6 +1167,7 @@ final class SeeThroughBottomBar {
             written = spot;
             spot.left = shown.left;
             spot.right = shown.right;
+            spot.barX = barX;
             spot.at = now;
             tick(bar, shown.centerX());
             paintBubble(canvas, bar, area, alpha, onLight);
@@ -1206,11 +1342,12 @@ final class SeeThroughBottomBar {
         }
 
         /**
-         * With Slide across the tabs, makes sure the bar's window hands its touches to a slide for
-         * this bar. One slide serves every lens the bar wears ({@link LensHost}).
+         * With Slide across the tabs, Liquid glass when held or Glass bar motion, makes sure the
+         * bar's window hands its touches to a slide for this bar. One slide serves every lens the
+         * bar wears ({@link LensHost}), and the glass pill under Glass bar motion (#573).
          */
         private static void keepSlide(ViewGroup bar) {
-            if (!Settings.GLASS_TAB_SLIDE.get() && !Settings.GLASS_LIQUID_HOLD.get()) return;
+            if (!Settings.GLASS_TAB_SLIDE.get() && !Settings.GLASS_LIQUID_HOLD.get() && !GlassBarMotion.wanted()) return;
             Activity activity = activityOf(bar.getContext());
             Window window = activity == null ? null : activity.getWindow();
             if (window == null) return;
@@ -1218,7 +1355,8 @@ final class SeeThroughBottomBar {
             if (installed != null && installed.bar() == bar) return;
             GlassTabSlide.install(window, new GlassTabSlide(bar, new LensHost(bar),
                     () -> Settings.GLASS_TAB_SLIDE.get() && bar.getBackground() instanceof LensCarrier,
-                    () -> Settings.GLASS_LIQUID_HOLD.get() && bar.getBackground() instanceof LensCarrier));
+                    () -> Settings.GLASS_LIQUID_HOLD.get() && bar.getBackground() instanceof LensCarrier
+                            || GlassBarMotion.wanted() && bar.getBackground() instanceof GlassBackground));
         }
 
         /** Where the last draw put the lens; empty when that draw found no tab to put it behind. */
@@ -1284,9 +1422,10 @@ final class SeeThroughBottomBar {
             return from + (to - from) * done;
         }
 
-        /** A lens's last drawn sides and the uptime it was drawn at. */
+        /** A lens's last drawn sides, how far across its window the bar sat, and the uptime it was drawn at. */
         private static final class LensSpot {
             float left, right;
+            int barX;
             long at;
         }
     }
@@ -1304,10 +1443,10 @@ final class SeeThroughBottomBar {
             lens = new TabLens(density, this, blur);
         }
 
+        /** The lens goes over the glass, and moves with it under Glass bar motion (#573). */
         @Override
-        public void draw(Canvas canvas) {
-            super.draw(canvas);
-            ViewGroup bar = bar();
+        void drawOverPill(Canvas canvas, ViewGroup bar) {
+            super.drawOverPill(canvas, bar);
             if (bar != null) lens.draw(canvas, bar, pillRect, getDrawable().getAlpha(), onLight);
         }
 
@@ -1361,12 +1500,21 @@ final class SeeThroughBottomBar {
     }
 
     /**
-     * Where a lens over the bar's whole width stays: the bar's {@code bounds} less its top and
-     * bottom padding, put in {@code out}.
+     * Where a lens with no pill under it stays: the bar's {@code bounds} less its padding, put in
+     * {@code out}. On a phone that's the bar's whole width. TikTok's tablet bar pads its sides on
+     * Inbox, Profile and its other pages so the tabs sit in a centered group ({@link #tabRoom}),
+     * and a lens over the whole width followed a finger out into the empty sides, over no tab
+     * (#567). A padding that leaves no room is left out.
      */
     static Rect tabArea(ViewGroup bar, Rect bounds, Rect out) {
-        out.set(bounds.left, bounds.top + bar.getPaddingTop(), bounds.right, bounds.bottom - bar.getPaddingBottom());
-        if (out.height() <= 0) out.set(bounds);
+        tabRoom(bounds, bar.getPaddingLeft(), bar.getPaddingRight(), out);
+        if (out.width() <= 0) out.set(bounds.left, out.top, bounds.right, out.bottom);
+        out.top = bounds.top + bar.getPaddingTop();
+        out.bottom = bounds.bottom - bar.getPaddingBottom();
+        if (out.height() <= 0) {
+            out.top = bounds.top;
+            out.bottom = bounds.bottom;
+        }
         return out;
     }
 
@@ -1524,7 +1672,10 @@ final class SeeThroughBottomBar {
         }
     }
 
-    /** What Slide across the tabs moves: whichever lens the bar wears now, since a new look hands it a new one. */
+    /**
+     * What Slide across the tabs moves: whichever lens the bar wears now, since a new look hands
+     * it a new one. A finger held on the glass pill also moves the glass under Glass bar motion.
+     */
     private static final class LensHost implements GlassTabSlide.Host {
         private final ViewGroup bar;
 
@@ -1535,8 +1686,11 @@ final class SeeThroughBottomBar {
         @Override
         public boolean onPill(float x, float y) {
             Drawable background = bar.getBackground();
-            return background instanceof LensCarrier
-                    && ((LensCarrier) background).lensArea().contains(Math.round(x), Math.round(y));
+            int px = Math.round(x), py = Math.round(y);
+            if (background instanceof LensCarrier && ((LensCarrier) background).lensArea().contains(px, py)) return true;
+            // Glass bar motion (#573): anywhere on the glass pill, lens or not.
+            return background instanceof GlassBackground && GlassBarMotion.wanted()
+                    && ((GlassBackground) background).pillRect.contains(px, py);
         }
 
         @Override
@@ -1550,6 +1704,11 @@ final class SeeThroughBottomBar {
         @Override
         public void hold(boolean held, float x) {
             Drawable background = bar.getBackground();
+            // Let go is always passed on, so a glass held as the switch went off still springs back.
+            if (background instanceof GlassBackground && (!held || GlassBarMotion.wanted())) {
+                GlassBarMotion.press(bar, held, x);
+                background.invalidateSelf();
+            }
             if (!(background instanceof LensCarrier)) return;
             ((LensCarrier) background).lens().hold(held, x);
             background.invalidateSelf();
@@ -1629,8 +1788,25 @@ final class SeeThroughBottomBar {
      */
     private static final Map<View, Boolean> CLEAR_BEFORE = new WeakHashMap<>();
 
-    /** Set once a collapse put an overlay under the bar; the spacer then stays as TikTok has it. */
+    /**
+     * How many videos in a row have to put an overlay under the bar before the collapse ends for
+     * good, TikTok anchoring them to the cell's bottom on this phone. One used to be enough
+     * (#582): a single video laid out its own way kept the spacer for the rest of the session,
+     * and only a restart or a repatch brought the video back under the clear bar.
+     */
+    static final int REFUSALS_FOR_GOOD = 3;
+
+    /** Set once {@link #REFUSALS_FOR_GOOD} videos in a row put an overlay under the bar; the spacer then stays as TikTok has it. */
     private static boolean collapseRefused;
+
+    /** The feed cell the pager had settled on at the last pass that saw one. */
+    private static WeakReference<View> settled = new WeakReference<>(null);
+
+    /** Whether the collapse put an overlay under the bar in that cell: its spacer stays while it's shown. */
+    private static boolean settledRefused;
+
+    /** Videos in a row whose overlay went under the bar with the spacer collapsed. */
+    private static int refusalsInARow;
 
     /** The overlay the refusal blamed and where it sat against the bar, for the debug log. */
     private static String blamed = "";
@@ -1644,7 +1820,24 @@ final class SeeThroughBottomBar {
 
     /** Whether the spacer under the video may be collapsed. */
     static boolean collapseAllowed() {
-        return !collapseRefused;
+        return !collapseRefused && !settledRefused;
+    }
+
+    /**
+     * Notes the feed cell the pager has settled on. Moving on from a video that put an overlay
+     * under the bar gives the next one the collapse back, and moving on from one that kept it
+     * starts the count toward {@link #REFUSALS_FOR_GOOD} over.
+     *
+     * @return whether a spacer kept for the cell left behind may now go, which takes a pass
+     */
+    static boolean settledOn(View cell) {
+        View before = settled.get();
+        if (cell == null || cell == before) return false;
+        if (before != null && !settledRefused) refusalsInARow = 0;
+        boolean freed = settledRefused && !collapseRefused;
+        settled = new WeakReference<>(cell);
+        settledRefused = false;
+        return freed;
     }
 
     /** True while a bar's background is held, so the layout pass keeps running to put it back. */
@@ -1655,7 +1848,15 @@ final class SeeThroughBottomBar {
     /** Forgets the verdict and the measurements once the switch is off. */
     static void reset() {
         collapseRefused = false;
+        settledRefused = false;
+        refusalsInARow = 0;
+        settled = new WeakReference<>(null);
         CLEAR_BEFORE.clear();
+    }
+
+    /** Whether the collapse is refused for good, not just for the video shown. */
+    static boolean refusedForGood() {
+        return collapseRefused;
     }
 
     /**
@@ -1761,8 +1962,9 @@ final class SeeThroughBottomBar {
     /**
      * Compares the overlays with the bar. With the spacer in place ({@code collapsed} false) it
      * notes which overlays sit clear of the bar; once the spacer is collapsed it reports true, and
-     * remembers, when one that was clear has moved under it. Views not laid out, hidden, or
-     * entirely above or below the bar (a neighbouring cell) are not judged.
+     * keeps the spacer for the cell settled on (see {@link #settledOn}), when one that was clear
+     * has moved under it. Views not laid out, hidden, or entirely above or below the bar (a
+     * neighbouring cell) are not judged.
      */
     static boolean judge(View bar, List<View> overlays, boolean collapsed) {
         if (bar == null || !bar.isShown() || bar.getHeight() == 0) return false;
@@ -1774,7 +1976,10 @@ final class SeeThroughBottomBar {
             if (!collapsed) {
                 CLEAR_BEFORE.put(overlay, !under);
             } else if (under && Boolean.TRUE.equals(CLEAR_BEFORE.get(overlay))) {
-                collapseRefused = true;
+                if (!settledRefused) {
+                    settledRefused = true;
+                    if (++refusalsInARow >= REFUSALS_FOR_GOOD) collapseRefused = true;
+                }
                 blamed = "0x" + Integer.toHexString(overlay.getId()) + " at " + Math.round(top) + "-"
                         + Math.round(top + overlay.getHeight()) + ", bar top " + Math.round(barTop);
                 return true;

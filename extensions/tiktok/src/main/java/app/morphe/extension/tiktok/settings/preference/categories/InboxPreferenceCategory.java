@@ -17,13 +17,17 @@ import app.morphe.extension.tiktok.inbox.KeepUnsent;
 import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
+import app.morphe.extension.tiktok.settings.preference.ClearActivityLogPreference;
 import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreference;
 import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.MissedStreakPreference;
 import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
+import app.morphe.extension.tiktok.settings.preference.ShowActivityLogPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
 @SuppressWarnings("deprecation")
@@ -42,6 +46,10 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.inboxSuggestedLivesEnabled
                 || SettingsStatus.inboxSuggestedStoriesEnabled
                 || SettingsStatus.inboxWidgetGuideEnabled
+                || SettingsStatus.inboxThoughtsEnabled
+                || SettingsStatus.storyUploadCardEnabled
+                || SettingsStatus.storyTrayLayoutEnabled
+                || SettingsStatus.storyRingColorEnabled
                 || SettingsStatus.chatDeclutterEnabled
                 || SettingsStatus.expandActivityListEnabled
                 || SettingsStatus.bundleActivityLikesEnabled
@@ -53,7 +61,8 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
                 || SettingsStatus.receivedDmTranslationPreviewEnabled
-                || SettingsStatus.badgeKindsEnabled;
+                || SettingsStatus.badgeKindsEnabled
+                || SettingsStatus.activityLogEnabled;
     }
 
     @Override
@@ -134,6 +143,12 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Hide Find your contacts",
+                    "The Contacts row with its Find button leaves the Inbox. Your phone's contacts permission isn't changed.",
+                    Settings.HIDE_INBOX_CONTACTS
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Hide the Tako chat",
                     "The Tako assistant's conversation leaves the Inbox list. The Tako bubble on the feed has its own switch under Feed tabs.",
                     Settings.HIDE_INBOX_TAKO
@@ -189,6 +204,14 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                         Settings.HIDE_INBOX_GROUP_CHAT_BANNER
                 ));
             }
+            if (SettingsStatus.inboxEmailBannerEnabled) {
+                addPreference(new TogglePreference(
+                        context,
+                        "Hide the email prompt",
+                        "The banner at the top of the Inbox that asks you to subscribe to emails about your account stops showing, and doesn't come back after a few days.",
+                        Settings.HIDE_INBOX_EMAIL_BANNER
+                ));
+            }
             addPreference(new InputTextPreference(
                     context,
                     "Hide rows by title",
@@ -237,11 +260,47 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     Settings.HIDE_INBOX_WIDGET_GUIDE
             ));
         }
+        if (SettingsStatus.inboxThoughtsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide Thoughts in the Inbox",
+                    "The Thoughts circles in the stories tray go, note bubbles and all. Hide Thoughts on profiles covers the bubble above a profile picture.",
+                    Settings.HIDE_INBOX_THOUGHTS
+            ));
+        }
+        if (SettingsStatus.storyUploadCardEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the Create a story page",
+                    "The page asking you to post a story that TikTok can add after the last story when you swipe through them full screen. Restart TikTok to apply this.",
+                    Settings.HIDE_STORY_UPLOAD_CARD
+            ));
+        }
+        if (SettingsStatus.storyTrayLayoutEnabled) {
+            addPreference(new ChoicePreference(context, "Stories tray shows", Settings.STORY_TRAY_SHOWS,
+                    new String[]{"Stories and LIVEs", "Stories only", "LIVEs only"},
+                    new String[]{"all", "stories", "lives"})
+                    .withNote("The trays at the top of the Inbox and the Following feed. Your own circle always stays."));
+            addPreference(new ChoicePreference(context, "Story circle size", Settings.STORY_CIRCLE_SIZE,
+                    new String[]{"TikTok's size", "Small", "Large"},
+                    new String[]{"tiktok", "small", "large"})
+                    .withNote("The circles in the trays at the top of the Inbox and the Following feed. The names under them keep their size."));
+        }
+        if (SettingsStatus.storyRingColorEnabled) {
+            addPreference(new ChoicePreference(context, "Story ring color", Settings.STORY_RING_COLOR,
+                    new String[]{"TikTok's color", "TikTok red", "Blue", "Green", "Purple", "Orange", "Teal"},
+                    new String[]{"stock", "tiktok", "blue", "green", "purple", "orange", "teal"})
+                    .withNote("The ring around a story you haven't watched yet. Rings around stories you've seen stay gray."));
+        }
         if (SettingsStatus.inboxFilterEnabled || SettingsStatus.hideSuggestedAccountsEnabled) {
         addPreference(new TogglePreference(
                 context,
                 "Hide suggested accounts",
-                "The accounts TikTok suggests you follow no longer take up rows in the Inbox.",
+                // The Following tab's Trending creators come from Hide suggested accounts alone.
+                SettingsStatus.hideSuggestedAccountsEnabled
+                        ? "The accounts TikTok suggests you follow no longer take up rows in the Inbox. "
+                                + "An empty Following tab no longer shows Trending creators either."
+                        : "The accounts TikTok suggests you follow no longer take up rows in the Inbox.",
                 Settings.HIDE_INBOX_SUGGESTED_ACCOUNTS
         ));
         }
@@ -353,6 +412,14 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                             + "adds to your chats.",
                     Settings.HIDE_STREAK_POPUPS
             ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Swipe alerts away sideways",
+                    "Swipe the alerts that slide in over TikTok, like someone sending you new "
+                            + "messages, left or right to close them. Swiping up and tapping work "
+                            + "as before.",
+                    Settings.SWIPE_IN_APP_ALERTS_AWAY
+            ));
         }
         if (SettingsStatus.expandActivityListEnabled) {
             addPreference(new TogglePreference(
@@ -389,6 +456,19 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         }
         if (SettingsStatus.keepUnsentEnabled) {
             addKeepUnsentRows(context);
+        }
+        if (SettingsStatus.activityLogEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Activity status"));
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep an activity log",
+                    "Keeps the times TikTok shows people in your inbox as active, on this phone only, "
+                            + "so you can look back at them. TikTok only shows this for people who share "
+                            + "their activity status with you.",
+                    Settings.ACTIVITY_LOG
+            ));
+            addPreference(new ShowActivityLogPreference(context));
+            addPreference(new ClearActivityLogPreference(context));
         }
     }
 
@@ -465,13 +545,41 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         latest.setOnPreferenceChangeListener(timeMoved);
         addPreference(latest);
 
+        TogglePreference eachTime = new TogglePreference(
+                context,
+                "A different time for each chat",
+                "Each chat gets a random time of its own in the window, so the messages don't all go out at once.",
+                Settings.AUTO_STREAK_RANDOM_EACH
+        );
+        eachTime.setOnPreferenceChangeListener(timeMoved);
+        addPreference(eachTime);
+
         addPreference(new InputTextPreference(
                 context,
                 "Message",
                 "What gets sent each day.",
                 Settings.AUTO_STREAK_MESSAGE
         ));
+        addPreference(new TogglePreference(
+                context,
+                "A different message for each chat",
+                "Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.",
+                Settings.AUTO_STREAK_MIX
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Add built-in messages",
+                "Adds a few short emoji messages that come with Hushfeed to the ones it picks from.",
+                Settings.AUTO_STREAK_BUILT_IN
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Send a spark instead",
+                "Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.",
+                Settings.AUTO_STREAK_SPARK
+        ));
         addPreference(new SendStreakNowPreference(context, refresh));
+        addPreference(new MissedStreakPreference(context));
     }
 
     private void addKeepUnsentRows(Context context) {

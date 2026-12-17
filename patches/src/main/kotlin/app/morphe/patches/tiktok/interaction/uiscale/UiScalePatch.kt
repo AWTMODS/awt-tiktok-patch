@@ -5,7 +5,7 @@
 package app.morphe.patches.tiktok.interaction.uiscale
 
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -16,8 +16,8 @@ import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as byte
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.util.addInstruction
+import app.morphe.util.classesCalling
 import app.morphe.util.findMutableMethodOf
-import com.android.tools.smali.dexlib2.iface.ClassDef
 
 /**
  * UI scale (#477, ported from inxomnyaa's pull request).
@@ -25,7 +25,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
  * TikTok's text size manager rewrites the app's display density from its text size factor: at
  * startup for the app's resources (X.03Wq's LIZLLL(Context) on 48.0.2, run by TuxInitTask), on a
  * LIVE room's configuration change (LJFF(Activity)), and in the wrapper every activity's context
- * goes through (X.04z0.invoke, which builds the activity's own configuration). Each reads the
+ * goes through (X.041i.invoke, which builds the activity's own configuration). Each reads the
  * factor from LIZ()F and divides the screen width in dp by it, so a smaller factor gives a smaller
  * density and layouts, icons and text all shrink together. The activity wrapper is what sizes the
  * screen, so scaling only the manager's reads changed nothing. UiScale scales the factor right
@@ -45,10 +45,13 @@ val uiScalePatch = bytecodePatch(
     execute {
         // Every rewrite's read is found before any is scaled, so a build missing one is left as
         // it was. On a declared build that's a failed patch; a forced build goes without.
-        val classes = ArrayList<ClassDef>()
-        classDefForEach { classes += it }
+        // A read is a static call on the manager, so only the classes the patcher's index has
+        // calling the manager are read. Reading every class of the app here was the most work
+        // any Hushfeed patch did in a run on a PC (#608).
+        val manager = TextSizeModeLoadFingerprint.classDef
+        val callers = classesCalling(listOf(manager.type)).sorted().mapNotNull { classDefByOrNull(it) }
         val reads = try {
-            densityFactorReads(TextSizeModeLoadFingerprint.classDef, classes.asSequence())
+            densityFactorReads(manager, callers.asSequence())
         } catch (problem: PatchException) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             return@execute

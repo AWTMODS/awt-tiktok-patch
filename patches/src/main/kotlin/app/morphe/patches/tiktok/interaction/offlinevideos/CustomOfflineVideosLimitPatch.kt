@@ -117,7 +117,7 @@ val customOfflineVideosLimitPatch = bytecodePatch(
         // The download limit choices: an enum found by the constants it declares, whose custom
         // entry is built with the limit, the minutes and the size the extension overrides.
         val options = OfflineModeOptionEnumFingerprint.method
-        // The enum's own type, off the match. It was written here as LX/1Fn6;, which is the
+        // The enum's own type, off the match. It was written here as LX/1GXl;, which is the
         // 46.2.3 name and nothing else.
         val optionEnum = options.definingClass
         val customEnumFieldWriteIndex = options.indexOfFirstInstructionOrThrow {
@@ -214,15 +214,18 @@ val customOfflineVideosLimitPatch = bytecodePatch(
 
         // Best quality for Offline videos (#563). TikTok trims each video it saves to the last gear
         // of its list, usually the lightest, in the download and again in each of the offline
-        // page's reads. All seven go through the extension or none do, since a page read left on
-        // TikTok's trim asks for a gear that was never saved. Required on a declared build, where
-        // OfflineVideoQualityAnchorsTest holds it, and left out with a note on any other.
+        // page's reads. For You's offline cache never trims the saved videos it slips into the
+        // feed, so each one is handed over too (#627). All of them go through the extension or
+        // none do, since a read left on TikTok's pick asks for a gear that was never saved.
+        // Required on a declared build, where OfflineVideoQualityAnchorsTest holds it, and left
+        // out with a note on any other.
         val gearTrims = try {
             val page = classDefByOrNull(OFFLINE_LIST_VM)
                 ?: throw PatchException("$PATCH_NAME: $OFFLINE_LIST_VM is not in the app.")
             offlineGearTrims(
                 OfflineCacheVideosFingerprint.method,
                 page.methods.toList() + OfflineHeadStashFingerprint.method,
+                OfflineFeedCacheFingerprint.method,
                 PATCH_NAME,
             )
         } catch (problem: Exception) {
