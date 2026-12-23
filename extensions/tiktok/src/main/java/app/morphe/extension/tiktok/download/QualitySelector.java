@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.json.JSONTokener;
 
 /** Selects only actual video gears, never cover or thumbnail URLs. */
 public final class QualitySelector {
@@ -84,6 +87,7 @@ public final class QualitySelector {
     }
 
     public static UrlModel download(Object video) {
+        if (!DownloadsPatch.shouldRemoveWatermark()) return null;
         String mode = Settings.DOWNLOAD_VIDEO_QUALITY.get();
         if ("auto".equals(mode)) return null;
         // Separate DASH tracks need the full download path and muxer, not a video-only URL.
@@ -208,8 +212,12 @@ public final class QualitySelector {
             if ((a <= target) != (b <= target)) return a <= target;
             if (a != b) return a <= target ? a > b : a < b;
         }
-        // At the same height, the codec the setting puts first. A file is only ever H.264 (0) or
-        // HEVC (1) here, since ByteVC2 never gets this far.
+        // An explicit codec preference still wins. Automatic prefers the smoother picture
+        // ahead of the codec and bitrate. Lowest keeps its low-bandwidth tie breakers.
+        if (a == b && !lowest && (file != FileCodec.HEVC_FIRST || codec(candidate) == codec(current))) {
+            int frames = Double.compare(frameRate(candidate), frameRate(current));
+            if (frames != 0) return frames > 0;
+        }
         if (file != null && a == b && codec(candidate) != codec(current)) {
             return file == FileCodec.HEVC_FIRST
                 ? codec(candidate) > codec(current)
@@ -221,11 +229,32 @@ public final class QualitySelector {
         return lowest ? compare < 0 : compare > 0;
     }
 
+    /** BitRate.getFps parses its string as a long, so read the field too for 29.97 or 59.94. */
+    static double frameRate(Object gear) {
+        long whole = number(gear, "getFps", "fps");
+        if (whole > 0) return whole;
+        Object raw = Reflect.readField(gear, "fps");
+        if (raw == null) return 0;
+        try {
+            double rate = Double.parseDouble(raw.toString());
+            return rate > 0 && rate < Double.POSITIVE_INFINITY ? rate : 0;
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
+    }
+
+    static String picture(String resolution, Object gear, boolean known) {
+        double fps = frameRate(gear);
+        if (fps == 0) return resolution;
+        String value = fps == (long) fps ? Long.toString((long) fps) : Double.toString(fps);
+        return known ? resolution + value : resolution + " " + value + " fps";
+    }
+
     /** A gear the way a report names it: its gear name and the height it plays at. */
     public static String describe(Object gear) {
         String name = Reflect.string(gear, "getGearName", "gearName");
         int height = height(gear);
-        return (name == null || name.isEmpty() ? "unnamed" : name) + (height > 0 ? " " + height + "p" : "");
+        return (name == null || name.isEmpty() ? "unnamed" : name) + (height > 0 ? " " + picture(height + "p", gear, true) : "");
     }
 
     /** A gear's bitrate in the unit TikTok gives it, or 0 when it doesn't say. */
@@ -233,7 +262,7 @@ public final class QualitySelector {
         return number(gear, "getBitRate", "bitRate");
     }
 
-    /** A gear's size as the shorter side, from its name or its address, or 0. */
+    /** A gear's size as the shorter side, from its name, address or definition, or 0. */
     public static int heightOf(Object gear) {
         return height(gear);
     }
@@ -244,7 +273,28 @@ public final class QualitySelector {
             Matcher matcher = HEIGHT.matcher(name);
             if (matcher.find()) return Integer.parseInt(matcher.group(1));
         }
-        return dimension(Reflect.property(gear, "getPlayAddr", "playAddr"));
+        int side = dimension(Reflect.property(gear, "getPlayAddr", "playAddr"));
+        if (side > 0) return side;
+        // The DASH model flattens the native gear's videoExtra.definition into a field.
+        Object definition = Reflect.property(gear, "getDefinition", "definition");
+        if (definition == null) {
+            Object extra = Reflect.property(gear, "getVideoExtra", "videoExtra");
+            if (!(extra instanceof String)) return 0;
+            try {
+                JSONTokener input = new JSONTokener((String) extra);
+                definition = new JSONObject(input).opt("definition");
+                // nextClean accepts comments and treats a NUL as end of input.
+                while (input.more()) {
+                    if (" \t\r\n".indexOf(input.next()) < 0) return 0;
+                }
+            } catch (JSONException invalid) {
+                return 0;
+            }
+        }
+        if (!(definition instanceof String) && !(definition instanceof Number)) return 0;
+        String label = definition.toString();
+        if (label.endsWith("p") || label.endsWith("P")) label = label.substring(0, label.length() - 1);
+        return HEIGHT.matcher(label).matches() ? Integer.parseInt(label) : 0;
     }
 
     /** An address's size as the shorter side, or the one side it gives, or 0. */

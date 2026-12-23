@@ -6,6 +6,8 @@
  */
 package app.morphe.patches.tiktok.misc.inbox
 
+import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.Fingerprint
@@ -21,6 +23,22 @@ import app.morphe.patches.tiktok.shared.requireLocals
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+internal const val INBOX_NOTICES_FRAGMENT = "Lcom/ss/android/ugc/aweme/inbox/v2/InboxFragmentV2;"
+
+internal object InboxNodeShown : Fingerprint(
+    definingClass = INBOX_NOTICES_FRAGMENT,
+    name = "onNodeShow",
+    parameters = listOf("Landroid/os/Bundle;"),
+    returnType = "V",
+)
+
+internal object InboxResumed : Fingerprint(
+    definingClass = INBOX_NOTICES_FRAGMENT,
+    name = "onResume",
+    parameters = emptyList(),
+    returnType = "V",
+)
 
 private object InboxRowBindingFingerprint : Fingerprint(
     returnType = "V",
@@ -66,10 +84,10 @@ internal fun MutableMethod.installInboxLayoutFilter() {
 val inboxFilterPatch = bytecodePatch(
     name = "Hide inbox items",
     description = "Lets you hide Inbox rows you don't use, like message requests, TikTok Shop, " +
-        "the stories row and the On this day memory and Thoughts in it, the Create a story page at the end of the stories, plus call buttons and sticker suggestions in chats. Each has its own " +
-        "switch, and kinds of notification you pick, like LIVE or system notices, can stay out of the Inbox. The stories trays at the top of the Inbox and the Following feed can show only stories or only LIVEs, with smaller or larger circles, and the ring around an unseen story can take another color. Also offers search in loaded Activity notifications and TikTok's Main, Requests, " +
+        "the stories row and the On this day memory and Thoughts in it, call buttons, sticker suggestions, TikTok's tips and the shortcuts above the message box in chats. One switch hides both Create a story and Add close friends " +
+        "after the last story. Notifications you pick, like LIVE or system notices, can stay out of the Inbox. The stories trays at the top of the Inbox and the Following feed can show only stories or only LIVEs, with smaller or larger circles, and the ring around an unseen story can take another color. Also offers search in loaded Activity notifications and TikTok's Main, Requests, " +
         "Unread and Starred tabs on any account, a way to rebuild message search, room to pin " +
-        "more than 5 chats, the time under each chat message and a way to keep your place in a " +
+        "more than 5 chats, local unread counts, separate cards for shared posts, the time under each chat message and a way to keep your place in a " +
         "chat you scrolled up in. Starts off. " +
         "Turn it on in Hushfeed settings > Inbox.",
 ) {
@@ -81,8 +99,19 @@ val inboxFilterPatch = bytecodePatch(
     execute {
         // Found and checked before anything is written: a patch that fails part way keeps
         // what it already wrote.
+        val inboxOpens = listOf(InboxNodeShown.method, InboxResumed.method)
+        val stackedPosts = ChatPostStackFingerprint.method
         val gestures = ChatMessageGestureFingerprint.method
         val gestureRegister = chatGestureRegister(gestures)
+        val composer = try {
+            TryEffectButtonFingerprint.method
+            ComposerRoleFingerprint.method
+            composerControls.map { it to it.method }
+        } catch (problem: PatchException) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the chat input switches on ${packageMetadata.versionName}: ${problem.message}")
+            emptyList()
+        }
         val notificationBinds = listOf(InboxNotificationNormalBind.method, InboxNotificationPayloadBind.method)
         val notificationVm = InboxNotificationVmGetter.method
         val activityPage = NotificationPageHandlerFingerprint.method
@@ -103,6 +132,16 @@ val inboxFilterPatch = bytecodePatch(
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[$PATCH_NAME] Left out the email prompt switch on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The header's icons under its back arrow (#758), held the same way by InboxHeaderArrowAnchorsTest.
+        val headerIcons = try {
+            InboxHeaderIconsFingerprint.method.also {
+                inboxHeaderIds(it) ?: throw PatchException("$PATCH_NAME: the Inbox header's back arrow lookup changed.")
+            }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the Inbox header fix on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
         // The On this day cell in the stories tray, held the same way by InboxOnThisDayAnchorsTest.
@@ -141,6 +180,22 @@ val inboxFilterPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out suggested stories in the story viewer on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        val storyOrder = try {
+            FollowingStoryOrder(FollowingStoryState.method, FollowingStoryPreview.method) { classDefBy(it) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Following story order on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The viewer's own page list, which builds its pages past both of those on 48.3.3 (#449),
+        // held by InboxTrayCellsAnchorsTest as well.
+        val storyViewerPages = try {
+            StoryViewerPagesFingerprint.method
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out suggested stories in the story viewer's own list on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         val widgetGuide = try {
             StoryWidgetGuideBindFingerprint.method
         } catch (problem: Exception) {
@@ -155,11 +210,11 @@ val inboxFilterPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out the Thoughts switch on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
-        val uploadCard = try {
-            StoryUploadCardFingerprint.method
+        val storyCards = try {
+            listOf(StoryUploadCardFingerprint.method, StoryCloseFriendsCardFingerprint.method)
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
-            println("[$PATCH_NAME] Left out the Create a story page switch on ${packageMetadata.versionName}: ${problem.message}")
+            println("[$PATCH_NAME] Left out the story end card switch on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
         // The LIVE circles in the Following feed's tray, for Stories tray shows and Story circle
@@ -197,6 +252,14 @@ val inboxFilterPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out Rebuild message search on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        val unread = try {
+            val info = UnreadInfoFingerprint.method.definingClass
+            prepareUnreadCounts(UnreadRowFingerprint(info).method, UnreadMenuFingerprint.method)
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Edit unread count on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         // Pin more chats, held the same way by PinMoreChatsAnchorsTest.
         val pinLimit = try {
             PinChatLimitFingerprint.method
@@ -211,6 +274,22 @@ val inboxFilterPatch = bytecodePatch(
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[$PATCH_NAME] Left out Show message times on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // Show when messages were seen (#754), held the same way by SeenTimesAnchorsTest.
+        val seenTimes = try {
+            seenTimeHooks(PATCH_NAME)
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Show when messages were seen on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // Say when someone blocks you (#550), held the same way by BlockNoticesAnchorsTest.
+        val blockNotices = try {
+            blockNoticeHooks(PATCH_NAME)
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Say when someone blocks you on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
         // Keep your place in chats, held the same way by KeepChatPlaceAnchorsTest.
@@ -250,6 +329,12 @@ val inboxFilterPatch = bytecodePatch(
                 "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableInboxFilter()V",
         )
 
+        inboxOpens.forEach { method ->
+            method.addInstruction(
+                0,
+                "invoke-static/range {p0 .. p0}, Lapp/morphe/extension/tiktok/inbox/AutoReadNotices;->opened(Ljava/lang/Object;)V",
+            )
+        }
         MainActivityOnCreateFingerprint.method.installInboxLayoutFilter()
 
         // The chat screen's switches. Each hook passes TikTok's own answer through while its
@@ -259,9 +344,29 @@ val inboxFilterPatch = bytecodePatch(
             "invoke-static {}, " +
                 "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableChatDeclutter()V",
         )
-        ChatTitleBarRightBindFingerprint.method.hideCallButtonsAtBind()
+        val titleBar = ChatTitleBarRightBindFingerprint.method
+        val constructor = titleBar.callButtonConstructor()
+        val holder = mutableClassDefBy(constructor.definingClass)
+        val callButtons = holder.methods.singleOrNull {
+            it.name == constructor.name && it.parameterTypes.map(CharSequence::toString) ==
+                constructor.parameterTypes.map(CharSequence::toString)
+        } ?: throw PatchException("Hide inbox items: the chat call button constructor moved.")
+        callButtons.hideCallButtonsAtBind()
+        titleBar.bindStreakCard()
         ChatStickerBannerEnabledFingerprint.method.hideInboxWidget("shouldShowChatStickerBanner")
+        stackedPosts.hideInboxWidget("shouldStackChatPosts")
         gestures.skipChatGestures(gestureRegister)
+        // TikTok's own notes among a chat's messages, and the shortcuts above its message box (#681).
+        ChatTipInsertFingerprint.method.hideChatTips()
+        ChatStickerHintFingerprint.method.hideStickerHints()
+        ChatActionBarViewCreatedFingerprint.method.hideChatActionBar()
+        if (composer.isNotEmpty()) {
+            composer.forEach { (control, method) -> method.bindComposerControl(control) }
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableChatComposer()V",
+            )
+        }
 
         // The group chat prompt at the top of the Inbox. Returning before the update leaves the
         // banner at the INIT state it is built with, which shows nothing.
@@ -302,13 +407,15 @@ val inboxFilterPatch = bytecodePatch(
         }
         // Stories from accounts the viewer doesn't follow, in the same tray (#462), in the
         // Following feed's tray and in the full-screen viewer either tray opens (#449).
-        if (storyBind != null || storyViewer != null) {
+        if (storyBind != null || storyViewer != null || storyViewerPages != null) {
             storyBind?.reportInboxStoryBind(PATCH_NAME)
             storyViewer?.let { (pages, list, followingBind) ->
                 pages.forEach { it.dropSuggestedStoryPages(PATCH_NAME) }
                 list.filterStoryViewerList(PATCH_NAME)
                 followingBind.reportInboxStoryBind(PATCH_NAME)
             }
+            // The extension filters only a viewer whose model holds a tray's items.
+            storyViewerPages?.filterStoryViewerList(PATCH_NAME, "onStoryViewerRead", "storyViewerPages")
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableInboxSuggestedStories()V",
@@ -328,8 +435,8 @@ val inboxFilterPatch = bytecodePatch(
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableInboxThoughts()V",
             )
         }
-        if (uploadCard != null) {
-            uploadCard.dropStoryUploadCard(PATCH_NAME)
+        if (storyCards != null) {
+            storyCards.forEach { it.dropStoryUploadCard(PATCH_NAME) }
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableStoryUploadCard()V",
@@ -346,6 +453,14 @@ val inboxFilterPatch = bytecodePatch(
             )
         }
 
+        if (storyOrder != null) {
+            mutableClassDefBy(FEED_STORY_LIST_MODEL).methods.add(storyOrder.bridge)
+            storyOrder.install()
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableFollowingStoryOrder()V",
+            )
+        }
         if (storyRing != null) {
             storyRing.first.recolorStoryRing(PATCH_NAME)
             storyRing.second.passOwnRingColors(PATCH_NAME)
@@ -354,6 +469,9 @@ val inboxFilterPatch = bytecodePatch(
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableStoryRingColor()V",
             )
         }
+
+        // Not a switch: the header's icons only move when TikTok's back arrow is drawn over them.
+        headerIcons?.clearInboxHeaderArrow(PATCH_NAME)
 
         // TikTok's own filter tabs above the chat list, which it gives creator and business
         // accounts. The Inbox is told the creator mode while the stored mode stays personal.
@@ -385,12 +503,38 @@ val inboxFilterPatch = bytecodePatch(
             )
         }
 
+        if (unread != null) {
+            unread()
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableUnreadCounts()V",
+            )
+        }
+
         // The time under each chat message, from the message each row bind just padded.
         if (messageTimes != null) {
             messageTimes.install(PATCH_NAME)
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableMessageTimes()V",
+            )
+        }
+
+        // The time a message was read, in the Seen line under its chat (#754).
+        if (seenTimes != null) {
+            seenTimes.install(PATCH_NAME)
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableSeenTimes()V",
+            )
+        }
+
+        // Who blocked you, from the contacts and profiles TikTok loads anyway (#550).
+        if (blockNotices != null) {
+            blockNotices.install()
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableBlockNotices()V",
             )
         }
 

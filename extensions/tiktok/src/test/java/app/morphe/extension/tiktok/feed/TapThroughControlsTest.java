@@ -67,11 +67,11 @@ public class TapThroughControlsTest {
     public void setUp() {
         Utils.setContext(RuntimeEnvironment.getApplication());
         VideoOverlayHider.resolveForTests("view_rootview", CELL_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:mxr", COLUMN_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:dcc", FRAME_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:n1g", COLUMN_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:dis", FRAME_ID);
         VideoOverlayHider.resolveForTests("videomusiccoverblock", COVER_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:mxf", SEARCH_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:wfq", PHOTO_EXIT_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:n15", SEARCH_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:wjw", PHOTO_EXIT_ID);
         Settings.HIDE_CLEAR_DISPLAY_CONTROLS.save(false);
         overlays = SettingsStatus.videoOverlaysEnabled;
         SettingsStatus.videoOverlaysEnabled = true;
@@ -87,11 +87,11 @@ public class TapThroughControlsTest {
         Settings.HIDE_CLEAR_DISPLAY_CONTROLS.save(false);
         SettingsStatus.videoOverlaysEnabled = overlays;
         VideoOverlayHider.resolveForTests("view_rootview", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:mxr", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:dcc", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:n1g", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:dis", 0);
         VideoOverlayHider.resolveForTests("videomusiccoverblock", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:mxf", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:wfq", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:n15", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:wjw", 0);
         ClearDisplayShownControls.resetForTests();
     }
 
@@ -403,6 +403,77 @@ public class TapThroughControlsTest {
         }
     }
 
+    @Test public void anOffscreenOrReattachedCellForgetsItsOldVisibleButtons() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            activity = controller.get();
+            Utils.setContext(activity);
+            FrameLayout pager = new FrameLayout(activity);
+            FrameLayout cell = new FrameLayout(activity);
+            cell.setId(CELL_ID);
+            FrameLayout rail = new FrameLayout(activity);
+            rail.setId(COLUMN_ID);
+            View share = new View(activity);
+            View reply = new View(activity);
+            rail.addView(share);
+            rail.addView(reply);
+            cell.addView(rail, new FrameLayout.LayoutParams(120, 450));
+            pager.addView(cell);
+            activity.setContentView(pager);
+            VideoOverlayHider.install(activity);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            Settings.FADE_CONTROLS_OPACITY.save(50);
+            for (String route : new String[]{"offscreen", "next clear", "detach", "early clear", "early clear then detach"}) {
+                share.setVisibility(View.VISIBLE);
+                share.setAlpha(1f);
+                reply.setVisibility(View.VISIBLE);
+                reply.setAlpha(1f);
+                cell.setTranslationY(0f);
+                VideoOverlayHider.applyTo(activity);
+                clear(true);
+                share.setVisibility(View.GONE);
+                share.setAlpha(0f);
+                reply.setVisibility(View.GONE);
+                reply.setAlpha(0f);
+                frameDrawn();
+                assertEquals(View.VISIBLE, share.getVisibility());
+                assertEquals(1f, share.getAlpha(), 0f);
+                assertEquals(View.VISIBLE, reply.getVisibility());
+                // A new clear can arrive mid-swipe. Going up leaves the old rail's top
+                // outside the scan, going down includes it in both snapshots.
+                boolean recaptured = route.equals("early clear then detach");
+                cell.setTranslationY(cell.getHeight() * (recaptured ? 0.5f : -0.5f));
+                if (route.startsWith("early clear")) clear(true);
+                frameDrawn();
+                assertEquals("a partial swipe keeps the controls", View.VISIBLE, share.getVisibility());
+                // The next bind updates Reply but leaves the unavailable Share button alone.
+                reply.setVisibility(View.INVISIBLE);
+                reply.setAlpha(0.4f);
+                if (route.equals("detach") || recaptured) {
+                    pager.removeView(cell);
+                    pager.addView(cell);
+                } else {
+                    cell.setTranslationY(-cell.getHeight());
+                    if (route.equals("next clear")) clear(true);
+                    frameDrawn();
+                }
+                cell.setTranslationY(0f);
+                frameDrawn();
+                assertEquals("the next post doesn't offer Share", View.GONE, share.getVisibility());
+                assertEquals(0f, share.getAlpha(), 0f);
+                assertEquals(View.INVISIBLE, reply.getVisibility());
+                assertEquals(0.4f, reply.getAlpha(), 0f);
+                share.setAlpha(1f);
+                share.setVisibility(View.VISIBLE);
+                frameDrawn();
+                assertEquals("a new bind can offer Share again", View.VISIBLE, share.getVisibility());
+                share.setVisibility(View.GONE);
+                frameDrawn();
+                assertEquals("the old hold is gone", View.GONE, share.getVisibility());
+                clear(false);
+            }
+        }
+    }
+
     /**
      * TikTok's Clear display puts each button wrapper in the rail's column at 0 and GONE, and the
      * caption frame and the music disc GONE (emulator, 47.1.4, 2026-10-10), so the faded column
@@ -539,7 +610,7 @@ public class TapThroughControlsTest {
     @Test
     public void theFadeAndTheFadedClearDisplayReachThe474RailColumn() {
         int stripId = 0x7f0a0f07;
-        VideoOverlayHider.resolveForTests("48.2.1:mxr", COLUMN_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:n1g", COLUMN_ID);
         VideoOverlayHider.resolveForTests("47.4.3:mud", stripId);
         try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
             activity = controller.get();
@@ -589,7 +660,7 @@ public class TapThroughControlsTest {
             assertEquals(View.VISIBLE, strip.getVisibility());
         } finally {
             VideoOverlayHider.resolveForTests("47.4.3:mud", 0);
-            VideoOverlayHider.resolveForTests("48.2.1:mxr", 0);
+            VideoOverlayHider.resolveForTests("48.3.3:n1g", 0);
         }
     }
 

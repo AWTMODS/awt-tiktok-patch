@@ -107,7 +107,8 @@ public final class LiveMenuSheet {
     public static void fromSharePanel() {
         Activity host = LiveRecordChip.hostActivity();
         Activity activity = host != null && !host.isFinishing() ? host : Utils.getVisibleActivity();
-        if (showOver(activity, LiveRecordChip.pipRoom(activity))) {
+        Object page = LiveRecordChip.pipPage(activity);
+        if (showOver(activity, LiveRecordChip.roomOf(page), page)) {
             Logger.printDebug(() -> "LIVE menu: opened from the share panel");
         }
     }
@@ -122,11 +123,15 @@ public final class LiveMenuSheet {
      * Main thread only.
      */
     public static boolean showOver(Activity activity, Object room) {
+        return showOver(activity, room, null);
+    }
+
+    public static boolean showOver(Activity activity, Object room, Object page) {
         try {
             if (activity == null || activity.isFinishing()) return false;
             Object player = LiveWindowMenu.player();
             List<LiveWindowMenu.Row> rows = LiveWindowMenu.screenRows(room, LiveRecordChip.pipButtonState(),
-                    player != null, LiveWindowMenu.playing(player));
+                    player != null, LiveWindowMenu.playing(player), page);
             if (rows.isEmpty()) {
                 Logger.printInfo(() -> "LIVE menu: no room to show it for");
                 Utils.showToastShort(L10n.t("No LIVE found. Reopen the LIVE."));
@@ -138,7 +143,7 @@ public final class LiveMenuSheet {
             LiveMenuSheet sheet = new LiveMenuSheet(activity, rows, row -> {
                 if (!row.enabled) return;
                 dialog.dismiss();
-                LiveWindowMenu.act(app, room, row);
+                LiveWindowMenu.act(row.kind == LiveWindowMenu.MESSAGE ? activity : app, room, row);
             }, dialog::dismiss);
             dialog.setTitle(L10n.t("Hushfeed menu"));
             dialog.setContentView(sheet.screen);

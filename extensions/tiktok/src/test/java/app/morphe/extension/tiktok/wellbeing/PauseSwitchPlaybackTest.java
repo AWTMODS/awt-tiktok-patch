@@ -91,8 +91,8 @@ public class PauseSwitchPlaybackTest {
         ReflectionHelpers.callStaticMethod(CurrentVideoAuthor.class, "resetForTests");
         SessionPlaybackHold.nativeForTests = null;
         String pkg = RuntimeEnvironment.getApplication().getPackageName();
-        FeedVisibility.resolveForTests(pkg, "48.2.1:rby", 0);
-        FeedVisibility.resolveForTests(pkg, "48.2.1:y4z", 0);
+        FeedVisibility.resolveForTests(pkg, "48.3.3:rf9", 0);
+        FeedVisibility.resolveForTests(pkg, "48.3.3:y9_", 0);
     }
 
     private static void resetSettings() {
@@ -1050,6 +1050,49 @@ public class PauseSwitchPlaybackTest {
         idle();
     }
 
+    @Test public void returningThroughAPhotoToTheSameInlineCommentsPausesAgainWithoutABind() {
+        returnToDetailComments(false);
+    }
+
+    @Test public void returningThroughAPhotoToTheSameDialogPausesAgainWithoutABind() {
+        returnToDetailComments(true);
+    }
+
+    private void returnToDetailComments(boolean dialog) {
+        Settings.PAUSE_ON_COMMENTS.save(true);
+        Object page = new Object();
+        try (var owner = Robolectric.buildActivity(HostActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setActivity(activity);
+            addNativeDetailPage(activity, page);
+            NativeController video = playing("activity-video");
+            Dialog sheet = dialog ? openSheet(activity) : null;
+            FrameLayout panel = dialog ? null : panelIn(activity, true);
+            PausePlayback.onCommentCellBound(dialog ? cellIn(sheet) : panel.getChildAt(1));
+            idle();
+            assertEquals(1, video.manager.pauses);
+
+            // Opening the photo and its profile hides the detail fragment. Closing both
+            // returns to the same sheet without binding another comment or doing a layout.
+            FeedVisibility.onDetailPause(page);
+            FeedVisibility.onDetailVisibility(page, false);
+            NativeController profile = playing("profile-video");
+            assertEquals(0, profile.manager.pauses);
+            video.manager.nativeResume();
+            video.reportProgress();
+            idle();
+            FeedVisibility.onDetailResume(page);
+            FeedVisibility.onDetailVisibility(page, true);
+            video.reportProgress();
+            idle();
+            assertFalse("the video played behind the same sheet on Back", video.manager.isPlaying());
+            if (dialog) sheet.dismiss();
+            else park(panel);
+            idleFor(300);
+            assertTrue("closing comments left the same video stuck", video.manager.isPlaying());
+        } finally { FeedVisibility.onDetailDestroyed(page); }
+    }
+
     @Test public void leavingDetailWhileCommentsCloseDoesNotHoldTheDestination() {
         assertDetailExitClearsItsHold("pause");
     }
@@ -1256,8 +1299,8 @@ public class PauseSwitchPlaybackTest {
         sheet.addView(title, new FrameLayout.LayoutParams(200, 80));
         sheet.addView(new View(activity), new FrameLayout.LayoutParams(200, 80));
         content.addView(sheet, new FrameLayout.LayoutParams(500, 700));
-        FeedVisibility.resolveForTests(activity.getPackageName(), "48.2.1:rby", sheet.getId());
-        FeedVisibility.resolveForTests(activity.getPackageName(), "48.2.1:y4z", title.getId());
+        FeedVisibility.resolveForTests(activity.getPackageName(), "48.3.3:rf9", sheet.getId());
+        FeedVisibility.resolveForTests(activity.getPackageName(), "48.3.3:y9_", title.getId());
         idle();
         if (!up) park(sheet);
         return sheet;

@@ -75,7 +75,7 @@ import app.morphe.extension.shared.settings.AdrmodttPause;
 import app.morphe.extension.shared.ui.Dim;
 
 public class Utils {
-    private static WeakReference<Activity> activityRef = new WeakReference<>(null);
+    private static volatile WeakReference<Activity> activityRef = new WeakReference<>(null);
 
     @SuppressLint("StaticFieldLeak")
     static volatile Context context;
@@ -360,25 +360,6 @@ public class Utils {
                 return;
             }
         }
-    }
-
-    /**
-     * Simulates a delay by doing meaningless calculations.
-     * Used for debugging to verify UI timeout logic.
-     */
-    @SuppressWarnings("UnusedReturnValue")
-    public static long doNothingForDuration(long amountOfTimeToWaste) {
-        final long timeCalculationStarted = System.currentTimeMillis();
-        Logger.printDebug(() -> "Artificially creating delay of: " + amountOfTimeToWaste + "ms");
-
-        long meaninglessValue = 0;
-        while (System.currentTimeMillis() - timeCalculationStarted < amountOfTimeToWaste) {
-            // Could do a thread sleep, but that will trigger an exception if the thread is interrupted.
-            meaninglessValue += Long.numberOfLeadingZeros((long) Math.exp(Math.random()));
-        }
-        // Return the value, otherwise the compiler or VM might optimize and remove the meaningless time wasting work,
-        // leaving an empty loop that hammers on the System.currentTimeMillis native call.
-        return meaninglessValue;
     }
 
     public static boolean containsAny(String value, String... targets) {
@@ -848,32 +829,19 @@ public class Utils {
                 Logger.printException(() -> "Cannot show toast (context is null): " + messageToToast);
             } else {
                 Logger.printDebug(() -> "Showing toast: " + messageToToast);
-                Toast toast = Toast.makeText(currentContext, messageToToast, toastDuration);
-                shownToasts.addLast(toast);
-                while (shownToasts.size() > SHOWN_TOASTS_KEPT) shownToasts.removeFirst();
-                toast.show();
+                ToastText.show(currentContext, messageToToast, toastDuration);
             }
         });
     }
 
     /**
-     * The toasts that may still be up or waiting their turn, oldest first, for
-     * {@link #cancelToasts()}. Android shows an app's toasts one after another, so keeping only
-     * the newest missed the one on screen: a toast queued behind "Saving" was the one cancelled,
-     * and "Saving" stayed on top of the banner that replaced it. Main thread only.
-     */
-    private static final java.util.ArrayDeque<Toast> shownToasts = new java.util.ArrayDeque<>();
-
-    /** Plenty for one save's worth of toasts. Older ones have long since gone. */
-    private static final int SHOWN_TOASTS_KEPT = 8;
-
-    /**
      * Takes this app's toasts off the screen, the one up and any queued behind it, for something
-     * about to say the next thing in the same spot. Harmless for those already gone. Main thread
-     * only.
+     * about to say the next thing in the same spot. Android shows them one after another, so
+     * cancelling only the newest left "Saving" on top of the banner that replaced it. Harmless for
+     * those already gone. Main thread only.
      */
     public static void cancelToasts() {
-        while (!shownToasts.isEmpty()) shownToasts.removeFirst().cancel();
+        ToastText.cancel();
     }
 
     /**

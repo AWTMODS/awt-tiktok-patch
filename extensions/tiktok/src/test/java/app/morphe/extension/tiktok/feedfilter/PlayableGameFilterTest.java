@@ -46,6 +46,10 @@ import org.robolectric.annotation.Config;
 public class PlayableGameFilterTest {
     private static final String FEED = "FeedItemList:response";
     private static final int PLAYABLE = 260;
+    /** MINIS_ANCHOR's type in TikTok's anchor type enum (48.3.3's LX/08vj;, "tt_minis"). */
+    private static final int MINIS = 96;
+    /** The mini app type MicroAppInfo.isGame() answers yes for, in 48.2.3 and 48.3.2. */
+    private static final int MICRO_APP_GAME = 2;
 
     private boolean before;
     private boolean debug;
@@ -86,6 +90,48 @@ public class PlayableGameFilterTest {
                 item("above", PLAYABLE + 1), item("second game", PLAYABLE))));
     }
 
+    /**
+     * #697: an ordinary video that links a TikTok Minis game carries an anchor of type 96, the
+     * MINIS_ANCHOR TikTok's own share link builder looks for. It goes with the switch on, bare or
+     * wrapped in an Anchor, while other anchors and the neighbouring types stay.
+     */
+    @Test public void aVideoLinkingAMinisGameLeavesWithTheSwitchOn() {
+        Settings.HIDE_PLAYABLE_GAMES.save(true);
+        assertEquals(Arrays.asList("plain", "other anchor", "below", "above", "no anchors"), survivors(page(
+                anchored("minis", new Anchor(MINIS)),
+                item("plain", 0),
+                anchored("other anchor", new Anchor(0)),
+                anchored("wrapped minis", new Anchor(0), new Wrapped(new Anchor(MINIS))),
+                anchored("below", new Anchor(MINIS - 1)),
+                anchored("above", new Anchor(MINIS + 1)),
+                anchored("no anchors"))));
+    }
+
+    @Test public void aMinisVideoStaysUntilTheSwitchIsOn() {
+        Settings.HIDE_PLAYABLE_GAMES.save(false);
+        assertEquals(Arrays.asList("minis", "plain", "single", "card"), survivors(page(
+                anchored("minis", new Anchor(MINIS)), item("plain", 0),
+                single("single", new Wrapped(new Anchor(MINIS))), carded("card", MICRO_APP_GAME))));
+    }
+
+    /**
+     * #697 on 48.3.3: the Minis anchor can come as the post's single anchor, and a game can be
+     * linked through TikTok's mini app card, whose type 2 is a game. Both go with the switch on.
+     * A mini app that isn't a game, and another single anchor, stay. The game posts carry the
+     * reporter's three video ids.
+     */
+    @Test public void aGameLinkedByItsSingleAnchorOrAMiniAppCardLeaves() {
+        Settings.HIDE_PLAYABLE_GAMES.save(true);
+        assertEquals(Arrays.asList("app card", "other app card", "other single anchor", "plain"), survivors(page(
+                single("7698173025031589133", new Wrapped(new Anchor(MINIS))),
+                carded("7703594724397026578", MICRO_APP_GAME),
+                single("7707190574524271892", new Anchor(MINIS)),
+                carded("app card", 1),
+                carded("other app card", 3),
+                single("other single anchor", new Wrapped(new Anchor(0))),
+                item("plain", 0))));
+    }
+
     @Test public void theExportNamesTheFilterThatTookIt() {
         Settings.HIDE_PLAYABLE_GAMES.save(true);
         survivors(page(item("game", PLAYABLE), item("video", 0)));
@@ -123,6 +169,51 @@ public class PlayableGameFilterTest {
         CreatorExceptionsTest.Item item = new CreatorExceptionsTest.Item(aid);
         item.awemeType = awemeType;
         return item;
+    }
+
+    private static Aweme anchored(String aid, Object... anchors) {
+        CreatorExceptionsTest.Item item = new CreatorExceptionsTest.Item(aid);
+        item.anchors = new ArrayList<>(Arrays.asList(anchors));
+        return item;
+    }
+
+    private static Aweme single(String aid, Object anchor) {
+        CreatorExceptionsTest.Item item = new CreatorExceptionsTest.Item(aid);
+        item.anchor = anchor;
+        return item;
+    }
+
+    private static Aweme carded(String aid, int microAppType) {
+        CreatorExceptionsTest.Item item = new CreatorExceptionsTest.Item(aid);
+        item.microAppInfo = new MicroApp(microAppType);
+        return item;
+    }
+
+    /** MicroAppInfo, TikTok's mini app card, by the type its own isGame() reads. */
+    public static final class MicroApp {
+        private final int type;
+
+        MicroApp(int type) { this.type = type; }
+
+        public int getType() { return type; }
+    }
+
+    /** AnchorCommonStruct's type, the one member the filter reads. */
+    public static final class Anchor {
+        private final int type;
+
+        Anchor(int type) { this.type = type; }
+
+        public int getType() { return type; }
+    }
+
+    /** An Anchor, which wraps its AnchorCommonStruct as anchorInfo. */
+    public static final class Wrapped {
+        private final Anchor anchorInfo;
+
+        Wrapped(Anchor anchorInfo) { this.anchorInfo = anchorInfo; }
+
+        public Anchor getAnchorInfo() { return anchorInfo; }
     }
 
     private static FeedItemList page(Aweme... items) {

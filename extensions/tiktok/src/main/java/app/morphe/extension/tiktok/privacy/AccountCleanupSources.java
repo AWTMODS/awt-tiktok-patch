@@ -14,12 +14,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.tiktok.SignedInUser;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
+import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.privacy.CleanupRunner.End;
 import app.morphe.extension.tiktok.privacy.CleanupRunner.Failure;
 import app.morphe.extension.tiktok.privacy.CleanupRunner.Page;
@@ -37,7 +40,8 @@ import app.morphe.extension.tiktok.privacy.CleanupRunner.Source;
  * <p>Comments have no service of their own in the app: the comment history is a web page. Its
  * list and the comment panel's delete go out through TikTok's general request service instead,
  * made on the same client as the liked-videos list (#442). So do the unfollows for the accounts
- * that don't follow you back, with the form a profile's Unfollow posts.</p>
+ * that don't follow you back, with the form a profile's Unfollow posts, and the Activity page's
+ * notifications and their delete (#622).</p>
  */
 public final class AccountCleanupSources {
     /** Items asked for a page, what TikTok's own lists ask for. */
@@ -60,6 +64,17 @@ public final class AccountCleanupSources {
     static final String FOLLOW = "/aweme/v1/commit/follow/user/";
     /** What a post's own Delete sends, for a post of yours (#487). */
     static final String POST_DELETE = "/aweme/v1/aweme/delete/";
+    /** What the Activity page reads its notifications with (48.2.3 NotificationApi$Api.LJJL, #622). */
+    static final String NOTICE_LIST = "/aweme/v1/notice/multi/";
+    /** System notifications have a separate box (48.3.3 NotificationApi$Api.LJJJJIZL). */
+    static final String SYSTEM_NOTICES = "/tiktok/notice/system_notice_box/v1/";
+    /** What deleting one notification sends, its id in the query (48.2.3 NotificationApi$Api.LJJJJJ). */
+    static final String NOTICE_DELETE = "/aweme/v1/notice/del/";
+    /**
+     * The notice group the Activity page's "All activity" list asks for: every kind of
+     * notification in one list (48.3.3 X.0BnB.LIZJ, also {@code NoticeKinds}' default group).
+     */
+    static final int ALL_ACTIVITY_GROUP = 602;
 
     static final String UPVOTE_API = "com.ss.android.ugc.aweme.upvote.api.UpvoteApi";
     static final String STORY_API = "com.ss.android.ugc.aweme.story.api.StoryApi";
@@ -67,7 +82,31 @@ public final class AccountCleanupSources {
     static final String FEED_ACTION_API = "com.ss.android.ugc.aweme.feed.api.FeedActionApi";
 
     /** What a run empties. NOT_FOLLOWING_BACK unfollows the accounts a check found first. */
-    public enum Kind { REPOSTS, LIKES, FAVORITES, COMMENTS, NOT_FOLLOWING_BACK }
+    public enum Kind { REPOSTS, LIKES, FAVORITES, COMMENTS, NOT_FOLLOWING_BACK, NOTIFICATIONS, NOTIFICATIONS_AND_SYSTEM }
+
+    /** One signed-in account's last native System notifications entrance. No notice contents. */
+    private static final class SystemBox {
+        final String owner;
+        final int group;
+
+        SystemBox(String owner, int group) {
+            this.owner = owner;
+            this.group = group;
+        }
+    }
+
+    private static volatile SystemBox systemBox;
+
+    public static void rememberSystemBox(int group) {
+        String uid = SignedInUser.id();
+        systemBox = uid != null && group > 0 && NoticeKinds.ofGroup(group) == NoticeKinds.Kind.OTHER
+                ? new SystemBox(uid, group) : null;
+    }
+
+    static int systemGroup(String uid) {
+        SystemBox box = systemBox;
+        return box != null && box.owner.equals(uid) ? box.group : 0;
+    }
 
     /** The services a run talks to, so a test can stand in for TikTok's. */
     interface Services {
@@ -96,17 +135,41 @@ public final class AccountCleanupSources {
         }
     }
 
+    /**
+     * What the run's log calls a comment with no text, from what the history says it holds, the way
+     * TikTok's own Comment history page marks them (#650). Translated as the log shows them.
+     */
+    static final String STICKER_LABEL = "[Sticker]";
+    static final String VOICE_LABEL = "[Voice comment]";
+    static final String NO_TEXT_LABEL = "[No text]";
+
+    static boolean mediaLabel(String label) {
+        return STICKER_LABEL.equals(label) || VOICE_LABEL.equals(label) || NO_TEXT_LABEL.equals(label);
+    }
+
     /** One of your comments as the comment history lists it. */
     public static final class Comment {
         public final String cid;
         public final String text;
         /** When it was posted, in seconds, or 0 when the list didn't say. */
         public final long postedSeconds;
+        /** For one with no text, what it holds (one of the labels above), or null. */
+        final String media;
 
         Comment(String cid, String text, long postedSeconds) {
+            this(cid, text, postedSeconds, null);
+        }
+
+        Comment(String cid, String text, long postedSeconds, String media) {
             this.cid = cid;
             this.text = text;
             this.postedSeconds = postedSeconds;
+            this.media = media;
+        }
+
+        /** What the run's log calls it: its text, or what it holds when it has none. */
+        String label() {
+            return text == null || text.trim().isEmpty() ? media : text;
         }
     }
 
@@ -246,6 +309,12 @@ public final class AccountCleanupSources {
             case COMMENTS:
                 source = comments(services);
                 break;
+            case NOTIFICATIONS_AND_SYSTEM:
+                source = bothNoticeBoxes(services, systemGroup(uid));
+                break;
+            case NOTIFICATIONS:
+                source = notifications(services);
+                break;
             case NOT_FOLLOWING_BACK:
                 // Only the accounts a check found are ever unfollowed: see unfollowFor.
                 throw new Failure(End.UNSUPPORTED, "unfollowing needs the checked accounts");
@@ -258,9 +327,15 @@ public final class AccountCleanupSources {
 
     /** The comments picked from the history, for the account signed in now. */
     static Source pickedCommentsFor(Collection<String> cids, Services services) throws Failure {
+        return pickedCommentsFor(cids, null, null, services);
+    }
+
+    /** As above, with each comment's time and text when the picker had them. */
+    static Source pickedCommentsFor(Collection<String> cids, Map<String, Long> times, Map<String, String> texts,
+            Services services) throws Failure {
         String uid = SignedInUser.id();
         if (uid == null) throw new Failure(End.STOPPED, "signed out");
-        return sameAccount(uid, pickedComments(services, cids));
+        return sameAccount(uid, pickedComments(services, cids, times, texts));
     }
 
     /** Posts of yours picked on a grid, for the account signed in now. */
@@ -291,9 +366,15 @@ public final class AccountCleanupSources {
 
     /** The accounts a check found not following back (id to secure id), for the account signed in now. */
     static Source unfollowFor(Map<String, String> accounts, Services services) throws Failure {
+        return unfollowFor(accounts, null, services);
+    }
+
+    /** As above, with each account's handle by id for the run's log, when the check had them. */
+    static Source unfollowFor(Map<String, String> accounts, Map<String, String> handles, Services services)
+            throws Failure {
         String uid = SignedInUser.id();
         if (uid == null) throw new Failure(End.STOPPED, "signed out");
-        return sameAccount(uid, unfollow(services, accounts));
+        return sameAccount(uid, unfollow(services, accounts, handles));
     }
 
     static Source sameAccount(String uid, Source source) {
@@ -353,7 +434,8 @@ public final class AccountCleanupSources {
                 Object body = TikTokCalls.await(TikTokCalls.call(
                         services.reposts(), REPOST_LIST, "getRepostVideoListMerged", query));
                 TikTokCalls.checkStatus(body);
-                return new Page(ids(TikTokCalls.listIn(body, "repostList")), repostTimes(body, uid),
+                List<?> videos = TikTokCalls.listIn(body, "repostList");
+                return new Page(ids(videos), repostTimes(body, uid), captions(videos),
                         offset + PAGE, TikTokCalls.flagIn(body, "hasMore"));
             }
 
@@ -389,7 +471,7 @@ public final class AccountCleanupSources {
                         services.likedList(), LIKED_LIST, null, query));
                 TikTokCalls.checkStatus(body);
                 List<?> items = TikTokCalls.listIn(body, "items");
-                return new Page(ids(items), videoTimes(items),
+                return new Page(ids(items), videoTimes(items), captions(items),
                         TikTokCalls.longIn(body, "maxCursor", cursor), TikTokCalls.flagIn(body, "hasMore"));
             }
 
@@ -421,7 +503,7 @@ public final class AccountCleanupSources {
                         services.favorites(), FAVORITES_LIST, null, query));
                 TikTokCalls.checkStatus(body);
                 List<?> items = TikTokCalls.listIn(body, "items");
-                return new Page(ids(items), videoTimes(items),
+                return new Page(ids(items), videoTimes(items), captions(items),
                         TikTokCalls.longIn(body, "maxCursor", cursor), TikTokCalls.flagIn(body, "hasMore"));
             }
 
@@ -461,11 +543,13 @@ public final class AccountCleanupSources {
                 Comments page = commentPage(services, offset);
                 List<String> cids = new ArrayList<>();
                 Map<String, Long> times = new HashMap<>();
+                Map<String, String> texts = new HashMap<>();
                 for (Comment comment : page.comments) {
                     cids.add(comment.cid);
                     if (comment.postedSeconds > 0) times.put(comment.cid, comment.postedSeconds);
+                    texts.put(comment.cid, comment.label());
                 }
-                return new Page(cids, times, page.next, page.more);
+                return new Page(cids, times, texts, page.next, page.more);
             }
 
             @Override
@@ -480,13 +564,213 @@ public final class AccountCleanupSources {
         };
     }
 
+    /**
+     * Notifications are listed newest first the way the Activity page's "All activity" list reads
+     * them, a page at a time by the time of the oldest one so far, and deleted one at a time with
+     * the request TikTok's own delete sends (#622). TikTok has no request that clears them all.
+     */
+    static Source notifications(Services services) {
+        return new Source() {
+            @Override
+            public Page fetch(long maxTime) throws Failure {
+                return noticePage(activityNotices(services, maxTime));
+            }
+
+            @Override
+            public void remove(String nid) throws Failure {
+                deleteNotice(services, nid);
+            }
+        };
+    }
+
+    private static JSONObject activityNotices(Services services, long maxTime) throws Failure {
+        Map<String, String> query = new LinkedHashMap<>();
+        query.put("group_list", noticeGroupList(ALL_ACTIVITY_GROUP, maxTime));
+        query.put("scenario", "0");
+        return noticeGroup(answered(get(services.network(), NOTICE_LIST, query)), ALL_ACTIVITY_GROUP);
+    }
+
+    private static Page noticePage(JSONObject group) {
+        List<String> nids = new ArrayList<>();
+        Map<String, Long> times = new HashMap<>();
+        long oldest = 0L;
+        JSONArray list = group == null ? null : group.optJSONArray("notice_list");
+        if (list != null) {
+            for (int index = 0; index < list.length(); index++) {
+                JSONObject notice = list.optJSONObject(index);
+                if (notice == null) continue;
+                String nid = notice.optString("nid", "");
+                if (nid.isEmpty()) continue;
+                nids.add(nid);
+                long time = noticeSeconds(notice.optLong("create_time", 0L));
+                if (time <= 0) continue;
+                times.put(nid, time);
+                if (oldest == 0L || time < oldest) oldest = time;
+            }
+        }
+        if (group == null) return new Page(nids, times, 0, false);
+        // The next page starts where this one's oldest left off, as the page's own Load more asks.
+        long next = group.optLong("min_time", 0L);
+        if (next <= 0) next = oldest;
+        return new Page(nids, times, next, flag(group.opt("has_more")));
+    }
+
+    /**
+     * #622. TikTok gives System notifications their own list. Read both first pages before
+     * deleting anything. Each fetch makes at most one request, so the runner can stop, pace
+     * and recheck the account between them. The two lists share the same notice ids.
+     */
+    private static Source bothNoticeBoxes(Services services, int group) throws Failure {
+        if (group == 0) throw new Failure(End.UNSUPPORTED, "no system notification group");
+        return new Source() {
+            // Positive cursors are Activity timestamps. System pages have their own string cursor.
+            private static final long ACTIVITY = -1L, SYSTEM = -2L;
+            private JSONObject system;
+            private boolean startedSystem;
+
+            @Override
+            public Page fetch(long cursor) throws Failure {
+                if (cursor == 0) {
+                    system = systemNotices(services, group, null);
+                    return new Page(Collections.emptyList(), ACTIVITY, true);
+                }
+                if (cursor >= ACTIVITY) {
+                    long maxTime = cursor == ACTIVITY ? 0 : cursor;
+                    JSONObject activity = activityNotices(services, maxTime);
+                    requireGroup(activity, ALL_ACTIVITY_GROUP);
+                    Page page = noticePage(activity);
+                    if (page.more && (page.next <= 0 || (maxTime > 0 && page.next >= maxTime))) {
+                        throw new Failure(End.UNSUPPORTED, "Activity list didn't advance");
+                    }
+                    return new Page(page.ids, page.times, page.more ? page.next : SYSTEM, true);
+                }
+                // CleanupRunner re-reads a page after successful removals. Unlike an offset,
+                // the server's system cursor points past the whole page even after a delete.
+                if (startedSystem) {
+                    if (!flag(system.opt("has_more"))) return new Page(Collections.emptyList(), cursor, false);
+                    system = systemNotices(services, group, system);
+                }
+                startedSystem = true;
+                Page page = noticePage(system);
+                return new Page(page.ids, page.times, cursor - 1, page.more);
+            }
+
+            @Override
+            public void remove(String nid) throws Failure {
+                deleteNotice(services, nid);
+            }
+        };
+    }
+
+    private static boolean validNoticeId(Object id) {
+        if (id instanceof Integer || id instanceof Long) return true;
+        if (!(id instanceof String value) || value.isEmpty() || "null".equalsIgnoreCase(value)) return false;
+        // A notice id is opaque. Reject blank or broken values without rewriting valid punctuation.
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (Character.isWhitespace(c) || Character.isSpaceChar(c) || Character.isISOControl(c)) return false;
+        }
+        return true;
+    }
+
+    private static void requireGroup(JSONObject list, int group) throws Failure {
+        if (list == null || list.optInt("group", -1) != group || list.optJSONArray("notice_list") == null) {
+            throw new Failure(End.UNSUPPORTED, "notification list missing or wrong group");
+        }
+        JSONArray notices = list.optJSONArray("notice_list");
+        for (int index = 0; index < notices.length(); index++) {
+            JSONObject notice = notices.optJSONObject(index);
+            Object id = notice == null ? null : notice.opt("nid");
+            if (!validNoticeId(id)) {
+                throw new Failure(End.UNSUPPORTED, "invalid notification id");
+            }
+        }
+    }
+
+    /** 48.3.3 SystemNotificationListViewModel.onRefresh and Pb3 use a single MultiNotice. */
+    private static JSONObject systemNotices(Services services, int group, JSONObject previous) throws Failure {
+        Map<String, String> query = new LinkedHashMap<>();
+        try {
+            JSONObject request = new JSONObject();
+            request.put("group", group);
+            request.put("count", PAGE);
+            request.put("is_mark_read", 0);
+            request.put("max_time", previous == null ? 0 : previous.optLong("max_time"));
+            request.put("min_time", previous == null ? 0 : previous.optLong("min_time"));
+            request.put("cursor", previous == null ? "" : previous.optString("cursor"));
+            long read = previous == null ? 0 : previous.optLong("common_last_read_time");
+            if (read > 0) request.put("first_read_time_in_session", read);
+            query.put("group", request.toString());
+            // 48.3.3 X.16XW always requests the tabbed box. Leave optional presentation flags alone.
+            query.put("experiment_params", "[{\"key\":\"system_notice_unsubscribe_experiment\",\"value\":\"1\"},"
+                    + "{\"key\":\"enable_system_notice_box_tab\",\"value\":\"1\"}]");
+        } catch (JSONException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+        JSONObject list = answered(get(services.network(), SYSTEM_NOTICES, query)).optJSONObject("notice_list");
+        requireGroup(list, group);
+        if (flag(list.opt("has_more"))) {
+            String cursor = list.optString("cursor", "");
+            long min = list.optLong("min_time");
+            if ((cursor.isEmpty() || (previous != null && cursor.equals(previous.optString("cursor"))))
+                    && (min <= 0 || (previous != null && min >= previous.optLong("min_time")))) {
+                throw new Failure(End.UNSUPPORTED, "system notification list didn't advance");
+            }
+        }
+        return list;
+    }
+
+    /**
+     * The {@code group_list} the Activity page sends: one group's request as a JSON list, newest
+     * first from {@code maxTime} (0 for the newest), with the page size its own list asks for.
+     * Listing items for a date range must not mark the rest read.
+     */
+    static String noticeGroupList(int group, long maxTime) {
+        try {
+            JSONObject request = new JSONObject();
+            request.put("count", PAGE);
+            request.put("group", group);
+            request.put("is_mark_read", 0);
+            request.put("max_time", maxTime);
+            request.put("min_time", 0);
+            return new JSONArray().put(request).toString();
+        } catch (JSONException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    /** The answer's list for {@code group}, or its only list when none names a group. */
+    static JSONObject noticeGroup(JSONObject body, int group) {
+        JSONArray lists = body.optJSONArray("notice_lists");
+        if (lists == null) return null;
+        JSONObject unnamed = null;
+        for (int index = 0; index < lists.length(); index++) {
+            JSONObject list = lists.optJSONObject(index);
+            if (list == null) continue;
+            if (list.optInt("group", -1) == group) return list;
+            if (!list.has("group") && unnamed == null) unnamed = list;
+        }
+        return unnamed;
+    }
+
+    /** A notification's time in seconds, from seconds or, should a list give them, milliseconds. */
+    static long noticeSeconds(long time) {
+        return time > 100_000_000_000L ? time / 1000L : time;
+    }
+
     /** The comments picked from the history, as one page that's gone once each is deleted. */
     static Source pickedComments(Services services, Collection<String> cids) {
+        return pickedComments(services, cids, null, null);
+    }
+
+    /** As above, with each comment's text and time from the history, for the run's log (#650). */
+    static Source pickedComments(Services services, Collection<String> cids, Map<String, Long> times,
+            Map<String, String> texts) {
         List<String> picked = Collections.unmodifiableList(new ArrayList<>(cids));
         return new Source() {
             @Override
             public Page fetch(long cursor) {
-                return new Page(picked, cursor, false);
+                return new Page(picked, times, texts, cursor, false);
             }
 
             @Override
@@ -503,12 +787,24 @@ public final class AccountCleanupSources {
 
     /** The accounts to unfollow as one page that's gone once each is unfollowed. */
     static Source unfollow(Services services, Map<String, String> accounts) {
+        return unfollow(services, accounts, null);
+    }
+
+    /** As above, with each account's handle by id, shown in the run's log as @handle. */
+    static Source unfollow(Services services, Map<String, String> accounts, Map<String, String> handles) {
         Map<String, String> secUids = new LinkedHashMap<>(accounts);
         List<String> uids = Collections.unmodifiableList(new ArrayList<>(secUids.keySet()));
+        Map<String, String> labels = new HashMap<>();
+        if (handles != null) {
+            for (Map.Entry<String, String> handle : handles.entrySet()) {
+                String name = handle.getValue();
+                if (name != null && !name.isEmpty()) labels.put(handle.getKey(), "@" + name);
+            }
+        }
         return new Source() {
             @Override
             public Page fetch(long cursor) {
-                return new Page(uids, cursor, false);
+                return new Page(uids, null, labels, cursor, false);
             }
 
             @Override
@@ -523,6 +819,30 @@ public final class AccountCleanupSources {
      * id when there is one (its plain id otherwise), type 0, and no channel or city.
      */
     static void unfollowOne(Services services, String uid, String secUid) throws Failure {
+        // The form goes in by name: SettingsL10nTest reads a String parameter inside a call named
+        // post, StartupMessage's, as text put on a view.
+        Map<String, String> form = followForm(uid, secUid, "0");
+        JSONObject body = answered(post(services.network(), FOLLOW, form));
+        // The answer carries the follow as it stands now: still following means it didn't take.
+        int now = body.optInt("follow_status", 0);
+        if (now == 1 || now == 2) throw new Failure(End.REFUSED, "still following after unfollow");
+    }
+
+    /**
+     * Follows one account with the same form as {@link #unfollowOne} with type 1, what TikTok's
+     * own Follow posts (#413, #554). An answer that says the account still isn't followed is a
+     * refusal; one that leaves the follow out counts as taken, as TikTok's status code says.
+     */
+    static void followOne(Services services, String uid, String secUid) throws Failure {
+        Map<String, String> form = followForm(uid, secUid, "1");
+        JSONObject body = answered(post(services.network(), FOLLOW, form));
+        if (body.has("follow_status") && body.optInt("follow_status", 0) == 0) {
+            throw new Failure(End.REFUSED, "not following after follow");
+        }
+    }
+
+    /** The account by its secure id when there is one (its plain id otherwise), the type, and no channel or city. */
+    private static Map<String, String> followForm(String uid, String secUid, String type) {
         Map<String, String> form = new LinkedHashMap<>();
         if (secUid == null || secUid.isEmpty()) {
             form.put("user_id", uid);
@@ -530,13 +850,10 @@ public final class AccountCleanupSources {
             form.put("sec_user_id", secUid);
         }
         // 1 follows, 0 unfollows.
-        form.put("type", "0");
+        form.put("type", type);
         form.put("channel_id", "-1");
         form.put("city", "");
-        JSONObject body = answered(post(services.network(), FOLLOW, form));
-        // The answer carries the follow as it stands now: still following means it didn't take.
-        int now = body.optInt("follow_status", 0);
-        if (now == 1 || now == 2) throw new Failure(End.REFUSED, "still following after unfollow");
+        return form;
     }
 
     /** One page of the comment history from {@code offset}, newest first. */
@@ -555,11 +872,58 @@ public final class AccountCleanupSources {
                 if (entry == null) continue;
                 String cid = entry.optString("cid", "");
                 if (cid.isEmpty()) continue;
-                comments.add(new Comment(cid, entry.optString("text", ""), entry.optLong("create_time", 0L)));
+                String text = entry.optString("text", "");
+                comments.add(new Comment(cid, text, postedSeconds(entry, cid),
+                        text.trim().isEmpty() ? mediaOf(entry) : null));
             }
         }
         long next = body.has("offset") ? body.optLong("offset", offset) : offset + COMMENT_PAGE;
         return new Comments(comments, next, flag(body.opt("has_more")));
+    }
+
+    /** Whether the history's entry keys went to the log yet, once a run, for a report. */
+    private static volatile boolean entryKeysLogged;
+
+    /**
+     * When a comment was posted, in seconds: the history entry's {@code create_time} when it has
+     * one, at the top or in a nested {@code comment}, and otherwise the time in the comment's own
+     * id. The 48.1.3 history leaves {@code create_time} out of its entries, so a date range left
+     * every comment as having no date and removed none (#650).
+     */
+    static long postedSeconds(JSONObject entry, String cid) {
+        long time = entry.optLong("create_time", 0L);
+        JSONObject inner = entry.optJSONObject("comment");
+        if (time <= 0 && inner != null) time = inner.optLong("create_time", 0L);
+        if (time > 0) return time;
+        if (!entryKeysLogged) {
+            entryKeysLogged = true;
+            // Key names only, never what's in them.
+            List<String> keys = new ArrayList<>();
+            for (Iterator<String> names = entry.keys(); names.hasNext(); ) keys.add(names.next());
+            Logger.printInfo(() -> "Comment history entry has no create_time; keys " + keys);
+        }
+        return idSeconds(cid);
+    }
+
+    /** The earliest time an id is read as: 2014, before TikTok and musical.ly's ids carried one. */
+    static final long EARLIEST_ID_SECONDS = 1_388_534_400L;
+
+    /**
+     * The time TikTok's ids carry in their top 32 bits, in seconds: the moment the comment, video
+     * or account was made. 0 for an id that isn't a number or holds no believable time.
+     */
+    static long idSeconds(String id) {
+        if (id == null || id.isEmpty() || id.length() > 19) return 0L;
+        long value;
+        try {
+            value = Long.parseLong(id);
+        } catch (NumberFormatException notNumber) {
+            return 0L;
+        }
+        if (value <= 0) return 0L;
+        long seconds = value >>> 32;
+        long latest = System.currentTimeMillis() / 1000L + 86_400L;
+        return seconds >= EARLIEST_ID_SECONDS && seconds <= latest ? seconds : 0L;
     }
 
     /**
@@ -595,15 +959,30 @@ public final class AccountCleanupSources {
         try {
             answered(post(services.network(), COMMENT_DELETE, form));
         } catch (Failure refused) {
-            throw aboutThisCommentOnly(refused) ? refused.forThisItemOnly() : refused;
+            throw aboutThisItemOnly(refused) ? refused.forThisItemOnly() : refused;
+        }
+    }
+
+    /**
+     * Deletes one notification with the request TikTok's own delete sends: a POST with the
+     * notification's id in the query and no form. A code TikTok answers for that notification
+     * alone lets the run skip it, as a comment's does.
+     */
+    static void deleteNotice(Services services, String nid) throws Failure {
+        Map<String, String> query = new LinkedHashMap<>();
+        query.put("notice_id", nid);
+        try {
+            answered(post(services.network(), NOTICE_DELETE, query, new HashMap<>()));
+        } catch (Failure refused) {
+            throw aboutThisItemOnly(refused) ? refused.forThisItemOnly() : refused;
         }
     }
 
     /** The status code TikTok answers a request with when nobody is signed in. */
     static final int SIGNED_OUT_STATUS = 8;
 
-    /** Whether TikTok's refusal names a code about the comment asked for, not the account. */
-    static boolean aboutThisCommentOnly(Failure refused) {
+    /** Whether TikTok's refusal names a code about the comment or notification asked for, not the account. */
+    static boolean aboutThisItemOnly(Failure refused) {
         return refused.end() == End.REFUSED && refused.code() != 0 && refused.code() != SIGNED_OUT_STATUS;
     }
 
@@ -615,9 +994,14 @@ public final class AccountCleanupSources {
 
     /** A form POST through the general request service. */
     private static Object post(Object network, String path, Map<String, String> form) throws Failure {
+        return post(network, path, new HashMap<>(), form);
+    }
+
+    /** A POST through the general request service with a query and a form. */
+    private static Object post(Object network, String path, Map<String, String> query, Map<String, String> form)
+            throws Failure {
         // maxLength (none), url, query, form fields, headers, extra info.
-        return TikTokCalls.await(invoke(network, "doPost", -1, path,
-                new HashMap<String, String>(), form, null, null));
+        return TikTokCalls.await(invoke(network, "doPost", -1, path, query, form, null, null));
     }
 
     private static Object invoke(Object service, String name, Object... arguments) throws Failure {
@@ -654,6 +1038,13 @@ public final class AccountCleanupSources {
         return json;
     }
 
+    /** A history entry with no text: a sticker, a voice comment, or something else (a photo). */
+    private static String mediaOf(JSONObject entry) {
+        if (flag(entry.opt("has_sticker"))) return STICKER_LABEL;
+        if (flag(entry.opt("has_audio"))) return VOICE_LABEL;
+        return NO_TEXT_LABEL;
+    }
+
     private static boolean flag(Object value) {
         if (value instanceof Boolean) return (Boolean) value;
         if (value instanceof Number) return ((Number) value).intValue() != 0;
@@ -672,7 +1063,8 @@ public final class AccountCleanupSources {
 
     /**
      * When each video was posted, by id. The liked and Favorites lists say nothing of when you
-     * liked or saved a video, so a date range goes by this for them (#598).
+     * liked or saved a video, so a date range goes by this for them (#598). A video whose object
+     * gives no time goes by the time in its id, as comments do (#650).
      */
     static Map<String, Long> videoTimes(List<?> items) {
         Map<String, Long> times = new HashMap<>();
@@ -682,9 +1074,24 @@ public final class AccountCleanupSources {
             if (id == null) continue;
             Object video = Reflect.property(item, "getAweme", "aweme");
             long time = seconds(Reflect.property(video != null ? video : item, "getCreateTime", "createTime"));
+            if (time <= 0) time = idSeconds(id);
             if (time > 0) times.put(id, time);
         }
         return times;
+    }
+
+    /** Each video's caption by id, for the run's log (#650). Videos with none are left out. */
+    static Map<String, String> captions(List<?> items) {
+        Map<String, String> captions = new HashMap<>();
+        if (items == null) return captions;
+        for (Object item : items) {
+            String id = TikTokCalls.idOf(item);
+            if (id == null) continue;
+            Object video = Reflect.property(item, "getAweme", "aweme");
+            String caption = Reflect.string(video != null ? video : item, "getDesc", "desc");
+            if (caption != null) captions.put(id, caption);
+        }
+        return captions;
     }
 
     /**

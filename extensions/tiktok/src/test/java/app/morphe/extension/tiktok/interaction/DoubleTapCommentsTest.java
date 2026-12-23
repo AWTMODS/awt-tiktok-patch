@@ -25,6 +25,8 @@ import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.blockauthor.BlockAuthorPatch;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.speed.PlaybackSpeedPatch;
+import com.ss.android.ugc.aweme.feed.model.Aweme;
 
 import com.ss.android.ugc.aweme.common.widget.VerticalViewPager;
 import com.ss.android.ugc.aweme.feed.assem.ability.IVideoCommentAbility;
@@ -457,6 +459,77 @@ public class DoubleTapCommentsTest {
         assertEquals(1, onScreen.presses);
     }
 
+    /** The Following stories tray, by TikTok's two calls on it. */
+    private static final class FakeTray implements GestureActions.Tray {
+        boolean shown = true;
+        int folds;
+
+        @Override public boolean shown(Object owner) { return shown; }
+        @Override public void fold(Object owner) { folds++; }
+    }
+
+    /**
+     * #445: with the stories tray open on Following, a swipe pressed the comment button and
+     * nothing opened. TikTok hides the video's buttons while the tray is out, so the tray folds
+     * first, the way an upward swipe folds it, and the press waits for the buttons to be back.
+     */
+    @Test public void withTheStoriesTrayOpenASwipeFoldsItAndThenOpensTheComments() {
+        GestureActions.Tray original = GestureActions.tray;
+        FakeTray tray = new FakeTray();
+        GestureActions.tray = tray;
+        try {
+            FrameLayout elsewhere = new FrameLayout(activity);
+            root.addView(elsewhere, new FrameLayout.LayoutParams(1, 1));
+            FrameLayout following = new FrameLayout(activity);
+            root.addView(following, new FrameLayout.LayoutParams(PAGE_WIDTH, PAGE_HEIGHT));
+            VerticalViewPager pager = feed(following, "one");
+            CommentAssem onScreen = assem(pager, 0, "one");
+            Object otherOwner = new Object();
+            Object owner = new Object();
+            cellBindings.add(otherOwner);
+            cellBindings.add(owner);
+            GestureActions.registerTray(otherOwner, elsewhere);
+            layOut(root);
+
+            // A tray over some other feed is none of this video's business.
+            GestureActions.swipeCommentsOpener.run();
+            assertEquals(0, tray.folds);
+            assertEquals(1, onScreen.presses);
+
+            GestureActions.registerTray(owner, following);
+            View buttons = rail(pager, 0);
+            buttons.setVisibility(View.INVISIBLE);
+            GestureActions.swipeCommentsOpener.run();
+            // A second swipe while the tray folds is the same request.
+            GestureActions.swipeCommentsOpener.run();
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200));
+            assertEquals(1, tray.folds);
+            assertEquals("pressed while the buttons were still hidden", 1, onScreen.presses);
+
+            tray.shown = false;
+            buttons.setVisibility(View.VISIBLE);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200));
+            assertEquals(2, onScreen.presses);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(5));
+            assertEquals("one swipe, one press", 2, onScreen.presses);
+
+            // Folded, it's pressed at once.
+            GestureActions.swipeCommentsOpener.run();
+            assertEquals(1, tray.folds);
+            assertEquals(3, onScreen.presses);
+
+            // Clear display keeps the buttons hidden for good, so the wait has an end.
+            tray.shown = true;
+            buttons.setVisibility(View.INVISIBLE);
+            GestureActions.swipeCommentsOpener.run();
+            assertEquals(3, onScreen.presses);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2));
+            assertEquals(4, onScreen.presses);
+        } finally {
+            GestureActions.tray = original;
+        }
+    }
+
     @Test public void aSwipeSetToCommentsGoesByTheScreen() {
         // The left swipe's own tests stand in their own opener; this is the one it ships with.
         VerticalViewPager pager = feed(root, "one", "two");
@@ -470,6 +543,74 @@ public class DoubleTapCommentsTest {
 
         assertEquals(0, before.presses);
         assertEquals(1, onScreen.presses);
+    }
+
+    @Test public void withoutCommentBindingsAnAdjacentLivePreviewOnlyBlocksSpeedWhenVisible() {
+        VerticalViewPager pager = feed(root, "one", "live");
+        View name = new View(activity);
+        name.setId(0x7f0acfa1);
+        ((ViewGroup) pager.getChildAt(1)).addView(name, new FrameLayout.LayoutParams(90, 45));
+        layOut(root);
+        GestureActions.ANCHOR_IDS.putForTests(activity.getPackageName(), "tv_live_nickname", name.getId());
+        try {
+            Object video = new GestureActionsTest.Clip("one");
+            assertTrue(GestureActions.canChangeSpeed(video, "one"));
+            pager.scrollTo(0, PAGE_HEIGHT);
+            assertFalse(GestureActions.canChangeSpeed(video, "one"));
+            pager.scrollTo(0, 0);
+            assertTrue(GestureActions.canChangeSpeed(video, "one"));
+        } finally {
+            GestureActions.ANCHOR_IDS.clear();
+        }
+    }
+
+    @Test public void onlyTheCellBindingMayKnowThisIsAPhoto() {
+        VerticalViewPager pager = feed(root, "one");
+        CommentAssem owner = assem(pager, 0, "one");
+        layOut(root);
+        GestureActionsTest.Clip player = new GestureActionsTest.Clip("one");
+        Object photo = new Object() {
+            public final String aid = "one";
+            public final int awemeType = 150;
+        };
+        GestureActions.bindCommentView(owner, new Object() {
+            public final Object aweme = photo;
+        });
+        assertFalse(GestureActions.canChangeSpeed(player, "one"));
+    }
+
+    @Test public void speedLeavesTheOldPlayerAloneAfterASwipeEvenBeforeNewProgress() {
+        VerticalViewPager pager = feed(root, "one", "two", "live");
+        assem(pager, 0, "one");
+        assem(pager, 1, "two");
+        layOut(root);
+        Object controller = new Object();
+        List<Float> speeds = new ArrayList<>();
+        PlaybackSpeedPatch.NativePlayer before = PlaybackSpeedPatch.nativeForTests;
+        PlaybackSpeedPatch.nativeForTests = new PlaybackSpeedPatch.NativePlayer() {
+            @Override public Aweme aweme(Object player) {
+                return new Aweme() {
+                    @Override public String getAid() { return "one"; }
+                };
+            }
+
+            @Override public void setSpeed(Object player, float speed) {
+                speeds.add(speed);
+            }
+        };
+        try {
+            PlaybackSpeedPatch.onPlayerProgress(controller, "one");
+            assertFalse(Float.isNaN(PlaybackSpeedPatch.liveStartSpeed()));
+            pager.scrollTo(0, PAGE_HEIGHT);
+            assertFalse(PlaybackSpeedPatch.setLiveSpeed(2f));
+            pager.scrollTo(0, 2 * PAGE_HEIGHT);
+            assertTrue(Float.isNaN(PlaybackSpeedPatch.liveStartSpeed()));
+            assertFalse(PlaybackSpeedPatch.setLiveSpeed(2f));
+            assertTrue(speeds.isEmpty());
+        } finally {
+            PlaybackSpeedPatch.nativeForTests = before;
+            org.robolectric.util.ReflectionHelpers.setStaticField(PlaybackSpeedPatch.class, "onScreen", null);
+        }
     }
 
     @Test public void aLinkCopiedRightAfterASwipeIsTheVideoOnScreens() {

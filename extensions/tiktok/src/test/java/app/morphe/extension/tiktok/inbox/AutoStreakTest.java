@@ -66,9 +66,11 @@ public class AutoStreakTest {
         Settings.AUTO_STREAK_SPARK.resetToDefault();
         resetMixAndLog();
         StreakMessenger.lightInteractionForTests = null;
+        StreakMessenger.stickerForTests = null;
+        Settings.AUTO_STREAK_STICKER.resetToDefault();
         Settings.AUTO_STREAK_STATE.resetToDefault();
-        PushQuickActionReceiver.RECEIVED.clear();
-        PushQuickActionReceiver.AFTER_RECEIVE = null;
+        PushQuickActionReceiver.reset();
+        StreakMessenger.answerMillis = 200L;
         StreakMessenger.settleMillis = 0;
         StreakMessenger.warmUpMillis = 0;
         StreakMessenger.readyForTests = true;
@@ -85,8 +87,8 @@ public class AutoStreakTest {
         SignedInUser.idForTests = null;
         AutoStreak.nowForTests = null;
         resetProcessState();
-        PushQuickActionReceiver.AFTER_RECEIVE = null;
-        PushQuickActionReceiver.RECEIVED.clear();
+        PushQuickActionReceiver.reset();
+        StreakMessenger.answerMillis = 15_000L;
         Settings.AUTO_STREAK.resetToDefault();
         Settings.AUTO_STREAK_RECIPIENT.resetToDefault();
         Settings.AUTO_STREAK_MINUTE.resetToDefault();
@@ -96,6 +98,8 @@ public class AutoStreakTest {
         Settings.AUTO_STREAK_SPARK.resetToDefault();
         resetMixAndLog();
         StreakMessenger.lightInteractionForTests = null;
+        StreakMessenger.stickerForTests = null;
+        Settings.AUTO_STREAK_STICKER.resetToDefault();
         Settings.AUTO_STREAK_STATE.resetToDefault();
         ReflectionHelpers.setStaticField(Setting.class, "pausedForProcess", false);
     }
@@ -462,6 +466,25 @@ public class AutoStreakTest {
         assertFalse(report, report.toLowerCase(java.util.Locale.ROOT).contains("matt"));
     }
 
+    /**
+     * The contacts file is TikTok's. Android's default handler deletes a database SQLite calls
+     * corrupt, so a lookup in one it can't read has to leave it as it was.
+     */
+    @Test public void aContactsFileSqliteCannotReadIsLeftAlone() throws Exception {
+        contacts("100", "200", "alice", "Alice");
+        File file = context.getDatabasePath("db_im_contact-100");
+        byte[] damaged = DamagedContacts.damagePagesAfterTheFirst(file);
+
+        assertNull(StreakMessenger.findContact(context, "100", "alice"));
+        assertTrue("the handle lookup deleted the contacts file", file.isFile());
+        assertNull(StreakMessenger.findContactByName(context, "100", "Alice"));
+        assertTrue("the name lookup deleted the contacts file", file.isFile());
+        assertNull(StreakMessenger.findContactByUid(context, "100", "200"));
+        assertTrue("the uid lookup deleted the contacts file", file.isFile());
+
+        assertTrue(java.util.Arrays.equals(damaged, java.nio.file.Files.readAllBytes(file.toPath())));
+    }
+
     private void contacts(String self, String uid, String handle, String name) {
         File file = context.getDatabasePath("db_im_contact-" + self);
         file.getParentFile().mkdirs();
@@ -505,24 +528,271 @@ public class AutoStreakTest {
         assertFalse(AutoStreak.isDue(state, at(2026, Calendar.SEPTEMBER, 30, 13, 0), NOON));
     }
 
-    /** Send a spark instead hands the chat TikTok's spark, the streak button's send, and no text (#626). */
+    /**
+     * Send a spark instead hands the chat TikTok's spark, addressed to the friend with the spark
+     * tracking the chat's streak button sends, and no text. It counts once TikTok's send listener
+     * says the spark went (#626).
+     */
+    public static class RecentChat {
+        public String getConversationId() { return "0:1:200:300"; }
+        public boolean isGroupChat() { return false; }
+        public Object getCoreInfo() { return null; }
+        public long getUpdatedTime() { return 123456L; }
+    }
+
+    @Test public void thePickerListsThisAccountsContactsWithTheLatestChatsFirst() {
+        contacts("200", "100", "Alice", "Alice");
+        contacts("200", "300", "Zoe", "Zoe");
+        contacts("200", "200", "Me", "Me");
+        contacts("201", "400", "Other", "Other account");
+        GroupChats.seen(new RecentChat());
+        List<StreakContacts.Friend> friends = StreakContacts.friends(context, "200");
+        assertEquals(2, friends.size());
+        assertEquals("zoe", friends.get(0).handle);
+        assertEquals(123456L, friends.get(0).updated);
+        assertEquals("alice", friends.get(1).handle);
+        assertEquals("Squad chat, @unknown, @zoe", StreakContacts.update(
+                "Squad chat, @ALICE, @unknown", friends, java.util.Collections.singleton("zoe")));
+        assertTrue(PushQuickActionReceiver.RECEIVED.isEmpty());
+    }
+
+    @Test public void aBlankOrFailedPreviewCannotBeChosen() {
+        android.widget.ImageView tile = new android.widget.ImageView(context);
+        tile.setImageBitmap(null);
+        assertFalse(StreakPicker.canPick(tile));
+        android.graphics.Bitmap loaded = android.graphics.Bitmap.createBitmap(16, 16,
+                android.graphics.Bitmap.Config.ARGB_8888);
+        tile.setImageBitmap(loaded);
+        assertTrue(StreakPicker.canPick(tile));
+        loaded.recycle();
+        assertFalse(StreakPicker.canPick(tile));
+    }
+
+    @Test public void aSavedStickerUsesTheSelectedChatAndRequiresTheNativeSendAnswer() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        Settings.AUTO_STREAK_STICKER.save("id 123");
+        Object chosen = new Object();
+        List<String> sent = new java.util.ArrayList<>();
+        StreakMessenger.stickerForTests = new StreakMessenger.SavedSticker() {
+            @Override public Object find(String key) { return "id 123".equals(key) ? chosen : null; }
+            @Override public boolean send(String chat, Object sticker, StreakMessenger.Listener listener) {
+                assertEquals(Looper.getMainLooper(), Looper.myLooper());
+                assertTrue(sticker == chosen);
+                sent.add(chat);
+                listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(true));
+                return true;
+            }
+        };
+        assertTrue(sendNow().contains("Sent to 1/1 chats."));
+        assertEquals(List.of("0:1:100:200"), sent);
+        assertTrue(PushQuickActionReceiver.RECEIVED.isEmpty());
+        assertEquals(AutoStreak.Result.DISPATCHED, AutoStreak.state().result);
+    }
+
+    @Test public void aRemovedStickerDoesNotSendTextOrRecordASend() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        Settings.AUTO_STREAK_STICKER.save("id 123");
+        StreakMessenger.stickerForTests = new StreakMessenger.SavedSticker() {
+            @Override public Object find(String key) { return null; }
+            @Override public boolean send(String chat, Object sticker, StreakMessenger.Listener listener) {
+                throw new AssertionError("No sticker is available");
+            }
+        };
+        sendNow();
+        assertTrue(PushQuickActionReceiver.RECEIVED.isEmpty());
+        assertEquals(AutoStreak.Result.FAILED, AutoStreak.state().result);
+    }
+
     @Test public void aSparkGoesToTheChatInPlaceOfTheMessage() throws Exception {
         contacts("200", "100", "Friend.One", "Friend");
         Settings.AUTO_STREAK.save(true);
         Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
         Settings.AUTO_STREAK_SPARK.save(true);
         List<String> sent = new java.util.ArrayList<>();
-        StreakMessenger.lightInteractionForTests = (conversation, name) -> {
+        StreakMessenger.lightInteractionForTests = (conversation, peer, name, extras, listener) -> {
             assertEquals("the spark goes out on the main thread, like the button's", Looper.getMainLooper(), Looper.myLooper());
-            sent.add(conversation + " " + name);
+            sent.add(conversation + " " + peer + " " + name + " " + new java.util.TreeMap<>(extras));
+            // Added to the chat first, then sent.
+            listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(false));
+            listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(true));
             return true;
         };
 
         assertTrue(sendNow().contains("Sent to 1/1 chats."));
 
-        assertEquals(List.of("0:1:100:200 spark_v1"), sent);
+        assertEquals(List.of("0:1:100:200 100 spark_v1 {interaction_name=spark, interaction_type=quick_reaction, message_from=spark}"), sent);
         assertTrue(PushQuickActionReceiver.RECEIVED.isEmpty());
         assertEquals(AutoStreak.Result.DISPATCHED, AutoStreak.state().result);
+    }
+
+    /**
+     * A spark TikTok took but never said went isn't counted as sent (#626). It reads as
+     * unconfirmed, and isn't sent again that day in case it went after all.
+     */
+    @Test public void aQuickReplyInTheSameChatCannotConfirmASpark() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        Settings.AUTO_STREAK_SPARK.save(true);
+        StreakMessenger.lightInteractionForTests = (conversation, peer, name, extras, listener) -> {
+            StreakMessenger.quickReplyAnswered(conversation, PushQuickActionReceiver.sent());
+            return true;
+        };
+        String toast = sendNow();
+        assertFalse(toast, toast.startsWith("Sent to"));
+        assertEquals(AutoStreak.Result.UNCONFIRMED, AutoStreak.state().result);
+    }
+
+    @Test public void noRetryAloneIsNotASuccessfulMessage() {
+        class Pending {
+            final PushQuickActionReceiver.Message message = new PushQuickActionReceiver.Message(false);
+            final boolean retrying = false;
+        }
+        assertEquals(StreakMessenger.Answer.RETRYING, StreakMessenger.answerOf(true, new Pending()));
+    }
+
+    @Test public void callbackObjectsAreNeverRenderedIntoDiagnostics() throws Exception {
+        StreakMessenger.Waiter waiter = new StreakMessenger.Waiter();
+        waiter.heard(new PushQuickActionReceiver.Message(true), new Object() {
+            @Override public String toString() { throw new AssertionError("private message rendered"); }
+        });
+        waiter.await("test");
+    }
+
+    @Test public void aSparkTikTokNeverAnsweredIsNotCountedAsSent() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        Settings.AUTO_STREAK_SPARK.save(true);
+        StreakMessenger.lightInteractionForTests = (conversation, peer, name, extras, listener) -> {
+            listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(false));
+            return true;
+        };
+
+        String toast = sendNow();
+
+        assertFalse(toast, toast.startsWith("Sent to"));
+        assertTrue(toast, toast.contains("Delivery isn't confirmed"));
+        assertEquals(AutoStreak.Result.UNCONFIRMED, AutoStreak.state().result);
+    }
+
+    /** A spark TikTok's listener says failed is free to go again, and the next try sends it (#626). */
+    @Test public void aSparkTikTokRefusedIsTriedAgain() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        Settings.AUTO_STREAK_SPARK.save(true);
+        java.util.concurrent.atomic.AtomicInteger tries = new java.util.concurrent.atomic.AtomicInteger();
+        StreakMessenger.lightInteractionForTests = (conversation, peer, name, extras, listener) -> {
+            if (tries.incrementAndGet() == 1) {
+                listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(false),
+                        new PushQuickActionReceiver.StatusError(-1041, "IMSDK proxy unavailable"));
+            } else {
+                listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(true));
+            }
+            return true;
+        };
+
+        String first = sendNow();
+        assertFalse(first, first.startsWith("Sent to"));
+        assertEquals(AutoStreak.Result.FAILED, AutoStreak.state().result);
+        assertEquals("", AutoStreak.state().sentDay);
+
+        assertTrue(sendNow().contains("Sent to 1/1 chats."));
+        assertEquals(2, tries.get());
+    }
+
+    /**
+     * Send it now says sent only when TikTok's send says the message went (#626). A send TikTok
+     * refused is left free, so the next try, or Send it now again, sends it.
+     */
+    @Test public void aMessageTikTokRefusedIsNotSentAndGoesNextTime() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        PushQuickActionReceiver.ANSWERS.add(PushQuickActionReceiver.refused());
+
+        String first = sendNow();
+
+        assertFalse(first, first.startsWith("Sent to"));
+        assertTrue(first, first.startsWith("The message didn't go through."));
+        AutoStreak.State state = AutoStreak.state();
+        assertEquals(AutoStreak.Result.FAILED, state.result);
+        assertEquals("", state.sentDay);
+        assertTrue(AutoStreak.isDue(state, at(2026, Calendar.SEPTEMBER, 30, 13, 0), NOON));
+        assertEquals(1, AutoStreak.missed().length());
+
+        assertTrue(sendNow().contains("Sent to 1/1 chats. They won't get another message today."));
+        assertEquals(2, PushQuickActionReceiver.RECEIVED.size());
+        assertEquals(AutoStreak.Result.DISPATCHED, AutoStreak.state().result);
+    }
+
+    /** A send that threw inside TikTok comes back failed too, and the chat stays free. */
+    @Test public void aSendThatThrewInsideTikTokIsNotSent() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        PushQuickActionReceiver.ANSWER = PushQuickActionReceiver.threw();
+
+        assertFalse(sendNow().startsWith("Sent to"));
+        assertEquals(AutoStreak.Result.FAILED, AutoStreak.state().result);
+        assertEquals("", AutoStreak.state().sentDay);
+    }
+
+    /**
+     * A message TikTok took over to retry on its own, or never answered for, may still go out, so
+     * it reads as unconfirmed and isn't sent a second time (#626).
+     */
+    @Test public void aMessageTikTokIsRetryingOrNeverAnsweredReadsAsUnconfirmed() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        contacts("200", "101", "Friend.Two", "Two");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one, @friend.two");
+        PushQuickActionReceiver.ANSWERS.add(PushQuickActionReceiver.retrying());
+        PushQuickActionReceiver.ANSWER = null;
+
+        String toast = sendNow();
+
+        assertTrue(toast, toast.contains("Delivery isn't confirmed"));
+        AutoStreak.State state = AutoStreak.state();
+        assertEquals(AutoStreak.Result.UNCONFIRMED, state.recipient("friend.one").result);
+        assertEquals(AutoStreak.Result.UNCONFIRMED, state.recipient("friend.two").result);
+
+        assertTrue(sendNow().startsWith("Delivery unconfirmed: 2/2 chats."));
+        assertEquals("nothing goes out twice", 2, PushQuickActionReceiver.RECEIVED.size());
+    }
+
+    /**
+     * TikTok's answer is read by the names its message and error kept, the way TikTok 48.3.3's
+     * quick reply returns it and its send listener is told.
+     */
+    @Test public void tikToksAnswerIsReadFromWhatTheSendReturns() {
+        assertEquals(StreakMessenger.Answer.SENT, StreakMessenger.answerOf(true, PushQuickActionReceiver.sent()));
+        assertEquals(StreakMessenger.Answer.RETRYING, StreakMessenger.answerOf(true, PushQuickActionReceiver.retrying()));
+        assertEquals(StreakMessenger.Answer.FAILED, StreakMessenger.answerOf(true, PushQuickActionReceiver.refused()));
+        assertEquals(StreakMessenger.Answer.FAILED, StreakMessenger.answerOf(true, PushQuickActionReceiver.threw()));
+        assertNull("nothing to read", StreakMessenger.answerOf(true, new Object()));
+        assertNull("the suspended marker", StreakMessenger.answerOf(true, Thread.State.RUNNABLE));
+
+        // The listener: added, then sent or failed. A chat's own older message doesn't count.
+        assertNull(StreakMessenger.answerOf(false, new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(false)));
+        assertNull(StreakMessenger.answerOf(false, new PushQuickActionReceiver.Chat()));
+        assertEquals(StreakMessenger.Answer.SENT, StreakMessenger.answerOf(false,
+                new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(true)));
+        assertEquals(StreakMessenger.Answer.FAILED, StreakMessenger.answerOf(false, new PushQuickActionReceiver.Chat(),
+                new PushQuickActionReceiver.Message(false), new PushQuickActionReceiver.StatusError(-1051, "invalid")));
+    }
+
+    @Test public void aSparkIsAddressedToTheOtherPersonInAOneToOneChat() {
+        assertEquals("100", StreakMessenger.peerOf("200", "0:1:100:200"));
+        assertEquals("300", StreakMessenger.peerOf("200", "0:1:200:300"));
+        assertEquals("", StreakMessenger.peerOf("200", "0:2:7041:1"));
+        assertEquals("", StreakMessenger.peerOf("200", "0:1:100:300"));
+        assertEquals("", StreakMessenger.peerOf(null, "0:1:100:200"));
     }
 
     /** Without TikTok's light interaction service the spark fails like any send and nothing else goes out. */
@@ -584,6 +854,40 @@ public class AutoStreakTest {
         // The main thread gets to the queued hand-off only now, after the try was counted as failed.
         shadowOf(Looper.getMainLooper()).idle();
         assertTrue(PushQuickActionReceiver.RECEIVED.isEmpty());
+    }
+
+    /** A friend who changes their @handle keeps getting the streak in the same chat (#626). */
+    @Test public void aFriendWhoRenamedTheirHandleIsFoundByTheChatTheirStreakWentTo() throws Exception {
+        contacts("200", "100", "Friend.One", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("@friend.one");
+        assertTrue(sendNow().contains("Sent to 1/1 chats."));
+
+        // They rename. TikTok's contacts carry the new handle under the same uid.
+        File file = context.getDatabasePath("db_im_contact-200");
+        try (SQLiteDatabase database = SQLiteDatabase.openDatabase(file.getPath(), null, SQLiteDatabase.OPEN_READWRITE)) {
+            database.execSQL("UPDATE IM_USER_BASE_INFO SET UNIQUE_ID = 'friend.renamed' WHERE UID = '100'");
+        }
+        assertEquals("Found Friend in your chats.", AutoStreak.recipientNote(context, "@friend.one"));
+
+        AutoStreak.nowForTests = at(2026, Calendar.OCTOBER, 1, 9, 0);
+        assertTrue(sendNow().contains("Sent to 1/1 chats."));
+
+        assertEquals(2, PushQuickActionReceiver.RECEIVED.size());
+        Uri link = Uri.parse(PushQuickActionReceiver.RECEIVED.get(1).getStringExtra(StreakMessenger.REPLY_EXTRA));
+        assertEquals("0:1:100:200", link.getQueryParameter("conv_id"));
+        assertEquals(AutoStreak.Result.DISPATCHED, AutoStreak.state().result);
+    }
+
+    /** Only a chat with one other person counts, and only while that person is still a contact. */
+    @Test public void aRenamedLookupNeedsAOneToOneChatWithSomeoneStillThere() {
+        contacts("200", "100", "friend.one", "Friend");
+        assertEquals("0:1:100:200", StreakMessenger.renamed(context, "200", "0:1:100:200").conversationId);
+        assertNull("not this account's chat", StreakMessenger.renamed(context, "200", "0:1:100:300"));
+        assertNull("nobody with that uid", StreakMessenger.renamed(context, "200", "0:1:200:999"));
+        assertNull("a group", StreakMessenger.renamed(context, "200", "0:2:7041:1"));
+        assertNull(StreakMessenger.renamed(context, "200", ""));
+        assertNull(StreakMessenger.renamed(context, null, "0:1:100:200"));
     }
 
     @Test public void someoneWithNoChatIsNotMessaged() throws Exception {
@@ -1107,4 +1411,91 @@ public class AutoStreakTest {
         assertFalse("streak worker did not finish", worker.isAlive());
         return result.get();
     }
+
+    @Test public void aNotificationReplyCannotConfirmAnAutomaticTextInTheSameChat() throws Exception {
+        contacts("200", "100", "friend.one", "First");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        AutoStreak.nowForTests = at(2026, Calendar.SEPTEMBER, 30, 13, 0);
+        AutoStreak.State state = active(0);
+        state.owner = "200";
+        Settings.AUTO_STREAK_STATE.save(state.format());
+        PushQuickActionReceiver.AFTER_RECEIVE = intent -> {
+            PushQuickActionReceiver.AFTER_RECEIVE = null;
+            PushQuickActionReceiver.ANSWERS.add(PushQuickActionReceiver.sent());
+            new PushQuickActionReceiver().onReceive(context, intent);
+        };
+        PushQuickActionReceiver.ANSWER = PushQuickActionReceiver.refused();
+        assertEquals(AutoStreak.Result.FAILED, attemptOnWorker(true, false));
+        assertEquals("", AutoStreak.state().sentDay);
+        PushQuickActionReceiver.ANSWER = PushQuickActionReceiver.sent();
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+        assertEquals(2, AutoStreak.state().recipient("friend.one").triesOn("2026-09-30"));
+    }
+
+    @Test public void aLateRefusalReleasesOnlyItsOwnTextAttempt() throws Exception {
+        contacts("200", "100", "friend.one", "First");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        PushQuickActionReceiver.ANSWER = null;
+        assertTrue(sendNow().contains("Delivery isn't confirmed"));
+        PushQuickActionReceiver original = PushQuickActionReceiver.last;
+        AutoStreak.quickReplyAnswered(original, PushQuickActionReceiver.refused());
+        assertEquals("", AutoStreak.state().sentDay);
+        PushQuickActionReceiver.ANSWER = PushQuickActionReceiver.sent();
+        assertTrue(sendNow().startsWith("Sent to"));
+        AutoStreak.quickReplyAnswered(original, PushQuickActionReceiver.refused());
+        assertEquals("2026-09-30", AutoStreak.state().sentDay);
+    }
+
+    @Test public void anAutomaticSparkCanRetryAfterALateFailure() throws Exception {
+        contacts("200", "100", "friend.one", "First");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_SPARK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        AutoStreak.nowForTests = at(2026, Calendar.SEPTEMBER, 30, 13, 0);
+        AutoStreak.State state = active(0);
+        state.owner = "200";
+        Settings.AUTO_STREAK_STATE.save(state.format());
+        AtomicReference<StreakMessenger.Listener> pending = new AtomicReference<>();
+        StreakMessenger.lightInteractionForTests = (chat, peer, name, extras, listener) -> {
+            pending.set(listener);
+            return true;
+        };
+        assertEquals(AutoStreak.Result.UNCONFIRMED, attemptOnWorker(true, false));
+        pending.get().heard(new PushQuickActionReceiver.StatusError(1, "refused"));
+        assertEquals("", AutoStreak.state().sentDay);
+        StreakMessenger.lightInteractionForTests = (chat, peer, name, extras, listener) -> {
+            listener.heard(new PushQuickActionReceiver.Message(true));
+            return true;
+        };
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+    }
+
+    @Test public void aChatSnapshotIsNeverTheOutcomeOfATextSend() {
+        assertNull(StreakMessenger.answerOf(true, new PushQuickActionReceiver.Chat()));
+        class Result { final Object outcome = new PushQuickActionReceiver.Chat(); }
+        assertNull(StreakMessenger.answerOf(true, new Result()));
+    }
+
+
+    @Test public void aRetryIsNotFinalWhenALateRefusalArrives() throws Exception {
+        contacts("200", "100", "friend.one", "First");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        PushQuickActionReceiver.ANSWER = PushQuickActionReceiver.retrying();
+        assertTrue(sendNow().contains("Delivery isn't confirmed"));
+        var receiver = PushQuickActionReceiver.last;
+        AutoStreak.quickReplyAnswered(receiver, PushQuickActionReceiver.refused());
+        assertEquals("", AutoStreak.state().sentDay);
+    }
+
+    @Test public void aRetryFlagOnTheResultPreventsPrematureSuccess() {
+        class Retrying {
+            final Object outcome = new PushQuickActionReceiver.Message(true);
+            final boolean retrying = true;
+        }
+        assertEquals(StreakMessenger.Answer.RETRYING, StreakMessenger.answerOf(true, new Retrying()));
+    }
+
 }

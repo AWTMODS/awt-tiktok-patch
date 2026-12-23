@@ -7,8 +7,10 @@ package app.morphe.extension.tiktok.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.tiktok.feed.GlassSheets;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
@@ -29,6 +31,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     public static boolean isAvailable() {
         return SettingsStatus.commentToolsEnabled
                 || SettingsStatus.commentTranslationEnabled
+                || SettingsStatus.commentLanguagesEnabled
                 || SettingsStatus.doNotAutoTranslateEnabled
                 || SettingsStatus.videoAutoTranslateEnabled
                 || SettingsStatus.translateIntoEnabled
@@ -41,6 +44,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.hideTikTokStickerSetsEnabled
                 || SettingsStatus.commentSortControlsEnabled
                 || SettingsStatus.commentsFullHeightEnabled
+                || GlassSheets.canAdjustComments()
                 || SettingsStatus.lengthLimitsEnabled
                 || SettingsStatus.voiceCommentsEnabled
                 || SettingsStatus.commenterDetailsEnabled;
@@ -54,6 +58,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     @Override
     public void addPreferences(Context context) {
         boolean reading = SettingsStatus.commentTranslationEnabled
+                || SettingsStatus.commentLanguagesEnabled
                 || SettingsStatus.doNotAutoTranslateEnabled
                 || SettingsStatus.videoAutoTranslateEnabled
                 || SettingsStatus.translateIntoEnabled
@@ -62,6 +67,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.feedTranslationsEnabled
                 || SettingsStatus.commentSortControlsEnabled
                 || SettingsStatus.commentsFullHeightEnabled
+                || GlassSheets.canAdjustComments()
                 || SettingsStatus.commentToolsEnabled
                 || SettingsStatus.copyCommentsWithoutUsernameEnabled
                 || SettingsStatus.commenterDetailsEnabled;
@@ -75,6 +81,16 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     "Translate comments as they load, using TikTok's own translator.",
                     Settings.COMMENT_BATCH_TRANSLATION
             ));
+        }
+        if (SettingsStatus.commentLanguagesEnabled) {
+            addPreference(new InputTextPreference(
+                    context,
+                    "Comment translation languages",
+                    "Enter codes like es, en. Tap Translate under a comment or reply to see each language. "
+                            + "Leave blank to turn it off.",
+                    Settings.COMMENT_TRANSLATION_LANGUAGES)
+                    .withCheck(app.morphe.extension.tiktok.translation.CommentLanguages::problem)
+                    .withNameKeyboard());
         }
         if (SettingsStatus.doNotAutoTranslateEnabled) {
             addPreference(new InputTextPreference(
@@ -135,6 +151,14 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.COMMENT_SORT_CONTROLS
             ));
         }
+        if (GlassSheets.canAdjustComments()) {
+            addPreference(new NumberInputPreference(
+                    context,
+                    "Comment sheet opacity",
+                    "Lower this to see the full-size video behind comments. At 100 the sheet keeps its usual look.",
+                    Settings.COMMENT_SHEET_OPACITY, "%1$s%%"
+            ).withSlider());
+        }
         if (SettingsStatus.commentsFullHeightEnabled) {
             addPreference(new TogglePreference(
                     context,
@@ -143,8 +167,30 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                             + "way up. Drag it down to close it, as before.",
                     Settings.COMMENTS_FULL_HEIGHT
             ));
+            // The labels are numbers with a percent sign, written the way the shown language
+            // writes a percentage (%40 in Turkish), so they need no table entry. The note can't
+            // carry one (ListPreference formats the summary), so it names no number.
+            String[] shares = {"off", "40", "50", "60", "70", "80", "90"};
+            String[] labels = new String[shares.length];
+            labels[0] = "TikTok's height";
+            java.text.NumberFormat percent = java.text.NumberFormat.getPercentInstance(
+                    app.morphe.extension.tiktok.settings.L10n.shownLocale(context));
+            for (int i = 1; i < shares.length; i++) {
+                labels[i] = percent.format(Integer.parseInt(shares[i]) / 100.0);
+            }
+            addPreference(new ChoicePreference(context, "Comment sheet height", Settings.COMMENT_SHEET_HEIGHT,
+                    labels, shares)
+                    .withNote("How much of the screen the comment sheet opens at. Open the comments "
+                            + "at full height wins while it's on."));
         }
         if (SettingsStatus.commentToolsEnabled) {
+            java.text.NumberFormat number = java.text.NumberFormat.getIntegerInstance(
+                    app.morphe.extension.tiktok.settings.L10n.shownLocale(context));
+            String[] labels = {"TikTok default", number.format(20), number.format(50)};
+            String[] limits = {"off", "20", "50"};
+            addPreference(new ChoicePreference(context, "Replies per tap", Settings.COMMENT_REPLY_PAGE_SIZE,
+                    labels, limits)
+                    .withNote("TikTok may show fewer replies."));
             addPreference(new TogglePreference(
                     context,
                     "Easier comment likes",
@@ -175,6 +221,13 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                             + "within comments must be on. They save the comments loaded so far "
                             + "to a file you pick, and load every reply under them first.",
                     Settings.COMMENT_EXPORT
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Classic comment emoji",
+                    "Hold the emoji button while writing a comment to pick a face. Codes like [proud] "
+                            + "show as emoji on your phone. Other people may see the code.",
+                    Settings.COMMENT_BRACKET_EMOJI
             ));
             addPreference(new TogglePreference(
                     context,
@@ -256,9 +309,37 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Find one person's comments",
+                    "Press and hold a comment, then tap Only comments by that person. It covers the "
+                            + "comments that have loaded, so open a thread to include its replies. "
+                            + "Highlight, in the same menu, marks their comments on every video.",
+                    Settings.FIND_COMMENTER
+            ));
+            addPreference(new InputTextPreference(
+                    context,
+                    "Highlighted commenters",
+                    "Separate usernames with commas. Their comments and replies get a colored edge on every video.",
+                    Settings.HIGHLIGHTED_COMMENTERS
+            ).withNameKeyboard());
+            addPreference(new TogglePreference(
+                    context,
                     "Share any comment",
                     "Share a comment or send it in a chat even when TikTok says it can't be shared.",
                     Settings.SHARE_ANY_COMMENT
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hold a comment to share",
+                    "Always open TikTok's full menu when you hold a comment, so you can send it to a "
+                            + "chat. The rows Hushfeed adds stay there.",
+                    Settings.COMMENT_SHARE_PANEL
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Repost from a comment's menu",
+                    "Press and hold a comment to find TikTok's Repost in its menu, on accounts "
+                            + "TikTok doesn't offer it to. TikTok can still turn a repost down.",
+                    Settings.REPOST_FROM_COMMENT_MENU
             ));
         }
 
@@ -289,7 +370,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
             addPreference(new TogglePreference(
                     context,
                     "Hide TikTok's sticker sets",
-                    "The sticker sets TikTok adds to the sticker panel in comments and chats, the ones you can't remove, stop showing. Sets you made or added stay.",
+                    "TikTok's own sticker sets stop showing in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay.",
                     Settings.HIDE_TIKTOK_STICKER_SETS
             ));
         }
@@ -373,6 +454,30 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Block stickers from comments",
+                    "Press and hold a comment to block its sticker. Other comments by that person stay.",
+                    Settings.BLOCK_STICKER_FROM_COMMENT
+            ));
+            addPreference(new InputTextPreference(
+                    context,
+                    "Blocked sticker IDs",
+                    "Remove an ID to unblock a sticker. Separate IDs with commas.",
+                    Settings.BLOCKED_STICKER_IDS
+            ).withNameKeyboard());
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide the Trending stickers tab",
+                    "Remove Trending from the sticker panel in comments and chats.",
+                    Settings.HIDE_TRENDING_STICKER_TAB
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Hide comments with trending stickers",
+                    "Hide comments and replies with stickers TikTok marks as trending or loads in Trending. Your own stay.",
+                    Settings.HIDE_TRENDING_STICKER_COMMENTS
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Hide voice comments",
                     "Hide comments made of a voice recording instead of words.",
                     Settings.HIDE_VOICE_COMMENTS
@@ -405,6 +510,14 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
             ));
             addPreference(new TogglePreference(
                     context,
+                    "Hide the Post to feed prompt",
+                    "Hide the box TikTok sometimes puts under a comment you just posted, with an AI "
+                            + "rewrite of it and a Post to feed button, and the Post to get answers "
+                            + "line it leaves once closed. Your comment posts as usual.",
+                    Settings.HIDE_COMMENT_TO_POST_PROMPT
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Hide comment box buttons",
                     "Hide the photo, @ and gift buttons in the box where you write a comment. "
                             + "Emoji and sending work as before.",
@@ -422,6 +535,8 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     "Hide the number beside the heart on each comment. The heart still works.",
                     Settings.HIDE_COMMENT_LIKE_COUNT
             ));
+            addPreference(new TogglePreference(context, "Keep counts on my comments",
+                    "Show likes on your own comments and replies.", Settings.KEEP_OWN_COMMENT_LIKE_COUNT));
             addPreference(new TogglePreference(
                     context,
                     "Hide the heart on comments",

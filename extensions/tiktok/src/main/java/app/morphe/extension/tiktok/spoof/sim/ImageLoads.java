@@ -402,22 +402,41 @@ public final class ImageLoads implements LogBufferManager.ServerNamingSection {
                     + ", " + used + " used, " + setAside + " set aside so the hosts are looked up on the real network");
         }
         if (context == null) return lines;
+        String[] store = storeRegion(context);
+        if (store == null) {
+            lines.add("TikTok's store region: couldn't be read");
+            return lines;
+        }
+        String region = store[0];
+        String source = store[1];
+        String idc = store[2];
+        if (region.isEmpty() && idc.isEmpty()) {
+            lines.add("TikTok's store region: not set yet");
+            return lines;
+        }
+        lines.add("TikTok's store region: " + (region.isEmpty() ? "none" : region)
+                + (source.isEmpty() ? "" : ", " + source(source))
+                + (idc.isEmpty() ? "" : ", data center " + idc));
+        return lines;
+    }
+
+    /**
+     * TikTok's own store region answer as its network stack saved it: the country in capitals,
+     * where it came from ("uid" for the account, "did" for the device, "local" for the phone) and
+     * the data center, each "" when unset or odd, or null when the file can't be read. The account
+     * id stored beside them is never read. The Region page's check card (#688) reads it here too.
+     */
+    static String[] storeRegion(Context context) {
         try {
             SharedPreferences prefs = context.getSharedPreferences(STORE_PREFS, Context.MODE_PRIVATE);
-            String region = code(prefs.getString("store_region", ""));
-            String source = word(prefs.getString("store_region_src", ""));
-            String idc = word(prefs.getString("store_idc", ""));
-            if (region.isEmpty() && idc.isEmpty()) {
-                lines.add("TikTok's store region: not set yet");
-                return lines;
-            }
-            lines.add("TikTok's store region: " + (region.isEmpty() ? "none" : region)
-                    + (source.isEmpty() ? "" : ", " + source(source))
-                    + (idc.isEmpty() ? "" : ", data center " + idc));
+            return new String[]{
+                    code(prefs.getString("store_region", "")),
+                    word(prefs.getString("store_region_src", "")),
+                    word(prefs.getString("store_idc", ""))
+            };
         } catch (RuntimeException unreadable) {
-            lines.add("TikTok's store region: couldn't be read");
+            return null;
         }
-        return lines;
     }
 
     private static String source(String source) {
@@ -449,8 +468,30 @@ public final class ImageLoads implements LogBufferManager.ServerNamingSection {
         long fetched = hostLines(lines);
         // What TikTok's image loader itself saw (#415). With Log diagnostics on this prints even when
         // nothing went through the media loader, and says so, instead of leaving the report silent.
-        if (logDiagnosticsOn()) lines.addAll(ImageRoutes.lines(fetched));
+        // With SIM spoof on it prints once a picture failed or was canceled too: every report on
+        // #415 came without Log diagnostics, and these lines are what tell a route the preset moved
+        // apart from a server that never answered.
+        boolean diagnostics = logDiagnosticsOn();
+        if (diagnostics || simSpoofOn() && anyLeftOut()) lines.addAll(ImageRoutes.lines(fetched, diagnostics));
         return lines;
+    }
+
+    /** Whether any picture fetch failed or was canceled since the app started. */
+    private static boolean anyLeftOut() {
+        synchronized (HOSTS) {
+            for (Host host : HOSTS.values()) {
+                if (host.failed > 0 || host.canceled > 0) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean simSpoofOn() {
+        try {
+            return Settings.SIM_SPOOF.get();
+        } catch (RuntimeException unreadable) {
+            return false;
+        }
     }
 
     /** Adds where the phone is placed and the per-host counts to lines. Returns the image fetches started. */

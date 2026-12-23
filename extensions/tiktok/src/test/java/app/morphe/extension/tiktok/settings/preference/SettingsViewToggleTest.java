@@ -92,6 +92,7 @@ public class SettingsViewToggleTest {
         }
         owedBefore.addAll(AbstractPreferenceFragment.restartPending);
         Settings.SETTINGS_AS_LIST.resetToDefault();
+        Settings.SETTINGS_CATEGORY_GRID.resetToDefault();
     }
 
     @After public void restore() throws Exception {
@@ -100,6 +101,7 @@ public class SettingsViewToggleTest {
         reset.setAccessible(true);
         reset.invoke(null);
         Settings.SETTINGS_AS_LIST.resetToDefault();
+        Settings.SETTINGS_CATEGORY_GRID.resetToDefault();
         AbstractPreferenceFragment.restartPending.clear();
         AbstractPreferenceFragment.restartPending.addAll(owedBefore);
         for (var entry : statuses.entrySet()) entry.getKey().setBoolean(null, entry.getValue());
@@ -242,6 +244,76 @@ public class SettingsViewToggleTest {
         inset.setBounds(0, 0, row.getWidth(), row.getHeight());
         assertEquals("the toggle isn't a card on the cards' side margin", dp(ScreenColors.CARD_SIDE_DP),
                 inset.getDrawable().getBounds().left);
+
+        // The grid switch shares its card, right under it (S22, 12-12: only one switch showed).
+        Preference grid = keyed(SettingsViewTogglePreference.GRID_KEY);
+        assertEquals("the grid switch isn't right under the list switch", position(toggle) + 1, position(grid));
+        assertEquals("Show categories as a grid", String.valueOf(grid.getTitle()));
+        assertNotNull("the grid switch has no icon", grid.getIcon());
+        assertNull("the grid switch promises a page with a chevron", chevron(render(grid)));
+    }
+
+    @Test public void aCategorysTileIsNotCutOffByItsFrame() {
+        openHome();
+        for (SettingsMenuPreference menu : pages()) {
+            View icon = render(menu).findViewById(android.R.id.icon);
+            View frame = (View) icon.getParent();
+            assertEquals(menu.getTitle() + "'s tile", dp(CategoryTiles.TILE_DP), icon.getHeight());
+            assertTrue(menu.getTitle() + "'s tile starts above its frame", icon.getTop() >= 0);
+            assertTrue(menu.getTitle() + "'s tile runs out of its frame", icon.getBottom() <= frame.getHeight());
+        }
+    }
+
+    /**
+     * The grid shows a tile per category in place of their rows and group names, a tile opens its
+     * page, and the choice is saved. The list view has no grid switch, since it has no categories.
+     */
+    @Test public void theGridShowsATilePerCategoryAndATileOpensItsPage() {
+        openHome();
+        int categories = pages().size();
+        tap(keyed(SettingsViewTogglePreference.GRID_KEY));
+        assertTrue("the grid wasn't saved", Settings.SETTINGS_CATEGORY_GRID.get());
+        assertEquals("Show categories as rows", String.valueOf(keyed(SettingsViewTogglePreference.GRID_KEY).getTitle()));
+        assertEquals("the categories' rows stayed beside the grid", -1, position(keyed("section_playback")));
+        View grid = render(keyed(CategoryGrid.KEY));
+        List<View> tiles = new ArrayList<>();
+        collectTiles(grid, tiles);
+        assertEquals("not a tile per category", categories, tiles.size());
+        View playback = null;
+        for (View tile : tiles) {
+            TextView name = tile.findViewById(android.R.id.title);
+            if ("Playback".equals(String.valueOf(name.getText()))) playback = tile;
+            assertTrue(name.getText() + "'s tile is under 48 dp", tile.getHeight() >= dp(48));
+        }
+        assertNotNull("there's no Playback tile", playback);
+        assertTrue(playback.performClick());
+        layoutPage();
+        assertTrue("the tile didn't open Playback", position(keyed(Settings.AUTO_ADVANCE.key)) >= 0);
+        assertEquals("the grid stayed on the page", -1, position(keyed(CategoryGrid.KEY)));
+
+        owner.close();
+        openHome();
+        assertTrue("the grid didn't come back on the next open", position(keyed(CategoryGrid.KEY)) >= 0);
+        tap(keyed(SettingsViewTogglePreference.KEY));
+        assertTrue(Settings.SETTINGS_AS_LIST.get());
+        assertNull("the list view kept the grid switch",
+                page.getPreferenceScreen().findPreference(SettingsViewTogglePreference.GRID_KEY));
+        assertEquals("the list view shows the grid", -1, position(keyed(CategoryGrid.KEY)));
+    }
+
+    private static void collectTiles(View view, List<View> tiles) {
+        if (CategoryGrid.TILE_TAG.equals(view.getTag())) tiles.add(view);
+        if (view instanceof ViewGroup) {
+            for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) collectTiles(((ViewGroup) view).getChildAt(i), tiles);
+        }
+    }
+
+    /** The status card sits on the cards' 18 dp side line, as wide as the cards around it. */
+    @Test public void theStatusCardIsAsWideAsTheOtherCards() {
+        openHome();
+        View holder = render(keyed(SettingsStatusPreference.KEY));
+        assertEquals("the status card is wider than the cards", dp(ScreenColors.CARD_SIDE_DP), holder.getPaddingStart());
+        assertEquals(dp(ScreenColors.CARD_SIDE_DP), holder.getPaddingEnd());
     }
 
     @Test public void aTapShowsEveryPageOpenAndATapBackFoldsThem() {
@@ -250,7 +322,7 @@ public class SettingsViewToggleTest {
 
         tap(keyed(SettingsViewTogglePreference.KEY));
         assertTrue("the list view wasn't saved", Settings.SETTINGS_AS_LIST.get());
-        assertEquals("Show categories as a grid",
+        assertEquals("Show settings by category",
                 String.valueOf(keyed(SettingsViewTogglePreference.KEY).getTitle()));
         assertEquals("the way back to the categories isn't right under the search",
                 position(keyed("action_search_settings")) + 1,
@@ -270,7 +342,7 @@ public class SettingsViewToggleTest {
         pause.setAccessible(true);
         pause.invoke(null, AdrmodttPause.Reason.SWITCH);
         openHome();
-        assertEquals("Show categories as a grid",
+        assertEquals("Show settings by category",
                 String.valueOf(keyed(SettingsViewTogglePreference.KEY).getTitle()));
         assertEveryPageOpenInPlace();
     }
@@ -303,7 +375,20 @@ public class SettingsViewToggleTest {
         refresh.invoke(page);
         layoutPage();
 
-        View holder = render(keyed(RestartPendingPreference.KEY));
+        // Pinned under the list, not a row of it (S22, 12-07: it sat between the chips and Search).
+        assertEquals("the restart button is a row of the list", -1, position(keyed(RestartPendingPreference.KEY)));
+        ViewGroup slot = page.getView().findViewWithTag(TikTokPreferenceFragment.RESTART_SLOT_TAG);
+        assertNotNull("no slot under the list for the restart button", slot);
+        assertEquals(View.VISIBLE, slot.getVisibility());
+        int[] listAt = new int[2];
+        int[] slotAt = new int[2];
+        list().getLocationInWindow(listAt);
+        slot.getLocationInWindow(slotAt);
+        assertTrue("the button isn't under the list", slotAt[1] >= listAt[1] + list().getHeight());
+        assertSame(page.getView(), slot.getParent());
+        assertEquals("the button isn't at the bottom of the page", page.getView().getHeight(), slot.getBottom());
+        View holder = slot.getChildAt(0);
+        assertNotNull(holder);
         assertTrue("the restart bar was painted over as a page row",
                 holder.getBackground() instanceof ColorDrawable);
         assertEquals(dp(18), holder.getPaddingStart());
@@ -357,6 +442,77 @@ public class SettingsViewToggleTest {
         assertEquals("the search field's start edge is off the line", dp(18), frame.getLeft());
         assertEquals("the search field's end edge is off the line", WIDTH - dp(18), frame.getRight());
         assertTrue(frame.getLayoutParams() instanceof ViewGroup.MarginLayoutParams);
+    }
+
+    /**
+     * A page another one opened over (a section, the Lab) waits on the back stack with no view.
+     * It held its old view tree there through the bar, chip and restart slots and the bar's title,
+     * and builds all of them again when it comes back.
+     */
+    @Test public void aPageUnderAnotherLetsGoOfItsOldViewsAndBuildsThemAgain() throws Exception {
+        openHome();
+        View before = page.getView();
+        Object header = read(page, "masterHeader");
+        assertNotNull("the bar has no title to begin with", read(header, "titleView"));
+        Activity activity = owner.get();
+        activity.getFragmentManager().beginTransaction()
+                .replace(android.R.id.content, new android.app.Fragment())
+                .addToBackStack(null)
+                .commit();
+        activity.getFragmentManager().executePendingTransactions();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertNull(page.getView());
+        for (String slot : new String[] {"barSlot", "chipSlot", "restartSlot"}) {
+            assertNull(slot + " still holds the page's old views", read(page, slot));
+        }
+        assertNull("the bar's title still holds the page's old views", read(header, "titleView"));
+
+        assertTrue(activity.getFragmentManager().popBackStackImmediate());
+        layoutPage();
+        assertNotSame(before, page.getView());
+        assertNotNull("no restart slot after coming back",
+                page.getView().findViewWithTag(TikTokPreferenceFragment.RESTART_SLOT_TAG));
+        assertNotNull("no pinned chips slot after coming back",
+                page.getView().findViewWithTag(TikTokPreferenceFragment.PINNED_CHIPS_TAG));
+        assertNotNull("the bar came back without its title", read(header, "titleView"));
+    }
+
+    /**
+     * The green button's restart opens the page already scrolled down to the row it was tapped
+     * from. The chips scrolled away with the page's top, so their pinned copy has to be there
+     * from the start, with the open page's own chip in view.
+     */
+    @Test public void aPageThatOpensScrolledDownAfterARestartHasItsPinnedChips() {
+        owner = Robolectric.buildActivity(Page.class).setup().visible();
+        Activity activity = owner.get();
+        Utils.setContext(activity);
+        page = TikTokPreferenceFragment.home("home:INTERFACE#" + Settings.TOUCH_TARGET_SCALE.key);
+        activity.getFragmentManager().beginTransaction().replace(android.R.id.content, page).commit();
+        activity.getFragmentManager().executePendingTransactions();
+        // The window lays the page out itself here, the way the phone does.
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        assertTrue("the page opened at its top", list().getFirstVisiblePosition() > 0);
+        View slot = page.getView().findViewWithTag(TikTokPreferenceFragment.PINNED_CHIPS_TAG);
+        View strip = slot.findViewWithTag(CategoryStrip.TAG);
+        assertNotNull("no pinned chips on a page that opened scrolled down", strip);
+        assertTrue("the pinned chips have no height", slot.getHeight() >= dp(48));
+        View current = null;
+        android.view.ViewGroup chips = (android.view.ViewGroup)
+                ((android.view.ViewGroup) ((android.view.ViewGroup) strip).getChildAt(0)).getChildAt(0);
+        for (int index = 0; index < chips.getChildCount(); index++) {
+            if (chips.getChildAt(index).isSelected()) current = chips.getChildAt(index);
+        }
+        assertNotNull("no chip is outlined", current);
+        android.graphics.Rect seen = new android.graphics.Rect();
+        assertTrue("the open page's chip is out of view", current.getGlobalVisibleRect(seen));
+        assertEquals("the open page's chip is cut off", current.getWidth(), seen.width());
+    }
+
+    private static Object read(Object owner, String name) throws Exception {
+        Field field = owner.getClass().getDeclaredField(name);
+        field.setAccessible(true);
+        return field.get(owner);
     }
 
     private static void assertNear(String message, int expected, int actual) {

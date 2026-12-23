@@ -20,15 +20,22 @@ import app.morphe.extension.tiktok.settings.Settings;
 public final class ShareAnyComment {
     static final String FAMILY = "share any comment";
     /**
-     * App AB gate for the share button under each comment and the share rows of the long-press
-     * panel: 1 or more shows them, 3 also turns the long press into the share panel. An account
-     * TikTok leaves at 0 has no comment share at all (D#632).
+     * App AB gate for the share button under each comment: 1 or more shows it, 3 also swaps the
+     * long-press menu for a small popover without its share rows ({@link CommentMenuBlock}). An
+     * account TikTok leaves at 0 has no share button (D#632).
      */
     static final String SHARE_BUTTON_GATE = "comment_share_expose_revamp";
     /** App AB gate for sending a comment to a chat: 0 never, 1 checks the comment, 2 always. */
     static final String CHAT_SHARE_GATE = "long_press_to_share_comment";
     /** The lowest value that offers the share, keeping each gate's own comment checks. */
     static final int SHARE_OFFERED = 1;
+
+    /**
+     * What TikTok was last answered for {@link #SHARE_BUTTON_GATE}, after this switch. The button
+     * beside a comment's heart is one slot: at 1 or more it's TikTok's share arrow and Dislike moves
+     * into the long-press menu, below 1 it's the thumbs down (#667). False until TikTok asks.
+     */
+    private static volatile boolean shareButtonBesideHeart;
 
     private ShareAnyComment() {
     }
@@ -39,11 +46,23 @@ public final class ShareAnyComment {
      * back. A value TikTok already set is kept, and so is every other key.
      */
     public static int shareGate(String key, int value) {
-        if (value >= SHARE_OFFERED) return value;
-        if (!SHARE_BUTTON_GATE.equals(key) && !CHAT_SHARE_GATE.equals(key)) return value;
-        if (!Settings.SHARE_ANY_COMMENT.get()) return value;
-        HookStatus.bound(FAMILY, "share gate opened");
-        return SHARE_OFFERED;
+        boolean button = SHARE_BUTTON_GATE.equals(key);
+        int answer = value;
+        if (value < SHARE_OFFERED && (button || CHAT_SHARE_GATE.equals(key)) && Settings.SHARE_ANY_COMMENT.get()) {
+            HookStatus.bound(FAMILY, "share gate opened");
+            answer = SHARE_OFFERED;
+        }
+        if (button) shareButtonBesideHeart = answer >= SHARE_OFFERED;
+        return answer;
+    }
+
+    /**
+     * Whether the slot beside a comment's heart holds TikTok's share arrow rather than its thumbs
+     * down, from the last answer TikTok got for the gate. Comment tools leaves that slot alone for
+     * Hide the thumbs down then, since what it would hide is Share.
+     */
+    public static boolean shareButtonBesideHeart() {
+        return shareButtonBesideHeart;
     }
 
     /** Whether a comment's share block reads as 0, TikTok's "can share". */

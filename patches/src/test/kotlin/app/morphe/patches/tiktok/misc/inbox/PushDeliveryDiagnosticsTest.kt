@@ -5,6 +5,7 @@
 package app.morphe.patches.tiktok.misc.inbox
 
 import app.morphe.Fixtures
+import app.morphe.takes
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -12,7 +13,6 @@ import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
-import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.*
@@ -21,26 +21,25 @@ import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.junit.Assert.*
 import org.junit.Test
-import java.util.zip.ZipFile
 
 /**
- * Reads only the DEX entries that define the native owners, then applies the real insertion
- * function. On 48.2.1 those are classes5 (InitPushTask), classes11 (the FCM token helper, its
- * completion and SendTokenTask), classes25 (MessageHandler) and classes12 (SSGcmListenerService).
+ * Finds the native owners in whichever DEX entry this build keeps them, then applies the real
+ * insertion function: InitPushTask, the FCM token helper, its completion and SendTokenTask,
+ * MessageHandler, SSGcmListenerService, and the native interception event and its caller.
  */
 class PushDeliveryDiagnosticsTest {
+    private val intercept = "LX/0JgS;->LJIJ(LX/0Kou;ILjava/lang/String;)V"
+    private val showHandler = "Lcom/ss/android/ugc/awemepushlib/manager/MessageShowHandler;"
+    private val controls = "Lapp/morphe/extension/tiktok/inbox/NotificationControls;"
     private val classes: List<ClassDef> by lazy {
-        val owners = PUSH_NATIVE_METHODS.map { it.substringBefore("->") }.toSet()
-        ZipFile(Fixtures.apkOf("48.2.1")).use { apk ->
-            listOf("classes5.dex", "classes11.dex", "classes12.dex", "classes25.dex").flatMap { name ->
-                apk.getInputStream(apk.getEntry(name)).buffered().use { input ->
-                    DexBackedDexFile.fromInputStream(Opcodes.getDefault(), input).classes.filter { it.type in owners }
-                }
-            }
-        }
+        val owners = PUSH_NATIVE_METHODS.map { it.substringBefore("->") }.toSet() + intercept.substringBefore("->") + showHandler
+        val container = Fixtures.dexContainer(Fixtures.apkOf("48.3.3"), Opcodes.getDefault())
+        container.dexEntryNames.flatMap { name -> container.getEntry(name)!!.dexFile.classes.filter { it.type in owners } }
     }
     private fun native(descriptor: String): Method = classes.flatMap { it.methods }.single { it.pushDescriptor() == descriptor }
-    private fun probe(instruction: Instruction) = instruction.getReference<MethodReference>()?.definingClass == PUSH_REPORT
+    private fun probe(instruction: Instruction) = instruction.getReference<MethodReference>()?.let {
+        it.definingClass == PUSH_REPORT || (it.definingClass == controls && it.name == "nativePushIntercepted")
+    } == true
 
     @Test fun diagnosticsRemainAnUnnamedDependency() {
         assertNull(pushDeliveryDiagnosticsPatch.name)
@@ -48,16 +47,16 @@ class PushDeliveryDiagnosticsTest {
     }
 
     @Test fun onlyTheExactGlobalProfileUsesNativeAnchors() {
-        assertTrue(supportsNativePushProfile("com.zhiliaoapp.musically", "48.2.1"))
-        assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", "48.2.1"))
+        assertTrue(supportsNativePushProfile("com.zhiliaoapp.musically", "48.3.3"))
+        assertFalse(supportsNativePushProfile("com.ss.android.ugc.trill", "48.3.3"))
         assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", "47.4.3"))
-        assertFalse(supportsNativePushProfile(null, "48.2.1"))
+        assertFalse(supportsNativePushProfile(null, "48.3.3"))
         assertFalse(supportsNativePushProfile("com.zhiliaoapp.musically", null))
     }
 
     @Test fun fixturePlansPreserveEveryNativeArgumentBranchAndHandler() {
         val plans = planNativePushDiagnostics(classes)
-        assertEquals(PUSH_NATIVE_METHODS, plans.keys.map { it.pushDescriptor() }.toSet())
+        assertEquals(PUSH_NATIVE_METHODS + intercept, plans.keys.map { it.pushDescriptor() }.toSet())
         for ((source, plan) in plans) {
             val method = MutableMethod(source)
             val before = shape(method)
@@ -70,12 +69,50 @@ class PushDeliveryDiagnosticsTest {
             assertEquals(plan.size, added.size)
             for (instruction in added) {
                 val call = instruction.getReference<MethodReference>()!!
-                assertTrue(call.parameterTypes.isEmpty())
                 assertEquals("V", call.returnType)
-                assertEquals(0, (instruction as FiveRegisterInstruction).registerCount)
+                val invoke = instruction as FiveRegisterInstruction
+                if (source.pushDescriptor() == intercept) {
+                    assertEquals(1, added.size)
+                    assertEquals(Opcode.INVOKE_STATIC, invoke.opcode)
+                    assertEquals("$controls->nativePushIntercepted(Ljava/lang/Object;Ljava/lang/String;)V", call.toString())
+                    assertEquals(2, invoke.registerCount)
+                    assertEquals(registers - 3, invoke.registerC)
+                    assertEquals(registers - 1, invoke.registerD)
+                } else {
+                    assertTrue(call.parameterTypes.isEmpty())
+                    assertEquals(0, invoke.registerCount)
+                }
             }
             assertEquals("Native handler entry opcodes changed", originalHandlerKinds, handlerKinds(method))
         }
+    }
+
+    @Test fun earlyAndLateInterceptionsShareOneNativeObserver() {
+        val observer = native(intercept)
+        assertTrue(PushInterceptionFingerprint.takes(observer, classes.single { it.type == observer.definingClass }))
+        val callers = classes.single { it.type == showHandler }.methods
+        val early = callers.single { method ->
+            method.implementation?.instructions?.any { it.getReference<StringReference>()?.string == "intercepted_by_inner_push" } == true
+        }
+        val late = callers.single { method ->
+            method.implementation?.instructions?.any { it.getReference<StringReference>()?.string == "no_permission" } == true
+        }
+        for ((method, reason) in listOf(early to "intercepted_by_inner_push", late to "no_permission")) {
+            val body = method.implementation!!.instructions.toList()
+            val index = body.indexOfFirst { it.getReference<StringReference>()?.string == reason }
+            val call = body[index + 1] as FiveRegisterInstruction
+            assertEquals(intercept, call.getReference<MethodReference>().toString())
+            assertEquals((body[index] as OneRegisterInstruction).registerA, call.registerE)
+        }
+        val plan = planNativePushDiagnostics(classes).filterKeys { it.pushDescriptor() == intercept }
+        assertEquals("No observer before the native skip is recorded", 1, plan.size)
+        assertEquals(0, plan.values.single().single().index)
+        val stripped = MutableMethod(observer)
+        val marker = stripped.implementation!!.instructions.indexOfFirst {
+            it.getReference<MethodReference>()?.definingClass == "Lcom/ss/android/ugc/awemepushlib/events/PushShowInterceptEvent;"
+        }
+        stripped.replaceInstruction(marker, "nop")
+        assertThrows(PatchException::class.java) { planPushObservations(stripped) }
     }
 
     @Test fun cacheAndServerAcceptanceAreDifferentSourceBranches() {

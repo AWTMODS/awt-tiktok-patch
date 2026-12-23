@@ -12,6 +12,7 @@ import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.shared.settings.PausedProcess;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
@@ -106,6 +107,29 @@ public class FeedOverlayControlsTest {
             HookStatus.clear();
             Settings.HIDE_MAY_KNOW_TAG.resetToDefault();
             Settings.HIDE_FOOTNOTES.resetToDefault();
+        }
+    }
+
+    /** #773: the Nearby feed's place tag goes with Hide location labels, and Pause brings it back. */
+    @Test public void theNearbyPlaceTagGateIsClosedOnlyByHideLocationLabelsAndHonoursPause() {
+        boolean labels = Settings.HIDE_LOCATION_LABELS.get();
+        try {
+            Settings.HIDE_LOCATION_LABELS.save(false);
+            Settings.HIDE_MAY_KNOW_TAG.save(true);
+            assertFalse("another overlay switch closed the gate", FeedOverlayControls.shouldHideNearbyPlaceTag());
+            Settings.HIDE_MAY_KNOW_TAG.save(false);
+            Settings.HIDE_LOCATION_LABELS.save(true);
+            assertTrue(FeedOverlayControls.shouldHideNearbyPlaceTag());
+            assertFalse("this switch closed the may know gate", FeedOverlayControls.shouldHideMayKnowTag());
+            PausedProcess.set(true);
+            assertFalse("a paused Hushfeed still closed the gate", FeedOverlayControls.shouldHideNearbyPlaceTag());
+            PausedProcess.set(false);
+            assertTrue(String.join(" ", HookStatus.report()).contains("nearby place tag"));
+        } finally {
+            PausedProcess.set(false);
+            HookStatus.clear();
+            Settings.HIDE_LOCATION_LABELS.save(labels);
+            Settings.HIDE_MAY_KNOW_TAG.resetToDefault();
         }
     }
 
@@ -361,6 +385,33 @@ public class FeedOverlayControlsTest {
         }
     }
 
+    /**
+     * Issue #713: the Share with bar, friends' pictures under a video, sits in the same container
+     * as the quick comment bar and goes with a switch of its own, not with that bar's.
+     */
+    @Test public void theShareWithBarGoesWithItsOwnSwitchAndHonoursPause() {
+        try {
+            assertEquals(Boolean.FALSE, Settings.HIDE_QUICK_SHARE_BAR.defaultValue);
+            assertTrue("the bar's switch should ask for a restart", Settings.HIDE_QUICK_SHARE_BAR.rebootApp);
+            assertFalse(FeedOverlayControls.quickShareBarHidden());
+            Settings.HIDE_QUICK_COMMENT_BAR.save(true);
+            assertFalse("the quick comment bar's switch dropped the Share with bar", FeedOverlayControls.quickShareBarHidden());
+            Settings.HIDE_QUICK_SHARE_BAR.save(true);
+            Settings.HIDE_QUICK_COMMENT_BAR.resetToDefault();
+            assertTrue(FeedOverlayControls.quickShareBarHidden());
+            assertFalse("the Share with switch dropped the quick comment bar", FeedOverlayControls.quickCommentBarHidden());
+            PausedProcess.set(true);
+            assertFalse("a paused Hushfeed still dropped the bar", FeedOverlayControls.quickShareBarHidden());
+            PausedProcess.set(false);
+            assertTrue(String.join(" ", HookStatus.report()).contains("share with bar"));
+        } finally {
+            PausedProcess.set(false);
+            HookStatus.clear();
+            Settings.HIDE_QUICK_SHARE_BAR.resetToDefault();
+            Settings.HIDE_QUICK_COMMENT_BAR.resetToDefault();
+        }
+    }
+
     /** The prompt to repost reaches the same bar without going through the chip's question. */
     @Test public void theRepostBarStaysOffWithTheChipsSwitchAndHonoursPause() {
         try {
@@ -457,6 +508,42 @@ public class FeedOverlayControlsTest {
             FrameLayout outside=new FrameLayout(f.activity);
             f.activity.setContentView(outside); outside.addView(f.card); idle();
             assertEquals(View.VISIBLE,f.card.getVisibility());
+        }
+    }
+
+    @Test public void movingFullScreenToTheHoldMenuRequiresTheWholeActionAndRestoresThePill() {
+        boolean overlays = SettingsStatus.videoOverlaysEnabled;
+        boolean menu = SettingsStatus.shareSheetEnabled;
+        boolean landscape = SettingsStatus.fullScreenNextVideosEnabled;
+        try (Fixture f = new Fixture()) {
+            Settings.HIDE_FULLSCREEN_BUTTON.save(false);
+            SettingsStatus.videoOverlaysEnabled = true;
+            SettingsStatus.fullScreenNextVideosEnabled = true;
+            SettingsStatus.shareSheetEnabled = false;
+            Settings.FULL_SCREEN_IN_HOLD_MENU.save(true);
+            FeedOverlayControls.bindFullscreen(f.fullscreen);
+            idle();
+            assertEquals(View.VISIBLE, f.fullscreen.getVisibility());
+            SettingsStatus.shareSheetEnabled = true;
+            FeedOverlayControls.bindFullscreen(f.fullscreen);
+            idle();
+            assertEquals(View.GONE, f.fullscreen.getVisibility());
+            assertEquals(View.VISIBLE, f.other.getVisibility());
+            PausedProcess.set(true);
+            f.layout();
+            assertEquals(View.VISIBLE, f.fullscreen.getVisibility());
+            PausedProcess.set(false);
+            f.layout();
+            assertEquals(View.GONE, f.fullscreen.getVisibility());
+            Settings.FULL_SCREEN_IN_HOLD_MENU.save(false);
+            f.layout();
+            assertEquals(View.VISIBLE, f.fullscreen.getVisibility());
+        } finally {
+            PausedProcess.set(false);
+            Settings.FULL_SCREEN_IN_HOLD_MENU.save(false);
+            SettingsStatus.videoOverlaysEnabled = overlays;
+            SettingsStatus.fullScreenNextVideosEnabled = landscape;
+            SettingsStatus.shareSheetEnabled = menu;
         }
     }
 

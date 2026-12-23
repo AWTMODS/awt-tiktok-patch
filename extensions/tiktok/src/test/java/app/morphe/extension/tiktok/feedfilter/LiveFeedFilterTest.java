@@ -56,6 +56,26 @@ public class LiveFeedFilterTest {
         Boolean hasCommerceGoods;
         Bc bcToggleInfo;
         Partnership partnershipInfo;
+        Link linkMicInfoGson;
+    }
+
+    static final class Link {
+        long channelId = 4;
+        long rivalAnchorId = 5;
+        Battle battleInfo;
+    }
+
+    static final class Battle {
+        Long battleId = 71L;
+        BattleTimes setting = new BattleTimes();
+    }
+
+    static final class BattleTimes {
+        int status = 1;
+        long startTimeMs;
+        int duration;
+        long extraDurationSecond;
+        long endTimeMs;
     }
 
     static final class User {
@@ -110,6 +130,7 @@ public class LiveFeedFilterTest {
         Utils.setContext(RuntimeEnvironment.getApplication());
         LiveFeedFilter.resetForTests();
         Settings.LIVE_FEED_FILTER.save(true);
+        Settings.LIVE_HIDE_BATTLES.save(false);
         Settings.LIVE_HIDE_GAMING.save(false);
         Settings.LIVE_HIDE_SHOPPING.save(false);
         Settings.LIVE_HIDE_SPONSORED.save(false);
@@ -117,10 +138,29 @@ public class LiveFeedFilterTest {
         Settings.LIVE_HIDDEN_CATEGORIES.save("");
         Settings.LIVE_MIN_MAX_VIEWERS.save(ANY);
         Settings.LIVE_MIN_MAX_FOLLOWERS.save(ANY);
+        Settings.LIVE_MIN_MAX_MINUTES.save(ANY);
         Settings.BLOCKED_CREATORS.save("");
         Settings.LOCAL_HIDDEN_CREATORS.save("");
         Settings.BLOCKED_CAPTION_WORDS.save("");
         Settings.CREATOR_FILTER_EXCEPTIONS.save("");
+    }
+
+    @Test
+    public void aLocalRoomBlockWorksWithoutBroadFiltersAndNeverBecomesTheAllHiddenFallback() {
+        Settings.LIVE_FEED_FILTER.save(false);
+        Settings.LIVE_HIDDEN_CREATORS.save("@first");
+        try {
+            List<Object> rooms = page(room("first"), gaming("second"));
+            Settings.LIVE_HIDE_GAMING.save(true);
+            assertEquals(List.of("second"), handles(LiveFeedFilter.filter(rooms)));
+            assertEquals(List.of("second"), handles(LiveFeedFilter.filter(rooms, "following_window_live_cell_refresh")));
+            for (int i = 0; i < 9; i++) assertTrue(LiveFeedFilter.filter(page(room("first"))).isEmpty());
+            app.morphe.extension.shared.settings.PausedProcess.set(true);
+            assertSame(rooms, LiveFeedFilter.filter(rooms));
+        } finally {
+            app.morphe.extension.shared.settings.PausedProcess.set(false);
+            Settings.LIVE_HIDDEN_CREATORS.resetToDefault();
+        }
     }
 
     @Test
@@ -131,6 +171,63 @@ public class LiveFeedFilterTest {
         Settings.LIVE_HIDE_GAMING.save(true);
         Settings.LIVE_FEED_FILTER.save(false);
         assertSame("the switch off leaves the page alone", items, LiveFeedFilter.filter(items));
+    }
+
+    @Test
+    public void onlyAnActiveBattleIsHiddenAndTheFollowingStripKeepsIt() {
+        Room match = room("match");
+        match.linkMicInfoGson = new Link();
+        match.linkMicInfoGson.battleInfo = new Battle();
+        Room guests = room("guests");
+        guests.linkMicInfoGson = new Link();
+        Room plain = room("plain");
+        List<Object> rooms = page(match, guests, plain);
+        assertSame(rooms, LiveFeedFilter.filter(rooms));
+        Settings.LIVE_HIDE_BATTLES.save(true);
+        assertEquals(Arrays.asList("guests", "plain"), handles(LiveFeedFilter.filter(rooms)));
+        assertSame(rooms, LiveFeedFilter.filter(rooms, "following_window_live_cell_refresh"));
+        Battle battle = match.linkMicInfoGson.battleInfo;
+        battle.setting.status = 3;
+        assertEquals(Arrays.asList("guests", "plain"), handles(LiveFeedFilter.filter(rooms)));
+        Settings.CREATOR_FILTER_EXCEPTIONS.save("@match");
+        assertSame(rooms, LiveFeedFilter.filter(rooms));
+        Settings.BLOCKED_CREATORS.save("@match");
+        assertEquals(Arrays.asList("guests", "plain"), handles(LiveFeedFilter.filter(rooms)));
+    }
+
+    @Test
+    public void expiredAndIncompleteBattleRecordsStayInTheFeed() {
+        Settings.LIVE_HIDE_BATTLES.save(true);
+        Room match = room("match");
+        Link link = match.linkMicInfoGson = new Link();
+        Battle battle = link.battleInfo = new Battle();
+        List<Object> page = page(match, room("next"));
+        battle.setting.startTimeMs = System.currentTimeMillis() - 600_000;
+        battle.setting.duration = 60;
+        assertSame("expired by duration alone", page, LiveFeedFilter.filter(page));
+        battle.setting.endTimeMs = System.currentTimeMillis() + 120_000;
+        assertSame("inconsistent times should keep the room", page, LiveFeedFilter.filter(page));
+        battle.setting.endTimeMs = 0;
+        battle.setting.extraDurationSecond = 600;
+        assertEquals("the battle is in overtime", Arrays.asList("next"), handles(LiveFeedFilter.filter(page)));
+        battle.setting.startTimeMs = System.currentTimeMillis() + 120_000;
+        assertSame("the battle hasn't started", page, LiveFeedFilter.filter(page));
+        battle.setting.startTimeMs = 0;
+        battle.setting.endTimeMs = System.currentTimeMillis() - 1;
+        assertSame(page, LiveFeedFilter.filter(page));
+        battle.setting.endTimeMs = System.currentTimeMillis() + 120_000;
+        battle.setting.status = 2;
+        assertSame(page, LiveFeedFilter.filter(page));
+        battle.setting.status = 1;
+        battle.battleId = 0L;
+        assertSame(page, LiveFeedFilter.filter(page));
+        battle.battleId = 72L;
+        link.rivalAnchorId = 0;
+        assertSame(page, LiveFeedFilter.filter(page));
+        link.rivalAnchorId = 5;
+        assertEquals(Arrays.asList("next"), handles(LiveFeedFilter.filter(page)));
+        battle.setting = null;
+        assertSame(page, LiveFeedFilter.filter(page));
     }
 
     @Test
@@ -370,5 +467,46 @@ public class LiveFeedFilterTest {
         assertTrue(report, report.contains("LIVE rows outside the feed (Following, Inbox, pushes), blocked creators only: 1"));
         assertTrue(report, report.contains("Rooms checked: 4, hidden: 2"));
         assertTrue(report, report.contains("Hidden by rule: gaming 1, shopping 1"));
+    }
+
+    /** A LIVE room ID made at {@code ms}: the time it was made, in seconds, in its top 32 bits. */
+    private static long idMadeAt(long ms) {
+        return ((ms / 1000) << 32) | 4242;
+    }
+
+    /**
+     * #57: the LIVE feed sends each room's start time as 0, so how long a LIVE had been on was
+     * out of reach. A room's ID carries the time the room was made, the way the host's pill over
+     * a LIVE watched unseen reads it, so the range applies to that. A room whose ID says nothing
+     * is kept, the way a count TikTok didn't send is.
+     */
+    @Test
+    public void minutesLiveComeFromTheRoomsIdAndAnUnknownKeepsTheRoom() {
+        long now = System.currentTimeMillis();
+        Room fresh = room("fresh");
+        fresh.id = idMadeAt(now - 5 * 60_000L);
+        Room hourOld = room("hourOld");
+        hourOld.id = idMadeAt(now - 65 * 60_000L);
+        Room unknown = room("unknown");
+        assertEquals(5, LiveFeedFilter.LiveRoom.of(fresh, now).minutesLive);
+        assertEquals(65, LiveFeedFilter.LiveRoom.of(hourOld, now).minutesLive);
+        assertEquals(-1, LiveFeedFilter.LiveRoom.of(unknown, now).minutesLive);
+
+        List<Object> items = page(fresh, hourOld, unknown);
+        assertSame("the whole range keeps them all", items, LiveFeedFilter.filter(items));
+
+        Settings.LIVE_MIN_MAX_MINUTES.save("10-" + Long.MAX_VALUE);
+        assertEquals(Arrays.asList("hourOld", "unknown"),
+                handles(LiveFeedFilter.filter(page(fresh, hourOld, unknown))));
+
+        Settings.LIVE_MIN_MAX_MINUTES.save("0-30");
+        assertEquals(Arrays.asList("fresh", "unknown"),
+                handles(LiveFeedFilter.filter(page(fresh, hourOld, unknown))));
+
+        // A row outside the feed keeps every rule but a block off.
+        assertEquals(Arrays.asList("fresh", "hourOld", "unknown"),
+                handles(LiveFeedFilter.filter(page(fresh, hourOld, unknown), "following_live_skylight")));
+        String report = String.join("\n", LiveFeedFilter.Report.INSTANCE.lines());
+        assertTrue(report, report.contains("Hidden by rule: minutes live 2"));
     }
 }

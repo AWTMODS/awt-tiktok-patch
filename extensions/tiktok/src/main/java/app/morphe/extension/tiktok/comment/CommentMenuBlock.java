@@ -5,6 +5,7 @@
 package app.morphe.extension.tiktok.comment;
 
 import android.app.Activity;
+import android.text.BidiFormatter;
 import android.view.ViewGroup;
 
 import app.morphe.extension.shared.Logger;
@@ -37,8 +38,8 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Block this commenter (#169) and Show account country (#417) in the menu a long press on a
- * comment opens.
+ * Block this commenter (#169), Show account country (#417), Block this sticker (#640), Only
+ * comments by @name and Highlight @name (#763) in the menu a long press on a comment opens.
  *
  * <p>TikTok builds that menu as a list of action rows and hands the finished list to the panel's
  * adapter in one place, which the patch routes through {@link #items}. The owned rows are built
@@ -54,6 +55,9 @@ public final class CommentMenuBlock {
     static final String KEY = "block_user";
     /** The country row's key. TikTok has no row of its own for this. */
     static final String COUNTRY_KEY = "hushfeed_account_country";
+    static final String STICKER_KEY = "hushfeed_block_sticker";
+    static final String ONLY_KEY = "hushfeed_only_commenter";
+    static final String HIGHLIGHT_KEY = "hushfeed_highlight_commenter";
     static final String FAMILY = "comment menu block";
     private static final String COMMENT = "com.ss.android.ugc.aweme.comment.model.Comment";
     private static final String DELETE_VM =
@@ -79,39 +83,98 @@ public final class CommentMenuBlock {
     }
 
     /**
-     * TikTok's A/B key for its comment share revamp. At 3 a long press opens a share-style panel
-     * instead of the menu the rows go in (#417). 1 and 2 only add a share button to comments, so
-     * 2 keeps that and has TikTok fall back to the menu.
+     * TikTok's A/B key for its comment share revamp. At 3 a long press opens a small popover
+     * (Translate, Copy, Save, Dislike, Report) in place of the full menu, which is where Send to,
+     * Repost and Share with are and where the rows go (#417, #667). 1 and 2 only add a share
+     * button to comments, so 2 keeps that and has TikTok fall back to the menu.
      */
     static final String PANEL_GATE = "comment_share_expose_revamp";
-    private static final int SHARE_PANEL = 3;
+    private static final int POPOVER = 3;
     private static final int SHARE_BUTTON_ONLY = 2;
 
     /**
-     * Every App AB int TikTok reads passes here. Only {@link #PANEL_GATE} at 3 is answered, and
-     * only while one of the rows is on. TikTok asks again on every long press.
+     * TikTok asks on every long press. The full menu comes back while a row is on, or while Hold a
+     * comment to share is, which also offers the menu's Send to on an account TikTok left without
+     * it. TikTok's own check of the comment stays, and so does the button beside the heart.
      */
     public static int panelGate(String key, int value) {
-        if (value != SHARE_PANEL || !PANEL_GATE.equals(key)) return value;
-        if (!enabled(Kind.BLOCK) && !enabled(Kind.COUNTRY)) return value;
+        boolean popover = value == POPOVER && PANEL_GATE.equals(key);
+        boolean noChatRow = value < ShareAnyComment.SHARE_OFFERED && ShareAnyComment.CHAT_SHARE_GATE.equals(key);
+        if (!popover && !noChatRow) return value;
+        if (SettingsStatus.commentToolsEnabled && Settings.COMMENT_SHARE_PANEL.get()) {
+            HookStatus.bound(FAMILY, "share on hold");
+            return popover ? SHARE_BUTTON_ONLY : ShareAnyComment.SHARE_OFFERED;
+        }
+        if (!popover || !anyEnabled()) return value;
         HookStatus.bound(FAMILY, "menu kept");
         return SHARE_BUTTON_ONLY;
     }
 
     /** The owned rows, in the order they follow Report. */
-    enum Kind { BLOCK, COUNTRY }
+    enum Kind {
+        BLOCK(KEY), STICKER(STICKER_KEY), COUNTRY(COUNTRY_KEY), ONLY(ONLY_KEY), HIGHLIGHT(HIGHLIGHT_KEY);
+
+        final String key;
+
+        Kind(String key) {
+            this.key = key;
+        }
+
+        /** Whether the row acts on someone else's account from yours, so it needs both. */
+        boolean needsAccount() {
+            return this != ONLY && this != HIGHLIGHT;
+        }
+    }
+
+    private static boolean anyEnabled() {
+        for (Kind kind : Kind.values()) if (enabled(kind)) return true;
+        return false;
+    }
 
     private static boolean enabled(Kind kind) {
         if (!SettingsStatus.commentToolsEnabled) return false;
-        return kind == Kind.BLOCK ? Settings.BLOCK_FROM_COMMENT_MENU.get()
-                : Settings.COUNTRY_FROM_COMMENT_MENU.get();
+        switch (kind) {
+            case BLOCK: return Settings.BLOCK_FROM_COMMENT_MENU.get();
+            case STICKER: return Settings.BLOCK_STICKER_FROM_COMMENT.get();
+            case COUNTRY: return Settings.COUNTRY_FROM_COMMENT_MENU.get();
+            default: return OneCommenter.offered();
+        }
+    }
+
+    private static String label(Kind kind, String name, String handle, String uid) {
+        switch (kind) {
+            case BLOCK: return L10n.t("Block this commenter");
+            case STICKER: return L10n.t("Block this sticker");
+            case COUNTRY: return L10n.t("Show account country");
+            case ONLY: return OneCommenter.showing(uid) ? L10n.t("Show all comments")
+                    : OneCommenter.label(Utils.getContext(), name);
+            default:
+                String shown = BidiFormatter.getInstance().unicodeWrap(name);
+                return CommentHighlight.listed(handle) ? L10n.f("Stop highlighting %1$s", shown)
+                        : L10n.f("Highlight %1$s", shown);
+        }
+    }
+
+    /** The row's glyph, or none for Report's. */
+    private static int glyph(Kind kind, String handle) {
+        switch (kind) {
+            case COUNTRY: return globe();
+            case ONLY: return raw("icon_filter");
+            case HIGHLIGHT: return raw(CommentHighlight.listed(handle) ? "icon_star_slash" : "icon_star");
+            default: return icon;
+        }
+    }
+
+    /** TikTok's icons are raw resources. Zero when this build has none by that name. */
+    private static int raw(String name) {
+        return Math.max(0, ResourceUtils.getIdentifier(ResourceType.RAW, name));
     }
 
     private static int globe() {
         int id = globe;
         if (id < 0) {
-            // TikTok's icons are raw resources; icon_globe is the outline globe its menus draw.
-            id = Math.max(0, ResourceUtils.getIdentifier(ResourceType.RAW, "icon_globe"));
+            // icon_globe is the outline globe TikTok's menus draw.
+            id = raw("icon_globe");
             globe = id;
         }
         return id;
@@ -136,7 +199,7 @@ public final class CommentMenuBlock {
                 if (built == null) row.add(item);
                 else built.retired = true;
             }
-            if (enabled(Kind.BLOCK) || enabled(Kind.COUNTRY)) {
+            if (anyEnabled()) {
                 if (build(panel, row) > 0) HookStatus.bound(FAMILY, "menu row");
             }
             return sameRow(items, row) ? items : row;
@@ -165,10 +228,21 @@ public final class CommentMenuBlock {
         if (user == null) return 0;
         String uid = uid(Reflect.string(user, "getUid", "uid"));
         String account = uid(SignedInUser.id());
-        // Signed out, no readable commenter, or your own comment: no row.
-        if (uid == null || account == null || account.equals(uid)) return 0;
-        List<Kind> kinds = new ArrayList<>(2);
-        for (Kind kind : Kind.values()) if (enabled(kind)) kinds.add(kind);
+        if (uid == null) return 0;
+        // Signed out, or your own comment: nobody to block or look up.
+        boolean someoneElse = account != null && !account.equals(uid);
+        String handle = Reflect.firstNonBlank(Reflect.string(user, "getUniqueId", "uniqueId"));
+        String name = handle != null ? "@" + handle
+                : Reflect.firstNonBlank(Reflect.string(user, "getNickname", "nickname"), uid);
+        String sticker = enabled(Kind.STICKER) ? StickerFilter.id(comment) : null;
+        List<Kind> kinds = new ArrayList<>(Kind.values().length);
+        for (Kind kind : Kind.values()) {
+            if (!enabled(kind) || kind.needsAccount() && !someoneElse) continue;
+            // The list of highlighted commenters goes by username.
+            if (kind == Kind.HIGHLIGHT && handle == null) continue;
+            if (kind == Kind.STICKER && (sticker == null || StickerFilter.blocked(sticker))) continue;
+            kinds.add(kind);
+        }
         if (kinds.isEmpty()) return 0;
 
         Object template = row.get(report);
@@ -188,12 +262,11 @@ public final class CommentMenuBlock {
             Kind kind = kinds.get(i);
             // Only the last owned row closes the group, and only when Report did.
             Object style = shape.newStyle(reportStyle, i == kinds.size() - 1 ? corners & BOTTOM : 0);
-            int own = kind == Kind.BLOCK ? icon : globe();
+            int own = glyph(kind, handle);
             Integer glyph = own != 0 ? Integer.valueOf(own) : fallback;
-            String label = kind == Kind.BLOCK ? L10n.t("Block this commenter") : L10n.t("Show account country");
-            Built built = new Built(kind, panel, comment, user, author, account);
-            Object owned = shape.constructor.newInstance(kind == Kind.BLOCK ? KEY : COUNTRY_KEY, glyph,
-                    label, clickFor(shape, built), style, null);
+            Built built = new Built(kind, panel, comment, user, author, account, sticker, handle, name);
+            Object owned = shape.constructor.newInstance(kind.key, glyph,
+                    label(kind, name, handle, uid), clickFor(shape, built), style, null);
             built.row = new WeakReference<>(owned);
             remember(built);
             row.add(++at, owned);
@@ -213,21 +286,28 @@ public final class CommentMenuBlock {
                 (proxy, method, arguments) -> {
                     switch (method.getName()) {
                         case "invoke":
-                            if (arguments == null || arguments.length == 0) {
-                                if (built.kind == Kind.BLOCK) click(built);
-                                else lookUp(built);
-                            }
+                            if (arguments == null || arguments.length == 0) tapped(built);
                             return null;
                         case "hashCode":
                             return System.identityHashCode(proxy);
                         case "equals":
                             return arguments != null && arguments.length == 1 && proxy == arguments[0];
                         case "toString":
-                            return built.kind == Kind.BLOCK ? "Block this commenter" : "Show account country";
+                            return built.kind.key;
                         default:
                             return null;
                     }
                 });
+    }
+
+    private static void tapped(Built built) {
+        switch (built.kind) {
+            case BLOCK: click(built); break;
+            case STICKER: blockSticker(built); break;
+            case COUNTRY: lookUp(built); break;
+            case ONLY: narrow(built); break;
+            case HIGHLIGHT: highlight(built); break;
+        }
     }
 
     /** The row whose key is TikTok's "report". */
@@ -267,7 +347,7 @@ public final class CommentMenuBlock {
         return found;
     }
 
-    private static String uidOf(Object comment) {
+    static String uidOf(Object comment) {
         Object user = Reflect.property(comment, "getUser", "user");
         return uid(Reflect.string(user, "getUid", "uid"));
     }
@@ -422,16 +502,24 @@ public final class CommentMenuBlock {
         final Object user;
         final VideoAuthor author;
         final String account;
+        final String sticker;
+        /** The username, without its @, or null when the comment carries none. */
+        final String handle;
+        final String name;
         WeakReference<Object> row = new WeakReference<>(null);
         volatile boolean retired;
 
-        Built(Kind kind, Object panel, Object comment, Object user, VideoAuthor author, String account) {
+        Built(Kind kind, Object panel, Object comment, Object user, VideoAuthor author, String account,
+                String sticker, String handle, String name) {
             this.kind = kind;
             this.panel = new WeakReference<>(panel);
             this.comment = new WeakReference<>(comment);
             this.user = user;
             this.author = author;
             this.account = account;
+            this.sticker = sticker;
+            this.handle = handle;
+            this.name = name;
         }
     }
 
@@ -483,8 +571,66 @@ public final class CommentMenuBlock {
         Object comment = commentOf(panel);
         if (comment == null || comment != built.comment.get()
                 || !built.author.uid.equals(uidOf(comment))) return null;
-        if (!built.account.equals(uid(SignedInUser.id()))) return null;
+        if (built.kind.needsAccount() && !built.account.equals(uid(SignedInUser.id()))) return null;
         return panel;
+    }
+
+    /** The Only comments by @name row's tap, or Show all comments while they're the one shown. */
+    private static void narrow(Built built) {
+        try {
+            Object panel = stillFor(built);
+            if (panel == null) return;
+            built.retired = true;
+            dismiss(panel);
+            if (OneCommenter.showing(built.author.uid)) OneCommenter.clear();
+            else if (!OneCommenter.show(built.comment.get(), built.author.uid, built.name)) {
+                notice(L10n.t("Couldn't filter these comments. Open them again."));
+            }
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not narrow the comments to one person", failure);
+            notice(L10n.t("Couldn't filter these comments. Open them again."));
+        }
+    }
+
+    /** The Highlight row's tap. The list is a setting, so it holds on every video. */
+    private static void highlight(Built built) {
+        try {
+            Object panel = stillFor(built);
+            if (panel == null || built.handle == null) return;
+            built.retired = true;
+            dismiss(panel);
+            CommentHighlight.change(built.handle, !CommentHighlight.listed(built.handle));
+        } catch (Throwable failure) {
+            Logger.printException(() -> "Could not change who is highlighted", failure);
+        }
+    }
+
+    /** Changes only the local sticker list. Never post TikTok's user-blocked event for this row. */
+    private static void blockSticker(Built built) {
+        Object panel = stillFor(built);
+        String id = built.sticker;
+        if (panel == null || id == null || !id.equals(StickerFilter.id(built.comment.get()))
+                || StickerFilter.blocked(id)) return;
+        built.retired = true;
+        Activity owner = Utils.getVisibleActivity();
+        dismiss(panel);
+        if (!StickerFilter.change(id, true)) return;
+        String account = built.account;
+        AtomicBoolean undone = new AtomicBoolean();
+        showUndo(owner, L10n.t("Sticker blocked"), () -> {
+            if (account.equals(SignedInUser.id()) && undone.compareAndSet(false, true)
+                    && StickerFilter.change(id, false)) notice(L10n.t("Sticker unblocked"));
+        });
+    }
+
+    private static void showUndo(Activity owner, String message, Runnable undo) {
+        Feedback stand = feedbackForTests;
+        if (stand != null) stand.undo(message, undo);
+        else {
+            ViewGroup root = owner == null || owner.isFinishing() || owner.isDestroyed()
+                    ? null : owner.findViewById(android.R.id.content);
+            BlockAuthorOverlay.showUndoBanner(root, message, undo);
+        }
     }
 
     /** The country row's tap: closes the menu and asks TikTok where the account is based. */
@@ -533,15 +679,7 @@ public final class CommentMenuBlock {
                                 Utils.getContext(), outcome, built.author.label()));
                     });
                 };
-                String message = L10n.f("Blocked %1$s", built.author.label());
-                Feedback stand = feedbackForTests;
-                if (stand != null) stand.undo(message, undo);
-                else {
-                    Activity owner = from.get();
-                    ViewGroup root = owner == null || owner.isFinishing() || owner.isDestroyed()
-                            ? null : owner.findViewById(android.R.id.content);
-                    BlockAuthorOverlay.showUndoBanner(root, message, undo);
-                }
+                showUndo(from.get(), L10n.f("Blocked %1$s", built.author.label()), undo);
             };
             // Ask before (#639) asks first; a Cancel sends nothing.
             AskBefore.askFirst("Block this creator?", () -> request(built, false, blocked));

@@ -29,7 +29,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
-/** Block popups' Pop Suite campaigns and its LIVE bubble switch. */
+/** Block popups' Pop Suite campaigns, its LIVE bubble switch and the rating sheet. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public class PopupSwitchesTest {
@@ -64,6 +64,7 @@ public class PopupSwitchesTest {
     @Before @After public void reset() {
         PausedProcess.set(false);
         Settings.HIDE_LIVE_BUBBLE.resetToDefault();
+        Settings.HIDE_EVERY_POPUP.resetToDefault();
         Settings.POPUP_LABEL_PICKS.save("");
         Settings.POPUP_LABEL_CATALOG.save("");
         PopupLabels.forgetSeen();
@@ -82,6 +83,14 @@ public class PopupSwitchesTest {
         assertNull("a ticked campaign comes back as nothing to show", PopupSwitches.campaign(upsell));
         Campaign other = new Campaign("creator_tools_intro");
         assertSame("only the ticked one", other, PopupSwitches.campaign(other));
+    }
+
+    /** Hide every pop-up (#647) drops a Pop Suite campaign nobody ticked, and leaves a safety one. */
+    @Test public void hideEveryPopupDropsEveryCampaignButASafetyOne() {
+        Settings.HIDE_EVERY_POPUP.save(true);
+        assertNull(PopupSwitches.campaign(new Campaign("creator_tools_intro")));
+        Campaign security = new Campaign("account_security_notice");
+        assertSame(security, PopupSwitches.campaign(security));
     }
 
     @Test public void aCampaignTheAccountHasToAnswerIsNeverListedOrDropped() {
@@ -138,5 +147,23 @@ public class PopupSwitchesTest {
         assertTrue(PopupSwitches.hideLiveBubble());
         PausedProcess.set(true);
         assertFalse("pausing brings it back", PopupSwitches.hideLiveBubble());
+    }
+
+    @Test public void theRatingSheetIsListedOnceAndShowsUntilTicked() {
+        assertFalse(PopupSwitches.dropRatingSheet());
+        assertFalse(PopupSwitches.dropRatingSheet());
+        assertEquals(Arrays.asList("rate_your_experience"), catalog());
+
+        Settings.POPUP_LABEL_PICKS.save("rate_your_experience");
+        assertTrue(PopupSwitches.dropRatingSheet());
+        PausedProcess.set(true);
+        assertFalse("pausing brings it back", PopupSwitches.dropRatingSheet());
+    }
+
+    @Test public void hideEveryPopupDropsTheRatingSheetToo() {
+        Settings.HIDE_EVERY_POPUP.save(true);
+        assertTrue(PopupSwitches.dropRatingSheet());
+        PausedProcess.set(true);
+        assertFalse("pausing brings it back", PopupSwitches.dropRatingSheet());
     }
 }

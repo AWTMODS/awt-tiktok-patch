@@ -55,7 +55,7 @@ public final class ProfileTabWatchHistory {
      * longer have its stylesheet. The address isn't in the app's code, TikTok's servers hand it to
      * the chip, so this is the one the chip was handed.
      */
-    static final String WATCH_HISTORY_URI = "snssdk1233://webview?url=https%3A%2F%2Finapp.tiktokv.com"
+    public static final String WATCH_HISTORY_URI = "snssdk1233://webview?url=https%3A%2F%2Finapp.tiktokv.com"
             + "%2Ftpp%2Finapp%2Fpns_product_activity_center%2Fac%2Fwatch_history.html"
             + "%3Fenable_biometrics%3Dtrue%26biometrics_prompt%3D1%26enter_from%3Dsetting_panel"
             + "%26_pia_%3D1%26bdhm_bid%3Dtiktok_privacy_product_hybrid_ac%26hide_nav_bar%3D1"
@@ -93,6 +93,9 @@ public final class ProfileTabWatchHistory {
             // Still on a tab after the switches went off (see takeOff): the release is a tap again.
             if (!wanted()) return false;
             Haptics.performHapticFeedback(view, HapticFeedbackConstants.LONG_PRESS);
+            // The menu picked for this tab (#762) comes first.
+            if (TabHoldMenu.show(TabHoldMenu.Tab.PROFILE)) return true;
+            if (!holdOpensAPage()) return false;
             open(view.getContext());
         } catch (Throwable error) {
             Logger.printException(() -> "Could not open Watch history from the Profile tab", error);
@@ -104,11 +107,16 @@ public final class ProfileTabWatchHistory {
     private ProfileTabWatchHistory() {
     }
 
+    /** The hold has something of ours to do: the menu on the held tab (#762), or a page. */
+    static boolean wanted() {
+        return TabHoldMenu.isOn(TabHoldMenu.Tab.PROFILE) || holdOpensAPage();
+    }
+
     /**
      * Any switch sends the hold somewhere: TikTok's Watch history, the list kept on the phone, or
      * TikTok's Activity center, which only gets the press while the other two are off.
      */
-    static boolean wanted() {
+    private static boolean holdOpensAPage() {
         return Settings.PROFILE_TAB_OPENS_WATCH_HISTORY.get() || opensLocalHistory()
                 || Settings.PROFILE_TAB_OPENS_ACTIVITY_CENTER.get();
     }
@@ -132,6 +140,11 @@ public final class ProfileTabWatchHistory {
             openActivityCenter(context);
             return;
         }
+        openTikTokWatchHistory(context);
+    }
+
+    /** Opens TikTok's own Watch history page, the address its Watch history chip opens. */
+    static void openTikTokWatchHistory(Context context) {
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(WATCH_HISTORY_URI))
                 .setPackage(context.getPackageName());
         if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -145,6 +158,11 @@ public final class ProfileTabWatchHistory {
             Logger.printInfo(() -> "TikTok sent no Activity center address; opening Settings and privacy");
             address = SETTINGS_ROUTE;
         }
+        openRoute(context, address);
+    }
+
+    /** Opens [address] through TikTok's router, the way its own rows open their pages. */
+    public static void openRoute(Context context, String address) throws ReflectiveOperationException {
         Class<?> router = Class.forName(ROUTER_CLASS, true, ProfileTabWatchHistory.class.getClassLoader());
         Object route = router.getMethod("buildRoute", Context.class, String.class)
                 .invoke(null, context, address);
@@ -200,6 +218,9 @@ public final class ProfileTabWatchHistory {
     public static boolean takesSwitcherPress(Object tag) {
         try {
             if (!PROFILE_TAG.equals(tag) || !wanted()) return false;
+            if (TabHoldMenu.show(TabHoldMenu.Tab.PROFILE)) return true;
+            // The menu couldn't show and no page is picked: TikTok's own sheet.
+            if (!holdOpensAPage()) return false;
             Context context = HomeTabSettingsShortcut.front();
             // The list shows as a dialog, which needs the screen; TikTok's page opens from any context.
             if (context == null && !opensLocalHistory()) context = Utils.getContext();

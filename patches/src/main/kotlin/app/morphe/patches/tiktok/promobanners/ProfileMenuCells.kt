@@ -153,6 +153,15 @@ internal object ProfilePlatformAssembleFingerprint : Fingerprint(
     custom = { method, classDef -> classDef.type == PROFILE_PLATFORM_CONTAINER && !AccessFlags.STATIC.isSet(method.accessFlags) },
 )
 
+/** The owner and the original list are adjacent parameters. Leave the response untouched. */
+internal fun MutableMethod.offerHighlights() = addInstructions(
+    0,
+    """
+        invoke-static/range { p0 .. p1 }, Lapp/morphe/extension/tiktok/profile/ProfileShortcuts;->highlights(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+        move-result-object p1
+    """,
+)
+
 /**
  * Hands the list (p1) to the extension before the container reads it, and builds from what comes
  * back: the same list, or a copy without the hidden cells and without a section that held only
@@ -177,5 +186,31 @@ internal fun MutableMethod.hideProfileMenuCells(patch: String) = guardAtEntry(
     """
         const/4 v0, 0x0
         return v0
+    """,
+)
+
+/** The view of the TikTok Minis icon card in your profile's menu. The class keeps its real name. */
+internal const val PROFILE_MINIS_CARD_UI =
+    "Lcom/ss/android/ugc/profile/business/profile/menu/business/content/minis/ContentCellRichCardUIComponent;"
+
+/**
+ * Makes the Minis icon card's view (#697): a row holding a hybrid view of the game icons, for the
+ * rich card cell only. TikTok answers null itself when the cell carries no card data, and the menu
+ * then shows nothing for it. The card can sit at the bottom of the menu, outside the lists the
+ * cell question and the newer menu's lists see, so this is where every route to it ends.
+ */
+internal object ProfileMinisCardViewFingerprint : Fingerprint(
+    definingClass = PROFILE_MINIS_CARD_UI,
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Lcom/ss/android/ugc/profile/platform/base/data/ProfileComponentUIConfig;"),
+)
+
+/** With Hide the TikTok Minis icons on, the card's view is null, the answer for a cell with no card. */
+internal fun MutableMethod.leaveOutMinisCard(patch: String) = guardAtEntry(
+    patch,
+    "invoke-static {}, $PROFILE_MENU_CELLS->hideMinisCard()Z",
+    """
+        const/4 v0, 0x0
+        return-object v0
     """,
 )

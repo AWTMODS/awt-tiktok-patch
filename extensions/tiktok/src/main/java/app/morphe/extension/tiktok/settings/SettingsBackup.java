@@ -17,6 +17,7 @@ import app.morphe.extension.tiktok.feedfilter.FeedRuleLimits;
 import app.morphe.extension.shared.settings.SettingsJson;
 import app.morphe.extension.tiktok.featuregatelab.FeatureGateLabStore;
 import app.morphe.extension.tiktok.download.DownloadDestination;
+import app.morphe.extension.tiktok.spoof.region.RegionSpoof;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -164,6 +165,85 @@ public final class SettingsBackup {
             if (hold == ProxyHold.NONE) hold = ProxyHold.LEFT_OFF;
         }
         return hold;
+    }
+
+    /**
+     * Switches that keep something from TikTok, another app or another person, with their rows'
+     * titles. A file someone picked may turn them off, as it may any setting, and the restore
+     * names each one it does, so a shared backup can't undo them without a word. Built on call:
+     * Settings isn't ready when this class loads.
+     */
+    private static Object[][] guardedSwitches() {
+        return new Object[][] {
+                {Settings.APP_LOCK, "Lock TikTok"},
+                {Settings.NETWORK_PROXY, "Network proxy"},
+                {Settings.BLOCK_WEBVIEW_JS_INTERFACES, "Protect external pages in TikTok's browser"},
+                {Settings.DISABLE_ANALYTICS, "Stop analytics and tracking"},
+                {Settings.STOP_AI_PROFILING, "Stop on-device AI profiling"},
+                {Settings.GHOST_MODE, "Ghost mode"},
+                {Settings.BLOCK_CONTACT_LIST, "Block contact list access"},
+                {Settings.BLOCK_INSTALLED_APPS, "Block installed app scanning"},
+                {Settings.BLOCK_LOCATION, "Block location"},
+                {Settings.BLOCK_CLIPBOARD_READS, "Block clipboard reads"},
+                {Settings.BLOCK_ADVERTISING_ID, "Block the advertising ID"},
+                {BaseSettings.SANITIZE_SHARING_LINKS, "Clean up shared links"},
+        };
+    }
+
+    /**
+     * What a restore is about to change that someone should hear about, measured against what this
+     * phone holds now: a proxy turned on, a privacy switch turned off, a new website in shared
+     * links or a different app the save button hands links to. Clearing either route also
+     * changes where the next link goes.
+     */
+    static List<String> worthSaying(Map<Setting<?>, Object> updates) {
+        List<String> notes = new ArrayList<>();
+        if (!Settings.NETWORK_PROXY.savedValue() && Boolean.TRUE.equals(updates.get(Settings.NETWORK_PROXY))) {
+            Object host = updates.get(Settings.NETWORK_PROXY_HOST);
+            notes.add(L10n.f("That file turned on a network proxy: %1$s",
+                    L10n.isolate(host == null ? "" : host.toString().trim())));
+        }
+        for (Object[] guarded : guardedSwitches()) {
+            Setting<?> setting = (Setting<?>) guarded[0];
+            if (Boolean.TRUE.equals(setting.savedValue()) && Boolean.FALSE.equals(updates.get(setting))) {
+                notes.add(L10n.f("That file turned off the %1$s switch", L10n.t((String) guarded[1])));
+            }
+        }
+        String domain = changedTo(Settings.CUSTOM_SHARE_DOMAIN, updates);
+        if (domain != null) {
+            notes.add(domain.isEmpty()
+                    ? L10n.f("%1$s: %2$s", L10n.t("Swap the website in shared links"), L10n.t("Default"))
+                    : L10n.f("That file changed the website in shared links to %1$s", L10n.isolate(domain)));
+        }
+        String app = changedTo(Settings.EXTERNAL_DOWNLOADER_PACKAGE, updates);
+        if (app != null) {
+            notes.add(app.isEmpty()
+                    ? L10n.f("%1$s: %2$s", L10n.t("Send links to another app"), L10n.t("Default"))
+                    : L10n.f("That file made the save button send links to %1$s", L10n.isolate(app)));
+        }
+        return notes;
+    }
+
+    /** The file's value when it sets one and it isn't what this phone has, otherwise null. */
+    @androidx.annotation.Nullable
+    private static String changedTo(Setting<?> setting, Map<Setting<?>, Object> updates) {
+        Object next = updates.get(setting);
+        if (!(next instanceof String)) return null;
+        String value = ((String) next).trim();
+        if (value.equals(String.valueOf(setting.savedValue()).trim())) return null;
+        return value;
+    }
+
+    /**
+     * What restoring this file would change that {@link #worthSaying} names, in the phone's
+     * language. Ask before the restore: afterwards the phone holds the file's values.
+     */
+    public static List<String> changesWorthSaying(String text) {
+        try {
+            return parse(text).worthSaying;
+        } catch (Exception ignored) {
+            return Collections.emptyList();
+        }
     }
 
     /** What restoring this file does to the network proxy. Ask before the restore changes it. */
@@ -558,6 +638,8 @@ public final class SettingsBackup {
         if (setting == Settings.BLOCKED_CREATORS) return "Blocked creators";
         if (setting == Settings.LOCAL_HIDDEN_CREATORS) return "Creators hidden on this phone";
         if (setting == Settings.LIVE_KEPT_CREATORS) return "Keep LIVEs from these creators";
+        if (setting == Settings.LIVE_HIDDEN_CREATORS) return "Hide LIVEs from these creators";
+        if (setting == Settings.GHOST_MODE_EXCLUSIONS) return "Excluded accounts";
         return "Creator exceptions";
     }
 
@@ -698,6 +780,10 @@ public final class SettingsBackup {
             keys.remove(setting.key);
             if (values.has(setting.key)) {
                 Object converted = convert(setting.defaultValue, values.get(setting.key), setting.key);
+                if (pickedFile && setting == Settings.SIM_SPOOF_TIME_ZONE
+                        && !RegionSpoof.validTimeZoneSetting((String) converted)) {
+                    throw new RejectedBackup(Reason.VALUE, "Invalid value for " + setting.key);
+                }
                 if (holdRuleLists && feedRuleProblem(setting, converted) != null) {
                     throw new RejectedBackup(Reason.RULE_LIST,
                             "Feed rule list exceeds its storage limit");
@@ -719,8 +805,11 @@ public final class SettingsBackup {
         }
         absent -= migrateDownloadPath(values, updates);
         absent -= migrateCaptionWeight(values, updates);
+        absent -= migrateAdSplit(values, updates);
         List<DownloadDestination.Kind> keptFolders = holdRuleLists
-                ? keepUsableFolders(updates) : Collections.<DownloadDestination.Kind>emptyList();
+                ? keepUsableFolders(values, updates) : Collections.<DownloadDestination.Kind>emptyList();
+        // Read against the phone as it is now, so it means something only before the restore.
+        List<String> worthSaying = pickedFile ? worthSaying(updates) : Collections.<String>emptyList();
         if (!labApplies) {
             // Leaving the Lab exactly as it is, rather than clearing it: the backup says nothing
             // about this TikTok build, so it is not evidence that the user wanted no rules.
@@ -729,6 +818,7 @@ public final class SettingsBackup {
             snapshot.skipped = keys.size();
             snapshot.keptFolders = keptFolders;
             snapshot.proxyHold = proxyHold;
+            snapshot.worthSaying = worthSaying;
             return snapshot;
         }
         // Refused by name before the rules are read, so the reader hears what was wrong with
@@ -743,6 +833,7 @@ public final class SettingsBackup {
         snapshot.skipped = keys.size();
         snapshot.keptFolders = keptFolders;
         snapshot.proxyHold = proxyHold;
+        snapshot.worthSaying = worthSaying;
         return snapshot;
     }
 
@@ -753,16 +844,17 @@ public final class SettingsBackup {
      * restored while videos went somewhere else. Only a file from outside is checked: the
      * device's own copies (the undo copy, the journal) come back exactly as they were.
      */
-    private static List<DownloadDestination.Kind> keepUsableFolders(Map<Setting<?>, Object> updates) {
+    private static List<DownloadDestination.Kind> keepUsableFolders(JSONObject values, Map<Setting<?>, Object> updates) {
         List<DownloadDestination.Kind> kept = new ArrayList<>();
-        keepUsableFolder(updates, Settings.DOWNLOAD_VIDEO_PATH, DownloadDestination.Kind.VIDEO, kept);
-        keepUsableFolder(updates, Settings.DOWNLOAD_PHOTO_PATH, DownloadDestination.Kind.PHOTO, kept);
-        keepUsableFolder(updates, Settings.DOWNLOAD_STICKER_PATH, DownloadDestination.Kind.STICKER, kept);
+        keepUsableFolder(values, updates, Settings.DOWNLOAD_VIDEO_PATH, DownloadDestination.Kind.VIDEO, kept);
+        keepUsableFolder(values, updates, Settings.DOWNLOAD_PHOTO_PATH, DownloadDestination.Kind.PHOTO, kept);
+        keepUsableFolder(values, updates, Settings.DOWNLOAD_STICKER_PATH, DownloadDestination.Kind.STICKER, kept);
         return kept;
     }
 
-    private static void keepUsableFolder(Map<Setting<?>, Object> updates, Setting<?> setting,
+    private static void keepUsableFolder(JSONObject values, Map<Setting<?>, Object> updates, Setting<?> setting,
             DownloadDestination.Kind kind, List<DownloadDestination.Kind> kept) {
+        if (!values.has(setting.key) && !values.has(Settings.DOWNLOAD_PATH.key)) return;
         Object value = updates.get(setting);
         if (!(value instanceof String)) return;
         try {
@@ -791,7 +883,9 @@ public final class SettingsBackup {
         }
         if (setting == Settings.BLOCKED_CREATORS || setting == Settings.LOCAL_HIDDEN_CREATORS
                 || setting == Settings.CREATOR_FILTER_EXCEPTIONS
-                || setting == Settings.LIVE_KEPT_CREATORS) {
+                || setting == Settings.LIVE_KEPT_CREATORS
+                || setting == Settings.LIVE_HIDDEN_CREATORS
+                || setting == Settings.GHOST_MODE_EXCLUSIONS) {
             return FeedRuleLimits.creatorProblem(text);
         }
         return null;
@@ -844,6 +938,30 @@ public final class SettingsBackup {
         return filled ? 1 : 0;
     }
 
+    /**
+     * A file from before Remove feed ads was split (#718) names that switch and not the commission
+     * one. There it stood for commission posts, paid partnerships and promotional music too, on
+     * profiles as well, so the file restores to what it hid.
+     *
+     * @return how many settings the file lacked and this filled in, so they aren't also counted as missing.
+     */
+    private static int migrateAdSplit(JSONObject values, Map<Setting<?>, Object> updates) {
+        if (!values.has(Settings.REMOVE_ADS.key) || values.has(Settings.HIDE_CREATOR_COMMISSION.key)) return 0;
+        boolean hidden = Boolean.TRUE.equals(updates.get(Settings.REMOVE_ADS));
+        int filled = 0;
+        for (Setting<?> setting : new Setting<?>[]{Settings.HIDE_CREATOR_COMMISSION,
+                Settings.HIDE_PROMOTION_ON_PROFILES, Settings.HIDE_PAID_PARTNERSHIP,
+                Settings.HIDE_PROMOTIONAL_MUSIC}) {
+            boolean ownSwitch = setting == Settings.HIDE_PAID_PARTNERSHIP
+                    || setting == Settings.HIDE_PROMOTIONAL_MUSIC;
+            // Those two had a switch of their own already: with ads off, the file's word stands.
+            if (ownSwitch && !hidden) continue;
+            if (!values.has(setting.key)) filled++;
+            updates.put(setting, hidden);
+        }
+        return filled;
+    }
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static Object convert(Object fallback, Object value, String key) throws JSONException {
         try {
@@ -889,6 +1007,9 @@ public final class SettingsBackup {
 
         /** Whether a picked file's network proxy was held back, which the restore's record needs. */
         ProxyHold proxyHold = ProxyHold.NONE;
+
+        /** A picked file's changes the restore names, from {@link #worthSaying}. */
+        List<String> worthSaying = Collections.emptyList();
 
         Snapshot(Map<Setting<?>, Object> values, List<FeatureGateLabStore.Rule> rules,
                 boolean master, boolean acknowledged, boolean labIncluded, int absent) {

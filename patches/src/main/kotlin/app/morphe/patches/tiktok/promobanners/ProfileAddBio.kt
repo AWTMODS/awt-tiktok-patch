@@ -7,10 +7,13 @@ package app.morphe.patches.tiktok.promobanners
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.addInstruction
+import app.morphe.util.addInstructions
+import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.addInstructionsWithLabels
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
@@ -90,6 +93,114 @@ internal fun MutableMethod.hideAddBio(show: AddBioShow) = addInstruction(
     show.index + 1,
     "invoke-static/range { v${show.view} .. v${show.view} }, $ADD_BIO->shown(Landroid/view/View;)V",
 )
+
+/**
+ * The header component that shows "+ Add college" under the bio on your own profile (#647). Its
+ * real name is kept on 48.3.3.
+ */
+internal const val PROFILE_ADD_SCHOOL_COMPONENT =
+    "Lcom/ss/android/ugc/profile/platform/business/header/business/bio/business/school/ProfileHeaderAddSchoolComponent;"
+
+/**
+ * The Add college component's view builder (#647). It makes the pill, a TuxTextView it keeps in a
+ * field, and returns it, or returns null when it has no context to build with. The pill is the
+ * component's whole view.
+ */
+internal object ProfileAddSchoolViewFingerprint : Fingerprint(
+    definingClass = PROFILE_ADD_SCHOOL_COMPONENT,
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Lcom/ss/android/ugc/profile/platform/base/data/ProfileComponentUIConfig;"),
+)
+
+/** One of the builder's returns: where it is and the register it hands back. */
+internal class AddSchoolReturn(val index: Int, val register: Int)
+
+/** The builder's returns, every one of them, so the hook sees whatever view it hands back. */
+internal fun Method.addSchoolReturns(patch: String): List<AddSchoolReturn> {
+    val instructions = implementation?.instructions?.toList()
+        ?: throw PatchException("$patch: $definingClass->$name has no implementation.")
+    val returns = instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
+        .map { (index, instruction) -> AddSchoolReturn(index, (instruction as OneRegisterInstruction).registerA) }
+    if (returns.isEmpty()) throw PatchException("$patch: the Add college builder never returns a view.")
+    return returns
+}
+
+/**
+ * Right before each of the builder's returns, hands the view it returns to the extension, which
+ * sets it gone when Hide tips on your profile is on and keeps it gone. The hook takes the return's
+ * place in the control flow, so a branch that went to the return runs it too. The last return goes
+ * first, so the earlier indexes stay where they were.
+ */
+internal fun MutableMethod.hideAddSchool(returns: List<AddSchoolReturn>) {
+    for (point in returns.sortedByDescending { it.index }) {
+        addInstructionsAtControlFlowLabel(
+            point.index,
+            "invoke-static/range { v${point.register} .. v${point.register} }, $ADD_BIO->schoolBuilt(Landroid/view/View;)V",
+        )
+    }
+}
+
+/**
+ * What fills the row over the posts on your own profile (#767): a post idea out of TikTok's Creator
+ * Search Insights, like "Design a creative triangle banner", with its Create button. Its real name
+ * is kept on 48.3.3.
+ */
+internal const val POST_IDEA_MODEL =
+    "Lcom/ss/android/ugc/aweme/search/csi/profile/model/SearchCSIBannerItemModel;"
+
+/**
+ * The one place the posts grid gets its post idea (#767): the profile's answer to the search
+ * module's, which keeps the idea in the grid's adapter and redraws the whole grid. The adapter
+ * shows the row while it holds one.
+ */
+internal object ProfilePostIdeaFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = POST_IDEA_MODEL),
+        methodCall(name = "notifyDataSetChanged"),
+    ),
+)
+
+/** Where the post idea is known for what it is, and the register that holds it from there on. */
+internal class PostIdea(val index: Int, val register: Int)
+
+/**
+ * Finds the cast right after the callback takes the idea: the grid's old idea is compared with
+ * that register and the same one is stored, so an answer put in it there reaches both.
+ */
+internal fun Method.postIdea(patch: String): PostIdea {
+    val instructions = implementation?.instructions?.toList()
+        ?: throw PatchException("$patch: $definingClass->$name has no implementation.")
+    val writes = instructions.withIndex().filter { (_, instruction) ->
+        instruction.opcode == Opcode.IPUT_OBJECT && instruction.getReference<FieldReference>()?.type == POST_IDEA_MODEL
+    }
+    val write = writes.singleOrNull()
+        ?: throw PatchException("$patch: the posts grid gets its post idea ${writes.size} times, not once.")
+    val register = (write.value as TwoRegisterInstruction).registerA
+    val casts = instructions.subList(0, write.index).withIndex().filter { (_, instruction) ->
+        instruction.opcode == Opcode.CHECK_CAST && (instruction as OneRegisterInstruction).registerA == register &&
+            instruction.getReference<TypeReference>()?.type == POST_IDEA_MODEL
+    }
+    val cast = casts.singleOrNull()
+        ?: throw PatchException("$patch: the post idea is cast ${casts.size} times before the grid gets it, not once.")
+    return PostIdea(cast.index, register)
+}
+
+/**
+ * Hands the post idea to the extension before the grid sees it, and carries on with the answer:
+ * the idea itself, or null while Hide tips on your profile is on, which is what the grid gets
+ * from TikTok for a profile with no idea to show.
+ */
+internal fun MutableMethod.leaveOutPostIdea(idea: PostIdea) {
+    val register = "v${idea.register}"
+    addInstructions(
+        idea.index + 1,
+        """
+            invoke-static/range { $register .. $register }, $ADD_BIO->postIdea(Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object $register
+            check-cast $register, $POST_IDEA_MODEL
+        """,
+    )
+}
 
 /** The style entry only the message tip's builder reads in its constructor. */
 private const val MESSAGE_TIP_COLOR = "TuxTooltip__tux_tooltipMessageBgColor"

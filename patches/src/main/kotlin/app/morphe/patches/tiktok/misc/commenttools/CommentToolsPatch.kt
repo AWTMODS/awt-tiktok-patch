@@ -12,7 +12,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.Fingerprint
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.util.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -58,6 +58,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/CommentTools;"
 private const val TRANSLATED_COMMENT_FILTER_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/TranslatedCommentFilter;"
 internal const val COMMENT_SHEET_GATES_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/CommentSheetGates;"
+internal const val COMMENT_REPOSTS_DESCRIPTOR = "Lapp/morphe/extension/tiktok/comment/CommentReposts;"
 private const val COMMENT_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/comment/model/Comment;"
 private const val COMMENT_LIST_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/comment/model/CommentItemList;"
 private const val TOUCH_LISTENER_DESCRIPTOR = "Landroid/view/View\$OnTouchListener;"
@@ -158,7 +159,7 @@ internal fun MutableMethod.resolveCommentSuggestionGate(): CommentToolsWrite {
 }
 
 /**
- * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/163C;`
+ * The comment like-and-hate view's bind. The view keeps no name from build to build (`LX/0nvj;`
  * on 46.2.3, `LX/0lNa;` on 46.8.3), but the line its bind logs is the same on every build and in
  * no other method of the app.
  */
@@ -256,6 +257,11 @@ val commentToolsPatch = bytecodePatch(
         // The patcher keeps writes made by a patch that later fails. Each resolver below returns
         // a deferred write, so even the last reply/list/register refusal leaves the APK untouched.
         applyAfterCommentToolsPreflight(
+            { StickerTabListFingerprint.method.resolveStickerTabs() },
+            {
+                val network = PopularStickerPageFingerprint.method
+                network.resolveTrendingStickers(mutableClassDefBy(network.definingClass).methods)
+            },
             {
                 // The keyword filter judges a translation as TikTok's text completion finishes,
                 // before the text lands in the comment. It is hooked here, not only by Translate
@@ -282,6 +288,13 @@ val commentToolsPatch = bytecodePatch(
                 write
             },
             { CommentSearchHeaderFactoryFingerprint.method.resolveCommentSearchSuggestions() },
+            { resolveCommentPages() },
+            {
+                val api = classDefByOrNull(COMMENT_REPLY_API)
+                    ?: throw PatchException("Comment tools: missing reply API")
+                CommentReplyPageFingerprint.method.resolveReplyPageSize(api)
+            },
+            { GuestReplyTapFingerprint.method.resolveGuestReplies(GuestReplyResultFingerprint.method) },
             {
                 val gate = commentSuggestionGate { classDefByOrNull(it) }
                 mutableClassDefBy(gate.definingClass).findMutableMethodOf(gate).resolveCommentSuggestionGate()
@@ -320,6 +333,18 @@ val commentToolsPatch = bytecodePatch(
                 write
             },
             {
+                // Repost from a comment's menu (#694): the long-press menu builds its Repost row
+                // only while tt_comment_repost, or tt_comment_repost_interaction for accounts in
+                // TikTok's newer repost style, is 1. Both are App AB ints, answered 1 here while
+                // the switch is on (CommentRepostsAnchorsTest holds the gate to every declared
+                // build). The AB classes are resolved first so a build without them writes nothing.
+                appAbTypedClasses()
+                val write: CommentToolsWrite = {
+                    hookAppAbIntBoundary(COMMENT_REPOSTS_DESCRIPTOR, "answer")
+                }
+                write
+            },
+            {
                 // A comment survey comes from one resolver, and an empty holder is its own answer
                 // for no survey. Hide comment surveys asks first and, on yes, answers that holder.
                 val method = CommentSurveyConfigFingerprint.method
@@ -330,6 +355,21 @@ val commentToolsPatch = bytecodePatch(
                         "Comment tools",
                         "invoke-static {}, $COMMENT_SURVEY_CLASS_DESCRIPTOR->hide()Z",
                         "sget-object v0, ${none.definingClass}->${none.name}:${none.type}\nreturn-object v0",
+                    )
+                }
+                write
+            },
+            {
+                // The "Comment refined by AI" box with Post to feed under a comment you just posted
+                // (#673) shows once the comment's row has signed up for it. Hide the Post to feed
+                // prompt turns the sign-up down, so the row is never told the box is ready.
+                val method = CommentToPostBannerListenFingerprint.method
+                method.requireLocals("Comment tools", 1)
+                val write: CommentToolsWrite = {
+                    method.guardAtEntry(
+                        "Comment tools",
+                        "invoke-static {}, $COMMENT_TO_POST_PROMPT_CLASS_DESCRIPTOR->hide()Z",
+                        "return-void",
                     )
                 }
                 write
@@ -394,9 +434,11 @@ val commentToolsPatch = bytecodePatch(
                     ProfileBlockActionKeyFingerprint.originalClassDef,
                 )
                 val rows = CommentMenuListFingerprint.method.resolveCommentMenuBlock(icon)
-                // With comment_share_expose_revamp at 3 a long press opens a share-style panel
-                // instead of this menu (#417). The extension answers 2 for it while a row is on,
-                // which keeps the share button and takes TikTok's own fallback to the menu.
+                // With comment_share_expose_revamp at 3 a long press opens a small popover instead
+                // of this menu, without its share rows (#417, #667). The extension answers 2 for it
+                // while a row or Hold a comment to share is on, which keeps the share button and
+                // takes TikTok's own fallback to the menu. Hold a comment to share also raises
+                // long_press_to_share_comment from 0 to 1, which the menu's Send to row asks.
                 val write: CommentToolsWrite = {
                     rows()
                     hookAppAbIntBoundary(COMMENT_MENU_BLOCK_DESCRIPTOR, "panelGate")

@@ -17,6 +17,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -70,7 +71,8 @@ internal fun ClassDef.backgroundImageBind(): Method? = methods.singleOrNull { me
 
 /**
  * The image view the picture background loads into: the SmartImageView field of its own class
- * read just before the bind sets that view's scale type.
+ * read into the receiver of setScaleType. The crop check on 48.3.2 adds a flag read and a
+ * branch between them, so follow the receiver back to its last write.
  */
 internal fun Method.backgroundImageField(): FieldReference? {
     val instructions = implementation?.instructions?.toList() ?: return null
@@ -79,8 +81,11 @@ internal fun Method.backgroundImageField(): FieldReference? {
             it.definingClass == IMAGE_VIEW && it.name == "setScaleType"
         } == true
     }.mapNotNull { call ->
-        (call - 1 downTo maxOf(0, call - 4)).map { instructions[it] }
-            .firstOrNull { it.opcode == Opcode.IGET_OBJECT }?.getReference<FieldReference>()
+        val receiver = (instructions[call] as? FiveRegisterInstruction)?.registerC ?: return@mapNotNull null
+        val source = (call - 1 downTo 0).firstOrNull {
+            instructions[it].opcode.setsRegister() && (instructions[it] as? OneRegisterInstruction)?.registerA == receiver
+        } ?: return@mapNotNull null
+        instructions[source].takeIf { it.opcode == Opcode.IGET_OBJECT }?.getReference<FieldReference>()
     }.filter { it.definingClass == definingClass && it.type == SMART_IMAGE_VIEW }
         .distinctBy { it.name }
         .singleOrNull()
@@ -107,7 +112,7 @@ internal fun hookLocalOtherProfiles(commonInfo: Method) {
         ?: throw PatchException("$OTHER_PROFILES: the picture background bind sets no single SmartImageView.")
     mutableClassDefBy(PROFILE_BACKGROUND_COMPONENT).findMutableMethodOf(backgroundBind).addCoverHook(imageField, commonInfo)
 
-    // On 48.2.1 someone else's profile comes from the server with no profile_background at all,
+    // On 48.2.3 someone else's profile came from the server with no profile_background at all,
     // so TikTok never builds a background there and the bind above never runs. The profile root's
     // slot reader answers one made of the kept cover instead (#599).
     val slotReader = classDefBy(PROFILE_ROOT_COMPONENT).profileSlotReader()
@@ -133,6 +138,7 @@ internal fun hookLocalOtherProfiles(commonInfo: Method) {
     hookEnlargedAvatars()
     hookMessageAvatars()
     hookLocalOtherProfileNames()
+    hookSharerBar()
 }
 
 internal const val PROFILE_ROOT_COMPONENT = "Lcom/ss/android/ugc/profile/platform/base/assemble/ProfileRootBaseComponent;"
@@ -145,7 +151,7 @@ private const val CLASS = "Ljava/lang/Class;"
 private const val STRING = "Ljava/lang/String;"
 
 /**
- * The profile root's slot reader (`kt` on 48.2.1): handed a slot's name (header, nav_bar,
+ * The profile root's slot reader (`Zt` on 48.3.3): handed a slot's name (header, nav_bar,
  * profile_tab, profile_background) and answering the components the profile has for it. TikTok
  * builds the slot's component only when this answers something.
  */
@@ -185,7 +191,7 @@ internal fun Method.coverSlotSite(): CoverSlotSite? {
 }
 
 /**
- * TikTok's JSON reader for profile data (`X.0CxS` on 48.2.1): the class of the one static
+ * TikTok's JSON reader for profile data (`X.0JCW` on 48.3.3): the class of the one static
  * `(String, Class) -> Object` call ProfileBackgroundComponent's static parser of a background's
  * data makes. The extension reads the cover's background with it, the way the server's is read.
  */

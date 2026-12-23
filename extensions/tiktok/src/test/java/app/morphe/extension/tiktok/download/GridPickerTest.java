@@ -24,6 +24,7 @@ import com.ss.android.ugc.aweme.feed.model.Aweme;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.PausedProcess;
+import app.morphe.extension.tiktok.NativeSqlite;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
@@ -47,7 +48,7 @@ import org.robolectric.shadows.ShadowToast;
 /**
  * Picking posts on a profile grid (#27): a recycled cell answers for the post it shows now and
  * never for one it showed before, picks are kept by post and survive scrolling, a story or an ad
- * gets no circle, the run takes at most {@link GridPicker#MAX_PICKED}, Save hands the picks over
+ * gets no circle, the run takes at most {@link GridPicker#MAX_PROFILE_PICKED}, Save hands the picks over
  * in the order picked, and off or paused the cell is TikTok's as it was.
  */
 @RunWith(RobolectricTestRunner.class)
@@ -84,6 +85,7 @@ public class GridPickerTest {
     }
 
     @Before public void setUp() {
+        NativeSqlite.load();
         owner = Robolectric.buildActivity(SaveNoticeTest.HostActivity.class).setup().visible();
         activity = owner.get();
         Utils.setActivity(activity);
@@ -230,18 +232,21 @@ public class GridPickerTest {
         assertTrue("the pick made before stays", GridPicker.isPicked("v"));
     }
 
+    /** PR #702: a profile grid's run goes past the other pickers' 50, up to its own cap. */
     @Test public void aRunTakesAtMostTheCap() {
+        assertEquals(5000, GridPicker.MAX_PROFILE_PICKED);
         FrameLayout cell = cell();
-        for (int index = 0; index < GridPicker.MAX_PICKED; index++) {
+        for (int index = 0; index < GridPicker.MAX_PROFILE_PICKED; index++) {
             GridPicker.bind(cell, new Post("p" + index));
             circle(cell).performClick();
         }
-        assertEquals(GridPicker.MAX_PICKED, GridPicker.pickedCount());
+        assertTrue("the 51st pick was refused", GridPicker.isPicked("p" + GridPicker.MAX_PICKED));
+        assertEquals(GridPicker.MAX_PROFILE_PICKED, GridPicker.pickedCount());
         GridPicker.bind(cell, new Post("one too many"));
         cover(cell).performClick();
         assertFalse(GridPicker.isPicked("one too many"));
-        assertEquals(GridPicker.MAX_PICKED, GridPicker.pickedCount());
-        assertEquals("You can pick up to 50 at a time", ShadowToast.getTextOfLatestToast());
+        assertEquals(GridPicker.MAX_PROFILE_PICKED, GridPicker.pickedCount());
+        assertEquals("You can pick up to 5000 at a time", ShadowToast.getTextOfLatestToast());
     }
 
     @Test public void saveHandsThePicksOverInTheOrderPickedAndGivesTheGridBack() {
@@ -485,15 +490,15 @@ public class GridPickerTest {
 
     @Test public void pickAllStopsAtTheCapAndSaysHowToGetTheRest() {
         Settings.CHECK_SAVED_VIDEOS.save(false);
-        RecyclerView list = list((Object[]) posts(0, 53));
+        RecyclerView list = list((Object[]) posts(0, GridPicker.MAX_PROFILE_PICKED + 3));
         FrameLayout cell = cellIn(list);
         GridPicker.bind(cell, list.data.get(0));
         circle(cell).performClick();
         barText("Pick all").performClick();
-        assertEquals(GridPicker.MAX_PICKED, GridPicker.pickedCount());
-        assertTrue(GridPicker.isPicked("p49"));
-        assertFalse(GridPicker.isPicked("p50"));
-        assertEquals("Picked 50. Save, then tap Pick all for more.",
+        assertEquals(GridPicker.MAX_PROFILE_PICKED, GridPicker.pickedCount());
+        assertTrue(GridPicker.isPicked("p4999"));
+        assertFalse(GridPicker.isPicked("p5000"));
+        assertEquals("Picked 5000. Save, then tap Pick all for more.",
                 ShadowToast.getTextOfLatestToast());
     }
 
@@ -554,6 +559,122 @@ public class GridPickerTest {
             this.kind = kind;
             this.post = post;
         }
+    }
+
+    /** A playlist uses a PowerList with a PowerAdapter that has no getData(). */
+    public static final class Mix {
+        public static final class RecyclerView extends FrameLayout {
+            final List<Object> data = new ArrayList<>();
+            RecyclerView(android.content.Context context) { super(context); }
+            public Object getAdapter() { return new Object(); }
+            public List<Object> getListItems() { return data; }
+        }
+    }
+
+    @Test public void pickAllSavesLoadedPlaylistRowsAfterScrollingTheFirstRowAway() throws Exception {
+        android.content.Context context = activity.getApplicationContext();
+        Utils.awaitBackgroundTasksForTests();
+        context.deleteDatabase(SavedVideoArchive.DATABASE_NAME);
+        SavedVideoArchive.resetForTests();
+        Settings.CHECK_SAVED_VIDEOS.save(true);
+        android.app.Dialog sheet = new android.app.Dialog(activity);
+        try {
+            SavedVideoArchive.readIdsLater();
+            Utils.awaitBackgroundTasksForTests();
+            remember(context, "p11");
+            Mix.RecyclerView list = new Mix.RecyclerView(sheet.getContext());
+            List<Object> expected = new ArrayList<>();
+            for (int i = 0; i < 20; i++) {
+                Post post = i == 8 ? Post.photos("p8") : new Post("p" + i);
+                list.data.add(new Row(0, post));
+                if (i != 11) expected.add(post);
+            }
+            list.data.add(new Row(0, new Post("p7")));
+            list.data.add(new Row(1, null));
+            Post ad = new Post("ad");
+            ad.ad = true;
+            list.data.add(new Row(0, ad));
+            sheet.setContentView(list);
+            sheet.show();
+            android.widget.RelativeLayout cell = new android.widget.RelativeLayout(sheet.getContext());
+            list.addView(cell);
+            GridPicker.bindPlaylist(cell, list.data.get(0));
+            assertNotNull(circle(cell));
+            assertSame(list.data, GridPicker.listOf(cell));
+            circle(cell).performClick();
+            assertSame(sheet.getWindow().getDecorView(), GridPicker.barForTests().getRootView());
+            assertEquals(View.VISIBLE, barText("Pick all").getVisibility());
+            list.removeView(cell);
+            barText("Pick all").performClick();
+            assertEquals(19, GridPicker.pickedCount());
+            assertTrue(runs.isEmpty());
+            barText("Save").performClick();
+            assertEquals(List.of(expected), runs);
+            assertNull(GridPicker.barForTests());
+            assertEquals(0, GridPicker.pickedCount());
+        } finally {
+            sheet.dismiss();
+            Utils.awaitBackgroundTasksForTests();
+            Settings.CHECK_SAVED_VIDEOS.save(false);
+            SavedVideoArchive.resetForTests();
+            context.deleteDatabase(SavedVideoArchive.DATABASE_NAME);
+        }
+    }
+
+    @Test public void closingThePlaylistDropsItsPicksAndNeverCoversTheGridBehindIt() {
+        FrameLayout behind = cell();
+        GridPicker.bind(behind, new Post("profile"));
+        android.app.Dialog sheet = new android.app.Dialog(activity);
+        Mix.RecyclerView list = new Mix.RecyclerView(sheet.getContext());
+        list.data.add(new Row(0, new Post("one")));
+        list.data.add(new Row(0, new Post("two")));
+        sheet.setContentView(list);
+        sheet.show();
+        idle();
+        try {
+            android.widget.RelativeLayout cell = new android.widget.RelativeLayout(sheet.getContext());
+            list.addView(cell);
+            GridPicker.bindPlaylist(cell, list.data.get(0));
+            circle(cell).performClick();
+            assertEquals(1, GridPicker.pickedCount());
+            assertTrue(GridPicker.barForTests().isAttachedToWindow());
+            assertSame(sheet.getWindow().getDecorView(), GridPicker.barForTests().getRootView());
+            GridPicker.bindPlaylist(cell, list.data.get(1));
+            assertFalse(circle(cell).isSelected());
+            assertEquals(View.GONE, cover(behind).getVisibility());
+            assertNull(activity.findViewById(android.R.id.content).findViewWithTag(GridPicker.BAR_TAG));
+        } finally {
+            sheet.dismiss();
+            idle();
+        }
+        assertEquals(0, GridPicker.pickedCount());
+        assertNull(GridPicker.barForTests());
+        assertTrue(runs.isEmpty());
+    }
+
+    @Test public void theOffOrPausedPlaylistLeavesNativeTapsAloneAndACancelNeverSaves() {
+        Mix.RecyclerView list = new Mix.RecyclerView(activity);
+        activity.setContentView(list);
+        list.data.add(new Row(0, new Post("one")));
+        android.widget.RelativeLayout cell = new android.widget.RelativeLayout(activity);
+        list.addView(cell);
+        int[] taps = {0};
+        cell.setOnClickListener(v -> taps[0]++);
+        Settings.PICK_GRID_VIDEOS.save(false);
+        GridPicker.bindPlaylist(cell, list.data.get(0));
+        assertEquals(0, cell.getChildCount());
+        assertTrue(cell.performClick());
+        Settings.PICK_GRID_VIDEOS.save(true);
+        GridPicker.bindPlaylist(cell, list.data.get(0));
+        circle(cell).performClick();
+        barText("Cancel").performClick();
+        assertEquals(0, GridPicker.pickedCount());
+        PausedProcess.set(true);
+        GridPicker.bindPlaylist(cell, list.data.get(0));
+        assertEquals(0, cell.getChildCount());
+        assertTrue(cell.performClick());
+        assertEquals(2, taps[0]);
+        assertTrue(runs.isEmpty());
     }
 
     @Test public void pickAllReadsThePostEachCollectionRowWraps() {

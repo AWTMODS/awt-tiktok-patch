@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.util.replaceInstruction
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
 import app.morphe.util.addInstructionsAtControlFlowLabel
@@ -191,7 +191,7 @@ internal fun Method.splitDrawerField(): FieldReference? = ownFieldWritten(SPLIT_
 internal fun Method.splitFeedField(): FieldReference? = viewParameterRegister()?.let { ownFieldWritten(VIEW, it) }
 
 /**
- * TikTok's split controller's constructor (X/1UUP on 48.2.1): it inflates the split, keeps its
+ * TikTok's split controller's constructor (X/1UUP on 48.2.3): it inflates the split, keeps its
  * DrawerLayout and the feed's view, its one View parameter, in fields of its own, and adds the
  * feed's view to the video's frame.
  */
@@ -289,7 +289,7 @@ internal fun MutableMethod.givePanelRoomOnItsSide() {
 }
 
 /**
- * The seek bar's sizing of its layers beside the comments panel (MainPageSeekAssem.kr on 48.2.1,
+ * The seek bar's sizing of its layers beside the comments panel (MainPageSeekAssem.kr on 48.2.3,
  * #589): a static of the seek bar's assem taking the window's width, the panel's and the layers.
  */
 internal fun Method.isSeekLayersBesidePanel(): Boolean =

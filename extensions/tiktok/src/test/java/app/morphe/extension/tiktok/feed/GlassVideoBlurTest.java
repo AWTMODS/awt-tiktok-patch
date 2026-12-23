@@ -48,6 +48,25 @@ public class GlassVideoBlurTest {
     private static final int WIDTH = 1080;
     private static final int HEIGHT = 150;
 
+    @Test public void commentsCanBlurThePostEvenWhenThePictureIsAboveTheSheet() {
+        Rect sheet = new Rect(0, 800, 1080, 2400);
+        Rect player = new Rect(0, 0, 1080, 2400);
+        for (int height : new int[]{1080, 1440, 608}) {
+            assertNull("the bar must still skip the black band",
+                    GlassVideoBlur.sourceRect(sheet, player, 1080, height));
+            Rect sample = GlassVideoBlur.sourceRect(sheet, player, 1080, height, true);
+            assertNotNull("no picture for height " + height, sample);
+            assertTrue(new Rect(0, 0, 1080, height).contains(sample));
+            assertEquals(sheet.width() / (float) sheet.height(), sample.width() / (float) sample.height(), .002f);
+            assertEquals(540, sample.centerX(), 1f);
+        }
+        Rect small = new Rect(200, 0, 880, 760);
+        assertNotNull(GlassVideoBlur.sourceRect(sheet, small, 1080, 1080, true));
+        assertEquals(GlassVideoBlur.sourceRect(sheet, player, 1080, 2400),
+                GlassVideoBlur.sourceRect(sheet, player, 1080, 2400, true));
+        assertNull(GlassVideoBlur.sourceRect(sheet, player, 0, 1080, true));
+    }
+
     /** A video that records what it is asked to read. */
     private static final class Video implements GlassVideoBlur.Source {
         final Rect bounds;
@@ -108,6 +127,37 @@ public class GlassVideoBlurTest {
         Settings.GLASS_VIDEO_BLUR.save(false);
     }
 
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void inboxContentUnderTheBarCanBlurWithoutAPlayerSurface() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            View bar = bar(controller.get());
+            FrameLayout root = (FrameLayout) bar.getParent();
+            View page = new View(controller.get());
+            page.setBackgroundColor(Color.BLUE);
+            root.addView(page, 0);
+            page.layout(0, 0, WIDTH, 2400);
+            Settings.GLASS_VIDEO_BLUR.save(true);
+            Settings.PAGES_UNDER_BOTTOM_BAR.save(true);
+            GlassVideoBlur.finder = view -> null;
+            SeeThroughBottomBar.setBackgroundClear(bar, true, true, true, false, true);
+            SeeThroughBottomBar.GlassBackground glass = (SeeThroughBottomBar.GlassBackground) bar.getBackground();
+            glass.setBounds(0, 0, WIDTH, HEIGHT);
+            Canvas canvas = new Canvas(Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)) {
+                @Override public boolean isHardwareAccelerated() { return true; }
+                @Override public void drawRenderNode(android.graphics.RenderNode node) {}
+            };
+            Rect pill = new Rect(0, 0, WIDTH, HEIGHT);
+            glass.blur.drawBehind(canvas, bar, pill, 60f);
+            assertFalse(glass.blur.hasFrame());
+            assertNotNull("ordinary Android page views can supply the backdrop", glass.blur.drawnBackdrop());
+            Settings.GLASS_VIDEO_BLUR.save(false);
+            glass.blur.drawBehind(canvas, bar, pill, 60f);
+            assertNull(glass.blur.drawnBackdrop());
+        } finally {
+            Settings.PAGES_UNDER_BOTTOM_BAR.resetToDefault();
+        }
+    }
+
     @Test
     public void theSwitchSitsUnderLiquidGlassAndStartsOff() {
         assertEquals("glass_video_blur", Settings.GLASS_VIDEO_BLUR.key);
@@ -162,6 +212,14 @@ public class GlassVideoBlurTest {
             glass.blur.step(1000);
             assertTrue(glass.blur.hasFrame());
             Video before = video;
+            int[] attempts = {0};
+            View recycled = new View(controller.get()) {
+                @Override public void draw(Canvas canvas) {
+                    if (++attempts[0] == 1) throw new IllegalStateException("previous post was detached");
+                }
+            };
+            Canvas strip = new Canvas(Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888));
+            GlassVideoBlur.drawViewsOnce(strip, List.of(recycled), new android.graphics.Matrix());
 
             Video next = new Video(new Rect(0, 0, WIDTH, 2400));
             next.answer = false;
@@ -171,6 +229,8 @@ public class GlassVideoBlurTest {
             assertFalse("the video before stayed in the pill", glass.blur.hasFrame());
             assertEquals("the video before was read again", 1, before.reads.size());
             assertEquals("the new video wasn't read", 1, next.reads.size());
+            GlassVideoBlur.drawViewsOnce(strip, List.of(recycled), new android.graphics.Matrix());
+            assertEquals("the old post blocked the new caption", 2, attempts[0]);
         }
     }
 
@@ -521,9 +581,261 @@ public class GlassVideoBlurTest {
         }
     }
 
+    /**
+     * With Play SDR instead of HDR every feed video plays in a TextureView. Reading it with
+     * getBitmap made the main thread wait for the render thread 20 times a second, which doubled
+     * the slow frames with the blur on (#698). The frame is copied off the main thread now and
+     * answered later; a copy that's refused is read by getBitmap after all, and once refused that
+     * many times in a row the copy isn't asked again.
+     */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void aTextureViewIsCopiedWithoutHoldingTheMainThread() {
+        List<GlassVideoBlur.Copied> asked = new ArrayList<>();
+        GlassVideoBlur.textureCopy = (view, frame, copied) -> {
+            frame.eraseColor(Color.GREEN);
+            asked.add(copied);
+            return true;
+        };
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            FrameLayout root = new FrameLayout(activity);
+            Player player = new Player(activity);
+            root.addView(player, new FrameLayout.LayoutParams(WIDTH, 2400));
+            FrameLayout bar = new Bar(activity);
+            root.addView(bar, new FrameLayout.LayoutParams(WIDTH, HEIGHT));
+            activity.setContentView(root);
+            root.measure(View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(2400, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, WIDTH, 2400);
+
+            GlassVideoBlur.Source source = GlassVideoBlur.findSource(bar);
+            assertNotNull(source);
+            Rect video = source.bounds();
+            Rect pill = new Rect(54, video.top + 2250, 1026, video.top + 2380);
+            Rect from = GlassVideoBlur.sourceRect(pill, video, source.bufferWidth(), source.bufferHeight());
+            int[] size = GlassVideoBlur.sampleSize(pill.width(), pill.height());
+            Bitmap sample = Bitmap.createBitmap(size[0], size[1], Bitmap.Config.ARGB_8888);
+            Boolean[] copied = {null};
+
+            source.read(from, sample, done -> copied[0] = done);
+            assertEquals("the copy was asked for", 1, asked.size());
+            assertNull("the read answered before the copy did", copied[0]);
+            asked.get(0).copied(android.view.PixelCopy.SUCCESS);
+            assertEquals(Boolean.TRUE, copied[0]);
+            assertEquals("the strip came from the copy", Color.GREEN, sample.getPixel(size[0] / 2, size[1] / 2));
+            assertEquals("the main thread waited on getBitmap", 0, player.bitmapReads);
+
+            for (int i = 1; i <= GlassVideoBlur.MAX_REFUSALS; i++) {
+                copied[0] = null;
+                source.read(from, sample, done -> copied[0] = done);
+                asked.get(asked.size() - 1).copied(android.view.PixelCopy.ERROR_SOURCE_NO_DATA);
+                assertEquals("a refused copy is read another way", Boolean.TRUE, copied[0]);
+                assertEquals(Color.BLUE, sample.getPixel(size[0] / 2, size[1] / 2));
+                assertEquals(i, player.bitmapReads);
+            }
+            int asks = asked.size();
+            source.read(from, sample, done -> copied[0] = done);
+            assertEquals("the copy was asked again after refusing every time", asks, asked.size());
+            assertEquals(GlassVideoBlur.MAX_REFUSALS + 1, player.bitmapReads);
+        } finally {
+            GlassVideoBlur.resetTextureCopy();
+        }
+    }
+
+    /**
+     * The caption, sound line and shade TikTok lays over the video's bottom are views drawn
+     * before the bar. The pill drew the blurred video over them, so text running under the bar
+     * vanished at the pill's edge instead of blurring with the video (#573). The views under the
+     * pill are drawn into its strip now, each where it shows in the window, in the order the
+     * window draws them; the bar's own tabs, anything drawn over the bar, anything away from the
+     * pill and the video's own surface stay out.
+     */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void theViewsUnderThePillAreDrawnIntoItsStripWhereTheyShow() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            FrameLayout root = new FrameLayout(activity);
+            View banner = new View(activity);
+            banner.setBackgroundColor(Color.GREEN);
+            root.addView(banner, new FrameLayout.LayoutParams(WIDTH, 100));
+            FrameLayout feed = new FrameLayout(activity);
+            feed.addView(new android.view.SurfaceView(activity), new FrameLayout.LayoutParams(WIDTH, 2400));
+            View caption = new View(activity);
+            caption.setBackgroundColor(Color.RED);
+            FrameLayout.LayoutParams under = new FrameLayout.LayoutParams(400, 60);
+            under.leftMargin = 100;
+            under.topMargin = 2300;
+            feed.addView(caption, under);
+            root.addView(feed, new FrameLayout.LayoutParams(WIDTH, 2400));
+            View gone = new View(activity);
+            gone.setVisibility(View.GONE);
+            root.addView(gone, new FrameLayout.LayoutParams(WIDTH, 2400));
+            View raised = new View(activity);
+            raised.setElevation(10f);
+            root.addView(raised, new FrameLayout.LayoutParams(WIDTH, 2400));
+
+            FrameLayout tabs = new FrameLayout(activity);
+            FrameLayout.LayoutParams bottom = new FrameLayout.LayoutParams(WIDTH, HEIGHT);
+            bottom.topMargin = 2400 - HEIGHT;
+            View shade = new View(activity);
+            shade.setBackgroundColor(Color.BLACK);
+            FrameLayout.LayoutParams right = new FrameLayout.LayoutParams(WIDTH - 600, HEIGHT);
+            right.leftMargin = 600;
+            tabs.addView(shade, right);
+            FrameLayout bar = new Bar(activity);
+            View homeTab = new View(activity);
+            homeTab.setBackgroundColor(Color.BLUE);
+            bar.addView(homeTab, new FrameLayout.LayoutParams(216, HEIGHT));
+            tabs.addView(bar, new FrameLayout.LayoutParams(WIDTH, HEIGHT));
+            root.addView(tabs, bottom);
+            View popup = new View(activity);
+            popup.setBackgroundColor(Color.YELLOW);
+            root.addView(popup, new FrameLayout.LayoutParams(WIDTH, 2400));
+            activity.setContentView(root);
+            root.measure(View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(2400, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, WIDTH, 2400);
+
+            // The window's decor puts the content a title bar's height down, so the window
+            // positions below are the root's plus its own offset.
+            int[] origin = new int[2];
+            root.getLocationInWindow(origin);
+            Rect pill = new Rect(54, 10, 1026, 140);
+            android.graphics.Matrix toPill = new android.graphics.Matrix();
+            Rect pillInWindow = new Rect();
+            assertTrue(GlassVideoBlur.windowToPill(bar, pill, toPill, pillInWindow));
+            assertEquals(new Rect(54 + origin[0], 2260 + origin[1], 1026 + origin[0], 2390 + origin[1]), pillInWindow);
+            List<View> behind = GlassVideoBlur.viewsBehind(bar, pillInWindow);
+            assertEquals("the feed, then the shade beside the bar", java.util.Arrays.asList(feed, shade), behind);
+
+            Bitmap strip = Bitmap.createBitmap(pill.width(), pill.height(), Bitmap.Config.ARGB_8888);
+            GlassVideoBlur.drawViews(new Canvas(strip), behind, toPill);
+            // The caption sits at 100 to 500 across and 2300 to 2360 down the root: 46 to 446
+            // and 40 to 100 in the strip. The Home tab over its left end is the bar's own.
+            assertEquals("the caption isn't in the strip", Color.RED, strip.getPixel(250, 70));
+            assertEquals("the bar's own tab went into the strip", Color.RED, strip.getPixel(100, 70));
+            assertEquals("the shade isn't in the strip", Color.BLACK, strip.getPixel(800, 70));
+            assertEquals("past the caption, the video shows", 0, Color.alpha(strip.getPixel(500, 20)));
+
+            // Mid-swipe the feed is lifted, and the caption with it, out from under the pill.
+            feed.setTranslationY(-200f);
+            strip.eraseColor(0);
+            GlassVideoBlur.drawViews(new Canvas(strip), GlassVideoBlur.viewsBehind(bar, pillInWindow), toPill);
+            assertEquals("the caption stayed where it was before the swipe", 0, Color.alpha(strip.getPixel(250, 70)));
+        }
+    }
+
+    /**
+     * The loop reads about 20 times a second, and twice once the picture has stopped, but it woke
+     * on every frame the screen could draw to see whether it was time yet (#759).
+     */
+    @Test
+    public void theLoopWakesOnlyWhenTheNextReadIsDue() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Bar bar = (Bar) bar(controller.get());
+            // Frames 8 ms apart, as on a fast screen. Left alone, one asked for from a frame comes at
+            // once, and a loop that asks on every frame would never let the looper go idle.
+            org.robolectric.shadows.ShadowChoreographer.setPaused(true);
+            org.robolectric.shadows.ShadowChoreographer.setFrameDelay(java.time.Duration.ofMillis(FRAME_MS));
+            Settings.GLASS_VIDEO_BLUR.save(true);
+            SeeThroughBottomBar.setBackgroundClear(bar, true, true, true, false, true);
+            SeeThroughBottomBar.GlassBackground glass = (SeeThroughBottomBar.GlassBackground) bar.getBackground();
+            glass.setBounds(0, 0, WIDTH, HEIGHT);
+            glass.draw(new Canvas(Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)));
+            bar.focusAsks = 0;
+            frames(400);
+            assertTrue("reads in 400 ms: " + video.reads.size(), video.reads.size() >= 7);
+            assertTrue(bar.focusAsks + " wakes for " + video.reads.size() + " reads",
+                    bar.focusAsks <= video.reads.size() + 1);
+
+            // The stub's strip never changes, so by now the picture counts as stopped.
+            frames(1000);
+            int reads = video.reads.size();
+            bar.focusAsks = 0;
+            frames(5000);
+            assertEquals("a stopped picture's reads in 5 seconds", 10, video.reads.size() - reads, 1);
+            assertEquals("a stopped picture's wakes in 5 seconds", 10, bar.focusAsks, 1);
+
+            bar.focused = false;
+            frames(1000);
+            assertFalse("the loop outlived the window's focus", glass.blur.sampling());
+        } finally {
+            org.robolectric.shadows.ShadowChoreographer.setPaused(false);
+            org.robolectric.shadows.ShadowChoreographer.setFrameDelay(java.time.Duration.ofMillis(1));
+        }
+    }
+
+    /** A 120 Hz screen's time between two frames. */
+    private static final int FRAME_MS = 8;
+
+    /**
+     * Runs the main looper frame by frame. Paused, Robolectric's choreographer gives the one frame
+     * that was asked for as the clock passes it, so a single long idle is a single frame.
+     */
+    private static void frames(int millis) {
+        for (int at = 0; at < millis; at += FRAME_MS) {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(
+                    FRAME_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
+        }
+    }
+
+    /**
+     * The video is looked for again every second, and each find made another bitmap to copy the
+     * whole picture into, the same size as the one it dropped (#759). A player that moved or
+     * changed its size still gets a new one.
+     */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void theSameVideoFoundAgainKeepsItsBitmap() {
+        GlassVideoBlur.finder = realFinder;
+        GlassVideoBlur.textureCopy = (view, frame, copied) -> {
+            copied.copied(android.view.PixelCopy.SUCCESS);
+            return true;
+        };
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            FrameLayout root = new FrameLayout(activity);
+            Player player = new Player(activity);
+            root.addView(player, new FrameLayout.LayoutParams(WIDTH, 2400));
+            FrameLayout bar = new Bar(activity);
+            bar.setBackground(new ColorDrawable(Color.BLACK));
+            FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(WIDTH, HEIGHT);
+            low.topMargin = 2000;
+            root.addView(bar, low);
+            activity.setContentView(root);
+            root.measure(View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(2400, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, WIDTH, 2400);
+            Settings.GLASS_VIDEO_BLUR.save(true);
+            SeeThroughBottomBar.setBackgroundClear(bar, true, true, true, false, true);
+            SeeThroughBottomBar.GlassBackground glass = (SeeThroughBottomBar.GlassBackground) bar.getBackground();
+            glass.setBounds(0, 0, WIDTH, HEIGHT);
+            glass.draw(new Canvas(Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)));
+
+            int made = GlassVideoBlur.framesMade;
+            long now = 1000;
+            for (int i = 0; i < 5; i++) {
+                glass.blur.step(now);
+                now += GlassVideoBlur.FIND_MS;
+            }
+            assertEquals("the video was read each time", 5, glass.blur.reads);
+            assertEquals("bitmaps for one video found five times", 1, GlassVideoBlur.framesMade - made);
+
+            player.layout(0, 0, WIDTH, 2300);
+            glass.blur.step(now);
+            assertEquals("a player of another size needs its own", 2, GlassVideoBlur.framesMade - made);
+        } finally {
+            GlassVideoBlur.resetTextureCopy();
+        }
+    }
+
     /** A TextureView player whose picture the test paints: red, with a blue band along its bottom tenth. */
     private static final class Player extends TextureView {
         boolean available = true;
+        /** getBitmap calls, each one a wait on the main thread for the render thread's copy. */
+        int bitmapReads;
 
         Player(Activity activity) {
             super(activity);
@@ -534,6 +846,7 @@ public class GlassVideoBlurTest {
         }
 
         @Override public Bitmap getBitmap(Bitmap bitmap) {
+            bitmapReads++;
             bitmap.eraseColor(Color.RED);
             Paint blue = new Paint();
             blue.setColor(Color.BLUE);
@@ -546,18 +859,61 @@ public class GlassVideoBlurTest {
     private static final class Bar extends FrameLayout {
         boolean focused = true;
         int invalidations;
+        /** Asked once a pass of the loop. */
+        int focusAsks;
 
         Bar(Activity activity) {
             super(activity);
         }
 
         @Override public boolean hasWindowFocus() {
+            focusAsks++;
             return focused;
         }
 
         @Override public void invalidate() {
             invalidations++;
             super.invalidate();
+        }
+    }
+
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void aFailedLayerCannotDisableTheOtherCaptionsOrTheNextPost() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        int[] calls = {0};
+        View broken = new View(activity) {
+            @Override public void draw(Canvas canvas) {
+                calls[0]++;
+                canvas.translate(350, 0);
+                throw new IllegalStateException("detached while being drawn");
+            }
+        };
+        android.widget.TextView caption = new android.widget.TextView(activity);
+        caption.setText("Caption");
+        caption.setTextSize(24);
+        caption.setTextColor(Color.WHITE);
+        caption.measure(View.MeasureSpec.makeMeasureSpec(320, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(96, View.MeasureSpec.EXACTLY));
+        caption.layout(0, 0, 320, 96);
+        Bitmap pixels = Bitmap.createBitmap(320, 96, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(pixels);
+        Bitmap empty = pixels.copy(Bitmap.Config.ARGB_8888, false);
+        try {
+            int saved = canvas.getSaveCount();
+            GlassVideoBlur.drawViewsOnce(canvas, List.of(broken, caption), new android.graphics.Matrix());
+            assertEquals(saved, canvas.getSaveCount());
+            assertFalse("another layer hid the caption", pixels.sameAs(empty));
+            GlassVideoBlur.drawViewsOnce(canvas, List.of(broken), new android.graphics.Matrix());
+            assertEquals("do not retry every frame", 1, calls[0]);
+            pixels.eraseColor(0);
+            GlassVideoBlur.drawViewsOnce(canvas, List.of(caption), new android.graphics.Matrix());
+            assertFalse("the next post was still missing", pixels.sameAs(empty));
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(
+                    java.time.Duration.ofMillis(GlassVideoBlur.RETRY_MS));
+            GlassVideoBlur.drawViewsOnce(canvas, List.of(broken), new android.graphics.Matrix());
+            assertEquals("a recycled layer can draw again", 2, calls[0]);
+        } finally {
+            GlassVideoBlur.resetCaptureForTests();
         }
     }
 

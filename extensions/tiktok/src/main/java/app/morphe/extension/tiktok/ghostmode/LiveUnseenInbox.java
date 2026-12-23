@@ -40,13 +40,15 @@ public final class LiveUnseenInbox {
      * (0). Returns 0 for a room Ghost mode hides, and {@code asked} for one the eye was tapped in,
      * with the switch off, or when the config can't be read.
      */
-    public static int handover(Object config, int asked) {
+    public static int handover(Object config, int asked, Object notice) {
+        LiveUnseenRoomBar.forgetOpenedHost(null);
         if (!LiveUnseen.enabled()) return asked;
+        String room;
         String stream;
         String source;
         try {
-            String room = idText(Reflect.readField(Reflect.readField(config, "mRoomsData"), "roomId"));
-            if (LiveUnseen.revealed(room)) return asked;
+            room = idText(Reflect.readField(Reflect.readField(config, "mRoomsData"), "roomId"));
+            if (LiveUnseen.revealed(room) || LiveUnseenRoomBar.isEnterConfigExcluded(config, room)) return asked;
             stream = streamOf(config, room);
             source = sourceOf(config);
         } catch (Throwable unreadable) {
@@ -54,6 +56,11 @@ public final class LiveUnseenInbox {
             return asked;
         }
         HookStatus.bound(LiveUnseen.HOOK_FAMILY, HANDOVER);
+        try {
+            LiveUnseenRoomBar.noteInboxHost(room, config, notice);
+        } catch (RuntimeException | LinkageError unreadable) {
+            HookStatus.threw(LiveUnseen.HOOK_FAMILY, "Inbox LIVE host", unreadable);
+        }
         Logger.diagnosticInfo(DiagnosticCategory.OTHER, "GhostMode",
                 () -> "Ghost mode opened a LIVE from the Inbox the way a profile opens it (TikTok's player handover "
                         + (asked != 0 ? "was asked for" : "wasn't asked for") + "). The room came with "

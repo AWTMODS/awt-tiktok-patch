@@ -1334,7 +1334,7 @@ public final class SettingsUi {
      * stays a step up from the black page, so the panel's fields, buttons and choice cards,
      * which are drawn in the page's own colour, read as controls set into it.
      */
-    static GradientDrawable dialogPanel(Context context) {
+    public static GradientDrawable dialogPanel(Context context) {
         ScreenColors colors = ScreenColors.current();
         GradientDrawable panel = new GradientDrawable();
         panel.setColor(liftedSurface());
@@ -1685,6 +1685,17 @@ public final class SettingsUi {
         button.setPaddingRelative(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12));
     }
 
+    /** Move controls show a direction and speak the translated action together with the row. */
+    static TextView moveButton(Context context, String label, int step) {
+        boolean up = step < 0;
+        String glyph = up ? "↑" : "↓";
+        String action = L10n.t(context, up ? "Move up" : "Move down");
+        TextView button = text(context, glyph, TEXT_TITLE, textPrimary(), Typeface.NORMAL);
+        styleTextAction(button, false);
+        button.setContentDescription(L10n.f(context, "%1$s: %2$s", action, label));
+        return button;
+    }
+
     /**
      * A dialog's flat action, which is a TextView with a click listener.
      *
@@ -1956,21 +1967,30 @@ public final class SettingsUi {
         ViewGroup parent = (ViewGroup) field.getParent();
         int fieldIndex = parent.indexOfChild(field);
         if (fieldIndex < 0) return null;
+        if (!(parent instanceof android.widget.LinearLayout)
+                || ((android.widget.LinearLayout) parent).getOrientation() != android.widget.LinearLayout.VERTICAL) {
+            // A message added beside the field anywhere else is drawn over it or next to it: the
+            // preset name dialog handed AlertDialog the bare field, and its error sat on the
+            // typed name. The field moves into a column of its own, in its place.
+            android.widget.LinearLayout column = new android.widget.LinearLayout(field.getContext());
+            column.setOrientation(android.widget.LinearLayout.VERTICAL);
+            ViewGroup.LayoutParams held = field.getLayoutParams();
+            parent.removeViewAt(fieldIndex);
+            column.addView(field, new android.widget.LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (held != null) parent.addView(column, fieldIndex, held);
+            else parent.addView(column, fieldIndex);
+            parent = column;
+            fieldIndex = 0;
+        }
         TextView error = text(field.getContext(), "", 13, error(), Typeface.NORMAL);
         error.setTag("adrmodtt_field_error");
         error.setVisibility(View.GONE);
         error.setPaddingRelative(0, dp(field.getContext(), 4), 0, 0);
         error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
         error.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-        ViewGroup.LayoutParams params;
-        if (parent instanceof android.widget.LinearLayout) {
-            params = new android.widget.LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        } else {
-            params = new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        }
-        parent.addView(error, fieldIndex + 1, params);
+        parent.addView(error, fieldIndex + 1, new android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         field.setTag(FIELD_ERROR_TAG, error);
         field.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(

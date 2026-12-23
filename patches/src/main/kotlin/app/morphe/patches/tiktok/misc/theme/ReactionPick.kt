@@ -5,7 +5,7 @@
 package app.morphe.patches.tiktok.misc.theme
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.util.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -141,7 +141,7 @@ internal fun MutableMethod.keepTuxIconThroughReactionPick(keep: TuxIconKeep) {
 
 /**
  * The home screen cache's getter for one drawable, `(int id, Context)`: the one that falls back to
- * `Context.getDrawable(id)` when nothing was made ahead (LIZ on 48.2.1). Its sibling with the same
+ * `Context.getDrawable(id)` when nothing was made ahead (LIZ on 48.2.3). Its sibling with the same
  * signature only copies what's cached and goes through this one, so it isn't it.
  */
 internal fun ClassDef.preDrawableGetter(): Method? = methods.singleOrNull { method ->
@@ -206,7 +206,7 @@ internal fun reactionPickFacts(versionName: String?, like: String, save: String,
         "likeFiles" to paths(likeFiles),
         "saveIcons" to icons(saveFiles),
         "saveFiles" to paths(saveFiles),
-        "followIcons" to accentIcons(versionName).map { "drawable/$it" },
+        "followIcons" to accentIcons(versionName).map { "drawable/${it.name}" },
         "badges" to accentBadges(versionName).map { "drawable/$it" },
     ).joinToString(";") { (key, values) -> key + "=" + values.joinToString(",") }
 }

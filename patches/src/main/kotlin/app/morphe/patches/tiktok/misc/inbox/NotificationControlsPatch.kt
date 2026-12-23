@@ -131,7 +131,10 @@ val notificationControlsPatch = bytecodePatch(
 ) {
     category("Inbox")
     // The notify filter carries the drawer half of Turn off push notifications.
-    dependsOn(settingsPatch, sharedExtensionPatch, notificationFilterPatch, pushDeliveryDiagnosticsPatch)
+    dependsOn(
+        settingsPatch, sharedExtensionPatch, notificationFilterPatch, notificationReplyPatch,
+        pushDeliveryDiagnosticsPatch,
+    )
 
     compatibleWith(*AppCompatibilities.tiktok())
 
@@ -183,6 +186,9 @@ val notificationControlsPatch = bytecodePatch(
             "return-void",
         )
         DmCommonBannerUpdateFingerprint.method.dismissStreakBanners("Notification controls")
+        PetWidgetFingerprint.method.hidePetWidget()
+        PetActionFingerprint.method.hidePetAction()
+        PetPageFingerprint.method.filterPetShortcut()
 
         // Swipe alerts away sideways (#577): required where InAppAlertSwipeAnchorsTest holds the
         // banner frame, left out with a note on any other build so the rest still applies.
@@ -195,6 +201,19 @@ val notificationControlsPatch = bytecodePatch(
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem
             println("[Notification controls] Left out the sideways alert swipe on ${packageMetadata.versionName}: ${problem.message}")
+        }
+
+        // The alert's card in the app's own theme and corners (#758), held the same way by
+        // InAppAlertCardAnchorsTest.
+        try {
+            themeAlertCard(
+                "Notification controls",
+                InAppAlertBackgroundFingerprint.method,
+                InAppAlertRadiusFingerprint.method,
+            )
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[Notification controls] Left out the themed alert card on ${packageMetadata.versionName}: ${problem.message}")
         }
 
         // Turn off push notifications. TikTok's push setup is one startup task, so a guard at its

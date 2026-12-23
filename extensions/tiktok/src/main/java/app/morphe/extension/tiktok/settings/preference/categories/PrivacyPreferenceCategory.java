@@ -8,6 +8,7 @@ import android.content.Context;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.shared.settings.BaseSettings;
+import app.morphe.extension.tiktok.ghostmode.GhostModeExclusions;
 import app.morphe.extension.tiktok.privacy.AccountCleanupSources.Kind;
 import app.morphe.extension.tiktok.privacy.BenchmarkRuns;
 import app.morphe.extension.tiktok.privacy.DeviceIdentity;
@@ -15,9 +16,12 @@ import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.preference.AccountCleanupPreference;
+import app.morphe.extension.tiktok.settings.preference.ProfileViewHistoryPreference;
+import app.morphe.extension.tiktok.settings.preference.BlockedAccountsPreference;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
 import app.morphe.extension.tiktok.settings.preference.CleanupRangePreference;
 import app.morphe.extension.tiktok.settings.preference.CommentPickerPreference;
+import app.morphe.extension.tiktok.settings.preference.CreatorListPreference;
 import app.morphe.extension.tiktok.settings.preference.DeviceIdentityPreference;
 import app.morphe.extension.tiktok.settings.preference.GhostModePreference;
 import app.morphe.extension.tiktok.settings.preference.HookStatusPreference;
@@ -112,6 +116,26 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
         }
         if (SettingsStatus.ghostModeEnabled) {
             addPreference(new GhostModePreference(context));
+            // TikTok Lite's reports don't say whose story or profile they're about (#655).
+            if (SettingsStatus.ghostModeExclusionsEnabled) addPreference(new CreatorListPreference(
+                    context,
+                    "Excluded accounts",
+                    "Ghost mode lets these accounts see your story views, profile visits, typing, "
+                            + "LIVE joins, likes and shared links. Online status is sent for your "
+                            + "whole account, so it still applies to everyone. Needs Ghost mode on.",
+                    Settings.GHOST_MODE_EXCLUSIONS
+            ).withCheck(GhostModeExclusions::entryProblem)
+                    .withFriends(GhostModeExclusions::loadFriends)
+                    .withLiveFriends(GhostModeExclusions::loadFriendsAsync)
+                    .withCopy(
+                            "Search excluded accounts",
+                            "Add an account",
+                            "Add excluded account",
+                            "Enter an account handle or id",
+                            "That account is already in the list",
+                            "No accounts are excluded yet. Add a handle or user ID above.",
+                            "No excluded accounts match this search. Clear the search to see them all."
+                    ));
             addPreference(new TogglePreference(
                     context,
                     "Hide story views",
@@ -144,8 +168,8 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
                 addPreference(new TogglePreference(
                         context,
                         "Watch LIVEs unseen",
-                        "You stay off the viewer list of LIVEs you open. Tap the eye in a LIVE to let "
-                                + "that host see you. Needs Ghost mode on.",
+                        "You stay off the viewer list of LIVEs you open. The chat and gifts only load "
+                                + "once you tap the eye to let that host see you. Needs Ghost mode on.",
                         Settings.GHOST_HIDE_LIVE_VIEWS
                 ));
                 addPreference(new TogglePreference(
@@ -331,7 +355,8 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
             addPreference(new TogglePreference(
                     context,
                     "Open external links directly",
-                    "Open profile and story website links in your system browser instead of TikTok's in-app browser.",
+                    "Open website links from profiles, stories, chats and videos in your "
+                            + "system browser instead of TikTok's in-app browser.",
                     Settings.OPEN_EXTERNAL_LINKS
             ));
         }
@@ -365,7 +390,15 @@ public final class PrivacyPreferenceCategory extends ConditionalPreferenceCatego
             // Your comments, all of them or the ones picked from your history (#442).
             addPreference(new AccountCleanupPreference(context, Kind.COMMENTS));
             addPreference(new CommentPickerPreference(context));
+            // The Activity page's notifications, deleted one at a time (#622).
+            addPreference(new AccountCleanupPreference(context, Kind.NOTIFICATIONS));
+            if (SettingsStatus.inboxFilterEnabled) {
+                addPreference(new AccountCleanupPreference(context, Kind.NOTIFICATIONS_AND_SYSTEM));
+            }
             addPreference(new AccountCleanupPreference(context, Kind.NOT_FOLLOWING_BACK));
+            addPreference(new BlockedAccountsPreference(context));
+            addPreference(new ProfileViewHistoryPreference(context, false));
+            addPreference(new ProfileViewHistoryPreference(context, true));
         }
     }
 }

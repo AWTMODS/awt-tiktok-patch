@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.text.TextUtils;
@@ -44,8 +45,10 @@ import org.json.JSONObject;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
+import app.morphe.extension.tiktok.blockauthor.OverlayGlyphDrawable;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.interaction.BioMentions;
+import app.morphe.extension.tiktok.live.LiveControls;
 import app.morphe.extension.tiktok.live.LiveMenuSheet;
 import app.morphe.extension.tiktok.live.LivePipRecord;
 import app.morphe.extension.tiktok.live.LiveRecordChip;
@@ -70,7 +73,9 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * <p>The room's own start time is read first. A room from the feed often has none until its enter
  * is answered, and then the start comes from the room's ID, which carries the time the room was
  * made in its top 32 bits, the way a post ID does. The viewer count is the one TikTok loaded with
- * the room, written whole when Show exact counts or Show exact LIVE viewer counts is on.
+ * the room, or in a room TikTok entered the one its own room widget counted last, so it moves
+ * there (#413); a room watched unseen asks TikTok for nothing new and keeps its loaded count. It's
+ * written whole when Show exact counts or Show exact LIVE viewer counts is on.
  *
  * <p>With the LIVE controls patch in the build, the pill ends in the small window's three dots,
  * which open Hushfeed's LIVE menu over the room (#554): stream quality, Record, Copy username and
@@ -103,17 +108,24 @@ public final class LiveUnseenRoomBar {
     private static final int NAME_MAX_DP = 160;
     private static final int NAME_SP = 13;
     private static final int LINE_SP = 11;
+    /** The close button: drawn 36dp across like the pill, in a tap target as wide as the eye's. */
+    private static final int CLOSE_DP = 48;
+    private static final int CLOSE_INSET_DP = 6;
+    /** The hook that reads the host off a profile picture's LIVE, by its name in the diagnostics. */
+    static final String PROFILE_HOST = "profile LIVE host";
     private static final int SMALL_SIDE_DP = 4;
     private static final int SMALL_LINE_SP = 9;
 
     // Everything below is touched on the main thread only.
     private static WeakReference<LinearLayout> barReference = new WeakReference<>(null);
+    private static WeakReference<ImageView> closeReference = new WeakReference<>(null);
     /** The room's activity while it's paused, when the bar stays off unless it's the small window. */
     private static WeakReference<Activity> pausedOn = new WeakReference<>(null);
     /** The host the bar on screen shows, which a tap opens. */
     private static Host drawnHost;
-    /** The room the bar on screen shows, which its menu button opens Hushfeed's menu for. */
-    private static WeakReference<Object> drawnRoom = new WeakReference<>(null);
+    /** A pager may reuse the same room object when it changes the playing stream. */
+    private static String drawnKey;
+    private static WeakReference<Object> drawnPage = new WeakReference<>(null);
     /** Whether the bar on screen is laid out for the small window, or null before it's laid out. */
     private static Boolean drawnSmall;
     private static boolean noImageView;
@@ -146,33 +158,62 @@ public final class LiveUnseenRoomBar {
     /** Rooms the log said where their host came from, or that none was found, once each. */
     private static final Set<String> HOST_NOTED = new HashSet<>();
 
-    /** The room's host as the bar and its card show them; 0 followers when the room doesn't say. */
+    /**
+     * The host of the LIVE last opened from the Inbox or from someone's profile picture. Just the
+     * display data for this visit: don't retain the notice or the profile, or add it to the host
+     * history.
+     */
+    private static volatile OpenedHost openedHost;
+
+    private static final class OpenedHost {
+        final String room;
+        final String owner;
+        final Host host;
+
+        OpenedHost(String room, String owner, Host host) {
+            this.room = room;
+            this.owner = owner;
+            this.host = host;
+        }
+    }
+
+    /**
+     * The room's host as the bar and its card show them; 0 followers when the room doesn't say,
+     * and no bio when it holds none.
+     */
     static final class Host {
         final String name;
         final String handle;
         final String picture;
         final long followers;
+        final String bio;
 
         Host(String name, String handle, String picture) {
             this(name, handle, picture, 0);
         }
 
         Host(String name, String handle, String picture, long followers) {
+            this(name, handle, picture, followers, null);
+        }
+
+        Host(String name, String handle, String picture, long followers, String bio) {
             this.name = name;
             this.handle = handle;
             this.picture = picture;
             this.followers = Math.max(0, followers);
+            this.bio = bio == null || bio.trim().isEmpty() ? null : bio.trim();
         }
 
         @Override public boolean equals(Object other) {
             if (!(other instanceof Host)) return false;
             Host host = (Host) other;
             return name.equals(host.name) && Objects.equals(handle, host.handle)
-                    && Objects.equals(picture, host.picture) && followers == host.followers;
+                    && Objects.equals(picture, host.picture) && followers == host.followers
+                    && Objects.equals(bio, host.bio);
         }
 
         @Override public int hashCode() {
-            return Objects.hash(name, handle, picture, followers);
+            return Objects.hash(name, handle, picture, followers, bio);
         }
     }
 
@@ -202,19 +243,32 @@ public final class LiveUnseenRoomBar {
         if (small && unseen) PictureInPicture.fitLiveVideos(activity.getWindow().getDecorView());
         else if (!small) PictureInPicture.unfitLiveVideos();
         Host host = unseen && !small ? host(room, page) : null;
-        String line = wanted ? line(room, nowMs, small ? "\n" : SEPARATOR) : "";
-        if (host == null && line.isEmpty()) {
-            remove();
+        // The profile shortcut can supply just a room ID and a playing stream. Its menu
+        // still works even if TikTok never supplies a name or viewer count (#744).
+        boolean offerMenu = unseen && !small && menuOffered();
+        String line = wanted ? line(room, page, nowMs, small ? "\n" : SEPARATOR) : "";
+        // Clear screen hides the room's controls, and a screen recording hides Hushfeed's own
+        // buttons so they aren't filmed (#265); the bar and the close button go with them.
+        boolean hidden = LiveRecordChip.clearScreenOn() || LiveRecordChip.filmingScreen();
+        boolean closes = unseen && !small;
+        if (!offerMenu && host == null && line.isEmpty()) {
+            removeBar();
+            drawClose(activity, closes, hidden);
             return;
         }
+        String key = LiveRecordChip.roomKey(room);
+        if (drawnKey != null && !drawnKey.equals(key)) removeBar();
         FrameLayout window = small ? liveWindowContent(activity, page) : null;
         FrameLayout content = window != null ? window : roomContent(activity);
         LinearLayout bar = barReference.get();
         boolean placed = false;
         if (bar == null || bar.getContext() != activity || bar.getParent() == null) {
-            remove();
+            removeBar();
             bar = showBar(activity, content);
-            if (bar == null) return;
+            if (bar == null) {
+                drawClose(activity, closes, hidden);
+                return;
+            }
             placed = true;
         } else if (content != null && bar.getParent() != content) {
             ((ViewGroup) bar.getParent()).removeView(bar);
@@ -228,19 +282,82 @@ public final class LiveUnseenRoomBar {
         LinearLayout pill = (LinearLayout) bar.getChildAt(0);
         TextView text = (TextView) bar.getChildAt(1);
         if (!Boolean.valueOf(small).equals(drawnSmall)) shape(text, small);
-        if (host != null && !host.equals(drawnHost)) drawHost(pill, host);
-        pill.setVisibility(host == null ? View.GONE : View.VISIBLE);
-        drawnRoom = new WeakReference<>(host == null ? null : room);
+        if (placed || !Objects.equals(host, drawnHost)) drawHost(pill, host);
+        pill.setVisibility(host != null || offerMenu ? View.VISIBLE : View.GONE);
+        drawnKey = key;
+        if (drawnPage.get() != page) drawnPage = new WeakReference<>(page);
         View menu = pill.getChildAt(2);
-        int menuShown = host != null && menuOffered() ? View.VISIBLE : View.GONE;
+        int menuShown = offerMenu ? View.VISIBLE : View.GONE;
         if (menu.getVisibility() != menuShown) menu.setVisibility(menuShown);
         if (!line.contentEquals(text.getText())) text.setText(line);
         text.setVisibility(line.isEmpty() ? View.GONE : View.VISIBLE);
         place(bar, small);
-        // Clear screen hides the room's controls, and a screen recording hides Hushfeed's own
-        // buttons so they aren't filmed (#265); the bar goes with them.
-        boolean hidden = LiveRecordChip.clearScreenOn() || LiveRecordChip.filmingScreen();
         bar.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
+        drawClose(activity, closes, hidden);
+    }
+
+    /**
+     * The room's close button, where TikTok's own room has it. TikTok builds that one from the
+     * answer to the enter, so a room watched unseen had no way out but Back (#744). It does what
+     * Back does. A room TikTok entered has its own, so this one leaves with the hold.
+     */
+    private static void drawClose(Activity activity, boolean wanted, boolean hidden) {
+        ImageView close = closeReference.get();
+        FrameLayout content = wanted ? roomContent(activity) : null;
+        if (content == null) {
+            removeClose();
+            return;
+        }
+        if (close == null || close.getParent() != content) {
+            removeClose();
+            close = new ImageView(activity);
+            int inset = SettingsUi.dp(activity, CLOSE_INSET_DP);
+            OverlayGlyphDrawable cross = new OverlayGlyphDrawable(OverlayGlyphDrawable.Shape.CROSS,
+                    SettingsUi.OVERLAY_TEXT, SettingsUi.dp(activity, 2));
+            close.setBackground(new InsetDrawable(
+                    SettingsUi.overlayControl(activity, SettingsUi.RADIUS_ROUND_ENDS, cross), inset));
+            close.setContentDescription(L10n.t(activity, "Close"));
+            close.setFocusable(true);
+            SettingsUi.markAsButton(close);
+            close.setOnClickListener(LiveUnseenRoomBar::closeRoom);
+            int size = SettingsUi.dp(activity, CLOSE_DP);
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.END);
+            params.setMarginEnd(SettingsUi.dp(activity, SIDE_DP));
+            content.addView(close, params);
+            closeReference = new WeakReference<>(close);
+        }
+        FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) close.getLayoutParams();
+        // Its drawn circle is centered on the pill, which a large text size makes taller than the
+        // circle, and its tap target starts a little higher than the circle.
+        int inset = SettingsUi.dp(activity, CLOSE_INSET_DP);
+        int circle = params.height - 2 * inset;
+        LinearLayout bar = barReference.get();
+        View pill = bar == null ? null : bar.getChildAt(0);
+        int row = pill == null || pill.getVisibility() != View.VISIBLE ? circle : Math.max(circle, pill.getMeasuredHeight());
+        int top = Math.max(0, clearTop(close, params.getMarginEnd(), true) + (row - circle) / 2 - inset);
+        if (params.topMargin != top) {
+            params.topMargin = top;
+            close.setLayoutParams(params);
+        }
+        close.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
+    }
+
+    private static void closeRoom(View button) {
+        Context context = button.getContext();
+        if (!(context instanceof Activity)) return;
+        button.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        ((Activity) context).onBackPressed();
+    }
+
+    /** Whether {@code view} is one of this class's own controls over the room, not TikTok's. */
+    static boolean isOwn(View view) {
+        return view != null && (view == barReference.get() || view == closeReference.get());
+    }
+
+    private static void removeClose() {
+        View close = closeReference.get();
+        closeReference = new WeakReference<>(null);
+        if (close != null && close.getParent() instanceof ViewGroup) ((ViewGroup) close.getParent()).removeView(close);
     }
 
     /**
@@ -259,10 +376,16 @@ public final class LiveUnseenRoomBar {
     }
 
     static void remove() {
+        removeClose();
+        removeBar();
+    }
+
+    private static void removeBar() {
         View bar = barReference.get();
         barReference = new WeakReference<>(null);
         drawnHost = null;
-        drawnRoom = new WeakReference<>(null);
+        drawnKey = null;
+        drawnPage = new WeakReference<>(null);
         drawnSmall = null;
         // Its menu and its host's card act on the room the bar showed, which has left the screen.
         if (bar != null) {
@@ -330,7 +453,10 @@ public final class LiveUnseenRoomBar {
         if (owner == null) return null;
         String handle = Reflect.string(owner, "getUsername", "username");
         String name = Reflect.firstNonBlank(Reflect.string(owner, "getNickName", "nickName"), handle);
-        return name == null ? null : new Host(name, handle, picture(owner), followers(owner));
+        if (name == null) return null;
+        // The LIVE user's bio is its signature field, with no getter (#554).
+        Object bio = Reflect.readField(owner, "signature");
+        return new Host(name, handle, picture(owner), followers(owner), bio instanceof String ? (String) bio : null);
     }
 
     /** The follower count the LIVE user came with (its follow_info), or 0 when it has none. */
@@ -369,9 +495,87 @@ public final class LiveUnseenRoomBar {
             found = known(key, ownerId);
             source[0] = "the host shown for it before";
         }
+        if (found == null) {
+            Host opened = openedHost(key, ownerId);
+            if (opened != null) return opened;
+        }
         noteSource(key, found, source[0]);
         if (found != null) know(key, ownerId, found);
         return found;
+    }
+
+    /**
+     * The Inbox copies the room and owner IDs into the enter config, but leaves the name on
+     * the tapped notice's profile user (#744). A recycled row must agree with both IDs.
+     */
+    static void noteInboxHost(String room, Object config, Object notice) {
+        if (room == null || notice == null) return;
+        Object user = Reflect.readField(notice, "user");
+        if (!room.equals(idText(Reflect.readField(user, "roomId")))) return;
+        String owner = idText(Reflect.readField(user, "uid"));
+        Object rooms = Reflect.readField(config, "mRoomsData");
+        if (owner == null || !owner.equals(idText(Reflect.readField(rooms, "userId")))) return;
+        Object info = Reflect.readField(notice, "roomInfo");
+        if (info != null) {
+            String id = idText(LiveRecordChip.roomKey(info));
+            String host = ownerIdOf(info);
+            if ((id != null && !room.equals(id)) || (host != null && !owner.equals(host))) return;
+        }
+        Host host = profileHost(user);
+        if (host != null) openedHost = new OpenedHost(room, owner, host);
+    }
+
+    /**
+     * TikTok is opening someone's LIVE from their picture, on their profile, on a video or in a
+     * list, with that person and the enter config it's about to fill in (#744). It copies only the
+     * room's and the host's IDs and a stream into that config, so the room page it opens names no
+     * host until its enter is answered, which Watch LIVEs unseen holds back. The For You page's
+     * LIVE button and the Inbox bring theirs ({@link #noteLiveList}, {@link #noteInboxHost}).
+     * Reads only the person TikTok already loaded and sends nothing. Called first in that open.
+     * Never throws.
+     */
+    public static void noteProfileHost(Object user, Object config) {
+        try {
+            forgetOpenedHost(null);
+            if (user == null || !LiveUnseen.enabled()) return;
+            String room = idText(Reflect.readField(user, "roomId"));
+            String owner = idText(Reflect.readField(user, "uid"));
+            if (room == null || owner == null) return;
+            String expected = idText(Reflect.readField(Reflect.readField(config, "mRoomsData"), "userId"));
+            if (expected != null && !expected.equals(owner)) return;
+            Host host = profileHost(user);
+            if (host == null) return;
+            openedHost = new OpenedHost(room, owner, host);
+            HookStatus.bound(LiveUnseen.HOOK_FAMILY, PROFILE_HOST);
+        } catch (Throwable unreadable) {
+            HookStatus.threw(LiveUnseen.HOOK_FAMILY, PROFILE_HOST, unreadable);
+        }
+    }
+
+    /** The host as one of TikTok's profile users has them, or null when it names no one. */
+    private static Host profileHost(Object user) {
+        String handle = Reflect.string(user, "getUniqueId", "uniqueId");
+        String name = Reflect.firstNonBlank(Reflect.string(user, "getNickname", "nickname"), handle);
+        if (name == null) return null;
+        Object avatar = Reflect.property(user, "getAvatarThumb", "avatarThumb");
+        Object urls = Reflect.property(avatar, "getUrlList", "urlList");
+        String picture = secure(urls instanceof List ? (List<?>) urls : null);
+        Object count = Reflect.property(user, "getFollowerCount", "followerCount");
+        long followers = count instanceof Number ? ((Number) count).longValue() : 0;
+        String bio = Reflect.string(user, "getSignature", "signature");
+        return new Host(name, handle, picture, followers, bio);
+    }
+
+    /** Drops the opened host kept for {@code room}, or whichever one is kept for null. */
+    static void forgetOpenedHost(String room) {
+        OpenedHost opened = openedHost;
+        if (room == null || (opened != null && opened.room.equals(room))) openedHost = null;
+    }
+
+    private static Host openedHost(String room, String owner) {
+        OpenedHost opened = openedHost;
+        return opened != null && opened.room.equals(room) && (owner == null || opened.owner.equals(owner))
+                && LiveUnseen.unbuilt(room) ? opened.host : null;
     }
 
     /** The host's ID as {@code room} has it: its owner's, else the room's own owner_user_id. */
@@ -465,7 +669,8 @@ public final class LiveUnseenRoomBar {
             for (int i = 0; urls != null && i < urls.length(); i++) list.add(urls.opt(i));
             JSONObject follow = owner.optJSONObject("follow_info");
             long followers = follow == null ? 0 : follow.optLong("follower_count", 0);
-            return new Host(name.trim(), handle == null ? null : handle.trim(), secure(list), followers);
+            String bio = Reflect.firstNonBlank(owner.optString("bio_description", null), owner.optString("signature", null));
+            return new Host(name.trim(), handle == null ? null : handle.trim(), secure(list), followers, bio);
         } catch (JSONException unreadable) {
             return null;
         }
@@ -493,6 +698,26 @@ public final class LiveUnseenRoomBar {
             if (key != null) KNOWN_HOSTS.put("room:" + key, host);
             if (ownerId != null) KNOWN_HOSTS.put("user:" + ownerId, host);
         }
+        GhostModeExclusions.rememberLiveRoom(key, ownerId, null, host == null ? null : host.handle);
+    }
+
+    /**
+     * Notes the host carried by an Inbox LIVE's enter config and checks whether that host is on
+     * the Ghost mode exclusion list, so the Inbox opens excluded LIVEs normally.
+     */
+    static boolean isEnterConfigExcluded(Object config, String roomKey) {
+        if (!GhostModeExclusions.hasAny()) return false;
+        Object rooms = Reflect.readField(config, "mRoomsData");
+        if (rooms == null) return false;
+        Object cached = Reflect.readField(rooms, "enterRoomCache");
+        String ownerId = cached != null ? ownerIdOf(cached) : null;
+        if (ownerId == null) ownerId = idText(Reflect.readField(rooms, "userId"));
+        if (ownerId == null) ownerId = idText(Reflect.readField(rooms, "enterUserId"));
+        Host host = cached != null ? host(cached) : null;
+        if (host == null) host = fromEnterConfig(config, null, roomKey, ownerId, new String[1]);
+        String handle = host == null ? null : host.handle;
+        GhostModeExclusions.rememberLiveRoom(roomKey, ownerId, null, handle);
+        return GhostModeExclusions.isLiveRoomExcluded(roomKey, ownerId, null, handle);
     }
 
     private static Host known(String key, String ownerId) {
@@ -547,6 +772,7 @@ public final class LiveUnseenRoomBar {
                     if (key != null) LISTED_HOSTS.put("room:" + key, host);
                     if (ownerId != null) LISTED_HOSTS.put("user:" + ownerId, host);
                 }
+                GhostModeExclusions.rememberLiveRoom(key, ownerId, null, host.handle);
             }
             int rooms = read;
             int hosts = named;
@@ -582,7 +808,10 @@ public final class LiveUnseenRoomBar {
      * for the menu's Copy username and Share (#554). Null when the bar has none.
      */
     public static String knownUsername(Object room) {
-        Host host = known(LiveRecordChip.roomKey(room), ownerIdOf(room));
+        String key = LiveRecordChip.roomKey(room);
+        String ownerId = ownerIdOf(room);
+        Host host = known(key, ownerId);
+        if (host == null) host = openedHost(key, ownerId);
         return host == null || host.handle == null || host.handle.trim().isEmpty() ? null : host.handle;
     }
 
@@ -619,10 +848,21 @@ public final class LiveUnseenRoomBar {
      * {@code separator}. Empty when it has neither.
      */
     static String line(Object room, long nowMs, String separator) {
+        return line(room, null, nowMs, separator);
+    }
+
+    private static String line(Object room, Object page, long nowMs, String separator) {
         List<String> parts = new ArrayList<>(2);
-        long started = startedAtMs(room, nowMs);
-        if (started > 0) parts.add(L10n.f("LIVE for %1$s", LiveRoomInfo.runningTime(nowMs - started)));
+        long started = LiveRoomInfo.startedAtMs(room);
         long viewers = viewers(room);
+        // Re-read the matching cache on each tick. A widget count, including zero, wins.
+        if (page != null && (started == 0 || viewers <= 0)) {
+            Object cached = LiveRoomStream.cachedRoom(page, room);
+            if (started == 0) started = LiveRoomInfo.startedAtMs(cached);
+            if (viewers <= 0 && cached != null) viewers = viewers(cached);
+        }
+        if (started == 0) started = startedAtMs(room, nowMs);
+        if (started > 0) parts.add(L10n.f("LIVE for %1$s", LiveRoomInfo.runningTime(nowMs - started)));
         if (viewers > 0) {
             parts.add(L10n.f("%1$s watching", viewerCount(viewers, exactViewers(), Locale.getDefault())));
         }
@@ -631,17 +871,23 @@ public final class LiveUnseenRoomBar {
 
     /**
      * When the LIVE started, in milliseconds, or 0 when nothing says. The room's own start time
-     * first, then the time its ID was made, when that's within the last week.
+     * first, then the time its ID was made, when that's within the last week. The LIVE feed's
+     * filter reads it too (#57). Never throws.
      */
-    static long startedAtMs(Object room, long nowMs) {
+    public static long startedAtMs(Object room, long nowMs) {
         long started = LiveRoomInfo.startedAtMs(room);
         if (started > 0) return started;
         long fromId = AlwaysShowPublishDatePatch.fromId(LiveRecordChip.roomKey(room), nowMs) * 1000L;
         return fromId > 0 && nowMs - fromId <= LONGEST_FROM_ID_MS ? fromId : 0;
     }
 
-    /** How many are watching as the room TikTok loaded says, or 0 when it doesn't. */
+    /**
+     * How many are watching: in a room TikTok entered, the count its own room widget made last
+     * (#413), else the one the room was loaded with, or 0 when neither says.
+     */
     static long viewers(Object room) {
+        long counted = LiveControls.countedViewers(room);
+        if (counted >= 0) return counted;
         Object count = Reflect.readField(room, "userCount");
         return count instanceof Number ? ((Number) count).longValue() : 0;
     }
@@ -724,11 +970,13 @@ public final class LiveUnseenRoomBar {
      * room watched unseen, and the menu sends nothing, so the room stays unentered.
      */
     private static void openMenu(View button) {
-        Object room = drawnRoom.get();
+        Object page = drawnPage.get();
+        Object room = LiveRecordChip.roomOf(page);
         Context context = button.getContext();
-        if (room == null || !(context instanceof Activity)) return;
+        if (drawnKey == null || !drawnKey.equals(LiveRecordChip.roomKey(room))
+                || !LiveUnseen.unbuilt(drawnKey) || !(context instanceof Activity)) return;
         button.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-        if (LiveMenuSheet.showOver((Activity) context, room)) {
+        if (LiveMenuSheet.showOver((Activity) context, room, page)) {
             HookStatus.bound(LiveUnseen.HOOK_FAMILY, "LIVE menu over a room watched unseen");
         }
     }
@@ -771,7 +1019,9 @@ public final class LiveUnseenRoomBar {
         name.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_SP);
         name.setSingleLine(true);
         name.setEllipsize(TextUtils.TruncateAt.END);
-        name.setMaxWidth(SettingsUi.dp(activity, NAME_MAX_DP));
+        // The rest of the pill and the close button across from it take 170dp of a narrow screen.
+        name.setMaxWidth(Math.max(SettingsUi.dp(activity, 40), Math.min(SettingsUi.dp(activity, NAME_MAX_DP),
+                activity.getResources().getDisplayMetrics().widthPixels - SettingsUi.dp(activity, 170))));
         LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nameParams.setMarginStart(SettingsUi.dp(activity, 8));
@@ -826,15 +1076,25 @@ public final class LiveUnseenRoomBar {
         drawnHost = host;
         Context context = pill.getContext();
         FrameLayout picture = (FrameLayout) pill.getChildAt(0);
-        ((TextView) picture.getChildAt(0)).setText(initial(host.name));
+        TextView name = (TextView) pill.getChildAt(1);
+        picture.setVisibility(host == null ? View.GONE : View.VISIBLE);
+        name.setVisibility(host == null ? View.GONE : View.VISIBLE);
+        name.setText(host == null ? null : host.name);
         while (picture.getChildCount() > 1) picture.removeViewAt(1);
+        if (host == null) {
+            pill.setClickable(false);
+            pill.setFocusable(false);
+            pill.setContentDescription(null);
+            return;
+        }
+        ((TextView) picture.getChildAt(0)).setText(initial(host.name));
         View image = pictureView(context, host.picture);
         if (image != null) {
             picture.addView(image, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        ((TextView) pill.getChildAt(1)).setText(host.name);
         boolean opens = LiveHostCard.username(host) != null;
+        pill.setFocusable(opens);
         pill.setClickable(opens);
         pill.setContentDescription(opens ? L10n.f(context, "Show %1$s's profile card", host.name) : host.name);
     }
@@ -869,7 +1129,7 @@ public final class LiveUnseenRoomBar {
         Context context = bar.getContext();
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) bar.getLayoutParams();
         int side = SettingsUi.dp(context, small ? SMALL_SIDE_DP : SIDE_DP);
-        int top = small ? side : clearTop(bar, side);
+        int top = small ? side : clearTop(bar, side, false);
         if (params.getMarginStart() == side && params.topMargin == top) return;
         params.setMarginStart(side);
         params.topMargin = top;
@@ -877,11 +1137,12 @@ public final class LiveUnseenRoomBar {
     }
 
     /**
-     * The bar's top full size: under the status bar and the top of the room's video, and below
-     * anything of TikTok's to tap there. The Discover panel pushes the video down when it opens,
-     * and its Event button sat under the line (#554).
+     * The top of the bar full size, or of the close button at the {@code end} side: under the
+     * status bar and the top of the room's video, and below anything of TikTok's to tap there. The
+     * Discover panel pushes the video down when it opens, and its Event button sat under the
+     * line (#554).
      */
-    private static int clearTop(LinearLayout bar, int side) {
+    private static int clearTop(View bar, int side, boolean end) {
         View content = (View) bar.getParent();
         int gap = SettingsUi.dp(bar.getContext(), TOP_DP);
         int top = belowStatusBar(content);
@@ -898,13 +1159,27 @@ public final class LiveUnseenRoomBar {
             if (videoTop > top && videoTop < area.height() / 3) top = videoTop;
         }
         top += gap;
-        bar.measure(View.MeasureSpec.makeMeasureSpec(area.width(), View.MeasureSpec.AT_MOST),
-                View.MeasureSpec.makeMeasureSpec(area.height(), View.MeasureSpec.AT_MOST));
-        int width = bar.getMeasuredWidth();
-        int left = content.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? area.width() - side - width : side;
+        int width;
+        int height;
+        if (end) {
+            width = height = SettingsUi.dp(bar.getContext(), CLOSE_DP);
+        } else {
+            bar.measure(View.MeasureSpec.makeMeasureSpec(area.width(), View.MeasureSpec.AT_MOST),
+                    View.MeasureSpec.makeMeasureSpec(area.height(), View.MeasureSpec.AT_MOST));
+            width = bar.getMeasuredWidth();
+            height = bar.getMeasuredHeight();
+        }
+        boolean rtl = content.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        int left = rtl != end ? area.width() - side - width : side;
         List<Rect> taken = new ArrayList<>();
-        LiveRecordChip.tapTargets(content, bar, area, (long) area.width() * area.height() / 4, taken);
-        return LiveRecordChip.freeTop(top, bar.getMeasuredHeight(), left, left + width, taken, gap,
+        ViewGroup over = (ViewGroup) content;
+        for (int i = 0; i < over.getChildCount(); i++) {
+            // The bar and the close button share the top row and never push each other down.
+            if (!isOwn(over.getChildAt(i))) {
+                LiveRecordChip.tapTargets(over.getChildAt(i), bar, area, (long) area.width() * area.height() / 4, taken);
+            }
+        }
+        return LiveRecordChip.freeTop(top, height, left, left + width, taken, gap,
                 area.height() * 2 / 3);
     }
 
@@ -919,6 +1194,7 @@ public final class LiveUnseenRoomBar {
     }
 
     static void resetForTests() {
+        forgetOpenedHost(null);
         remove();
         pausedOn = new WeakReference<>(null);
         noImageView = false;

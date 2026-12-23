@@ -18,6 +18,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.graphics.drawable.Icon;
 import android.os.Build;
@@ -42,8 +44,10 @@ import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
@@ -163,6 +167,8 @@ public final class LivePipRecord {
     private static int leftRound;
     /** How long after the window grows back each look for a left page's window dialog comes. */
     static final long[] LEFT_DIALOG_CHECKS_MS = {300, 1000, 2500};
+    /** How wide the window was as its arrows moved: the screen's width to every room made meanwhile. */
+    private static final Set<Integer> WINDOW_WIDTHS = new HashSet<>();
     /** What the window's buttons were last laid out for, so a tick that changes nothing sends nothing. */
     private static int shown = HIDDEN;
     private static Rooms shownRooms = NO_ARROWS;
@@ -387,7 +393,8 @@ public final class LivePipRecord {
 
     /**
      * Share, or the menu's button, which open the share sheet or the menu for the LIVE in the
-     * window. The menu's dots are red while a recording runs or saves, since its Stop is inside.
+     * window. The menu's button is a shape of its own while a recording runs or saves, since
+     * its Stop is inside.
      */
     @RequiresApi(26)
     static RemoteAction shareButton(Context context, int state) {
@@ -398,7 +405,7 @@ public final class LivePipRecord {
             String label = L10n.t("Hushfeed menu");
             boolean recording = state == STOP || state == SAVING;
             String description = recording ? L10n.t("Hushfeed menu, recording") : label;
-            return new RemoteAction(menuIcon(recording ? SHEET_RED : Color.WHITE), label, description, pending);
+            return new RemoteAction(menuIcon(recording), label, description, pending);
         }
         return new RemoteAction(Icon.createWithResource("android", android.R.drawable.ic_menu_share),
                 L10n.t("Share"), L10n.t("Share this LIVE"), pending);
@@ -612,9 +619,18 @@ public final class LivePipRecord {
     /** The window's arrows are moving {@code activity}'s window off {@code page}, the room it shows. */
     private static void noteLeaving(Activity activity, Object page) {
         if (page == null) return;
-        if (leftOn.get() != activity) LEFT_PAGES.clear();
+        if (leftOn.get() != activity) {
+            LEFT_PAGES.clear();
+            WINDOW_WIDTHS.clear();
+        }
         leftOn = new WeakReference<>(activity);
         LEFT_PAGES.put(page, Boolean.TRUE);
+        noteWindowWidth(activity);
+    }
+
+    private static void noteWindowWidth(Activity activity) {
+        int width = activity.getWindow().getDecorView().getWidth();
+        if (width > 0) WINDOW_WIDTHS.add(width);
     }
 
     /**
@@ -622,11 +638,16 @@ public final class LivePipRecord {
      * down only for the room the window grows back into, so after Next LIVE and Expand the first
      * room's dialog stayed up over the new room: a transparent window with that room's last frame,
      * until Back took it down. A little after the window grows back, each room page the arrows
-     * moved off loses its dialog the way that Back took it. Main thread only. Never throws.
+     * moved off loses its dialog the way that Back took it. A LIVE the window's menu muted gets
+     * its sound back first (#413). Main thread only. Never throws.
      */
     public static void liveWindowLeft(Activity activity) {
+        LiveWindowMenu.windowLeft();
         try {
             if (activity == null || leftOn.get() != activity || LEFT_PAGES.isEmpty()) return;
+            // The window may have been resized since the last arrow. At its full size already, the
+            // width it has now is one no video is smaller than.
+            noteWindowWidth(activity);
             WeakReference<Activity> owner = new WeakReference<>(activity);
             int round = ++leftRound;
             for (int i = 0; i < LEFT_DIALOG_CHECKS_MS.length; i++) {
@@ -636,6 +657,21 @@ public final class LivePipRecord {
             }
         } catch (RuntimeException failure) {
             Logger.printException(() -> "LIVE window couldn't look for the rooms it moved off", failure);
+        }
+    }
+
+    /**
+     * The room's activity came back to the front (#413). Out of the small window, a LIVE the
+     * window's menu muted gets its sound back here as well: the window leaving is reported by the
+     * Picture-in-picture patch's hook, which a build with LIVE controls alone doesn't have.
+     * Never throws.
+     */
+    static void roomResumed(Activity activity) {
+        try {
+            if (activity == null || Build.VERSION.SDK_INT < 24 || activity.isInPictureInPictureMode()) return;
+            LiveWindowMenu.windowLeft();
+        } catch (RuntimeException failure) {
+            Logger.printException(() -> "LIVE window couldn't tell whether its room came back", failure);
         }
     }
 
@@ -652,6 +688,7 @@ public final class LivePipRecord {
             }
             // Small again: the pages wait for the window to grow back once more.
             if (Build.VERSION.SDK_INT >= 24 && activity.isInPictureInPictureMode()) return;
+            growRoomVideos(activity);
             // TikTok takes down the dialog of the room the window grew back into itself, so a
             // look that can't tell which room that is leaves every dialog be.
             Object current = LiveRecordChip.currentPipPage(activity);
@@ -679,11 +716,46 @@ public final class LivePipRecord {
         }
     }
 
+    /**
+     * Gives each room the arrows opened in the small window its full size once the window has grown
+     * back (#413). TikTok sizes a guest or co-host room's video from the screen's width, which was
+     * the window's while the room loaded, and it leaves the size alone in the window and after it,
+     * so the room showed at 495x880 px in a corner of a black screen. A video whose layout is as
+     * wide as the window was, in a box that's wider now, takes the box's width and keeps its shape
+     * and its place from the top, which is what the same sum gives at full size.
+     */
+    private static void growRoomVideos(Activity activity) {
+        int grown = 0;
+        for (View video : PictureInPicture.everyVideo(activity.getWindow().getDecorView())) {
+            ViewGroup.LayoutParams params = video.getLayoutParams();
+            if (params == null || params.width <= 0 || params.height <= 0) continue;
+            if (!(video.getParent() instanceof View) || !windowWide(params.width)) continue;
+            int room = ((View) video.getParent()).getWidth();
+            if (room <= params.width * 1.2f) continue;
+            params.height = Math.round(params.height * (float) room / params.width);
+            params.width = room;
+            video.setLayoutParams(params);
+            grown++;
+        }
+        if (grown == 0) return;
+        int count = grown;
+        Logger.printDebug(() -> "LIVE window gave " + count + " room(s) loaded in it their full size, from "
+                + WINDOW_WIDTHS + " px wide");
+    }
+
+    private static boolean windowWide(int width) {
+        for (int window : WINDOW_WIDTHS) {
+            if (Math.abs(window - width) <= 2) return true;
+        }
+        return false;
+    }
+
     /** The activity went away, and with it the window TikTok set its buttons on. */
     static void forget(Activity activity) {
         PictureInPicture.liveWindowGone(activity);
         if (activity != null && leftOn.get() == activity) {
             LEFT_PAGES.clear();
+            WINDOW_WIDTHS.clear();
             leftOn = new WeakReference<>(null);
         }
         if (activity != theirsOn.get()) return;
@@ -766,16 +838,27 @@ public final class LivePipRecord {
      * window uses it too.
      */
     public static Icon menuIcon() {
-        return menuIcon(Color.WHITE);
+        return menuIcon(false);
     }
 
-    /** The menu's three dots in {@code color}: TikTok's red while a recording runs (#413). */
-    static Icon menuIcon(int color) {
+    /**
+     * The menu's three dots. While a recording runs or saves they're cut out of a disc, Record's
+     * dot grown to fill the button (#413): Android paints every button in the window white, so
+     * red dots looked just like the idle ones there and only a shape is left to say so. The disc
+     * is TikTok's red wherever its color is kept.
+     */
+    static Icon menuIcon(boolean recording) {
         Bitmap bitmap = Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(color);
         float middle = ICON_PX / 2f;
+        if (recording) {
+            paint.setColor(SHEET_RED);
+            canvas.drawCircle(middle, middle, ICON_PX * 0.44f, paint);
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        } else {
+            paint.setColor(Color.WHITE);
+        }
         float gap = ICON_PX * 0.25f;
         for (int dot = -1; dot <= 1; dot++) {
             canvas.drawCircle(middle + dot * gap, middle, ICON_PX * 0.08f, paint);

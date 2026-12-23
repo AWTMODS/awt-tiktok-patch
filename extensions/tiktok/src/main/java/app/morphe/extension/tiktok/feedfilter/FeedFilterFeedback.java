@@ -80,6 +80,8 @@ final class FeedFilterFeedback {
                 new MarkerSwitch(feedFilter, Settings.HIDE_SHOP.key, "Hide TikTok Shop"));
         MARKER_SWITCHES.put("PaidPartnershipFilter",
                 new MarkerSwitch(feedFilter, Settings.HIDE_PAID_PARTNERSHIP.key, "Hide paid partnerships"));
+        MARKER_SWITCHES.put("CreatorCommissionFilter",
+                new MarkerSwitch(feedFilter, Settings.HIDE_CREATOR_COMMISSION.key, "Hide creator commission posts"));
         MARKER_SWITCHES.put("LocationBadgeFilter",
                 new MarkerSwitch(feedFilter, Settings.FILTER_LOCATION_VIDEOS.key, "Filter location-tagged videos"));
         MARKER_SWITCHES.put("AiGeneratedFilter",
@@ -315,11 +317,13 @@ final class FeedFilterFeedback {
     private static String reasonLabel(String reason) {
         if ("AdsFilter".equals(reason)) return "Ads";
         if ("LiveFilter".equals(reason)) return "LIVE videos";
+        if ("HiddenLiveHostFilter".equals(reason)) return "Hide LIVEs from these creators";
         if ("StoryFilter".equals(reason)) return "Stories";
         if ("ImageVideoFilter".equals(reason)) return "Photo and image posts";
         if ("ShopFilter".equals(reason)) return "Shop posts";
         if ("SoundFilter".equals(reason)) return "Blocked sounds";
         if ("PaidPartnershipFilter".equals(reason)) return "Paid partnerships";
+        if ("CreatorCommissionFilter".equals(reason)) return "Creator commission posts";
         if ("LocationBadgeFilter".equals(reason)) return "Location-tagged videos";
         if ("AiGeneratedFilter".equals(reason)) return "AI-generated posts";
         if ("VerifiedFilter".equals(reason)) return "Verified accounts";
@@ -342,6 +346,7 @@ final class FeedFilterFeedback {
         if ("RegionFilter".equals(reason)) return "Country filters";
         if ("CaptionLanguageFilter".equals(reason)) return "Caption languages";
         if ("PublicationAgeFilter".equals(reason)) return "Post age";
+        if ("AccountAgeFilter".equals(reason)) return "Account age";
         if ("QualityFilter".equals(reason)) return "Length and views per like";
         return OTHER_REASON;
     }

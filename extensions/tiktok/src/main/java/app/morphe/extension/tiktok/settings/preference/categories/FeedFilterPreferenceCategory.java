@@ -21,6 +21,7 @@ import app.morphe.extension.tiktok.settings.preference.AdoptSeenVideoHistoryPref
 import app.morphe.extension.tiktok.settings.preference.ClearSeenVideoHistoryPreference;
 import app.morphe.extension.tiktok.settings.preference.ImportSeenVideoHistoryPreference;
 import app.morphe.extension.tiktok.settings.preference.LocalWatchHistoryPreference;
+import app.morphe.extension.tiktok.settings.preference.SeenCapacityPreference;
 import app.morphe.extension.tiktok.settings.preference.SeenHistoryFilePreference;
 import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.CreatorListPreference;
@@ -100,6 +101,11 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                 .withCheck(CreatorExceptions::entryProblem)
                 .withNote(CreatorExceptions::conflictNote)
                 .withNameKeyboard());
+        addPreference(new InputTextPreference(context, "Hide LIVEs from these creators",
+                "Hide their rooms in feed posts and LIVE lists on this phone. Separate handles or user IDs with commas.",
+                Settings.LIVE_HIDDEN_CREATORS)
+                .withCheck(CreatorExceptions::entryProblem)
+                .withNameKeyboard());
         addPreference(new TogglePreference(context, "Hide LIVE replays", "Hide recorded LIVE broadcasts from the feed.", Settings.HIDE_LIVE_REPLAYS));
         addPreference(new TogglePreference(
                 context,
@@ -171,7 +177,7 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         addPreference(new TogglePreference(
                 context,
                 "Hide playable games",
-                "Hide the mini games you can play right in the For You feed.",
+                "Hide the mini games you can play right in the For You feed, and videos that link to a TikTok Minis game.",
                 Settings.HIDE_PLAYABLE_GAMES
         ));
         // A kind of post, not an ad: its summary says it goes even when the badge isn't paid.
@@ -185,8 +191,14 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         addPreference(new TogglePreference(
                 context,
                 "Remove feed ads",
-                "Remove feed ads, creator commission posts, paid partnerships, and branded content.",
+                "Remove sponsored videos and the ad cards TikTok inserts into feeds.",
                 Settings.REMOVE_ADS
+        ));
+        addPreference(new TogglePreference(
+                context,
+                "Hide creator commission posts",
+                "Hide creator posts labeled as earning a commission, including location-affiliate labels.",
+                Settings.HIDE_CREATOR_COMMISSION
         ));
         addPreference(new TogglePreference(
                 context,
@@ -196,6 +208,12 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         ));
         addPreference(new TogglePreference(context, "Hide promotional music",
                 "Hide videos marked as using promotional music.", Settings.HIDE_PROMOTIONAL_MUSIC));
+        addPreference(new TogglePreference(
+                context,
+                "Also hide them on profiles",
+                "Takes creator commission posts, paid partnerships and promotional music off profile pages too, each under its own switch above. Your own posts and the ones you liked or saved stay.",
+                Settings.HIDE_PROMOTION_ON_PROFILES
+        ));
     }
 
     private void addLimits(Context context) {
@@ -205,6 +223,9 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         addPreference(new NumberInputPreference(context, "Maximum post age",
                 "Days. Zero keeps every age. Posts without a usable timestamp, including future posts, stay visible.",
                 Settings.MAX_PUBLICATION_AGE_DAYS, "%1$s day", "%1$s days").zeroMeansOff());
+        addPreference(new NumberInputPreference(context, "Minimum account age",
+                "Days. Zero keeps every account. Hides posts from accounts made more recently, like the brand new ones content farms post from. The age comes from the account's ID, and Creator exceptions still show.",
+                Settings.MIN_ACCOUNT_AGE_DAYS, "%1$s day", "%1$s days").zeroMeansOff());
         addPreference(new NumberInputPreference(context, "Maximum views per like", "Hide videos with a lot of views and few likes. Lower numbers are stricter, zero turns the rule off, and one video is kept back if everything the feed just sent would go.", Settings.MAX_VIEWS_PER_LIKE, "%1$s view per like", "%1$s views per like").zeroMeansOff());
         addPreference(new NumberInputPreference(context, "Maximum views per comment", "Hide videos with a lot of views and few comments. Works the same way as views per like. Zero turns it off.", Settings.MAX_VIEWS_PER_COMMENT, "%1$s view per comment", "%1$s views per comment").zeroMeansOff());
         addPreference(new RangeValuePreference(
@@ -352,6 +373,9 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                         + "title. The first room the LIVE button opens isn't filtered. If every "
                         + "room would be hidden, one gets through so the feed keeps loading.",
                 Settings.LIVE_FEED_FILTER));
+        addPreference(new TogglePreference(context, "Hide LIVE battles",
+                "Skip LIVEs with a battle in progress. Other co-hosted LIVEs stay in the feed.",
+                Settings.LIVE_HIDE_BATTLES));
         addPreference(new TogglePreference(context, "Hide gaming LIVEs",
                 "Hide LIVEs that TikTok tags with a game or a gaming category.",
                 Settings.LIVE_HIDE_GAMING));
@@ -379,6 +403,9 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         addPreference(new RangeValuePreference(context, "LIVE followers range",
                 "Show only LIVEs from creators with this many followers.",
                 Settings.LIVE_MIN_MAX_FOLLOWERS));
+        addPreference(new RangeValuePreference(context, "Minutes a LIVE has been on",
+                "Show only LIVEs that started this many minutes ago.",
+                Settings.LIVE_MIN_MAX_MINUTES));
     }
 
     private void addSeenVideoRules(Context context) {
@@ -390,11 +417,14 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
                         + "the feed sends them again.",
                 Settings.HIDE_SEEN_VIDEOS
         ));
+        boolean adjustable = SeenVideoHistory.captureImportTarget() != null;
+        if (adjustable) addPreference(new SeenCapacityPreference(context));
         addPreference(new NumberInputPreference(
                 context,
                 "Forget seen videos after",
-                L10n.f(context, "Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.",
-                        NumberFormat.getInstance().format(SeenVideoHistory.MAX_RECORDS)),
+                adjustable ? L10n.t(context, "Days to remember a video. Zero removes the age limit.")
+                        : L10n.f(context, "Days to remember a video. Zero removes the age limit. History keeps at most %1$s videos.",
+                                NumberFormat.getInstance().format(SeenVideoHistory.MAX_RECORDS)),
                 Settings.SEEN_VIDEO_RETENTION_DAYS, "%1$s day", "%1$s days"
         ).zeroMeansOff());
         addPreference(new NumberInputPreference(

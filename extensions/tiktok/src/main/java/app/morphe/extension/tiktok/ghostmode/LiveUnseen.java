@@ -34,7 +34,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * from the room TikTok already loaded with the feed.
  *
  * <p>While hidden, the room shows the video and the eye, and nothing a successful enter builds
- * (the chat, the host bar, the close button). The eye in the room ({@code LiveUnseenButton})
+ * (the chat, the host bar, the close button). Hushfeed draws its own host pill, menu and close
+ * button there ({@link LiveUnseenRoomBar}). The eye in the room ({@code LiveUnseenButton})
  * lets the room you're in see you: the room page enters again through TikTok's own enter, which
  * builds the rest of the room, and the room's later enters go out as usual for the rest of that
  * visit. Leaving the room, or tapping the eye again, hides you from it again (#491).
@@ -147,9 +148,20 @@ public final class LiveUnseen {
                 return;
             }
             boolean revealed = room != null && REVEALED.contains(room);
-            if (!GhostMode.holdLiveEnter(revealed)) {
+            boolean excluded = false;
+            if (!revealed && GhostModeExclusions.hasAny()) {
+                String ownerId = FollowDiagnostics.requestValue(request, "anchor_id");
+                if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "owner_id");
+                if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "user_id");
+                String secOwnerId = FollowDiagnostics.requestValue(request, "sec_anchor_id");
+                if (secOwnerId == null) secOwnerId = FollowDiagnostics.requestValue(request, "sec_user_id");
+                excluded = GhostModeExclusions.isLiveRoomExcluded(room, ownerId, secOwnerId, null);
+            }
+            if (!GhostMode.holdLiveEnter(revealed || excluded)) {
                 if (room != null) BUILT.add(room);
-                if (revealed) ENTERED.add(room);
+                // An excluded host sees you as if the eye had been tapped, so the eye says so (#655).
+                if (excluded && room != null) REVEALED.add(room);
+                if ((revealed || excluded) && room != null) ENTERED.add(room);
                 return;
             }
             long now = SystemClock.elapsedRealtime();
@@ -204,15 +216,16 @@ public final class LiveUnseen {
      * The room on {@code page} left, for any reason but an enter Ghost mode held. When the eye was
      * tapped there and its enter went out, the visit is over and the room is hidden from again
      * the next time it opens (#491). A room the eye was tapped in that hasn't been entered yet
-     * keeps its reveal for that next time. An unreadable page changes nothing.
+     * keeps its reveal for that next time. An unreadable page drops only the Inbox display data.
      */
     static void endVisit(Object page) {
         String room;
         try {
             room = LiveRecordChip.roomKey(LiveRecordChip.roomOf(page));
         } catch (Throwable unreadable) {
-            return;
+            room = null;
         }
+        LiveUnseenRoomBar.forgetOpenedHost(room);
         if (room == null) return;
         BUILT.remove(room);
         if (ENTERED.remove(room)) REVEALED.remove(room);
@@ -381,11 +394,21 @@ public final class LiveUnseen {
         return false;
     }
 
-    /** The eye tapped again: the room's next enter is held again. The host already saw this one. */
-    public static void hideAgain(String room) {
-        if (room == null) return;
+    /**
+     * The eye tapped again: the room's next enter is held again. The host already saw this one.
+     * Returns false, changing nothing, for a host on Excluded accounts, who sees every visit
+     * (#655).
+     */
+    public static boolean hideAgain(String room) {
+        if (room == null || hostExcluded(room)) return false;
         REVEALED.remove(room);
         ENTERED.remove(room);
+        return true;
+    }
+
+    /** Whether the host of {@code room} is on Excluded accounts, as far as the room's enter said. */
+    static boolean hostExcluded(String room) {
+        return room != null && GhostModeExclusions.isLiveRoomExcluded(room, null, null, null);
     }
 
     static int heldForTests() {
@@ -396,6 +419,7 @@ public final class LiveUnseen {
 
     static void resetForTests() {
         reentry = LiveUnseen::enterAgain;
+        LiveUnseenRoomBar.resetForTests();
         REVEALED.clear();
         ENTERED.clear();
         BUILT.clear();

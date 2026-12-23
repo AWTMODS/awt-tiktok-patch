@@ -49,8 +49,8 @@ import org.robolectric.util.ReflectionHelpers;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public class ClearDisplayFadeOutTest {
-    private static final String[] NAMES = {"view_rootview", "widget_container", "48.2.1:wdw", "48.2.1:q49",
-            "48.2.1:s54", "48.2.1:mcr", "48.2.1:pop"};
+    private static final String[] NAMES = {"view_rootview", "widget_container", "48.3.3:wi2", "48.3.3:q7i",
+            "48.3.3:s8j", "48.3.3:mfu", "48.3.3:ps4"};
     /** Long enough for a frame or two, so new content is laid out. */
     private static final Duration LAYOUT = Duration.ofMillis(50);
 

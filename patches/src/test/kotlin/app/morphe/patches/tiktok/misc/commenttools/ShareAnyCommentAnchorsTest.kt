@@ -12,9 +12,12 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,6 +26,13 @@ private const val SHARE_EXT_SERVICE = "Lcom/ss/android/ugc/aweme/share/ShareExtS
 private const val SHARE_INFO_KT = "Lcom/ss/android/ugc/aweme/comment/model/CommentShareInfoKt;"
 private const val BASE_COMMENT_CELL = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;"
 private const val SHARE_BUTTON_GATE = "comment_share_expose_revamp"
+private const val COMMENT_MENU_VM = "Lcom/ss/android/ugc/aweme/commentv2/commentlist/viewmodel/CommentActionMenuVM;"
+private const val COMMENT_MENU = "Lcom/ss/android/ugc/aweme/comment/longpresspanel/ui/CommentLongPressFragment;"
+private const val COMMENT_POPOVER =
+    "Lcom/ss/android/ugc/aweme/comment/longpresspanel/ui/CommentGenreLongPressDialogFragment;"
+private const val SHARE_CHECK_VIDEO = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
+private const val LONG_PRESS_REPOSITORY =
+    "Lcom/ss/android/ugc/aweme/comment/longpresspanel/repo/CommentLongPressRepository;"
 
 /**
  * Share any comment (#481) answers 0 from a comment's two share blocks: the reason it can't go
@@ -102,6 +112,33 @@ class ShareAnyCommentAnchorsTest {
     }
 
     @Test
+    fun `past its gate the chat check refuses only an under-16 account, a story and the comment's own state`() {
+        // #667: with the gate answered 1 and the block answered 0, these are all that stand
+        // between a comment and its send to chat row (48.3.3 `LX/0vgW;->LIZ`: Under16Feature,
+        // the story check `LX/07oj;->LJJIFFI`, the gate twice, getStatus and the block). A build
+        // that adds another yes/no or number ask to the check shows up here by name.
+        Fixtures.forEachDeclared { apk ->
+            val version = Fixtures.versionOf(apk)
+            val build = Build(apk)
+            val dmCheck = build.callers(SHARE_BLOCK_COMMENT, "getDisableShareToDmReason").single().second
+            val asks = dmCheck.implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }
+                .filter { it.returnType == "Z" || it.returnType == "I" }
+            val named = asks.map { "${it.definingClass}->${it.name}" }
+            val under16 = asks.count { it.returnType == "Z" && it.definingClass.endsWith("/Under16Feature;") }
+            val video = asks.count {
+                it.returnType == "Z" && it.parameterTypes.map(CharSequence::toString) == listOf(SHARE_CHECK_VIDEO)
+            }
+            val gate = asks.count { it.returnType == "I" && "Ljava/lang/String;" in it.parameterTypes.map(CharSequence::toString) }
+            val comment = asks.filter { it.definingClass == SHARE_BLOCK_COMMENT }.map { it.name }
+            assertEquals("$version: under-16 asks in $named", 1, under16)
+            assertEquals("$version: asks about the video in $named", 1, video)
+            assertTrue("$version: the gate is read by its key in $named", gate >= 1)
+            assertEquals("$version: asks of the comment", listOf("getStatus", "getDisableShareToDmReason"), comment)
+            assertEquals("$version: every ask is one of those: $named", asks.size, under16 + video + gate + comment.size)
+        }
+    }
+
+    @Test
     fun `the share button under a comment shows only behind TikTok's comment_share_expose_revamp gate`() {
         Fixtures.forEachDeclared { apk ->
             val version = Fixtures.versionOf(apk)
@@ -130,6 +167,114 @@ class ShareAnyCommentAnchorsTest {
                 }
                 assertTrue("$version: ${bind.name} asks the gate before the share button's tap", gateAt in 0 until setAt)
             }
+        }
+    }
+
+    /**
+     * #667: the box beside a comment's heart is one control. Behind comment_share_expose_revamp at
+     * 1 or more its tap shares, and the long-press panel gets a Dislike row in exchange (48.3.3
+     * `CommentLongPressRepository.LIZJ` builds it only then), so Share any comment's 1 puts Share
+     * back without taking Dislike away. Below 1 the same tap dislikes and the panel has no row.
+     */
+    @Test
+    fun `behind the share gate the box beside the heart shares and Dislike moves to the long-press panel`() {
+        Fixtures.forEachDeclared { apk ->
+            val version = Fixtures.versionOf(apk)
+            val build = Build(apk)
+            // The getter that says yes from 1 up, not the one that asks for 3 (the long-press popover).
+            val fromOne = build.methods.filter { (_, method) ->
+                method.returnType == "Z" && method.parameterTypes.isEmpty() &&
+                    method.implementation?.instructions?.let { code ->
+                        code.any { it.getReference<StringReference>()?.string == SHARE_BUTTON_GATE } &&
+                            code.any { it.opcode == Opcode.IF_LT || it.opcode == Opcode.IF_GE }
+                    } == true
+            }.map { (classDef, method) -> classDef.type to method.name }.toSet()
+            assertEquals("$version: the gate's from-1 getters $fromOne", 1, fromOne.size)
+            fun asksGate(instruction: com.android.tools.smali.dexlib2.iface.instruction.Instruction) =
+                instruction.getReference<MethodReference>()?.let { (it.definingClass to it.name) in fromOne } == true
+
+            // Its static init lists "dislike" among the rows' keys too; the builder is the one with code past that.
+            val rows = build.byType.getValue(LONG_PRESS_REPOSITORY).methods.filter { method ->
+                method.name != "<clinit>" &&
+                    method.implementation?.instructions?.any { it.getReference<StringReference>()?.string == "dislike" } == true
+            }
+            assertEquals("$version: long-press Dislike row builders ${rows.map { it.name }}", 1, rows.size)
+            val row = rows.single().implementation!!.instructions.toList()
+            val rowGate = row.indexOfFirst(::asksGate)
+            val rowKey = row.indexOfFirst { it.getReference<StringReference>()?.string == "dislike" }
+            assertTrue("$version: the Dislike row is built only behind the gate", rowGate in 0 until rowKey)
+            assertTrue(
+                "$version: the row builder gives up without the gate",
+                row.subList(rowGate, rowKey).any { it.opcode == Opcode.RETURN_OBJECT },
+            )
+
+            val touches = build.methods.filter { (_, method) ->
+                // R8 files a grouped listener's handler under its case number (48.3.3's onTouch$7).
+                (method.name == "onTouch" || method.name.startsWith("onTouch\$")) && method.implementation?.instructions?.any {
+                    it.getReference<MethodReference>()?.name == "getOnExposeShareClick"
+                } == true
+            }.toList()
+            assertEquals("$version: touch handlers that share from the box", 1, touches.size)
+            val touch = touches.single().second.implementation!!.instructions.toList()
+            val touchGate = touch.indexOfFirst(::asksGate)
+            val share = touch.indexOfFirst { it.getReference<MethodReference>()?.name == "getOnExposeShareClick" }
+            assertTrue("$version: the box shares only behind the gate", touchGate in 0 until share)
+        }
+    }
+
+    /**
+     * #667: Send to is a row of the full long-press menu, built only past the chat check. With the
+     * share gate at exactly 3 the hold fills a small popover and returns before that menu (48.3.3
+     * `CommentActionMenuVM.Wb3`), so Hold a comment to share answers 2 for 3.
+     */
+    @Test
+    fun `Send to is in the full long-press menu, and the share gate at 3 leaves for the popover before it`() {
+        Fixtures.forEachDeclared { apk ->
+            val version = Fixtures.versionOf(apk)
+            val build = Build(apk)
+            val (checkClass, chatCheck) = build.callers(SHARE_BLOCK_COMMENT, "getDisableShareToDmReason").single()
+            val menus = build.byType.getValue(LONG_PRESS_REPOSITORY).methods.filter { method ->
+                method.returnType == "Ljava/util/List;" && method.implementation?.instructions?.any { instruction ->
+                    instruction.getReference<MethodReference>()
+                        ?.let { it.definingClass == checkClass.type && it.name == chatCheck.name } == true
+                } == true
+            }
+            assertEquals("$version: menu builders past the chat check ${menus.map { it.name }}", 1, menus.size)
+
+            val atThree = build.methods.filter { (_, method) ->
+                method.returnType == "Z" && method.parameterTypes.isEmpty() &&
+                    method.implementation?.instructions?.let { code ->
+                        code.any { it.getReference<StringReference>()?.string == SHARE_BUTTON_GATE } &&
+                            code.any { (it as? NarrowLiteralInstruction)?.narrowLiteral == 3 } &&
+                            code.any { it.opcode == Opcode.IF_NE || it.opcode == Opcode.IF_EQ }
+                    } == true
+            }.map { (classDef, method) -> classDef.type to method.name }.toSet()
+            assertEquals("$version: the gate's exactly-3 getters $atThree", 1, atThree.size)
+
+            val opens = build.byType.getValue(COMMENT_MENU_VM).methods.filter { method ->
+                method.implementation?.instructions?.any {
+                    it.opcode == Opcode.NEW_INSTANCE && it.getReference<TypeReference>()?.type == COMMENT_MENU
+                } == true
+            }
+            assertEquals("$version: methods that open the full menu ${opens.map { it.name }}", 1, opens.size)
+            val code = opens.single().implementation!!.instructions.toList()
+            val offsets = code.runningFold(0) { at, instruction -> at + instruction.codeUnits }
+            val asked = code.indexOfFirst { instruction ->
+                instruction.getReference<MethodReference>()?.let { (it.definingClass to it.name) in atThree } == true
+            }
+            assertTrue("$version: the hold asks for 3", asked >= 0)
+            assertEquals("$version: and leaves when it isn't", Opcode.IF_EQZ, code[asked + 2].opcode)
+            val menuFrom = offsets.indexOf(offsets[asked + 2] + (code[asked + 2] as OffsetInstruction).codeOffset)
+            val popover = code.subList(asked + 3, menuFrom)
+            assertTrue(
+                "$version: at 3 the popover is filled",
+                popover.any { it.getReference<FieldReference>()?.definingClass == COMMENT_POPOVER },
+            )
+            assertEquals("$version: and that's the end of the hold", Opcode.RETURN_VOID, popover.last().opcode)
+            assertTrue(
+                "$version: the full menu isn't opened there",
+                popover.none { it.getReference<TypeReference>()?.type == COMMENT_MENU },
+            )
         }
     }
 

@@ -20,13 +20,13 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /** Captures the notification cell's actual list, state and independently observed VM owners. */
 final class InboxQueryOwners {
     static final String FAMILY = "loaded Inbox query";
-    // TikTok 48.2.1 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture.
-    static final String FRAGMENT_LIST = "ZY";
-    static final String FRAGMENT_SPRING = "WY";
-    static final String FRAGMENT_CONTAINER = "LLJJIJIL";
-    static final String ADAPTER_PRIMARY_STUB = "LLLJL";
-    static final String ADAPTER_DIFF = "LLJZIJLIL";
-    static final String ADAPTER_PAGER = "LLJJJJJIL";
+    // TikTok 48.3.3 names. InboxQueryOwnerFixturesTest reads these lines and checks each on the fixture.
+    static final String FRAGMENT_LIST = "nT";
+    static final String FRAGMENT_SPRING = "mT";
+    static final String FRAGMENT_CONTAINER = "LLJJJJJIL";
+    static final String ADAPTER_PRIMARY_STUB = "LLLLJ";
+    static final String ADAPTER_DIFF = "LLLFFI";
+    static final String ADAPTER_PAGER = "LLJL";
     static final String STUB_STATE = "LJIIZILJ";
     static final String STUB_ADAPTER = "LL";
     private static final List<Owner> OWNERS = new CopyOnWriteArrayList<>();
@@ -202,8 +202,25 @@ final class InboxQueryOwners {
             }
             return observed;
         }
-        @Override public void onViewAttachedToWindow(View view) {}
-        @Override public void onViewDetachedFromWindow(View view) { close(); }
+        @Override public void onViewAttachedToWindow(View view) {
+            if (!closed) return;
+            // TikTok can put the cached Activity tab back without a publication or row bind.
+            // Wait until the parent has attached all its children before adding the search bar.
+            view.post(() -> {
+                Object current = fragment.get();
+                try {
+                    // A temporary parent or another quick tab switch isn't the return yet.
+                    if (current != null && forList(view) == null && !captureFragment(current, view)) return;
+                } catch (Throwable failure) { InboxQueryNative.contain("loaded tab return", failure); }
+                view.removeOnAttachStateChangeListener(this);
+            });
+        }
+        @Override public void onViewDetachedFromWindow(View view) {
+            if (closed) return;
+            close();
+            // Only the view retains this closed owner. Its native references are weak.
+            view.addOnAttachStateChangeListener(this);
+        }
         void close() {
             if (closed) return;
             closed = true;

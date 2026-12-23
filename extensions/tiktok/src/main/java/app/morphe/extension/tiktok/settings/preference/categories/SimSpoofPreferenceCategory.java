@@ -14,6 +14,7 @@ import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.RegionCheckPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SimPresetPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
@@ -50,7 +51,7 @@ public class SimSpoofPreferenceCategory extends ConditionalPreferenceCategory {
 
     /**
      * The proxy TikTok's own traffic goes through. Every row is read once as TikTok starts, so
-     * each says a restart applies it, and each greys under the switch.
+     * each says a restart applies it. The QUIC switch works even without a proxy.
      */
     private void addProxyRows(Context context) {
         addPreference(new SectionHeadingPreference(context, "Network proxy"));
@@ -89,9 +90,19 @@ public class SimSpoofPreferenceCategory extends ConditionalPreferenceCategory {
                 "Proxy password", "Optional, used with the user name. It isn't shown, logged or put in a backup.",
                 Settings.NETWORK_PROXY_PASSWORD
         ).withSecret());
+        addPreference(new TogglePreference(
+                context,
+                "Disable QUIC",
+                "Asks TikTok to use TCP. Works with or without a proxy.",
+                Settings.DISABLE_QUIC
+        ));
     }
 
     private void addRegionRows(Context context) {
+        // What each signal says and one tap to turn the spoofs off (#688). It's on the page from
+        // the start, and the page shows it only while a spoof is on, so it comes and goes with
+        // the switch below without the page being built again.
+        addPreference(new RegionCheckPreference(context));
         addPreference(new TogglePreference(
                 context,
                 "Override SIM details",
@@ -148,7 +159,7 @@ public class SimSpoofPreferenceCategory extends ConditionalPreferenceCategory {
                     "Time zone", "A zone name like Europe/Belgrade, used in place of the country's. "
                             + "Daylight saving follows by itself. Empty means the country's own zone.",
                     Settings.SIM_SPOOF_TIME_ZONE
-            ).withCheck(value -> value.trim().isEmpty() || RegionSpoof.validTimeZone(value)
+            ).withCheck(value -> RegionSpoof.validTimeZoneSetting(value)
                     ? null : L10n.t("Enter a zone like Asia/Tokyo")).withNameKeyboard());
             // The region patch's request hooks fill these in on LIVE feed pages only, whatever
             // the switches above say (#355).

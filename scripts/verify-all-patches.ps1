@@ -40,7 +40,9 @@ param(
     [string]$Java,
     [switch]$Force,
     [string]$Aapt2,
-    [string]$ProbePackage
+    [string]$ProbePackage,
+    # Check every declared Lite patch against a declared Lite build.
+    [switch]$Lite
 )
 
 $ErrorActionPreference = 'Stop'
@@ -70,7 +72,8 @@ try {
 } catch {
     throw "Could not read patch list ${PatchList}: $($_.Exception.Message)"
 }
-$expectedTarget = Get-PatchTarget -PatchList $catalog
+if ($Lite -and ($Force -or $ProbePackage)) { throw '-Lite requires a declared APK. Remove -Force and -ProbePackage.' }
+$expectedTarget = Get-PatchTarget -PatchList $catalog -Lite:$Lite
 $names = @(Get-PackagePatchNames -PatchList $catalog -PackageName $expectedTarget.PackageName)
 if ($names.Count -eq 0 -or @($names | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -ne 0) {
     throw "No valid patches listed in $PatchList."
@@ -89,6 +92,17 @@ $verificationTarget = Resolve-PatchVerificationTarget -Stock $stock -Target $exp
 $expectedVersion = $verificationTarget.PackageVersion
 $declaredText = Format-VersionList -Versions @($expectedTarget.PackageVersions)
 $forced = $verificationTarget.Forced
+# A probe of the app some patches declare besides the target, TikTok Lite (#48), runs those
+# patches. The target's others never apply there, so the result could never match them, and a
+# patch made for that app alone (Dark mode, #543) isn't among the target's to be run at all.
+$sideNames = if ($verificationTarget.Probe) {
+    @(Get-PackagePatchNames -PatchList $catalog -PackageName $verificationTarget.PackageName)
+} else { @() }
+if ($sideNames.Count -gt 0) {
+    $names = $sideNames
+    $dependencyNames = @(Get-PatchDependencyNames -PatchList $catalog -RequestedNames $names)
+    Write-Host "[verify] $($names.Count) of them declare $($stock.package); only those run"
+}
 if ($verificationTarget.Probe) {
     Write-Host "[verify] undeclared-package qualification: $($stock.package) $expectedVersion; this does not establish supported metadata"
 } elseif ($forced) {
@@ -143,8 +157,10 @@ try {
     Write-Host "[verify] ${target}: applied $reportApplied, failed $reportFailed, CLI exit $cliExitCode"
     if ($null -ne $report) {
         foreach ($failure in @($report.failedPatches)) {
-            $patchName = if ($null -ne $failure.patch) { $failure.patch.name } else { 'unknown patch' }
-            Write-Host "[verify] FAILED ${patchName}: $($failure.reason -split "`n" | Select-Object -First 1)"
+            # The desktop CLI writes each failure as { name, error }; older ones wrote { patch: { name }, reason }.
+            $patchName = if ($null -ne $failure.name) { $failure.name } elseif ($null -ne $failure.patch) { $failure.patch.name } else { 'unknown patch' }
+            $failureText = if ($null -ne $failure.error) { [string]$failure.error } else { [string]$failure.reason }
+            Write-Host "[verify] FAILED ${patchName}: $(($failureText -split "`r?`n") | Select-Object -First 1)"
         }
     }
     Write-Host "[verify] result file: $result"
@@ -169,8 +185,11 @@ try {
         Write-Host "[verify] resource report: $resourceReport"
         if ($resourceExitCode -eq 0) {
             # This command uses each patch's default options. Selecting every patch must not
-            # silently replace TikTok's native translations with English (#67).
-            $languagePatch = @($catalog.patches | Where-Object { $_.name -eq 'Remove unused language packs' })
+            # silently replace TikTok's native translations with English (#67). A run without
+            # that patch, TikTok Lite's, leaves the packs alone and has none of TikTok's to check.
+            $languagePatch = @($catalog.patches | Where-Object {
+                    $_.name -eq 'Remove unused language packs' -and $names -contains $_.name
+                })
             if ($languagePatch.Count -gt 0) {
                 $locales = @($languagePatch[0].options | Where-Object { $_.key -eq 'locales' })
                 if ($locales.Count -ne 1 -or $locales[0].default -ne 'all') {

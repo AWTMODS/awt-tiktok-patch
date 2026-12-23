@@ -146,6 +146,7 @@ public final class FollowDiagnostics {
     private static volatile FollowRequestContext recentDirectContext;
     private static final AtomicBoolean warnedAboutRefusedFollow = new AtomicBoolean();
     private static final AtomicBoolean warnedAboutRefusedLike = new AtomicBoolean();
+    private static final AtomicBoolean warnedAboutRefusedComment = new AtomicBoolean();
 
     public static void logCommonFollowRequest(
             int action,
@@ -259,6 +260,7 @@ public final class FollowDiagnostics {
         String requested = requestPath(request);
         // Every like and follow passes here as it goes out, logging on or off (#619).
         app.morphe.extension.tiktok.interaction.LikeFollowCount.onRequest(request, requested);
+        VideoLikeReadback.started(request, requested);
         String path = followPathOf(requested);
         if (path == null || !reserveNetworkEvent()) return;
 
@@ -286,6 +288,8 @@ public final class FollowDiagnostics {
     }
 
     public static void logNetworkThrowable(Object request, Throwable throwable) {
+        VideoLikeReadback.failed(request);
+        noteCommentFailure(request, throwable);
         String path = followPath(request);
         if (path == null || !reserveNetworkEvent()) return;
 
@@ -342,6 +346,12 @@ public final class FollowDiagnostics {
             return;
         }
 
+        String commentPath = commentPublishPath(request);
+        if (commentPath != null) {
+            logCommentResponse(commentPath, response);
+            return;
+        }
+
         String chatPath = liveChatPath(request);
         if (chatPath != null) {
             logLiveChatResponse(chatPath, request, response);
@@ -349,6 +359,7 @@ public final class FollowDiagnostics {
         }
 
         String fullPath = requestPath(request);
+        VideoLikeReadback.parsed(request, fullPath, response);
         if (fullPath != null && fullPath.toLowerCase(Locale.ROOT).contains("/webcast/room/like/")) {
             logLiveLikeResponse(request, response);
             return;
@@ -390,18 +401,20 @@ public final class FollowDiagnostics {
             if (refused && !"0".equals(type) && namesALikeOnScreen(path)) {
                 warnAboutRefusedLikeOnce(verdict);
             }
-            TikTokAnswers.INSTANCE.like(path, type, verdict, responseCode(response), refused);
+            String httpCode = responseCode(response);
+            TikTokAnswers.INSTANCE.like(path, type, verdict, httpCode, refused);
+            VideoLikeReadback.answered(request, "1".equals(type) && "200".equals(httpCode) && verdict.acceptedStatus());
             if (!reserveNetworkEvent()) return;
 
             String line = "[Morphe TikTok FollowProbe] like response"
                     + " path=" + path
                     + " type=" + type
                     + " responseSuccess=" + responseSuccess(response)
-                    + " responseCode=" + responseCode(response)
+                    + " responseCode=" + httpCode
                     + " status_code=" + verdict.statusCode
                     + " status_msg=" + safeShort(verdict.statusMsg)
                     + " riskCheck=" + (suppressed == null ? "none" : safeShort(suppressed))
-                    + " outcome=" + (refused ? "refused" : "server_accept");
+                    + " outcome=" + verdict.outcome(httpCode);
             Logger.printDebug(() -> line);
         } catch (Throwable throwable) {
             Logger.printDebug(() -> "[Morphe TikTok FollowProbe] like response read failed: " + throwable);
@@ -473,23 +486,121 @@ public final class FollowDiagnostics {
     }
 
     /**
+     * A video comment's publish call, by TikTok's own path with its query cut off, or null. A
+     * LIVE chat line goes out on its own path and has its own read below.
+     */
+    private static String commentPublishPath(Object request) {
+        String path = requestPath(request);
+        if (path == null || !path.toLowerCase(Locale.ROOT).contains("/comment/publish")) return null;
+        int query = path.indexOf('?');
+        return safeShort(query < 0 ? path : path.substring(0, query));
+    }
+
+    /**
+     * A comment that doesn't post shows only "Tap to retry" under it, and tapping sends the same
+     * request to the same answer (#654, #662). TikTok's answer is read whether or not logging is
+     * on: a refusal is named on screen once per process, and the report keeps the last answer
+     * with its code, its message and whether a risk check was hidden just before. The comment's
+     * text and every id stay out.
+     */
+    private static void logCommentResponse(String path, Object response) {
+        try {
+            Object body = response == null ? null : readField(response, "LIZIZ");
+            FollowVerdict verdict = FollowVerdict.of(body);
+            String suppressed = CaptchaGate.recentlySuppressedCheckId();
+            boolean refused = FollowVerdict.isRefusalCode(verdict.statusCode);
+            if (refused) warnAboutRefusedCommentOnce(verdict);
+            String httpCode = responseCode(response);
+            TikTokAnswers.INSTANCE.comment(verdict, httpCode, refused, suppressed != null);
+            if (!reserveNetworkEvent()) return;
+
+            String line = "[Morphe TikTok FollowProbe] comment response"
+                    + " path=" + path
+                    + " responseSuccess=" + responseSuccess(response)
+                    + " responseCode=" + httpCode
+                    + " status_code=" + verdict.statusCode
+                    + " status_msg=" + safeShort(verdict.statusMsg)
+                    + " riskCheck=" + (suppressed == null ? "none" : safeShort(suppressed))
+                    + " outcome=" + verdict.outcome(responseCode(response));
+            Logger.printDebug(() -> line);
+        } catch (Throwable throwable) {
+            Logger.printDebug(() -> "[Morphe TikTok FollowProbe] comment response read failed: " + throwable);
+        }
+    }
+
+    static void warnAboutRefusedCommentOnce(FollowVerdict verdict) {
+        if (!warnedAboutRefusedComment.compareAndSet(false, true)) return;
+        String message = FollowVerdict.UNKNOWN.equals(verdict.statusMsg)
+                ? L10n.f("TikTok refused the comment with code %1$s", verdict.statusCode)
+                : L10n.f("TikTok refused the comment: %1$s", verdict.statusMsg);
+        Utils.showToastLong(message);
+        Logger.printInfo(() -> "[Morphe TikTok FollowProbe] comment refused status_code=" + verdict.statusCode);
+    }
+
+    /**
+     * A comment's publish call, or a LIVE comment's send, that threw before TikTok answered, or
+     * whose answer couldn't be read: the report keeps the kind of failure, never its message,
+     * which can carry the URL. Nothing here may throw into TikTok's network stack.
+     */
+    private static void noteCommentFailure(Object request, Throwable throwable) {
+        try {
+            if (liveChatPath(request) != null) {
+                // A LIVE comment that got no answer, and the LIVE it was going to (#110).
+                String room = liveRoomId(request, requestUrl(request));
+                String failure = failureName(throwable);
+                TikTokAnswers.INSTANCE.liveChatFailed(failure, CaptchaGate.recentlySuppressedCheckId() != null,
+                        liveRoomInWords(room), room != null && room.equals(lastEnteredRoom));
+                Logger.printInfo(() -> "[Morphe TikTok FollowProbe] live comment request failed: " + failure);
+                return;
+            }
+            if (commentPublishPath(request) == null) return;
+            String failure = failureName(throwable);
+            TikTokAnswers.INSTANCE.commentFailed(failure, CaptchaGate.recentlySuppressedCheckId() != null);
+            Logger.printInfo(() -> "[Morphe TikTok FollowProbe] comment request failed: " + failure);
+        } catch (Throwable unreadable) {
+            Logger.printDebug(() -> "[Morphe TikTok FollowProbe] comment failure read failed: " + unreadable);
+        }
+    }
+
+    /**
+     * A failure by the first class up its chain that kept its name: TikTok's own network errors
+     * are renamed by R8 (X.0TRV), and the Java or Cronet class they extend says what went wrong.
+     */
+    static String failureName(Throwable throwable) {
+        if (throwable == null) return "no error given";
+        for (Class<?> type = throwable.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
+            String name = type.getName();
+            String simple = type.getSimpleName();
+            if (!name.startsWith("X.") && name.indexOf('.') >= 0 && !simple.isEmpty()) return simple;
+        }
+        return "Throwable";
+    }
+
+    /**
      * A LIVE comment that does not post leaves no trace on the app side, so the answer to the
      * send is recorded: the transport result, the server's status code and message, and whether
      * a risk check was hidden just before. Nothing the user typed and no account id is read.
+     * The report keeps the last answer and which LIVE it went to with logging off too (#110): a
+     * comment from a LIVE opened from the feed reached TikTok and was taken, yet nobody else saw
+     * it, so where it went is what the report needs, without asking for logging first.
      */
     private static void logLiveChatResponse(String path, Object request, Object response) {
-        if (!reserveNetworkEvent()) return;
-
         try {
             String fullPath = requestUrl(request);
             String room = liveRoomId(request, fullPath);
             Object body = response == null ? null : readField(response, "LIZIZ");
             FollowVerdict verdict = FollowVerdict.of(body);
             String suppressed = CaptchaGate.recentlySuppressedCheckId();
+            String httpCode = responseCode(response);
+            boolean entered = room != null && room.equals(lastEnteredRoom);
+            TikTokAnswers.INSTANCE.liveChat(verdict, httpCode, FollowVerdict.isRefusalCode(verdict.statusCode),
+                    suppressed != null, liveRoomInWords(room), entered);
+            if (!reserveNetworkEvent()) return;
+
             String line = "[Morphe TikTok FollowProbe] live comment response"
                     + " path=" + path
                     + " responseSuccess=" + responseSuccess(response)
-                    + " responseCode=" + responseCode(response)
+                    + " responseCode=" + httpCode
                     + " status_code=" + verdict.statusCode
                     + " status_msg=" + safeShort(verdict.statusMsg)
                     + " riskCheck=" + (suppressed == null ? "none" : safeShort(suppressed))
@@ -499,7 +610,7 @@ public final class FollowDiagnostics {
                     + " route=" + liveRoute(fullPath)
                     + " bodyClass=" + className(body)
                     + " bodyFieldNames=" + describeFieldNames(body)
-                    + " outcome=" + (FollowVerdict.isRefusalCode(verdict.statusCode) ? "refused" : "server_accept");
+                    + " outcome=" + verdict.outcome(httpCode);
             Logger.printDebug(() -> line);
         } catch (Throwable throwable) {
             Logger.printDebug(() -> "[Morphe TikTok FollowProbe] live comment response read failed: " + throwable);
@@ -534,7 +645,7 @@ public final class FollowDiagnostics {
                     + " enteredHash=" + roomHash(lastEnteredRoom)
                     + " route=" + liveRoute(fullPath)
                     + " bodyFieldNames=" + describeFieldNames(body)
-                    + " outcome=" + (refused ? "refused" : "server_accept");
+                    + " outcome=" + verdict.outcome(responseCode(response));
             Logger.printDebug(() -> line);
         } catch (Throwable throwable) {
             Logger.printDebug(() -> "[Morphe TikTok FollowProbe] live like response read failed: " + throwable);
@@ -640,6 +751,16 @@ public final class FollowDiagnostics {
                 + ",enteredSecondsAgo=" + ago;
     }
 
+    /** {@link #roomAgainstLastEnter} in words for the report's answers, never the id (#110). */
+    static String liveRoomInWords(String room) {
+        if (room == null) return "to a LIVE this report couldn't read";
+        if (lastEnterAtMs == 0L) return "to a LIVE, with no LIVE entered since TikTok started";
+        long ago = Math.max(0L, (System.currentTimeMillis() - lastEnterAtMs) / 1000L);
+        return room.equals(lastEnteredRoom)
+                ? "to the LIVE entered last, " + ago + " s after entering it"
+                : "to a LIVE other than the one entered last, " + ago + " s after that enter";
+    }
+
     /** The route keys present in a LIVE request, each with its value when it is a plain word. */
     static String liveRoute(String fullPath) {
         StringBuilder route = new StringBuilder();
@@ -712,6 +833,8 @@ public final class FollowDiagnostics {
     }
 
     public static void logParseThrowable(Object request, Throwable throwable) {
+        VideoLikeReadback.failed(request);
+        noteCommentFailure(request, throwable);
         String path = followPath(request);
         if (path == null || !reserveNetworkEvent()) return;
 
@@ -750,6 +873,7 @@ public final class FollowDiagnostics {
         recentDirectContext = null;
         warnedAboutRefusedFollow.set(false);
         warnedAboutRefusedLike.set(false);
+        warnedAboutRefusedComment.set(false);
         TikTokAnswers.INSTANCE.clear();
         TikTokAnswers.register();
     }

@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
 /**
@@ -43,12 +44,8 @@ import java.util.regex.Pattern;
  *
  * <p>Two routes, both put in place once as the process starts, so a change takes a restart:
  * <ul>
- *   <li>TTNet, ByteDance's Cronet fork that carries TikTok's API. Its engine builder reads a
- *   debug config TTNet looks for in the APK's assets and hands that config's {@code ttnet_proxy}
- *   field to the builder's proxy setter. Release builds ship no such file, so the patch hands
- *   the builder a config with the proxy in that field. The value is a Chromium proxy rule:
- *   {@code http=host:port;https=host:port} for an HTTP proxy (the shape TTNet's own
- *   TTNetInit.setProxy parses too) and {@code socks5://host:port} for SOCKS5.</li>
+ *   <li>TTNet reads proxy settings through its Android listener. A fixed rule overrides
+ *   that listener, so the two fixed proxy reads yield while Hushfeed is routing.</li>
  *   <li>The JVM's default proxy selector, for plain Java connections: HttpURLConnection and any
  *   OkHttp client built on the default selector, plus raw sockets when the proxy is SOCKS5.</li>
  * </ul>
@@ -60,11 +57,8 @@ import java.util.regex.Pattern;
  * all four routes in the exported report. Neither route can sign in to a proxy by itself, so with
  * a user name set both point at {@link ProxyRelay}, which signs in for them.
  *
- * <p>The Java side keeps this phone and its local network direct. TTNet's rule has no room for
- * a list of exceptions (Chromium reads one apart from the rule, and TTNet's builder takes the rule
- * alone), so there only Chromium's own exceptions apply: localhost, loopback and link-local
- * addresses. TikTok's API hosts are all public, so that difference only shows for a private
- * address TikTok's own stack is pointed at.
+ * <p>Both paths exempt private network addresses. The patch requires TTNet's Android listener
+ * because a fixed proxy would send private traffic to the proxy too.
  *
  * <p>The user name and password are never logged, and they're left out of the rules, the
  * descriptions and every debug line here.
@@ -73,6 +67,25 @@ import java.util.regex.Pattern;
 public final class NetworkProxy {
     public static final String TYPE_HTTP = "http";
     public static final String TYPE_SOCKS5 = "socks5";
+
+    /** A transport choice, independent of the proxy and its credentials. */
+    public static boolean disableQuic() {
+        return SettingsStatus.networkProxyEnabled && Utils.getContext() != null && Settings.DISABLE_QUIC.get();
+    }
+
+    public static boolean allowQuic(int original) {
+        return original != 0 && !disableQuic();
+    }
+
+    public static int quicLoader(int original) {
+        return disableQuic() ? 0 : original;
+    }
+
+    /** Both LIVE protocol selectors recognize tls and h2q. Keep every other choice intact. */
+    @Nullable
+    public static String liveProtocol(@Nullable String original) {
+        return "h2q".equals(original) && disableQuic() ? "tls" : original;
+    }
 
     /** TTNet's key for the proxy its Cronet engine starts with. */
     static final String TTNET_PROXY_KEY = "ttnet_proxy";
@@ -163,8 +176,12 @@ public final class NetworkProxy {
     private static volatile boolean installed;
     /** Whether a problem was told and the proxy hasn't answered since. */
     private static final AtomicBoolean reported = new AtomicBoolean();
-    /** When the last check started, on {@link SystemClock#elapsedRealtime()}. */
-    private static volatile long checkedAt;
+    /**
+     * When the last check started, on {@link SystemClock#elapsedRealtime()}, or -1 before the
+     * first. A check is claimed by moving it, so of a burst of failed connections on OkHttp's
+     * threads only one starts a probe.
+     */
+    private static final AtomicLong checkedAt = new AtomicLong(-1);
     private static volatile boolean following;
     /** The relay in front of a proxy with a password, once something has asked for it. */
     @Nullable private static ProxyRelay relay;
@@ -302,8 +319,46 @@ public final class NetworkProxy {
 
     // -- TTNet ----------------------------------------------------------------------------------
 
+    // A fixed rule wins over Chromium's Android exceptions, including on later network changes.
+    public static String fixedProxy(String original) {
+        return routes() ? "" : original;
+    }
+
+    // CIDRs are intentional. A wildcard like 10.* would also bypass the proxy for 10.example.org.
+    private static final String LOCAL_ADDRESSES = "10.0.0.0/8|172.16.0.0/12|192.168.0.0/16|fc00::/7"
+            + "|*.local|*.local.|*.localhost|*.localhost.|localhost.";
+
+    /** Only TTNet reads these overrides. Never change this process's or Android's properties. */
+    public static String proxyProperty(String key) {
+        Config config = active;
+        if (config == null) return System.getProperty(key);
+        Config endpoint = route(config);
+        switch (key) {
+            // Before trying SOCKS, Chromium checks a generic system proxy for each scheme.
+            case "proxyHost":
+            case "proxyPort":
+                return null;
+            case "http.proxyHost":
+            case "https.proxyHost":
+                return endpoint.socks() ? null : endpoint.hostForUrl();
+            case "http.proxyPort":
+            case "https.proxyPort":
+                return endpoint.socks() ? null : String.valueOf(endpoint.port);
+            case "socksProxyHost":
+                return endpoint.socks() ? endpoint.hostForUrl() : null;
+            case "socksProxyPort":
+                return endpoint.socks() ? String.valueOf(endpoint.port) : null;
+            case "http.nonProxyHosts":
+            case "https.nonProxyHosts":
+            case "socks.nonProxyHosts":
+                return LOCAL_ADDRESSES;
+            default:
+                return System.getProperty(key);
+        }
+    }
+
     /**
-     * Called with TTNet's debug config as its engine builder reads it ("" on a release build),
+     * For older patch callers only. Called with TTNet's debug config as its engine builder reads it ("" on a release build),
      * just before TikTok parses it and hands its ttnet_proxy field to the builder. Off, it goes
      * back untouched. On, the same JSON comes back with the proxy rule in that field. A config
      * that doesn't parse goes back untouched too, since TikTok would refuse it either way.
@@ -363,7 +418,11 @@ public final class NetworkProxy {
 
     /** Asks the proxy whether it answers, off the main thread, and says so if it doesn't. */
     static void check(Config config) {
-        checkedAt = SystemClock.elapsedRealtime();
+        checkedAt.set(SystemClock.elapsedRealtime());
+        probeInBackground(config);
+    }
+
+    private static void probeInBackground(Config config) {
         checker.execute(() -> {
             Probe found = probe(config, PROBE_TIMEOUT_MS);
             for (int retry = 1; retry < PROBE_TRIES && found == Probe.UNREACHABLE; retry++) {
@@ -380,8 +439,12 @@ public final class NetworkProxy {
      */
     static void confirm(Config config) {
         if (!Utils.isMainProcess()) return;
-        if (checkedAt != 0 && SystemClock.elapsedRealtime() - checkedAt < CONFIRM_AFTER_MS) return;
-        check(config);
+        long now = SystemClock.elapsedRealtime();
+        long last = checkedAt.get();
+        if (last >= 0 && now - last < CONFIRM_AFTER_MS) return;
+        // Failures come in bursts on several threads at once: the one that moves the time runs
+        // the check, and the rest see it already started.
+        if (checkedAt.compareAndSet(last, now)) probeInBackground(config);
     }
 
     /**
@@ -399,7 +462,11 @@ public final class NetworkProxy {
         following = true;
         ((Application) application).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityResumed(Activity resumed) {
-                if (SystemClock.elapsedRealtime() - checkedAt >= RECHECK_AFTER_MS) check(config);
+                long now = SystemClock.elapsedRealtime();
+                long last = checkedAt.get();
+                if (now - last >= RECHECK_AFTER_MS && checkedAt.compareAndSet(last, now)) {
+                    probeInBackground(config);
+                }
             }
 
             @Override public void onActivityCreated(Activity created, Bundle state) { }
@@ -417,6 +484,7 @@ public final class NetworkProxy {
         String host = rawHost.startsWith("[") && rawHost.endsWith("]")
                 ? rawHost.substring(1, rawHost.length() - 1) : rawHost;
         String lower = host.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".")) lower = lower.substring(0, lower.length() - 1);
         if (lower.isEmpty() || lower.equals("localhost") || lower.endsWith(".localhost")
                 || lower.endsWith(".local")) {
             return true;
@@ -546,7 +614,7 @@ public final class NetworkProxy {
         if (relay != null) relay.close();
         relay = null;
         reported.set(false);
-        checkedAt = 0;
+        checkedAt.set(-1);
         following = false;
         checker = OWN_THREAD;
     }

@@ -7,6 +7,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.view.View;
+import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.shared.settings.PausedProcess;
@@ -41,13 +42,14 @@ public class FeatureSwitchesTest {
         for (var setting : new app.morphe.extension.shared.settings.BooleanSetting[]{
                 Settings.GHOST_MODE, Settings.DISABLE_ANALYTICS,
                 Settings.HIDE_INBOX_SUGGESTED_ACCOUNTS, Settings.HIDE_INBOX_STORIES,
-                Settings.EXPAND_ACTIVITY_LIST, Settings.HIDE_HOMEPAGE_COIN,
+                Settings.EXPAND_ACTIVITY_LIST, Settings.FULL_ACTIVITY_TEXT, Settings.HIDE_HOMEPAGE_COIN,
                 Settings.HIDE_PROFILE_REWARDS_SHORTCUT,
                 Settings.HIDE_FEED_FOLLOW_BUTTON, Settings.HIDE_FEED_SAVE_BUTTON,
                 Settings.HIDE_LIVE_ENTRANCE, Settings.HIDE_FEED_SEARCH_BUTTON,
                 Settings.HIDE_FEED_SIDEBAR_BUTTON, Settings.DISABLE_FEED_SIDEBAR_SWIPE,
                 Settings.OPEN_STORY_OVER_LIVE, Settings.ENABLE_THOUGHTS,
                 Settings.HIDE_COMMENT_QUICK_REACTIONS, Settings.ENABLE_LONG_PRESS_SPEED_LOCK,
+                Settings.DISABLE_LONG_PRESS_SPEED_LOCK,
                 Settings.ENABLE_NON_PERSONALIZED_SEARCH, Settings.ENABLE_LIVE_SEARCH}) {
             setting.save(setting.defaultValue);
         }
@@ -71,6 +73,26 @@ public class FeatureSwitchesTest {
 
         Settings.DISABLE_ANALYTICS.save(true);
         assertTrue(DisableTelemetryPatch.isTelemetryDisabled());
+    }
+
+    @Test public void fullActivityTextLiftsBothLimitsAndRestoresRecycledRows() {
+        TextView body = new TextView(RuntimeEnvironment.getApplication());
+        body.setMaxLines(2);
+        InboxControls.prepareActivityText(body);
+        assertEquals(2, body.getMaxLines());
+        assertEquals(6, InboxControls.activityLineLimit(6));
+
+        Settings.FULL_ACTIVITY_TEXT.save(true);
+        InboxControls.prepareActivityText(body);
+        InboxControls.prepareActivityText(body);
+        assertEquals(Integer.MAX_VALUE, body.getMaxLines());
+        assertEquals(Integer.MAX_VALUE, InboxControls.activityLineLimit(6));
+        assertTrue(InboxControls.shouldCollapseActivityList(true));
+
+        PausedProcess.set(true);
+        InboxControls.prepareActivityText(body);
+        assertEquals(2, body.getMaxLines());
+        assertEquals(6, InboxControls.activityLineLimit(6));
     }
 
     @Test public void nativeInboxControlsFollowTheirSwitches() {
@@ -136,18 +158,22 @@ public class FeatureSwitchesTest {
     }
 
     @Test public void quickCommentReactionsKeepNativeVisibilityUntilHidden() {
+        // The hook runs right after TikTok's own visibility write, with the row TikTok just set.
+        View row = new View(RuntimeEnvironment.getApplication());
         Settings.HIDE_COMMENT_QUICK_REACTIONS.save(false);
-        assertEquals(View.VISIBLE,
-                FeatureControls.hideQuickCommentReactionsVisibility(View.VISIBLE));
-        assertEquals(View.INVISIBLE,
-                FeatureControls.hideQuickCommentReactionsVisibility(View.INVISIBLE));
+        FeatureControls.hideQuickCommentReactionRow(row);
+        assertEquals(View.VISIBLE, row.getVisibility());
+        row.setVisibility(View.INVISIBLE);
+        FeatureControls.hideQuickCommentReactionRow(row);
+        assertEquals("TikTok's own state was changed with the switch off",
+                View.INVISIBLE, row.getVisibility());
         assertFalse(FeatureControls.hideQuickCommentReactions());
 
         Settings.HIDE_COMMENT_QUICK_REACTIONS.save(true);
-        assertEquals(View.GONE,
-                FeatureControls.hideQuickCommentReactionsVisibility(View.VISIBLE));
-        assertEquals(View.GONE,
-                FeatureControls.hideQuickCommentReactionsVisibility(View.INVISIBLE));
+        row.setVisibility(View.VISIBLE);
+        FeatureControls.hideQuickCommentReactionRow(row);
+        assertEquals(View.GONE, row.getVisibility());
+        FeatureControls.hideQuickCommentReactionRow(null);
         assertTrue(FeatureControls.hideQuickCommentReactions());
     }
 
@@ -321,5 +347,20 @@ public class FeatureSwitchesTest {
         assertEquals(40, FeatureControls.overrideLongPressSpeedUpLockDistance(40));
         assertTrue("a distance of zero needs one of ours",
                 FeatureControls.overrideLongPressSpeedUpLockDistance(0) > 0);
+    }
+
+    /** TikTok reads a distance of 0 as no lock, and asks a different setting about the hold (#755). */
+    @Test public void turningTheLockOffLeavesTheHoldAlone() {
+        assertEquals("off, TikTok's own lock stays", 40, FeatureControls.overrideLongPressSpeedUpLockDistance(40));
+
+        Settings.DISABLE_LONG_PRESS_SPEED_LOCK.save(true);
+        assertEquals(0, FeatureControls.overrideLongPressSpeedUpLockDistance(40));
+        assertEquals(0, FeatureControls.overrideLongPressSpeedUpLockDistance(0));
+        assertTrue("the hold still speeds the video up", FeatureControls.overrideLongPressSpeedUpEnabled(true));
+        assertFalse("a hold TikTok has off stays off", FeatureControls.overrideLongPressSpeedUpEnabled(false));
+
+        // A backup can bring both. The lock stays off, as its row says.
+        Settings.ENABLE_LONG_PRESS_SPEED_LOCK.save(true);
+        assertEquals(0, FeatureControls.overrideLongPressSpeedUpLockDistance(40));
     }
 }

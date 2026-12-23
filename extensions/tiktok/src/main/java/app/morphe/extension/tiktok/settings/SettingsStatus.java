@@ -46,6 +46,8 @@ public class SettingsStatus {
     public static void enableAutoAdvance() { autoAdvanceEnabled = true; }
     public static void enablePlaybackQuality() { playbackQualityEnabled = true; }
     public static boolean sdrPlaybackEnabled;
+    public static boolean videoGrayscaleEnabled;
+    public static void enableVideoGrayscale() { videoGrayscaleEnabled = true; }
     public static void enableSdrPlayback() { sdrPlaybackEnabled = true; }
     public static boolean h264PlaybackEnabled;
     public static void enableH264Playback() { h264PlaybackEnabled = true; }
@@ -74,6 +76,12 @@ public class SettingsStatus {
     public static boolean captchaPopupSuppressionEnabled = false;
     public static boolean promotionalBannersEnabled = false;
     public static boolean profileShortcutsEnabled = false;
+    public static boolean storyHighlightsEnabled = false;
+
+    public static void enableStoryHighlights() {
+        storyHighlightsEnabled = true;
+    }
+
     public static boolean popupLabelsEnabled = false;
     /** Block popups found the wind-down triggers' checks on this build and hooked them. */
     public static boolean windDownScreensEnabled = false;
@@ -103,6 +111,8 @@ public class SettingsStatus {
     public static boolean originalAudioEnabled = false;
     public static boolean pictureInPictureEnabled = false;
     public static boolean resumeVideoAfterScrollEnabled = false;
+    public static boolean keepForYouListEnabled = false;
+    public static boolean videoCoverDelayEnabled = false;
     public static boolean externalBrowserEnabled = false;
     public static boolean alwaysShowPublishDateEnabled = false;
     public static boolean systemFontEnabled = false;
@@ -175,12 +185,17 @@ public class SettingsStatus {
     public static boolean inboxFilterTabsEnabled = false;
     public static boolean messageSearchRebuildEnabled = false;
     public static boolean pinMoreChatsEnabled = false;
+    public static boolean unreadCountsEnabled = false;
     public static boolean messageTimesEnabled = false;
+    public static boolean seenTimesEnabled = false;
     public static boolean keepChatPlaceEnabled = false;
     public static boolean activityLogEnabled = false;
+    public static boolean blockNoticesEnabled = false;
     public static boolean videoFitEnabled = false;
     public static boolean refreshRateEnabled = false;
     public static boolean cameraBrightnessEnabled = false;
+    public static boolean galleryVideoPreviewEnabled = false;
+    public static boolean pausedVideoButtonsEnabled = false;
     public static boolean effectDeviceSpoofEnabled = false;
     public static boolean gameLiveDeviceEnabled = false;
     public static boolean launcherShortcutsEnabled = false;
@@ -194,7 +209,9 @@ public class SettingsStatus {
     public static boolean hideSuggestedAccountsEnabled = false;
     public static boolean hideInboxStoriesEnabled = false;
     public static boolean chatDeclutterEnabled = false;
+    public static boolean chatComposerEnabled = false;
     public static boolean expandActivityListEnabled = false;
+    public static boolean fullActivityTextEnabled = false;
     public static boolean bundleActivityLikesEnabled = false;
     public static boolean splitActivityListEnabled = false;
     public static boolean commentToolsEnabled = false;
@@ -317,6 +334,12 @@ public class SettingsStatus {
         exitWithOneBackEnabled = true;
     }
 
+    public static boolean commentLanguagesEnabled = false;
+
+    public static void enableCommentLanguages() {
+        commentLanguagesEnabled = true;
+    }
+
     public static void enableCommentTranslation() {
         commentTranslationEnabled = true;
     }
@@ -421,6 +444,19 @@ public class SettingsStatus {
 
     public static void enableOfflineBestQuality() {
         offlineBestQualityEnabled = true;
+    }
+
+    /** Custom offline videos limit found For You's offline fallback and TikTok's watched reset (#627). */
+    public static boolean offlineFeedReplayEnabled = false;
+
+    public static void enableOfflineFeedReplay() {
+        offlineFeedReplayEnabled = true;
+    }
+
+    public static boolean feedPrefetchEnabled = false;
+
+    public static void enableFeedPrefetch() {
+        feedPrefetchEnabled = true;
     }
 
     public static void enableSimSpoof() {
@@ -604,6 +640,14 @@ public class SettingsStatus {
         resumeVideoAfterScrollEnabled = true;
     }
 
+    public static void enableKeepForYouList() {
+        keepForYouListEnabled = true;
+    }
+
+    public static void enableVideoCoverDelay() {
+        videoCoverDelayEnabled = true;
+    }
+
     public static void enableExternalBrowser() {
         externalBrowserEnabled = true;
     }
@@ -723,6 +767,17 @@ public class SettingsStatus {
         authorRegionFullRowEnabled = true;
     }
 
+    /**
+     * TikTok Lite's Gson hands each video's country to LiteVideoRegion where it would skip it
+     * (#502). Show author region shows that country and the Feed filter's country lists hide by
+     * it (#657, #670), so the hooks go in with either patch and set this once.
+     */
+    public static boolean liteVideoRegionEnabled = false;
+
+    public static void enableLiteVideoRegion() {
+        liteVideoRegionEnabled = true;
+    }
+
     public static void enableBlockAuthor() {
         blockAuthorEnabled = true;
     }
@@ -747,8 +802,16 @@ public class SettingsStatus {
         chatDeclutterEnabled = true;
     }
 
+    public static void enableChatComposer() {
+        chatComposerEnabled = true;
+    }
+
     public static void enableExpandActivityList() {
         expandActivityListEnabled = true;
+    }
+
+    public static void enableFullActivityText() {
+        fullActivityTextEnabled = true;
     }
 
     public static void enableBundleActivityLikes() {
@@ -765,6 +828,14 @@ public class SettingsStatus {
 
     public static void enableRefreshRate() {
         refreshRateEnabled = true;
+    }
+
+    public static void enableGalleryVideoPreview() {
+        galleryVideoPreviewEnabled = true;
+    }
+
+    public static void enablePausedVideoButtons() {
+        pausedVideoButtonsEnabled = true;
     }
 
     public static void enableCameraBrightness() {
@@ -828,9 +899,18 @@ public class SettingsStatus {
         pinMoreChatsEnabled = true;
     }
 
+    public static void enableUnreadCounts() {
+        unreadCountsEnabled = true;
+    }
+
     /** Both chat message row slots were found and hooked, for Show message times. */
     public static void enableMessageTimes() {
         messageTimesEnabled = true;
+    }
+
+    /** The Inbox's Seen line and both ways TikTok learns of a read were found and hooked (#754). */
+    public static void enableSeenTimes() {
+        seenTimesEnabled = true;
     }
 
     /** The chat list's move to its newest message was found and hooked (#503). */
@@ -841,6 +921,11 @@ public class SettingsStatus {
     /** TikTok's reads of a response of activity statuses were found and hooked (#594). */
     public static void enableActivityLog() {
         activityLogEnabled = true;
+    }
+
+    /** TikTok's writer of a contact and its reader of a profile's answer were found and hooked (#550). */
+    public static void enableBlockNotices() {
+        blockNoticesEnabled = true;
     }
 
     public static void enableCommentTools() {
@@ -893,6 +978,16 @@ public class SettingsStatus {
 
     public static void enableGhostModePrivateLinks() {
         ghostModePrivateLinksEnabled = true;
+    }
+
+    /**
+     * Ghost mode's Excluded accounts (#655). TikTok Lite's story and profile reports say nothing
+     * about whose they are, so the list is offered on TikTok only.
+     */
+    public static boolean ghostModeExclusionsEnabled = false;
+
+    public static void enableGhostModeExclusions() {
+        ghostModeExclusionsEnabled = true;
     }
 
     public static void enableDisableTelemetry() {
@@ -1066,6 +1161,13 @@ public class SettingsStatus {
         quickCommentBarEnabled = true;
     }
 
+    /** Hide video overlays found the Share with bar's trigger and hooked it (#713). */
+    public static boolean quickShareBarEnabled = false;
+
+    public static void enableQuickShareBar() {
+        quickShareBarEnabled = true;
+    }
+
     /** Hide video overlays found the music disc's two animation settings on this build and hooked them (#68). */
     public static boolean musicDiscSpinEnabled = false;
 
@@ -1135,6 +1237,12 @@ public class SettingsStatus {
 
     public static void enableStoryTrayLayout() {
         storyTrayLayoutEnabled = true;
+    }
+
+    public static boolean followingStoryOrderEnabled = false;
+
+    public static void enableFollowingStoryOrder() {
+        followingStoryOrderEnabled = true;
     }
 
     /** Hide inbox items found the story ring's colors and their resolver on this build and hooked both. */

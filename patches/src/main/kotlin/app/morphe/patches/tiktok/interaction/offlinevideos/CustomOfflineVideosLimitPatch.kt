@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tiktok.feedfilter.FeedCheckLoadMoreFingerprint
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.util.addInstruction
@@ -117,7 +118,7 @@ val customOfflineVideosLimitPatch = bytecodePatch(
         // The download limit choices: an enum found by the constants it declares, whose custom
         // entry is built with the limit, the minutes and the size the extension overrides.
         val options = OfflineModeOptionEnumFingerprint.method
-        // The enum's own type, off the match. It was written here as LX/1GXl;, which is the
+        // The enum's own type, off the match. It was written here as LX/0mE9;, which is the
         // 46.2.3 name and nothing else.
         val optionEnum = options.definingClass
         val customEnumFieldWriteIndex = options.indexOfFirstInstructionOrThrow {
@@ -234,6 +235,59 @@ val customOfflineVideosLimitPatch = bytecodePatch(
             null
         }
 
+        // Keep offline videos coming in For You (#627). For You fills a short feed only with saved
+        // videos nobody watched yet, and only while more than a server-set count of them are left,
+        // so once a few had played it stopped. The count goes through the extension, and a query
+        // that finds none left can start them over through TikTok's own reset. Required on a
+        // declared build, where OfflineFeedReplayAnchorsTest holds it, and left out with a note on
+        // any other.
+        val feedReplay = try {
+            val countQuery = UnwatchedOfflineCountQueryFingerprint.method
+            val dao = classDefByOrNull(countQuery.definingClass)
+                ?: throw PatchException("$PATCH_NAME: ${countQuery.definingClass} is not in the app.")
+            offlineFeedReplaySites(
+                OfflineSelfKeepCountFingerprint.method,
+                OfflineFeedCacheFingerprint.method,
+                ResetWatchedOfflineStatementFingerprint.method.definingClass,
+                dao,
+                { type -> classDefByOrNull(type) },
+                PATCH_NAME,
+            )
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out Keep offline videos coming in For You on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+
+        val prefetch = try {
+            val player = FeedPlayerTasksFingerprint.method
+            val bridges = mutableClassDefBy(FEED_BUFFER).methods
+            val bind = prepareFeedBuffer(
+                player,
+                FeedSegmentFingerprint.method,
+                FeedSaverFingerprint.method,
+                bridges.single { it.name == "loadSegment" },
+                bridges.single { it.name == "saverMode" },
+            )
+            val connect = prepareFeedPrefetch(
+                FeedStrategyFingerprint.method,
+                player,
+                FeedRequestFingerprint.method,
+                FeedCheckLoadMoreFingerprint.method,
+                ForYouRefreshFingerprint.method,
+                ForYouAppendFingerprint.method,
+            )
+            val apply: () -> Unit = {
+                bind()
+                connect()
+            }
+            apply
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out feed preloading on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+
         settingsStatus.addInstruction(
             0,
             "invoke-static {}, " +
@@ -328,6 +382,26 @@ val customOfflineVideosLimitPatch = bytecodePatch(
                 0,
                 "invoke-static {}, " +
                     "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableOfflineBestQuality()V",
+            )
+        }
+
+        prefetch?.let { install ->
+            install()
+            settingsStatus.addInstruction(
+                0,
+                "invoke-static {}, " +
+                    "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableFeedPrefetch()V",
+            )
+        }
+
+        // After the gear trims, which write further down For You's offline cache than this does.
+        feedReplay?.let { sites ->
+            OfflineSelfKeepCountFingerprint.method.keepNoOfflineVideosBack(sites)
+            OfflineFeedCacheFingerprint.method.startOfflineFeedOver(sites)
+            settingsStatus.addInstruction(
+                0,
+                "invoke-static {}, " +
+                    "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableOfflineFeedReplay()V",
             )
         }
     }

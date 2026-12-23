@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.WeakHashMap;
 
@@ -24,11 +25,14 @@ import app.morphe.extension.tiktok.settings.Settings;
  *
  * <p>A circle is resized by scaling it from its top edge, so it never reaches above the tray, and
  * the name under it moves down or up by what the circle gained or lost while keeping its own size.
- * The cell's side and bottom margins take the same difference, so the next circle and the tray's
- * height follow, and the cell stops clipping what now reaches past its old edges. Everything
- * written is put back when the size goes back to TikTok's.
+ * The cell's side and bottom margins take the same difference, so the next circle and a tray that
+ * wraps its cells follow, and the cell stops clipping what now reaches past its old edges. The
+ * Inbox's tray has a height TikTok wrote in pixels, which {@link #trayHeight} moves along (#768).
+ * Everything written is put back when the size goes back to TikTok's.
  */
-final class StoryTray {
+public final class StoryTray {
+    /** FollowingFeedSkylightProtocol's homepage_follow scene on 48.3.3. */
+    private static final int FOLLOWING = 2;
     static final String SHOWS_STORIES = "stories";
     static final String SHOWS_LIVES = "lives";
     static final String SIZE_SMALL = "small";
@@ -39,6 +43,76 @@ final class StoryTray {
     private static final int UNDER_SLOP = 2;
 
     private StoryTray() {
+    }
+
+    private static final class Circle {
+        final int position;
+        final Object item;
+        final long posted;
+
+        Circle(int position, Object item, long posted) {
+            this.position = position;
+            this.item = item;
+            this.posted = posted;
+        }
+    }
+
+    /**
+     * The tray and the viewer share the list published by FeedSkylightListViewModel (#738).
+     * Only exchange dated, followed story circles. A LIVE, the viewer's own circle and any
+     * unfamiliar item keep their positions. Never edit the cache or a creator's playback list.
+     */
+    public static List<?> newestFirst(List<?> items, int scene) {
+        try {
+            if (scene != FOLLOWING || items == null || items.size() < 2
+                    || !Settings.SHOW_NEWEST_FOLLOWING_STORIES.get()) return items;
+            String own = SignedInUser.id();
+            if (own == null || own.isEmpty()) return items;
+            List<Circle> circles = new ArrayList<>();
+            int position = 0;
+            for (Object item : items) {
+                long posted = latestStory(item, own);
+                if (posted > 0) circles.add(new Circle(position, item, posted));
+                position++;
+            }
+            if (circles.size() < 2) return items;
+            List<Circle> sorted = new ArrayList<>(circles);
+            Collections.sort(sorted, (a, b) -> Long.compare(b.posted, a.posted));
+            if (sorted.equals(circles)) return items;
+            List<Object> result = new ArrayList<>(items);
+            for (int i = 0; i < circles.size(); i++) {
+                result.set(circles.get(i).position, sorted.get(i).item);
+            }
+            HookStatus.bound("story tray", "Following stories sorted");
+            return result;
+        } catch (Throwable ex) {
+            HookStatus.threw("story tray", "Following order", ex);
+            Logger.printException(() -> "Could not sort Following stories", ex);
+            return items;
+        }
+    }
+
+    private static long latestStory(Object item, String own) {
+        if (!"story".equals(Reflect.invoke(item, "getCellType"))
+                || !Boolean.FALSE.equals(Reflect.invoke(item, "isUnfollow"))) return 0;
+        Object uid = Reflect.invoke(item, "getUid");
+        if (!(uid instanceof String) || ((String) uid).isEmpty() || own.equals(uid)) return 0;
+        Object collection = Reflect.invoke(item, "getStoryCollection");
+        Object story = Reflect.invoke(collection, "getUserStory");
+        if (story == null || Boolean.TRUE.equals(Reflect.invoke(story, "isStoryGuideCard"))
+                || Boolean.TRUE.equals(Reflect.invoke(story, "getFakeSelfStoryCollection"))) return 0;
+        // StoryFeedViewModel compares the collection's milliseconds with a post's seconds * 1000.
+        Object latest = Reflect.invoke(story, "getLastStoryCreatedAt");
+        long millis = latest instanceof Long ? (long) latest : 0L;
+        Object posts = Reflect.invoke(story, "getStories");
+        long seconds = 0;
+        if (posts instanceof Iterable) {
+            for (Object post : (Iterable<?>) posts) {
+                Object created = Reflect.invoke(post, "getCreateTime");
+                if (created instanceof Long) seconds = Math.max(seconds, (long) created);
+            }
+        }
+        return Math.max(millis, seconds * 1000L);
     }
 
     /** Stories only: the LIVE circles leave both trays. */
@@ -76,6 +150,8 @@ final class StoryTray {
         final int[] margins;
         final List<ViewGroup> unclipped = new ArrayList<>();
         final List<View> moved = new ArrayList<>();
+        /** What the circle gained in height, or lost, which its name moved by. */
+        int shift;
 
         Sized(View circle, int[] margins) {
             this.circle = circle;
@@ -98,6 +174,19 @@ final class StoryTray {
             cell.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> apply(view));
         }
         apply(cell);
+    }
+
+    /** The size the cells on screen were last given. */
+    private static float applied = 1f;
+
+    /** Sizes the cells already on screen again when the pick changed since, so it needs no new bind. */
+    static void refresh() {
+        float scale = scale();
+        if (scale == applied) return;
+        applied = scale;
+        for (View cell : new ArrayList<>(LISTENING.keySet())) {
+            if (cell != null) apply(cell);
+        }
     }
 
     static void apply(View cell) {
@@ -141,6 +230,15 @@ final class StoryTray {
 
         int shift = Math.round((scale - 1f) * circle.getHeight());
         int side = Math.round((scale - 1f) * circle.getWidth() / 2f);
+        sized.shift = shift;
+        // A grown circle pushes its name past the cell's own bottom edge, which the list clips.
+        if (shift > 0 && cell.getParent() instanceof ViewGroup) {
+            ViewGroup list = (ViewGroup) cell.getParent();
+            if (list.getClipChildren()) {
+                list.setClipChildren(false);
+                sized.unclipped.add(list);
+            }
+        }
         int circleBottom = topIn(cell, circle) + circle.getHeight();
         List<View> under = new ArrayList<>();
         for (View child = circle; child != cell && child.getParent() instanceof ViewGroup;
@@ -195,6 +293,85 @@ final class StoryTray {
         margins.setMarginStart(start);
         margins.setMarginEnd(end);
         cell.setLayoutParams(margins);
+    }
+
+    /** The height TikTok gave a list that sits in a box of its own inside the tray's row, and the one it has now. */
+    private static final WeakHashMap<View, int[]> BOXED = new WeakHashMap<>();
+
+    /**
+     * The height the Inbox's tray takes for its circles' size (#768). TikTok writes the tray's
+     * height in pixels, its own circle's plus a little, so smaller circles left what they lost as
+     * a gap over the chats and larger ones ran out of room for their names. {@code height} is
+     * TikTok's own for this row. A row that wraps, or holds no resized circle, keeps it.
+     */
+    static int trayHeight(View row, int height) {
+        if (height <= 0 || !(row instanceof ViewGroup) || (SIZED.isEmpty() && BOXED.isEmpty())) return height;
+        ViewGroup group = (ViewGroup) row;
+        if (holdsCircle(group)) return height + gained(group, height);
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View child = group.getChildAt(index);
+            if (!(child instanceof ViewGroup)) continue;
+            if (holdsCircle((ViewGroup) child)) return height + fitBoxed((ViewGroup) child, height);
+            if (BOXED.containsKey(child)) fitBoxed((ViewGroup) child, height);
+        }
+        return height;
+    }
+
+    private static boolean holdsCircle(ViewGroup group) {
+        for (int index = 0; index < group.getChildCount(); index++) {
+            if (SIZED.containsKey(group.getChildAt(index))) return true;
+        }
+        return false;
+    }
+
+    /** Gives a list inside the row's box the same change, and answers what that was. */
+    private static int fitBoxed(ViewGroup list, int height) {
+        ViewGroup.LayoutParams params = list.getLayoutParams();
+        int gained = holdsCircle(list) ? gained(list, height) : 0;
+        if (params == null || params.height <= 0) return gained;
+        int[] known = BOXED.get(list);
+        // Another number than the one written here is TikTok's, so it's what to go back to.
+        int own = known != null && params.height == known[1] ? known[0] : params.height;
+        int fitted = own + gained;
+        if (gained == 0) BOXED.remove(list);
+        else BOXED.put(list, new int[]{own, fitted});
+        if (params.height != fitted) {
+            params.height = fitted;
+            list.setLayoutParams(params);
+        }
+        return gained;
+    }
+
+    /**
+     * What the tray gains with its circles, or loses. It never goes shorter than the circle that
+     * needs the most, or than what a cell with no circle shows.
+     */
+    private static int gained(ViewGroup list, int height) {
+        int circles = Integer.MIN_VALUE;
+        int others = Integer.MIN_VALUE;
+        for (int index = 0; index < list.getChildCount(); index++) {
+            View cell = list.getChildAt(index);
+            if (cell.getVisibility() == View.GONE || cell.getHeight() == 0) continue;
+            Sized sized = SIZED.get(cell);
+            if (sized != null) circles = Math.max(circles, sized.shift);
+            else others = Math.max(others, cell.getTop() + lowest(cell) - height);
+        }
+        if (circles == Integer.MIN_VALUE) return 0;
+        return circles >= 0 ? circles : Math.min(0, Math.max(circles, others));
+    }
+
+    /** How far down a view draws something, from its own top. */
+    private static int lowest(View view) {
+        if (view.getVisibility() != View.VISIBLE || view.getHeight() == 0) return 0;
+        if (!(view instanceof ViewGroup) || ((ViewGroup) view).getChildCount() == 0) return view.getHeight();
+        ViewGroup group = (ViewGroup) view;
+        int lowest = 0;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View child = group.getChildAt(index);
+            int bottom = lowest(child);
+            if (bottom > 0) lowest = Math.max(lowest, child.getTop() + bottom);
+        }
+        return lowest;
     }
 
     /** TikTok's avatar view in a tray cell, the ring drawn with it: the first view whose class names an avatar. */
@@ -262,5 +439,7 @@ final class StoryTray {
     static void resetForTests() {
         SIZED.clear();
         LISTENING.clear();
+        BOXED.clear();
+        applied = 1f;
     }
 }

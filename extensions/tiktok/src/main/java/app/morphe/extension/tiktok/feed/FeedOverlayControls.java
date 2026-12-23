@@ -32,7 +32,8 @@ public final class FeedOverlayControls {
             Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     public static void bindFullscreen(View view) {
-        VideoOverlayHider.noteFullscreenEntry(view);
+        VideoOverlayHider.noteControl(view);
+        FullScreenEntry.note(view);
         bind(view, Settings.HIDE_FULLSCREEN_BUTTON, false, "full screen entry");
     }
 
@@ -68,6 +69,16 @@ public final class FeedOverlayControls {
     public static boolean shouldHideMayKnowTag() {
         boolean hide = Settings.HIDE_MAY_KNOW_TAG.get();
         HookStatus.bound("may know tag", hide ? "gate closed" : "gate left");
+        return hide;
+    }
+
+    /**
+     * Whether the Nearby feed's own place tag is withheld (#773). Asked in front of the check both
+     * of the tag's triggers make, so a false there is what a video with no place already gets.
+     */
+    public static boolean shouldHideNearbyPlaceTag() {
+        boolean hide = Settings.HIDE_LOCATION_LABELS.get();
+        HookStatus.bound("nearby place tag", hide ? "gate closed" : "gate left");
         return hide;
     }
 
@@ -186,6 +197,18 @@ public final class FeedOverlayControls {
         return hide;
     }
 
+    /**
+     * Whether the "Share with" bar under a feed video stays off (#713): friends' pictures to send
+     * the video to in one tap, mounted in the same bottom button container as the quick comment
+     * bar. Asked by its trigger before TikTok mounts it; true answers the way a video with no bar
+     * does. The Share button on the right still opens the share sheet.
+     */
+    public static boolean quickShareBarHidden() {
+        boolean hide = Settings.HIDE_QUICK_SHARE_BAR.get();
+        HookStatus.bound("share with bar", hide ? "bar kept off" : "bar left");
+        return hide;
+    }
+
     private static boolean isBrandZone(String name) {
         return name != null && name.toLowerCase(Locale.ROOT).contains("brand_zone");
     }
@@ -221,10 +244,14 @@ public final class FeedOverlayControls {
         return hide ? View.GONE : visibility;
     }
 
+    private static boolean hidden(BooleanSetting setting) {
+        return setting.get() || setting == Settings.HIDE_FULLSCREEN_BUTTON && Settings.fullScreenInHoldMenu();
+    }
+
     private static void bind(View view, BooleanSetting setting, boolean location, String name) {
         if (view == null) return;
         HookStatus.bound(name, "native control bind");
-        if (!setting.get()) return;
+        if (!hidden(setting)) return;
         try {
             WeakReference<Binding> ref = BINDINGS.get(view);
             Binding binding = ref == null ? null : ref.get();
@@ -272,7 +299,7 @@ public final class FeedOverlayControls {
             View view = root.get();
             if (view == null) return;
             try {
-                if (!setting.get() || !view.isAttachedToWindow() || !insideFeedCell(view)) {
+                if (!hidden(setting) || !view.isAttachedToWindow() || !insideFeedCell(view)) {
                     restoreExcept(null, null);
                     return;
                 }

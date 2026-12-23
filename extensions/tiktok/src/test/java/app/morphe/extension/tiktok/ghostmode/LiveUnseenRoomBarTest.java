@@ -22,8 +22,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.morphe.extension.tiktok.SettingsContextRule;
+import app.morphe.extension.tiktok.live.LiveControls;
 import app.morphe.extension.tiktok.live.LiveMenuSheet;
 import app.morphe.extension.tiktok.live.LivePipRecord;
+import app.morphe.extension.tiktok.live.LiveRecordChip;
 import app.morphe.extension.tiktok.playback.PictureInPicture;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
@@ -36,6 +38,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.session.EnterRoomConfig;
 
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -81,6 +84,7 @@ public class LiveUnseenRoomBarTest {
         Locale.setDefault(locale);
         LiveUnseen.resetForTests();
         LiveUnseenButton.resetForTests();
+        ReflectionHelpers.callStaticMethod(LiveControls.class, "resetCountedViewersForTests");
     }
 
     private static void on() {
@@ -144,6 +148,68 @@ public class LiveUnseenRoomBarTest {
         room.userCount = 0;
         assertEquals("", LiveUnseenRoomBar.line(room, NOW, " · "));
         assertEquals("", LiveUnseenRoomBar.line(null, NOW, " · "));
+    }
+
+    /** A LIVE room's activity whose pager has {@link #current} selected, as LivePlayActivity's does. */
+    public static final class PlayingRoom extends Activity {
+        Object current;
+
+        public Object getCurrentFragment() { return current; }
+    }
+
+    /** A room page TikTok entered, as its pager holds it: its activity and its Room. */
+    public static final class EnteredPage {
+        public Room room = new Room();
+        private final Activity activity;
+
+        EnteredPage(Activity activity, String id, int loaded) {
+            this.activity = activity;
+            room.idStr = id;
+            room.userCount = loaded;
+        }
+
+        public Activity getActivity() { return activity; }
+    }
+
+    /** TikTok's room widget making its text for {@code count}, the way the LIVE controls patch hands it over. */
+    private static void widgetCounts(long count) {
+        LiveControls.noteViewerCount(count);
+        LiveControls.viewerCountText(LiveUnseenRoomBar.viewerCount(count, false, Locale.US));
+    }
+
+    /**
+     * #413: the line's count stayed at the one the room was loaded with. In a room TikTok entered
+     * its own room widget counts on as the room's updates come in, so the line follows the
+     * widget's newest count for the room TikTok plays. Another room keeps its loaded count, and
+     * so does a room watched unseen, where no widget counts and nothing is asked of TikTok.
+     */
+    @Test public void theLineFollowsTheCountTikToksOwnWidgetMakesInARoomItEntered() {
+        PlayingRoom activity = Robolectric.buildActivity(PlayingRoom.class).setup().get();
+        EnteredPage entered = new EnteredPage(activity, "7571234567890120001", 1_234);
+        EnteredPage next = new EnteredPage(activity, "7571234567890120002", 87);
+        activity.current = entered;
+        ReflectionHelpers.setStaticField(LiveRecordChip.class, "host", new WeakReference<>(activity));
+        try {
+            assertEquals("1.2K watching", LiveUnseenRoomBar.line(entered.room, NOW, " · "));
+            widgetCounts(5_678);
+            assertEquals("5.6K watching", LiveUnseenRoomBar.line(entered.room, NOW, " · "));
+            assertEquals("another room keeps its own", "87 watching", LiveUnseenRoomBar.line(next.room, NOW, " · "));
+            widgetCounts(5_701);
+            assertEquals("5.7K watching", LiveUnseenRoomBar.line(entered.room, NOW, "\n"));
+
+            // Next LIVE: the widget counts the room TikTok plays now.
+            activity.current = next;
+            widgetCounts(90);
+            assertEquals("90 watching", LiveUnseenRoomBar.line(next.room, NOW, " · "));
+            assertEquals("1.2K watching", LiveUnseenRoomBar.line(entered.room, NOW, " · "));
+
+            // With no LIVE room open, a count has no room to go to.
+            ReflectionHelpers.setStaticField(LiveRecordChip.class, "host", new WeakReference<>(null));
+            widgetCounts(12);
+            assertEquals("90 watching", LiveUnseenRoomBar.line(next.room, NOW, " · "));
+        } finally {
+            ReflectionHelpers.setStaticField(LiveRecordChip.class, "host", new WeakReference<>(null));
+        }
     }
 
     @Test public void theHostComesFromTheRoomTikTokLoaded() {
@@ -334,7 +400,7 @@ public class LiveUnseenRoomBarTest {
     }
 
     /**
-     * #554: a held room that names no host shows the line alone, then the pill and its menu as
+     * #554, #744: a held room that names no host still offers the menu. The pill fills in as
      * soon as its page's enter config has the host, which the next tick reads. The menu's Copy
      * username and Share take that host too, and nothing is sent.
      */
@@ -354,7 +420,10 @@ public class LiveUnseenRoomBarTest {
             LinearLayout bar = bar(content);
             assertNotNull(bar);
             LinearLayout pill = (LinearLayout) bar.getChildAt(0);
-            assertEquals("no host yet", View.GONE, pill.getVisibility());
+            assertEquals("no host yet", View.GONE, pill.getChildAt(1).getVisibility());
+            assertEquals(View.VISIBLE, pill.getVisibility());
+            assertEquals(View.VISIBLE, pill.getChildAt(2).getVisibility());
+            assertFalse(pill.isClickable());
             assertEquals(View.VISIBLE, bar.getChildAt(1).getVisibility());
             assertNull(LiveUnseenRoomBar.knownUsername(page.room));
 
@@ -402,6 +471,72 @@ public class LiveUnseenRoomBarTest {
             assertNull(LiveUnseenRoomBar.profileIntent(activity, "two words"));
             assertNull(LiveUnseenRoomBar.profileIntent(activity, null));
         } finally {
+            activity.finish();
+        }
+    }
+
+    @Test public void aHeldRoomWithNoHostOrCountsStillOpensTheLocalMenu() throws Exception {
+        on();
+        boolean controls = SettingsStatus.liveControlsEnabled;
+        SettingsStatus.liveControlsEnabled = true;
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        ConfigPage page = new ConfigPage(activity, ROOM);
+        LiveUnseenTest.Interceptor enter = new LiveUnseenTest.Interceptor(ENTER);
+        try {
+            assertThrows(IOException.class, () -> LiveUnseen.holdEnter(enter, "chain"));
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertNotNull(bar(content));
+            LinearLayout pill = (LinearLayout) bar(content).getChildAt(0);
+            assertEquals(View.GONE, pill.getChildAt(0).getVisibility());
+            assertEquals(View.VISIBLE, pill.getChildAt(2).getVisibility());
+            assertTrue(pill.getChildAt(2).performClick());
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            Dialog dialog = ShadowDialog.getLatestDialog();
+            assertNotNull(dialog);
+            assertTrue(dialog.isShowing());
+            assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+            page.room.idStr = "7571234567890123477";
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertFalse("the old menu closed", dialog.isShowing());
+            assertTrue(enter.sentWith.isEmpty());
+            assertEquals(1, LiveUnseen.heldForTests());
+        } finally {
+            SettingsStatus.liveControlsEnabled = controls;
+            LiveMenuSheet.dismiss();
+            activity.finish();
+        }
+    }
+
+    @Test public void aHeldRoomReadsChangesToItsOwnCachedViewersOnly() {
+        on();
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        ConfigPage page = new ConfigPage(activity, ROOM);
+        Room cached = new Room();
+        page.config.mRoomsData.enterRoomCache = cached;
+        cached.idStr = ROOM;
+        cached.createTime = System.currentTimeMillis() / 1000 - 120;
+        cached.userCount = 321;
+        try {
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertNotNull(bar(content));
+            TextView text = (TextView) bar(content).getChildAt(1);
+            assertTrue(text.getText().toString().contains("LIVE for "));
+            assertTrue(text.getText().toString().contains("321 watching"));
+            cached.userCount = 422;
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertTrue(text.getText().toString().contains("422 watching"));
+            page.room.userCount = 523;
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertTrue(text.getText().toString().contains("523 watching"));
+            cached.idStr = "7571234567890123477";
+            page.room.userCount = 0;
+            page.room.createTime = System.currentTimeMillis() / 1000 - 60;
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertFalse(text.getText().toString().contains("watching"));
+        } finally {
+            LiveUnseenRoomBar.paused(activity);
             activity.finish();
         }
     }
@@ -875,14 +1010,168 @@ public class LiveUnseenRoomBarTest {
         }
     }
 
-    @Test public void aHeldRoomNamingNoOneAndNoCountsDrawsNothing() {
+    /** The cross a room watched unseen gets, by what a screen reader hears, or null. */
+    private static View close(ViewGroup content) {
+        for (int i = 0; i < content.getChildCount(); i++) {
+            if ("Close".contentEquals(String.valueOf(content.getChildAt(i).getContentDescription()))) return content.getChildAt(i);
+        }
+        return null;
+    }
+
+    /** A room's activity that says whether Back reached it. */
+    public static class BackActivity extends Activity {
+        int backs;
+        @Override public void onBackPressed() { backs++; }
+    }
+
+    /**
+     * #744: TikTok builds a room's close button from the answer to its enter, so a room watched
+     * unseen had none. Hushfeed's does what Back does, sends nothing, keeps to the pill's row at
+     * the other side, and leaves once TikTok's own enter went out.
+     */
+    @Test public void aHeldRoomGetsACloseButtonThatDoesWhatBackDoes() throws Exception {
+        on();
+        BackActivity activity = Robolectric.buildActivity(BackActivity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        LiveUnseenTest.RoomPage page = new LiveUnseenTest.RoomPage(activity, ROOM);
+        User owner = new User(7_000_000_001L, "A host whose name is far too long for the pill");
+        owner.username = "some.host";
+        page.room.owner = owner;
+        LiveUnseenTest.Interceptor enter = new LiveUnseenTest.Interceptor(ENTER);
+        try {
+            assertThrows(IOException.class, () -> LiveUnseen.holdEnter(enter, "chain"));
+            LiveUnseenRoomBar.refresh(activity, page);
+            for (int i = 0; i < 3; i++) {
+                layOut(activity);
+                LiveUnseenRoomBar.refresh(activity, page);
+            }
+            layOut(activity);
+            View close = close(content);
+            assertNotNull(close);
+            LinearLayout bar = bar(content);
+            assertTrue("beside the pill: " + bar.getRight() + ", " + close.getLeft(), bar.getRight() <= close.getLeft());
+            assertEquals("in the pill's row", bar.getTop() + bar.getChildAt(0).getHeight() / 2,
+                    close.getTop() + close.getHeight() / 2, 1);
+            assertTrue(LiveUnseenRoomBar.isOwn(close));
+            assertTrue(LiveUnseenRoomBar.isOwn(bar));
+
+            assertTrue(close.performClick());
+            assertEquals(1, activity.backs);
+            assertTrue("nothing was sent", enter.sentWith.isEmpty());
+
+            // The switch goes off inside the room, and the cross goes with it.
+            Settings.GHOST_HIDE_LIVE_VIEWS.save(false);
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertNull(close(content));
+        } finally {
+            activity.finish();
+        }
+    }
+
+    /** #744: TikTok's enter went out for this room, so TikTok drew its own close button. */
+    @Test public void aRoomTikTokEnteredKeepsOnlyItsOwnCloseButton() throws Exception {
+        on();
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        LiveUnseenTest.RoomPage page = new LiveUnseenTest.RoomPage(activity, ROOM);
+        try {
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertNotNull(close(content));
+            Settings.GHOST_HIDE_LIVE_VIEWS.save(false);
+            LiveUnseen.holdEnter(new LiveUnseenTest.Interceptor(ENTER), "chain");
+            Settings.GHOST_HIDE_LIVE_VIEWS.save(true);
+            LiveUnseenRoomBar.refresh(activity, page);
+            assertNull(close(content));
+        } finally {
+            activity.finish();
+        }
+    }
+
+    private static final class Creator extends com.ss.android.ugc.aweme.profile.model.User {
+        long roomId = Long.parseLong(ROOM);
+        long followerCount = 1_900;
+        String signature = "Songs at nine";
+
+        Creator() {
+            uid = "7000000001";
+            nickname = "Profile Host";
+            uniqueId = "profile.host";
+        }
+    }
+
+    /**
+     * #744: a LIVE opened from its creator's picture. TikTok hands the room page the room's ID and
+     * a stream and nothing about the creator, so the room showed no name and no picture. The one it was
+     * opened from is kept for that room only, and nothing is sent.
+     */
+    @Test public void aRoomOpenedFromAProfilePictureNamesThatProfilesHost() throws Exception {
+        on();
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        ConfigPage page = new ConfigPage(activity, ROOM);
+        Creator creator = new Creator();
+        LiveUnseenTest.Interceptor enter = new LiveUnseenTest.Interceptor(ENTER);
+        try {
+            LiveUnseenRoomBar.noteProfileHost(creator, new EnterRoomConfig());
+            assertThrows(IOException.class, () -> LiveUnseen.holdEnter(enter, "chain"));
+            LiveUnseenRoomBar.refresh(activity, page);
+            LinearLayout pill = (LinearLayout) bar(content).getChildAt(0);
+            assertEquals("Profile Host", ((TextView) pill.getChildAt(1)).getText().toString());
+            assertEquals(View.VISIBLE, pill.getChildAt(1).getVisibility());
+            assertTrue("the pill opens the host's card", pill.isClickable());
+            LiveUnseenRoomBar.Host host = LiveUnseenRoomBar.host(page.room, page);
+            assertEquals(1_900, host.followers);
+            assertEquals("Songs at nine", host.bio);
+            assertEquals("the menu's Copy username and Share too", "profile.host",
+                    LiveUnseenRoomBar.knownUsername(page.room));
+            assertTrue("nothing was sent", enter.sentWith.isEmpty());
+            assertEquals(1, LiveUnseen.heldForTests());
+
+            LiveUnseen.endVisit(page);
+            assertNull("the visit is over", LiveUnseenRoomBar.host(page.room, page));
+        } finally {
+            activity.finish();
+        }
+    }
+
+    @Test public void aProfilesHostIsNeverShownForAnotherRoomOrWithTheSwitchOff() {
+        ConfigPage page = new ConfigPage(null, ROOM);
+        Creator creator = new Creator();
+        LiveUnseenRoomBar.noteProfileHost(creator, new EnterRoomConfig());
+        on();
+        assertNull("noted with the switch off", LiveUnseenRoomBar.host(page.room, page));
+
+        creator.roomId++;
+        LiveUnseenRoomBar.noteProfileHost(creator, new EnterRoomConfig());
+        assertNull("another room of theirs", LiveUnseenRoomBar.host(page.room, page));
+
+        creator.roomId--;
+        LiveUnseenRoomBar.noteProfileHost(creator, new EnterRoomConfig());
+        page.room.ownerUserId = 412;
+        assertNull("somebody else's room", LiveUnseenRoomBar.host(page.room, page));
+        page.room.ownerUserId = 0;
+        assertNotNull(LiveUnseenRoomBar.host(page.room, page));
+
+        // A config already made out to someone else isn't this person's LIVE.
+        EnterRoomConfig other = new EnterRoomConfig();
+        other.mRoomsData.userId = "412";
+        LiveUnseenRoomBar.noteProfileHost(creator, other);
+        assertNull(LiveUnseenRoomBar.host(page.room, page));
+        LiveUnseenRoomBar.noteProfileHost(null, null);
+        LiveUnseenRoomBar.noteProfileHost(new Object(), new Object());
+        assertNull(LiveUnseenRoomBar.host(page.room, page));
+    }
+
+    @Test public void aHeldRoomNamingNoOneAndNoCountsDrawsOnlyItsCloseButton() {
         on();
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         ViewGroup content = activity.findViewById(android.R.id.content);
         try {
             int before = content.getChildCount();
             LiveUnseenRoomBar.refresh(activity, new LiveUnseenTest.RoomPage(activity, ROOM));
-            assertEquals(before, content.getChildCount());
+            assertNull(bar(content));
+            assertNotNull(close(content));
+            assertEquals(before + 1, content.getChildCount());
             LiveUnseenRoomBar.refresh(activity, null);
             assertEquals(before, content.getChildCount());
         } finally {

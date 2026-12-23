@@ -7,6 +7,7 @@
 package app.morphe.patches.tiktok.misc.inbox
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -18,8 +19,11 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 /*
  * The chat screen's clutter, hidden one switch at a time. The title bar and the gesture
@@ -31,12 +35,29 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 private const val CHAT_TITLE_BAR_EXTENSION = "Lapp/morphe/extension/tiktok/inbox/ChatTitleBar;"
 private const val TUX_ICON_VIEW = "Lcom/bytedance/tux/icon/TuxIconView;"
 
-/** The call buttons at the right of a single chat's title bar are bound in this one method. */
+/** The right end of the title bar on a single chat, where the call button holder is created. */
 internal object ChatTitleBarRightBindFingerprint : Fingerprint(
     definingClass = "/BaseSingleChatTitleBarRightAssem;",
     name = "onViewCreated",
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
+)
+
+private const val CHAT_SESSION = "Lcom/ss/android/ugc/aweme/im/chatroom/api/model/SessionInfo;"
+
+/**
+ * The shared test after im_stacked_display_for_public_shared_videos in both the message list
+ * builder and its animator. A no keeps the original rows without editing a message (#727).
+ */
+internal object ChatPostStackFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "Z",
+    parameters = listOf(CHAT_SESSION),
+    filters = listOf(
+        methodCall(definingClass = CHAT_SESSION, name = "isSingleChat"),
+        methodCall(definingClass = CHAT_SESSION, name = "isReportPage"),
+        methodCall(definingClass = CHAT_SESSION, name = "isPreviewMode"),
+    ),
 )
 
 internal const val MESSAGE_LIST_PROTOCOL = "Lcom/ss/android/ugc/aweme/im/messagelist/api/cell/IMMessageListProtocol;"
@@ -123,11 +144,29 @@ internal fun MutableMethod.skipChatGestures(gesture: Int) {
 }
 
 /**
- * Where a call button is stored: the `iput-object` of a TuxIconView into a field of the
- * title bar's own class. The field names are obfuscated and differ between builds, so the
- * type is what identifies them. The chat details button next to them is never stored in a
- * field, which is what keeps it out of this.
+ * Since 48.3.2 the title bar stores Starred directly. The two call icons belong to a holder
+ * constructed with the root view and a callback, then stored on the title bar. Follow the
+ * constructor call and its receiver into the store so a different pair of icons can't match.
  */
+internal fun MutableMethod.callButtonConstructor(): MethodReference {
+    val code = implementation!!.instructions.toList()
+    return code.indices.mapNotNull { index ->
+        val call = code[index] as? FiveRegisterInstruction ?: return@mapNotNull null
+        if (call.opcode != Opcode.INVOKE_DIRECT || call.registerCount != 3) return@mapNotNull null
+        val constructor = call.getReference<MethodReference>() ?: return@mapNotNull null
+        val args = constructor.parameterTypes.map { it.toString() }
+        if (constructor.name != "<init>" || args.size != 2 || args.first() != "Landroid/view/View;" ||
+            !args.last().startsWith("L")) return@mapNotNull null
+        val store = code.getOrNull(index + 1) ?: return@mapNotNull null
+        if (store.opcode != Opcode.IPUT_OBJECT || (store as OneRegisterInstruction).registerA != call.registerC) {
+            return@mapNotNull null
+        }
+        val field = store.getReference<FieldReference>() ?: return@mapNotNull null
+        constructor.takeIf { field.definingClass == definingClass && field.type == it.definingClass }
+    }.singleOrNull() ?: throw PatchException("Hide inbox items: the chat call button holder moved.")
+}
+
+/** Only stores of icons in the holder's own fields count. */
 internal fun MutableMethod.callButtonStores(): List<Int> {
     val code = implementation ?: return emptyList()
     return code.instructions.withIndex().filter { (_, instruction) ->
@@ -146,7 +185,7 @@ internal fun MutableMethod.hideCallButtonsAtBind() {
     val stores = callButtonStores()
     if (stores.size != EXPECTED_CALL_BUTTONS) {
         throw PatchException(
-            "Hide inbox items: the chat title bar stores ${stores.size} icon views in " +
+            "Hide inbox items: the chat call button holder stores ${stores.size} icon views in " +
                 "$definingClass->$name, not $EXPECTED_CALL_BUTTONS; the call buttons moved.",
         )
     }
@@ -161,4 +200,144 @@ internal fun MutableMethod.hideCallButtonsAtBind() {
     }
 }
 
+/** More is the only icon bound here by its typed listener, immediately after its label. */
+internal fun MutableMethod.bindStreakCard() {
+    val code = implementation!!.instructions.toList()
+    val index = code.indices.singleOrNull { index ->
+        val tap = code[index] as? FiveRegisterInstruction ?: return@singleOrNull false
+        if (tap.opcode != Opcode.INVOKE_STATIC || tap.registerCount != 2) return@singleOrNull false
+        val method = tap.getReference<MethodReference>() ?: return@singleOrNull false
+        method.returnType == "V" && method.parameterTypes.map { it.toString() } ==
+            listOf(TUX_ICON_VIEW, "Landroid/view/View\$OnClickListener;") &&
+            code.take(index).takeLast(5).any {
+                it is FiveRegisterInstruction && it.registerC == tap.registerC &&
+                    it.getReference<MethodReference>()?.name == "setContentDescription"
+            }
+    } ?: throw PatchException("Hide inbox items: the chat details button moved.")
+    val icon = (code[index] as FiveRegisterInstruction).registerC
+    addInstruction(index + 1, "invoke-static/range {v$icon .. v$icon}, " +
+        "$CHAT_TITLE_BAR_EXTENSION->bindDetails(Landroid/view/View;)V")
+}
+
 internal const val EXPECTED_CALL_BUTTONS = 2
+
+private const val CHAT_TIPS_EXTENSION = "Lapp/morphe/extension/tiktok/inbox/ChatTips;"
+internal const val FAKE_MSG_PROTOCOL =
+    "Lcom/ss/android/ugc/aweme/im/messagelist/api/fake/message/protocol/FakeMsgProtocol;"
+internal const val CHAT_TIP_INTERCEPTED_LOG = "can't insert msg, it's intercepted"
+
+/**
+ * Where a chat puts one of TikTok's own notes among the messages (#681): the new emoji game
+ * invite, the hint to keep chatting to unlock a Streak, the nudge to turn on message
+ * notifications. Each note is a FakeMsgProtocol whose class keeps its name. The method asks the
+ * note's provider whether something intercepts it and, when it does, logs
+ * [CHAT_TIP_INTERCEPTED_LOG] and inserts nothing, which is the one place that log is written.
+ */
+internal object ChatTipInsertFingerprint : Fingerprint(
+    strings = listOf(CHAT_TIP_INTERCEPTED_LOG),
+    custom = { method, _ -> method.parameterTypes.any { it.toString() == FAKE_MSG_PROTOCOL } },
+)
+
+/**
+ * The index of TikTok's own intercept test: the `if-eqz` on the result of the boolean interface
+ * call nearest before [CHAT_TIP_INTERCEPTED_LOG]. Its fall-through is the intercepted branch.
+ */
+internal fun chatTipInterceptBranch(method: Method): Int {
+    val code = method.implementation?.instructions?.toList()
+        ?: throw PatchException("Hide inbox items: the chat's note insert has no code.")
+    val logged = code.indexOfFirst { it.getReference<StringReference>()?.string == CHAT_TIP_INTERCEPTED_LOG }
+    val result = (logged - 1 downTo 1).firstOrNull { index ->
+        code[index].opcode == Opcode.MOVE_RESULT && code[index - 1].opcode == Opcode.INVOKE_INTERFACE &&
+            code[index - 1].getReference<MethodReference>()?.returnType == "Z"
+    } ?: throw PatchException("Hide inbox items: the chat's note insert no longer asks whether a note is intercepted.")
+    val branch = code[result + 1]
+    val answer = (code[result] as OneRegisterInstruction).registerA
+    if (branch.opcode != Opcode.IF_EQZ || (branch as OneRegisterInstruction).registerA != answer || answer > 15) {
+        throw PatchException("Hide inbox items: the chat's note insert no longer branches on its intercept answer.")
+    }
+    return result + 1
+}
+
+/**
+ * The note's FakeMsgProtocol parameter as a p register, named from the parameter types (`this`
+ * takes p0 on an instance method, a long or a double two registers).
+ */
+internal fun chatTipProtocolParameter(method: Method): String {
+    val parameters = method.parameterTypes.map(CharSequence::toString)
+    val position = parameters.indexOf(FAKE_MSG_PROTOCOL)
+    if (position < 0) throw PatchException("Hide inbox items: the chat's note insert no longer takes the note.")
+    val width = { type: String -> if (type == "J" || type == "D") 2 else 1 }
+    val self = if (AccessFlags.STATIC.isSet(method.accessFlags)) 0 else 1
+    return "p" + (self + parameters.take(position).sumOf(width))
+}
+
+/**
+ * Lets the extension call a note intercepted when TikTok's own provider didn't. A note TikTok
+ * already intercepts skips the call. Otherwise the answer register takes the extension's answer,
+ * and TikTok's branch then logs the note as intercepted and inserts nothing, as it does for its own.
+ */
+internal fun MutableMethod.hideChatTips() {
+    val branch = chatTipInterceptBranch(this)
+    val answer = (getInstruction(branch) as OneRegisterInstruction).registerA
+    val protocol = chatTipProtocolParameter(this)
+    addInstructionsWithLabels(
+        branch,
+        """
+            if-nez v$answer, :tiktok_check
+            invoke-static/range { $protocol .. $protocol }, $CHAT_TIPS_EXTENSION->hide(Ljava/lang/Object;)I
+            move-result v$answer
+        """,
+        ExternalLabel("tiktok_check", getInstruction(branch)),
+    )
+}
+
+private const val CHAT_SESSION_INFO = "Lcom/ss/android/ugc/aweme/im/chatroom/api/model/SessionInfo;"
+private const val CHAT_CHECK_MESSAGE = "Lcom/ss/android/ugc/aweme/im/sdk/chat/data/model/CheckMessage;"
+
+/**
+ * Where a chat writes a hint about stickers under a message (#681): make your own avatar, turn a
+ * photo or a video into a sticker. The notice line's helper takes the finished text and which
+ * hint it is, asks TikTok's frequency limit and shows it. The line's other texts, like a message
+ * that couldn't be sent, never come through here.
+ */
+internal object ChatStickerHintFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Landroid/text/Spannable;", "L"),
+    custom = { _, classDef ->
+        val types = classDef.fields.map { it.type }
+        CHAT_SESSION_INFO in types && CHAT_CHECK_MESSAGE in types
+    },
+)
+
+/** Leaves the line under the message empty, as its row did before asking for the hint. */
+internal fun MutableMethod.hideStickerHints() {
+    addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $CHAT_TIPS_EXTENSION->hideStickerHint()Z
+            move-result v0
+            if-eqz v0, :tiktok_hint
+            return-void
+        """,
+        ExternalLabel("tiktok_hint", getInstruction(0)),
+    )
+}
+
+/**
+ * The row of shortcuts above a chat's message box (#681): Share post, Saved replies, a wave, a
+ * sticker and the like. The chat's action bar slot builds its view here.
+ */
+internal object ChatActionBarViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/ss/android/ugc/aweme/im/actionbar/serviceimpl/ActionBarUIAssem;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;"),
+)
+
+/** Hands the action bar's view to the extension before the slot fills it. */
+internal fun MutableMethod.hideChatActionBar() {
+    addInstruction(
+        0,
+        "invoke-static/range {p1 .. p1}, Lapp/morphe/extension/tiktok/inbox/ChatActionBar;->hide(Landroid/view/View;)V",
+    )
+}

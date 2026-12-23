@@ -156,11 +156,11 @@ public class CreatorExceptionsTest {
         boolean ad, promotionalMusic, liveReplay, story, paidContent, subOnly;
         long liveId;
         int awemeType;
-        String shareUrl, region, captionLanguage, distributeSource;
+        String shareUrl, region, captionLanguage, distributeSource, anchorsExtras;
         String desc = "";
         List<Object> images;
         List<?> anchors, stickers;
-        Object aigcInfo, mixInfo, music, mPaidContentInfo, commercialVideoInfo;
+        Object aigcInfo, mixInfo, music, mPaidContentInfo, commercialVideoInfo, anchor, microAppInfo;
         long createTime;
         long durationMs = 500;
         Stats stats = new Stats();
@@ -172,6 +172,7 @@ public class CreatorExceptionsTest {
         @Override public boolean isAd() { return ad; }
         @Override public boolean isSoftAd() { return false; }
         @Override public AwemeRawAd getAwemeRawAd() { return null; }
+        public String getAnchorsExtras() { return anchorsExtras; }
         @Override public boolean isLiveReplay() { return liveReplay; }
         @Override public long getLiveId() { return liveId; }
         @Override public String getLiveType() { return null; }
@@ -188,8 +189,9 @@ public class CreatorExceptionsTest {
         public String getDesc() { return desc; }
         public String getRegion() { return region; }
         public List<?> getAnchors() { return anchors; }
+        public Object getAnchor() { return anchor; }
+        public Object getMicroAppInfo() { return microAppInfo; }
         public List<?> getInteractStickerStructs() { return stickers; }
-        public String getAnchorsExtras() { return null; }
         public Object getContentModel() { return null; }
         public Object getAigcInfo() { return aigcInfo; }
         public Object getMixInfo() { return mixInfo; }
@@ -242,6 +244,8 @@ public class CreatorExceptionsTest {
                         item -> item.awemeType = 260),
                 new Case("PublicationAgeFilter", () -> Settings.MAX_PUBLICATION_AGE_DAYS.save(7),
                         item -> item.createTime = nowSeconds - 30L * 86_400L),
+                new Case("AccountAgeFilter", () -> Settings.MIN_ACCOUNT_AGE_DAYS.save(30),
+                        item -> item.author.uid = Long.toString((nowSeconds - 86_400L) << 32)),
                 new Case("QualityFilter", () -> Settings.MAX_VIDEO_SECONDS.save(1),
                         item -> item.durationMs = 5_000),
                 new Case("UnpersonalizedForYouFilter", () -> Settings.HIDE_UNPERSONALIZED_FOR_YOU.save(true),
@@ -264,6 +268,9 @@ public class CreatorExceptionsTest {
     private static List<Case> hardCases() {
         return List.of(
                 new Case("AdsFilter", () -> Settings.REMOVE_ADS.save(true), item -> item.ad = true),
+                new Case("CreatorCommissionFilter", () -> Settings.HIDE_CREATOR_COMMISSION.save(true),
+                        item -> item.anchorsExtras = "{\"panel_top_disclosure_label\":"
+                                + "{\"display_text\":\"Creator earns commission\"}}"),
                 new Case("LiveFilter", () -> Settings.HIDE_LIVE.save(true), item -> item.liveId = 42),
                 new Case("ShopFilter", () -> Settings.HIDE_SHOP.save(true),
                         item -> item.shareUrl = "https://www.tiktok.com/x?placeholder_product_id=1"),
@@ -307,6 +314,7 @@ public class CreatorExceptionsTest {
         return new BooleanSetting[]{
                 Settings.REMOVE_ADS, Settings.HIDE_LIVE, Settings.HIDE_STORY, Settings.HIDE_IMAGE,
                 Settings.HIDE_SHOP, Settings.HIDE_BLOCKED_SOUNDS, Settings.HIDE_PAID_PARTNERSHIP,
+                Settings.HIDE_CREATOR_COMMISSION,
                 Settings.FILTER_LOCATION_VIDEOS, Settings.HIDE_AI_GENERATED, Settings.HIDE_VERIFIED,
                 Settings.HIDE_SERIES, Settings.HIDE_MINI_DRAMAS, Settings.HIDE_PLAYLIST_VIDEOS,
                 Settings.HIDE_INSERTED_CARDS, Settings.HIDE_SEEN_VIDEOS, Settings.HIDE_PROMOTIONAL_MUSIC,
@@ -319,7 +327,7 @@ public class CreatorExceptionsTest {
         return new StringSetting[]{
                 Settings.BLOCKED_CAPTION_WORDS, Settings.BLOCKED_CREATORS, Settings.LOCAL_HIDDEN_CREATORS,
                 Settings.CREATOR_FILTER_EXCEPTIONS, Settings.BLOCKED_SOUND_IDS, Settings.BLOCKED_SOUND_NAMES,
-                Settings.CAPTION_LANGUAGES, Settings.LIVE_KEPT_CREATORS,
+                Settings.CAPTION_LANGUAGES, Settings.LIVE_KEPT_CREATORS, Settings.LIVE_HIDDEN_CREATORS,
         };
     }
 
@@ -332,7 +340,7 @@ public class CreatorExceptionsTest {
 
     private static IntegerSetting[] limits() {
         return new IntegerSetting[]{
-                Settings.MAX_VIDEO_SECONDS, Settings.MAX_PUBLICATION_AGE_DAYS,
+                Settings.MAX_VIDEO_SECONDS, Settings.MAX_PUBLICATION_AGE_DAYS, Settings.MIN_ACCOUNT_AGE_DAYS,
                 Settings.MAX_VIEWS_PER_LIKE, Settings.MAX_VIEWS_PER_COMMENT,
         };
     }
@@ -459,6 +467,33 @@ public class CreatorExceptionsTest {
         OwnedRoom(String username) { owner = new RoomOwner(username); }
     }
 
+    @Test public void aHiddenLiveHostOnlyLosesTheirRoomsAndTheListIsAHardRule() {
+        Settings.HIDE_LIVE.save(false);
+        Settings.CREATOR_FILTER_EXCEPTIONS.save("host");
+        Settings.LIVE_KEPT_CREATORS.save("host");
+        Item post = live("post", "host");
+        post.liveId = 0;
+        Item replay = live("replay", "host");
+        replay.liveReplay = true;
+        Settings.LIVE_HIDDEN_CREATORS.save("@HOST, byid-uid");
+        assertEquals(List.of("post", "other", "replay"), survivors(page(
+                post, live("blocked", "host"), live("other", "someone"), live("id", "byid"), replay,
+                new RoomOnlyItem("room", new OwnedRoom("host")))));
+        assertEquals("", Settings.BLOCKED_CREATORS.get());
+        assertEquals("", Settings.LOCAL_HIDDEN_CREATORS.get());
+    }
+
+    @Test public void changingOnlyTheLiveHostListRescansAnExistingPage() {
+        Settings.HIDE_LIVE.save(false);
+        Settings.LIVE_HIDDEN_CREATORS.save("other");
+        FeedItemList page = page(live("room", "host"), new Item("post"));
+        FeedItemsFilter.filter(page);
+        assertEquals(2, page.items.size());
+        Settings.LIVE_HIDDEN_CREATORS.save("@host");
+        FeedItemsFilter.filter(page);
+        assertEquals(1, page.items.size());
+    }
+
     /** #305: Hide LIVE videos stays on, and the LIVEs of the creators on the list stay in the feed. */
     @Test
     public void theLiveKeepListKeepsThoseCreatorsLivesAndNoOthers() {
@@ -531,6 +566,8 @@ public class CreatorExceptionsTest {
             other.author.handle = "someone_else";
             other.author.uid = "999";
             other.author.secUid = "MS4wLjABAAAAother";
+            // Again, for the trip that is the uid itself (account age).
+            which.trip.accept(other);
             Item plain = new Item("plain");
             plain.author.handle = "someone_else";
             plain.author.uid = "999";
@@ -543,6 +580,8 @@ public class CreatorExceptionsTest {
     @Test
     public void aPostThatSaysNobodyPostedItIsHiddenLikeAnyOther() {
         for (Case which : subjectiveCases()) {
+            // Account age is read from the uid, so a post with none has no age and stays.
+            if (which.filter.equals("AccountAgeFilter")) continue;
             quiet();
             which.enable.run();
             Settings.CREATOR_FILTER_EXCEPTIONS.save(HANDLE + ", " + UID + ", " + SEC_UID + ", " + NICKNAME);
@@ -790,9 +829,11 @@ public class CreatorExceptionsTest {
             for (Case which : cases) {
                 quiet();
                 which.enable.run();
-                SignedInUser.idForTests = UID;
+                Item mine = tripped("mine", which);
+                // UID, except for the account age case, whose trip is a newer uid.
+                SignedInUser.idForTests = mine.author.uid;
                 assertEquals(which.filter + " hid the reader's own post",
-                        List.of("mine", "plain"), survivors(page(tripped("mine", which), stranger("plain"))));
+                        List.of("mine", "plain"), survivors(page(mine, stranger("plain"))));
                 SignedInUser.idForTests = "";
                 assertEquals(which.filter + " did not run signed out, so the own-post case proves nothing",
                         List.of("plain"), survivors(page(tripped("mine", which), stranger("plain"))));
@@ -898,7 +939,7 @@ public class CreatorExceptionsTest {
         // The documented set. A filter moving between the two is a README change as well.
         Set<String> subjective = new TreeSet<>();
         for (Class<?> type : CreatorExceptions.SUBJECTIVE) subjective.add(type.getSimpleName());
-        assertEquals(new TreeSet<>(List.of("AiGeneratedFilter", "CommentCountFilter", "FavouriteCountFilter",
+        assertEquals(new TreeSet<>(List.of("AccountAgeFilter", "AiGeneratedFilter", "CommentCountFilter", "FavouriteCountFilter",
                 "ImageVideoFilter", "KeptWordsFilter", "LikeCountFilter", "LocationBadgeFilter", "PlayableGameFilter", "PlaylistFilter",
                 "PublicationAgeFilter", "QualityFilter", "ShareCountFilter", "StoryFilter", "SubscriberOnlyFilter",
                 "UnpersonalizedForYouFilter", "VerifiedFilter", "ViewCountFilter")), subjective);

@@ -49,8 +49,7 @@ final class DownloadDetails {
         String handle = value(Reflect.string(author, "getUniqueId", "uniqueId"), 256);
         id = value(Reflect.string(aweme, "getAid", "aid"), 128);
         link = value(handle.isEmpty() || id.isEmpty() ? ExternalDownloader.shareUrl(aweme)
-                : "https://www.tiktok.com/@" + Uri.encode(handle) + (photo ? "/photo/" : "/video/")
-                        + Uri.encode(id), 4096);
+                : publicLink(handle, id, photo), 4096);
         creator = handle.isEmpty() ? "" : "@" + handle;
         Object created = Reflect.property(aweme, "getCreateTime", "createTime");
         long time = created instanceof Number ? ((Number) created).longValue() : 0;
@@ -118,6 +117,10 @@ final class DownloadDetails {
 
     String creator() { return creator; }
 
+    static String publicLink(String handle, String id, boolean photo) {
+        return "https://www.tiktok.com/@" + Uri.encode(handle) + (photo ? "/photo/" : "/video/") + Uri.encode(id);
+    }
+
     String link() { return link; }
 
     String published() { return published; }
@@ -151,7 +154,7 @@ final class DownloadDetails {
             }
             int dot = video.name.lastIndexOf('.');
             String stem = dot > 0 ? video.name.substring(0, dot) : video.name;
-            MediaFileWriter.publish(context, temporary, stem + extension(), mime(), path, false);
+            MediaFileWriter.publish(context, temporary, MediaFileWriter.fitName(stem, extension()), mime(), path, false);
         } finally {
             if (!MediaCache.delete(temporary)) Logger.printInfo(() -> "Could not remove the details temporary file");
         }

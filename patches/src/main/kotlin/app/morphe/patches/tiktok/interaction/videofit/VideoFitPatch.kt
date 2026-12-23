@@ -7,7 +7,6 @@
 package app.morphe.patches.tiktok.interaction.videofit
 
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.methodCall
@@ -75,7 +74,7 @@ internal const val CELL_ADAPTION = "Lcom/ss/android/ugc/feed/platform/cell/compo
 private const val AWEME = "Lcom/ss/android/ugc/aweme/feed/model/Aweme;"
 
 /** What the cell's methods are told about the post: [methods] call the helpers, [post] answers the post. */
-internal class CellPostHooks(val methods: List<MutableMethod>, val post: Method)
+internal class CellPostHooks(val methods: List<MutableMethod>, val post: Method, val firstFrame: MutableMethod)
 
 private fun MethodReference.signature() = "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
 
@@ -108,7 +107,15 @@ internal fun cellPostHooks(applier: Method, checker: Method): CellPostHooks {
     check(posts.size == 1) {
         "Fit video to the screen: expected one getter for the post on $CELL_ADAPTION, found ${posts.size}."
     }
-    return CellPostHooks(methods, posts.single())
+    // Named by the player's own listener interface. It compares each view with its result, so it's
+    // one of the methods above, and the still behind a wide video is read once it runs (#756).
+    val firstFrame = methods.singleOrNull {
+        it.name == "onRenderFirstFrame" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
+    }
+    checkNotNull(firstFrame) {
+        "Fit video to the screen: $CELL_ADAPTION no longer compares the video at its first frame."
+    }
+    return CellPostHooks(methods, posts.single(), firstFrame)
 }
 
 /** Tells the extension, at the top of each method, which post the cell is sizing. */
@@ -123,6 +130,8 @@ internal fun CellPostHooks.hook() {
             """,
         )
     }
+    // After the post is told, which leaves it in v0.
+    firstFrame.addInstruction(3, "invoke-static { v0 }, $EXTENSION->firstFrame(Ljava/lang/Object;)V")
 }
 
 /**
@@ -151,10 +160,12 @@ val videoFitPatch = bytecodePatch(
         "squarer screens and split screen, and fits photo slideshows whole on squarer screens. " +
         "Four more switches cover the whole screen instead. One crops the video, one stretches it, " +
         "one does a little of each and one keeps the middle at its own shape and stretches only " +
-        "the top and bottom. Starts off. Turn it on in Hushfeed settings > Playback.",
+        "the top and bottom. Two more are for landscape and square videos on OLED screens: one " +
+        "shifts each video a little and one puts a blurred still of it in the black space. " +
+        "Starts off. Turn it on in Hushfeed settings > Playback.",
 ) {
     category("Playback")
-    dependsOn(settingsPatch, sharedExtensionPatch)
+    dependsOn(settingsPatch, sharedExtensionPatch, photoSlideFitPatch)
 
     compatibleWith(*AppCompatibilities.tiktok())
 
@@ -273,8 +284,6 @@ val videoFitPatch = bytecodePatch(
                 ExternalLabel("morphe_fit_leave", getInstruction(0)),
             )
         }
-
-        hookPhotoSlides(packageMetadata.versionName)
 
         // Keep the middle unstretched draws over the video with a shader, which only reaches a
         // video TikTok draws in its window. Its App AB key for the player's view is answered

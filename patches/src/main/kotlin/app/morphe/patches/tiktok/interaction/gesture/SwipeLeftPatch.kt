@@ -9,13 +9,18 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.util.addInstruction
 import app.morphe.util.addInstructions
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.util.findMutableMethodOf
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.interaction.blockauthor.blockAuthorPatch
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
+import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -104,6 +109,28 @@ internal fun Method.childScrollChecks(): List<Int> {
     }.map { it.index }
 }
 
+internal const val SEEK_MASK = "Lcom/ss/android/ugc/aweme/feed/ui/seekbar/VideoSeekBarMaskView;"
+
+/**
+ * The two hit tests (window and local coordinates) join at the accepted-down flag. Only this
+ * branch records both starting coordinates and a separate horizontal origin for scrubbing.
+ * Hook after the flag so the direct jump from the window check runs the hook too.
+ */
+internal fun Method.seekDownSite(): Int? {
+    if (definingClass != SEEK_MASK || name != "onInterceptTouchEvent" || returnType != "Z" ||
+        parameterTypes.map { it.toString() } != listOf("Landroid/view/MotionEvent;")) return null
+    val ops = implementation?.instructions?.toList() ?: return null
+    fun records(at: Int, getter: String): Boolean {
+        val call = (ops.getOrNull(at) as? ReferenceInstruction)?.reference as? MethodReference ?: return false
+        return call.definingClass == "Landroid/view/MotionEvent;" && call.name == getter &&
+            ops.getOrNull(at + 1)?.opcode == Opcode.MOVE_RESULT && ops.getOrNull(at + 2)?.opcode == Opcode.IPUT
+    }
+    return ops.indices.singleOrNull { i ->
+        ops[i].opcode == Opcode.IPUT_BOOLEAN && records(i + 1, "getRawX") &&
+            records(i + 4, "getRawY") && records(i + 7, "getRawX")
+    }?.plus(1)
+}
+
 @Suppress("unused")
 val swipeLeftPatch = bytecodePatch(
     name = "Swipe-left controls",
@@ -136,6 +163,12 @@ val swipeLeftPatch = bytecodePatch(
                 """)
             }
         }
+        val seek = classDefBy(SEEK_MASK).methods.mapNotNull { method ->
+            method.seekDownSite()?.let { method to it }
+        }.singleOrNull() ?: throw PatchException("Swipe left: the progress bar's touch target moved.")
+        mutableClassDefBy(SEEK_MASK).findMutableMethodOf(seek.first).addInstruction(
+            seek.second, "invoke-static/range {p1 .. p1}, $EXTENSION->onSeekBarDown(Landroid/view/MotionEvent;)V"
+        )
         MainPagerDispatchFingerprint.method.addInstruction(0,
             "invoke-static/range {p0 .. p1}, $EXTENSION->onMainPagerDispatch$TOUCH")
         MainPagerInterceptFingerprint.method.apply {
@@ -157,6 +190,12 @@ val swipeLeftPatch = bytecodePatch(
         }
         MainPagerTouchFingerprint.method.addInstruction(0,
             "invoke-static/range {p0 .. p1}, $EXTENSION->onMainPagerOwnTouch$TOUCH")
+        try {
+            hookStoriesTray(EXTENSION)
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[Swipe-left controls] Left out folding the stories tray: ${problem.message}")
+        }
         SettingsStatusLoadFingerprint.method.addInstruction(0,
             "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableSwipeLeft()V")
     }

@@ -13,6 +13,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -42,12 +43,12 @@ public class InboxLayoutLifecycleTest {
      * fallback would resolve here and fail the test that says it is never tried. The other
      * 46.2.3 names are not registered, so this class would not notice one of them coming back;
      * RuntimeViewIdAnchorsTest's rule that a group looks up one name is what stops those.
-     * 47.4.3's header, l92, is registered on the header so a list lookup going back to it fails
-     * the header tests.
+     * 48.3.2's header, mq7, is registered on the header so a list lookup going back to it fails
+     * the header tests, as the move to 48.2.3 did (#679) and 47.4.3's with l92 before it (#221).
      */
-    private static final String[] RESOURCE_NAMES = {"48.2.1:q42", "47.4.3:l92", "48.2.1:rjq", "48.2.1:vk4", "48.2.1:hiz", "48.2.1:yaf",
-            "user_name", "48.2.1:wfy", "48.2.1:dcz", "48.2.1:xkm", "tv_request_unread_count", "48.2.1:q36", "zci", "48.2.1:h0v",
-            "48.2.1:m7l", "48.2.1:mky", "v15", "vid", "48.2.1:mmp"};
+    private static final String[] RESOURCE_NAMES = {"48.3.3:q7b", "48.3.3:mq7", "48.3.3:rmz", "48.3.3:voa", "48.3.3:hn6", "48.3.3:yer",
+            "user_name", "48.3.3:wk3", "48.3.3:dje", "48.3.3:xow", "tv_request_unread_count", "48.3.3:q6f", "zci", "48.3.3:h5i",
+            "48.3.3:m__", "48.3.3:mof", "v15", "vid", "48.3.3:mod"};
     private final List<Inbox> inboxes = new ArrayList<>();
     private BooleanSetting[] switches;
 
@@ -66,7 +67,7 @@ public class InboxLayoutLifecycleTest {
         Settings.INBOX_HIDDEN_KINDS.save("");
         String packageName = RuntimeEnvironment.getApplication().getPackageName();
         for (String name : RESOURCE_NAMES) InboxFilter.resolveForTests(packageName, name, id(name));
-        FeedVisibility.resolveForTests(packageName, "48.2.1:q42", id("48.2.1:q42"));
+        FeedVisibility.resolveForTests(packageName, "48.3.3:q7b", id("48.3.3:q7b"));
     }
 
     @After public void tearDown() {
@@ -83,6 +84,9 @@ public class InboxLayoutLifecycleTest {
         Settings.HIDE_INBOX_CUSTOM_TITLES.save("");
         Settings.INBOX_HIDDEN_KINDS.resetToDefault();
         SettingsStatus.inboxFilterEnabled = false;
+        Settings.STORY_CIRCLE_SIZE.resetToDefault();
+        StoryTray.resetForTests();
+        HookStatus.clear();
     }
 
     @Test public void movedHeaderKeepsItsControlAndReplacementGetsItsOwnUsableControl() {
@@ -113,7 +117,7 @@ public class InboxLayoutLifecycleTest {
         int[] dismissed = {0};
         LinearLayout account = new LinearLayout(inbox.activity);
         View remove = new View(inbox.activity);
-        remove.setId(id("48.2.1:hiz"));
+        remove.setId(id("48.3.3:hn6"));
         remove.setContentDescription("Remove current account from suggested accounts");
         remove.setOnClickListener(view -> { dismissed[0]++; inbox.rows.removeView(account); });
         account.addView(remove, new LinearLayout.LayoutParams(48, 48));
@@ -146,7 +150,7 @@ public class InboxLayoutLifecycleTest {
         LinearLayout row = new LinearLayout(inbox.activity);
         inbox.rows.addView(row, new LinearLayout.LayoutParams(-1, 72));
         Settings.HIDE_INBOX_ARCHIVE.save(true);
-        reshape(inbox, row, "48.2.1:wfy", "48.2.1:dcz", "Archiv");
+        reshape(inbox, row, "48.3.3:wk3", "48.3.3:dje", "Archiv");
         InboxFilter.onRowBound(new Holder(row), 0, new Archive());
         inbox.layout();
         assertRow(row, true);
@@ -176,7 +180,7 @@ public class InboxLayoutLifecycleTest {
         // request count alone decides which of the two chat switches it answers to.
         Settings.HIDE_INBOX_ARCHIVE.save(true);
         Settings.HIDE_INBOX_CONVERSATIONS.save(true);
-        reshape(inbox, row, "48.2.1:xkm", "user_name", "Archiv");
+        reshape(inbox, row, "48.3.3:xow", "user_name", "Archiv");
         InboxFilter.onRowBound(new Holder(row), 1, new Object());
         inbox.layout();
         assertRow(row, true);
@@ -191,12 +195,12 @@ public class InboxLayoutLifecycleTest {
         assertRow(row, true);
 
         Settings.HIDE_INBOX_STORIES.save(true);
-        reshape(inbox, row, null, "48.2.1:yaf", "Story account");
+        reshape(inbox, row, null, "48.3.3:yer", "Story account");
         InboxFilter.onRowBound(new Holder(row), 2, new Object());
         inbox.layout();
         assertRow(row, true);
         Settings.HIDE_INBOX_SUGGESTED_ACCOUNTS.save(false);
-        reshape(inbox, row, null, "48.2.1:hiz", "Suggested account");
+        reshape(inbox, row, null, "48.3.3:hn6", "Suggested account");
         InboxFilter.onRowBound(new Holder(row), 3, new Object());
         inbox.layout();
         assertRow(row, false);
@@ -212,8 +216,10 @@ public class InboxLayoutLifecycleTest {
     /**
      * The move to 47.4.3 took the header, l92, for the list, so every pass treated the header's
      * controls as rows and showed the back arrow TikTok keeps gone on top of add people (#221,
-     * S22, 2026-10-20). A header control TikTok hid stays hidden with its switch off, and a
-     * switch turned off again only brings back what it hid.
+     * S22, 2026-10-20). The moves to 48.2.1 and 48.2.3 did it again with mmp and mmn: Add people
+     * came back right after its switch hid it, and no row switch reached the list (#679, S22,
+     * 2026-12-15). A header control TikTok hid stays hidden with its switch off, and a switch
+     * turned off again only brings back what it hid.
      */
     @Test public void headerControlsAreNotRowsAndASwitchOnlyRestoresWhatItHid() {
         Inbox inbox = openInbox();
@@ -245,10 +251,10 @@ public class InboxLayoutLifecycleTest {
      */
     @Test public void chatRowsSortOnTheRequestCountAndSayHiRowsAreSuggestions() {
         Inbox inbox = openInbox();
-        LinearLayout single = chatRow(inbox, "48.2.1:xkm", "Sam", true, false);
-        LinearLayout group = chatRow(inbox, "48.2.1:xkm", "Weekend plans", false, false);
-        LinearLayout requests = chatRow(inbox, "48.2.1:xkm", "Message requests", false, true);
-        LinearLayout sayHi = chatRow(inbox, "48.2.1:q36", "Andrew", false, false);
+        LinearLayout single = chatRow(inbox, "48.3.3:xow", "Sam", true, false);
+        LinearLayout group = chatRow(inbox, "48.3.3:xow", "Weekend plans", false, false);
+        LinearLayout requests = chatRow(inbox, "48.3.3:xow", "Message requests", false, true);
+        LinearLayout sayHi = chatRow(inbox, "48.3.3:q6f", "Andrew", false, false);
 
         Settings.HIDE_INBOX_CONVERSATIONS.save(true);
         inbox.layout();
@@ -292,7 +298,7 @@ public class InboxLayoutLifecycleTest {
         LinearLayout row = new LinearLayout(inbox.activity);
         inbox.rows.addView(row, new LinearLayout.LayoutParams(-1, 72));
 
-        reshape(inbox, row, "48.2.1:wfy", "48.2.1:dcz", "Bulletin board");
+        reshape(inbox, row, "48.3.3:wk3", "48.3.3:dje", "Bulletin board");
         InboxFilter.onRowBound(new Holder(row), 0, new Bulletin());
         inbox.layout();
         assertRow(row, false);
@@ -300,7 +306,7 @@ public class InboxLayoutLifecycleTest {
         inbox.layout();
         assertRow(row, true);
 
-        reshape(inbox, row, "48.2.1:xkm", "user_name", "Bulletin board");
+        reshape(inbox, row, "48.3.3:xow", "user_name", "Bulletin board");
         InboxFilter.onRowBound(new Holder(row), 1, new Bulletin());
         inbox.layout();
         assertRow(row, true);
@@ -329,8 +335,8 @@ public class InboxLayoutLifecycleTest {
         inbox.rows.addView(system, new LinearLayout.LayoutParams(-1, 72));
         LinearLayout activity = new LinearLayout(inbox.activity);
         inbox.rows.addView(activity, new LinearLayout.LayoutParams(-1, 72));
-        reshape(inbox, system, "48.2.1:wfy", "48.2.1:dcz", "System notifications");
-        reshape(inbox, activity, "48.2.1:wfy", "48.2.1:dcz", "Activity");
+        reshape(inbox, system, "48.3.3:wk3", "48.3.3:dje", "System notifications");
+        reshape(inbox, activity, "48.3.3:wk3", "48.3.3:dje", "Activity");
         InboxFilter.onRowBound(new Holder(system), 0, new EntranceCell(3));
         InboxFilter.onRowBound(new Holder(activity), 1, new EntranceCell(1));
         inbox.layout();
@@ -342,7 +348,7 @@ public class InboxLayoutLifecycleTest {
         assertRow(system, true);
         assertRow(activity, false);
 
-        reshape(inbox, system, "48.2.1:xkm", "user_name", "System notifications");
+        reshape(inbox, system, "48.3.3:xow", "user_name", "System notifications");
         InboxFilter.onRowBound(new Holder(system), 0, new EntranceCell(3));
         inbox.layout();
         assertRow(system, true);
@@ -400,7 +406,7 @@ public class InboxLayoutLifecycleTest {
         Settings.HIDE_INBOX_STORIES.save(true);
         Inbox inbox = openInbox();
         LinearLayout story = new LinearLayout(inbox.activity);
-        reshape(inbox, story, null, "48.2.1:yaf", "Story account");
+        reshape(inbox, story, null, "48.3.3:yer", "Story account");
         inbox.rows.addView(story, new LinearLayout.LayoutParams(-1, 72));
 
         ViewTreeObserver observer = inbox.rows.getViewTreeObserver();
@@ -429,6 +435,199 @@ public class InboxLayoutLifecycleTest {
         assertRow(tray, false);
     }
 
+    /**
+     * #679: Hushfeed's own switches can take every circle out of the tray (the Create circle
+     * hidden, stories only, suggested stories hidden, nobody followed with a story up), and the
+     * tray stood empty at full height between the Inbox title and the chats. With Hide stories off
+     * it gives its height up while it stays shown, so TikTok goes on binding it, and takes it back
+     * when a circle shows again. A circle TikTok hid itself, or a tray with no circles yet, leaves
+     * the height alone.
+     */
+    @Test public void aTrayTheSwitchesEmptiedGivesUpItsHeightAndTakesItBack() {
+        Inbox inbox = openInbox();
+        EmptyStoriesTray tray = new EmptyStoriesTray(inbox.activity);
+        inbox.rows.addView(tray, new LinearLayout.LayoutParams(-1, 72));
+        inbox.layout();
+        assertRow(tray, false);
+
+        View circle = new View(inbox.activity);
+        View tiktoks = new View(inbox.activity);
+        tray.addView(circle, new LinearLayout.LayoutParams(48, 48));
+        tray.addView(tiktoks, new LinearLayout.LayoutParams(48, 48));
+        tiktoks.setVisibility(View.GONE);
+        inbox.layout();
+        assertRow(tray, false);
+
+        InboxFilter.setCellHidden(circle, true);
+        inbox.layout();
+        assertEquals("an emptied tray left the list", View.VISIBLE, tray.getVisibility());
+        assertEquals("an emptied tray kept its height", 0, tray.getLayoutParams().height);
+
+        InboxFilter.setCellHidden(circle, false);
+        inbox.layout();
+        assertRow(tray, false);
+
+        Settings.HIDE_INBOX_STORIES.save(true);
+        InboxFilter.setCellHidden(circle, true);
+        inbox.layout();
+        assertRow(tray, true);
+        Settings.HIDE_INBOX_STORIES.save(false);
+        inbox.layout();
+        assertEquals(View.VISIBLE, tray.getVisibility());
+        assertEquals(0, tray.getLayoutParams().height);
+        InboxFilter.setCellHidden(circle, false);
+        inbox.layout();
+        assertRow(tray, false);
+    }
+
+    /** The same with only the stories patch installed, which walks the tray alone. */
+    @Test public void anEmptiedTrayGivesUpItsHeightWithOnlyTheStoriesPatchInstalledToo() {
+        SettingsStatus.inboxFilterEnabled = false;
+        Inbox inbox = openInbox();
+        EmptyStoriesTray tray = new EmptyStoriesTray(inbox.activity);
+        View circle = new View(inbox.activity);
+        tray.addView(circle, new LinearLayout.LayoutParams(48, 48));
+        inbox.rows.addView(tray, new LinearLayout.LayoutParams(-1, 72));
+        InboxFilter.setCellHidden(circle, true);
+        inbox.layout();
+        assertEquals(View.VISIBLE, tray.getVisibility());
+        assertEquals(0, tray.getLayoutParams().height);
+
+        InboxFilter.setCellHidden(circle, false);
+        inbox.layout();
+        assertRow(tray, false);
+    }
+
+    private static final int TRAY = 151, CIRCLE = 80, NAME = 15, ABOVE = 40;
+
+    /**
+     * A circle the way the S22's Inbox shows one: a cell as tall as the tray, room for a thought
+     * over the circle, the circle, then its name with a little space left under it.
+     */
+    private static LinearLayout circle(Inbox inbox) {
+        LinearLayout cell = new LinearLayout(inbox.activity);
+        cell.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout box = new FrameLayout(inbox.activity);
+        box.addView(new StoryTrayTest.AvatarComponentView(inbox.activity), new FrameLayout.LayoutParams(CIRCLE, CIRCLE));
+        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(CIRCLE, CIRCLE);
+        place.topMargin = ABOVE;
+        cell.addView(box, place);
+        TextView name = new TextView(inbox.activity);
+        name.setText("name");
+        cell.addView(name, new LinearLayout.LayoutParams(100, NAME));
+        return cell;
+    }
+
+    /** TikTok's own layout of the rows, then what the layout pass makes of it, until both settle. */
+    private static void settle(Inbox inbox) {
+        for (int pass = 0; pass < 3; pass++) {
+            inbox.rows.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(2000, View.MeasureSpec.EXACTLY));
+            inbox.rows.layout(0, 0, 1080, 2000);
+            inbox.layout();
+        }
+    }
+
+    /** Where a view's bottom edge shows inside the tray, its translation and scale included. */
+    private static float bottomIn(View tray, View view) {
+        float bottom = view.getHeight() * view.getScaleY();
+        for (View at = view; at != tray; at = (View) at.getParent()) bottom += at.getTop() + at.getTranslationY();
+        return bottom;
+    }
+
+    /**
+     * #768: TikTok writes the tray's height in pixels, so small circles left what they lost as a
+     * gap over the chats, and large ones pushed their names out of the tray. The space under the
+     * name stays TikTok's at every size, and going back gives TikTok's height back.
+     */
+    @Test public void theTrayIsAsTallAsItsCirclesNeedAtEverySize() {
+        Inbox inbox = openInbox();
+        EmptyStoriesTray tray = new EmptyStoriesTray(inbox.activity);
+        LinearLayout first = circle(inbox);
+        LinearLayout second = circle(inbox);
+        tray.addView(first, new LinearLayout.LayoutParams(-2, -1));
+        tray.addView(second, new LinearLayout.LayoutParams(-2, -1));
+        inbox.rows.addView(tray, new LinearLayout.LayoutParams(-1, TRAY));
+        View chats = new View(inbox.activity);
+        inbox.rows.addView(chats, new LinearLayout.LayoutParams(-1, 72));
+        InboxFilter.onStoryCellBound(new StoryTrayTest.Cell(first), new StoryTrayTest.InboxStory(true));
+        InboxFilter.onStoryCellBound(new StoryTrayTest.Cell(second), new StoryTrayTest.InboxStory(false));
+        settle(inbox);
+        assertEquals(TRAY, tray.getHeight());
+        float under = tray.getHeight() - bottomIn(tray, first.getChildAt(1));
+        assertEquals(TRAY - ABOVE - CIRCLE - NAME, under, 0f);
+
+        for (String size : new String[]{StoryTray.SIZE_SMALL, StoryTray.SIZE_LARGE}) {
+            Settings.STORY_CIRCLE_SIZE.save(size);
+            settle(inbox);
+            int change = StoryTray.SIZE_SMALL.equals(size) ? -16 : 16;
+            assertEquals(size, 1f + change / 80f, first.getChildAt(0).getScaleY(), 0.0001f);
+            assertEquals(size + ": the tray's height", TRAY + change, tray.getHeight());
+            assertEquals(size + ": the chats", tray.getBottom(), chats.getTop());
+            for (LinearLayout cell : new LinearLayout[]{first, second}) {
+                assertEquals(size + ": the space under the name", under,
+                        tray.getHeight() - bottomIn(tray, cell.getChildAt(1)), 0f);
+            }
+            assertEquals(size + ": the tray clips the name it grew past", change < 0, tray.getClipChildren());
+        }
+
+        Settings.STORY_CIRCLE_SIZE.resetToDefault();
+        settle(inbox);
+        assertEquals(TRAY, tray.getHeight());
+        assertEquals(TRAY, tray.getLayoutParams().height);
+        assertEquals(under, tray.getHeight() - bottomIn(tray, first.getChildAt(1)), 0f);
+        assertTrue(tray.getClipChildren());
+    }
+
+    /** #768: a cell with no circle in it keeps the room it needs, and one with room to spare gives it up. */
+    @Test public void aCellWithNoCircleKeepsTheRoomItNeeds() {
+        Settings.STORY_CIRCLE_SIZE.save(StoryTray.SIZE_SMALL);
+        Inbox inbox = openInbox();
+        EmptyStoriesTray tray = new EmptyStoriesTray(inbox.activity);
+        LinearLayout story = circle(inbox);
+        FrameLayout other = new FrameLayout(inbox.activity);
+        View card = new View(inbox.activity);
+        other.addView(card, new FrameLayout.LayoutParams(60, TRAY - 6));
+        tray.addView(story, new LinearLayout.LayoutParams(-2, -1));
+        tray.addView(other, new LinearLayout.LayoutParams(60, -1));
+        inbox.rows.addView(tray, new LinearLayout.LayoutParams(-1, TRAY));
+        InboxFilter.onStoryCellBound(new StoryTrayTest.Cell(story), new StoryTrayTest.InboxStory(false));
+        settle(inbox);
+        assertEquals(TRAY - 6, tray.getHeight());
+
+        card.getLayoutParams().height = 60;
+        card.requestLayout();
+        settle(inbox);
+        assertEquals(TRAY - 16, tray.getHeight());
+    }
+
+    /** #768: with the thoughts tray's box around it, the list and its box change together and come back. */
+    @Test public void aTrayInABoxOfItsOwnChangesWithIt() {
+        Settings.STORY_CIRCLE_SIZE.save(StoryTray.SIZE_SMALL);
+        SettingsStatus.inboxFilterEnabled = false;
+        Inbox inbox = openInbox();
+        EmptyStoriesTray box = new EmptyStoriesTray(inbox.activity);
+        LinearLayout list = new LinearLayout(inbox.activity);
+        LinearLayout story = circle(inbox);
+        list.addView(story, new LinearLayout.LayoutParams(-2, -1));
+        box.addView(list, new LinearLayout.LayoutParams(-1, TRAY));
+        inbox.rows.addView(box, new LinearLayout.LayoutParams(-1, TRAY));
+        InboxFilter.onStoryCellBound(new StoryTrayTest.Cell(story), new StoryTrayTest.InboxStory(false));
+        settle(inbox);
+        assertEquals(TRAY - 16, box.getHeight());
+        assertEquals(TRAY - 16, list.getHeight());
+
+        list.getLayoutParams().height = TRAY + 20;
+        list.requestLayout();
+        settle(inbox);
+        assertEquals("the height TikTok writes later is the one to work from", TRAY + 4, list.getHeight());
+
+        Settings.STORY_CIRCLE_SIZE.resetToDefault();
+        settle(inbox);
+        assertEquals(TRAY, box.getHeight());
+        assertEquals(TRAY + 20, list.getHeight());
+    }
+
     @Test public void theEmptyTrayGoesWithOnlyTheStoriesPatchInstalledToo() {
         SettingsStatus.inboxFilterEnabled = false;
         Settings.HIDE_INBOX_STORIES.save(true);
@@ -446,7 +645,7 @@ public class InboxLayoutLifecycleTest {
         Inbox inbox = openInbox();
 
         LinearLayout story = new LinearLayout(inbox.activity);
-        reshape(inbox, story, null, "48.2.1:yaf", "Story account");
+        reshape(inbox, story, null, "48.3.3:yer", "Story account");
         inbox.rows.addView(story, new LinearLayout.LayoutParams(-1, 72));
 
         View nativeHidden = new View(inbox.activity);
@@ -477,7 +676,7 @@ public class InboxLayoutLifecycleTest {
         inbox.layout();
         assertRow(story, false);
 
-        reshape(inbox, story, null, "48.2.1:yaf", "Another story account");
+        reshape(inbox, story, null, "48.3.3:yer", "Another story account");
         inbox.layout();
         assertRow(story, true);
         inbox.tab.setSelected(false);
@@ -491,7 +690,7 @@ public class InboxLayoutLifecycleTest {
         Settings.HIDE_INBOX_STORIES.save(true);
         Inbox restarted = openInbox();
         LinearLayout restartedStory = new LinearLayout(restarted.activity);
-        reshape(restarted, restartedStory, null, "48.2.1:yaf", "Story after restart");
+        reshape(restarted, restartedStory, null, "48.3.3:yer", "Story after restart");
         restarted.rows.addView(restartedStory, new LinearLayout.LayoutParams(-1, 72));
         restarted.layout();
         assertRow(restartedStory, true);
@@ -633,10 +832,10 @@ public class InboxLayoutLifecycleTest {
     }
 
     private static TextView addHeading(Inbox inbox, ViewGroup header, int color) {
-        header.setId(id("48.2.1:rjq"));
+        header.setId(id("48.3.3:rmz"));
         LinearLayout titleWrapper = new LinearLayout(inbox.activity);
         TextView title = new TextView(inbox.activity);
-        title.setId(id("48.2.1:vk4"));
+        title.setId(id("48.3.3:voa"));
         title.setText("Suggested accounts");
         title.setTextColor(color);
         titleWrapper.addView(title);
@@ -717,10 +916,11 @@ public class InboxLayoutLifecycleTest {
         }
 
         /**
-         * On an activity left wherever the caller put it, created at least. The header is
-         * 47.4.3's as the S22's Inbox showed it on 2026-10-20: l92 holding the back arrow TikTok
+         * On an activity left wherever the caller put it, created at least. The header is shaped
+         * as the S22's Inbox showed it on 2026-10-20: the header bar holding the back arrow TikTok
          * keeps gone on the tab, the title with the activity status under it, add people and
-         * search in a wrapper of its own. The rows sit in l7h.
+         * search in a wrapper of its own. 48.3.2 names the bar mq7 and the list mod (48.2.3's mmn and mku,
+         * as the S22 showed on 2026-12-15, #679).
          */
         Inbox(ActivityController<Activity> owner) {
             this.owner = owner;
@@ -733,25 +933,25 @@ public class InboxLayoutLifecycleTest {
             status = new View(activity);
             LinearLayout root = new LinearLayout(activity);
             root.setOrientation(LinearLayout.VERTICAL);
-            tab.setId(id("48.2.1:q42"));
+            tab.setId(id("48.3.3:q7b"));
             tab.setSelected(true);
             root.addView(tab, new LinearLayout.LayoutParams(-1, 48));
             LinearLayout header = new LinearLayout(activity);
-            header.setId(id("47.4.3:l92"));
+            header.setId(id("48.3.3:mq7"));
             back.setVisibility(View.GONE);
             header.addView(back, new LinearLayout.LayoutParams(48, 48));
             LinearLayout title = new LinearLayout(activity);
-            status.setId(id("48.2.1:mky"));
+            status.setId(id("48.3.3:mof"));
             title.addView(status, new LinearLayout.LayoutParams(-2, 48));
             header.addView(title, new LinearLayout.LayoutParams(-2, 48));
-            addPeople.setId(id("48.2.1:h0v"));
+            addPeople.setId(id("48.3.3:h5i"));
             header.addView(addPeople, new LinearLayout.LayoutParams(48, 48));
             LinearLayout searchWrapper = new LinearLayout(activity);
-            search.setId(id("48.2.1:m7l"));
+            search.setId(id("48.3.3:m__"));
             searchWrapper.addView(search, new LinearLayout.LayoutParams(48, 48));
             header.addView(searchWrapper, new LinearLayout.LayoutParams(-2, 48));
             root.addView(header, new LinearLayout.LayoutParams(-1, 48));
-            rows.setId(id("48.2.1:mmp"));
+            rows.setId(id("48.3.3:mod"));
             rows.setOrientation(LinearLayout.VERTICAL);
             root.addView(rows, new LinearLayout.LayoutParams(-1, -1));
             activity.setContentView(root);

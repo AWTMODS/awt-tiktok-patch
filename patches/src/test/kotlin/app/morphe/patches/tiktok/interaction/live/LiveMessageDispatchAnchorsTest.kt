@@ -16,6 +16,7 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -29,6 +30,48 @@ import org.junit.Test
  */
 class LiveMessageDispatchAnchorsTest {
     private val hook = "$LIVE_MENTIONS_EXTENSION->onMessage(Ljava/lang/Object;)V"
+
+    @Test
+    fun `room id and chat visibility flags remain distinct from captions and private lines`() {
+        Fixtures.forEachDeclared { apk ->
+            val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
+            val recycler = "Landroidx/recyclerview/widget/RecyclerView"
+            val names = setOf(
+                "Lcom/bytedance/android/livesdk/model/message/ChatMessage;",
+                "Lcom/bytedance/android/livesdkapi/message/BaseMessage;",
+                "Lcom/bytedance/android/livesdkapi/message/CommonMessageData;",
+                "$recycler\$LayoutParams;", "$recycler\$ViewHolder;",
+                "LX/1AN7;", "LX/1ANI;", "LX/1AKw;", "LX/1AKG;", "LX/1ALo;", "LX/1AKr;",
+            )
+            val classes = container.dexEntryNames.asSequence().flatMap {
+                container.getEntry(it)!!.dexFile.classes.asSequence()
+            }.filter { it.type in names }.associateBy { it.type }
+            fun field(owner: String, name: String) = classes.getValue(owner).fields.single { it.name == name }.type
+            val chat = "Lcom/bytedance/android/livesdk/model/message/ChatMessage;"
+            assertEquals("Ljava/lang/String;", field(chat, "content"))
+            assertEquals("Z", field(chat, "visibleToSender"))
+            assertEquals("I", field(chat, "communityflaggedStatus"))
+            val common = field("Lcom/bytedance/android/livesdkapi/message/BaseMessage;", "baseMessage")
+            assertEquals("J", field(common, "roomId"))
+            // The log only accepts the comment TextView and message bound to the same row.
+            assertEquals("$recycler\$ViewHolder;", field("$recycler\$LayoutParams;", "mViewHolder"))
+            assertEquals("Landroid/view/View;", field("$recycler\$ViewHolder;", "itemView"))
+            assertEquals("Lcom/bytedance/android/live/design/widget/SimpleLiveTextView;", field("LX/1AN7;", "LLL"))
+            assertEquals("LX/1AFO;", field("LX/1ANI;", "LLJJJIL"))
+            assertEquals("LX/0Aeg;", field("LX/1AKw;", "LJIL"))
+            assertTrue(classes.getValue("LX/1AKG;").methods.any {
+                it.name == "<init>" && it.parameterTypes.map { p -> p.toString() } == listOf(chat)
+            })
+            assertEquals("LX/1ALo;", classes.getValue("LX/1AKG;").superclass)
+            assertEquals("LX/1AKr;", classes.getValue("LX/1ALo;").superclass)
+            assertEquals("LX/1AKw;", classes.getValue("LX/1AKr;").superclass)
+            val bind = classes.getValue("LX/1ANI;").methods.single { it.name == "v6" }
+            assertTrue(bind.implementation!!.instructions.any {
+                it.opcode == Opcode.IPUT_OBJECT &&
+                    ((it as ReferenceInstruction).reference as FieldReference).name == "LLJJJIL"
+            })
+        }
+    }
 
     @Test
     fun `each declared build has one LIVE message dispatch the name alert reads at entry`() {

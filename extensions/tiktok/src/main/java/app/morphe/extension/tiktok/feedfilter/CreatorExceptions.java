@@ -51,6 +51,7 @@ public final class CreatorExceptions {
             ContentMarkerFilters.SubscriberOnlyFilter.class,
             ContentMarkerFilters.PlayableGameFilter.class,
             AdvancedFeedRules.PublicationAgeFilter.class,
+            AdvancedFeedRules.AccountAgeFilter.class,
             AdvancedFeedRules.QualityFilter.class,
             AdvancedFeedRules.UnpersonalizedForYouFilter.class,
             AdvancedFeedRules.KeptWordsFilter.class,
@@ -68,9 +69,11 @@ public final class CreatorExceptions {
     static final Set<Class<? extends IFilter>> HARD = Set.of(
             AdsFilter.class,
             LiveFilter.class,
+            LiveFilter.HiddenLiveHostFilter.class,
             ShopFilter.class,
             SoundFilter.class,
             ContentMarkerFilters.PaidPartnershipFilter.class,
+            AdsFilter.CreatorCommissionFilter.class,
             ContentMarkerFilters.SeriesFilter.class,
             ContentMarkerFilters.DramaFilter.class,
             CardFilters.InsertedCardFilter.class,
@@ -115,6 +118,7 @@ public final class CreatorExceptions {
     private static final Object LOCK = new Object();
     private static volatile Names current;
     private static volatile Names currentLiveKeep;
+    private static volatile Names currentLiveHidden;
     private static final AtomicInteger failureLogCount = new AtomicInteger();
 
     private CreatorExceptions() {
@@ -202,6 +206,33 @@ public final class CreatorExceptions {
     /** {@link #maskToken()} for the LIVE keep list, so a changed list rescans a page too. */
     static String liveKeepToken() {
         return liveKeep().token;
+    }
+
+    static String liveHiddenToken() {
+        return liveHidden().token;
+    }
+
+    static Set<String> hiddenLiveNames() {
+        return liveHidden().exact;
+    }
+
+    static boolean hidesLiveHost(Aweme item) {
+        Set<String> names = hiddenLiveNames();
+        return !names.isEmpty() && (CreatorIdentity.of(item).namedIn(names) || anyOwnerNamed(LiveFilter.rooms(item), names));
+    }
+
+    static boolean hidesLiveCard(Object cell) {
+        Set<String> names = hiddenLiveNames();
+        return !names.isEmpty() && anyOwnerNamed(LiveFilter.cellRooms(cell), names);
+    }
+
+    private static Names liveHidden() {
+        String source = Settings.LIVE_HIDDEN_CREATORS.get();
+        Names found = currentLiveHidden;
+        if (found != null && found.source.equals(source)) return found;
+        found = new Names(source, parse(source), "LiveHidden");
+        currentLiveHidden = found;
+        return found;
     }
 
     private static Names liveKeep() {

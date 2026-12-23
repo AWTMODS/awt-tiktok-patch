@@ -30,6 +30,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.cleardisplay.RememberClearDisplayPatch;
+import app.morphe.extension.tiktok.feed.CollapsibleBar;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.preference.SettingsUi;
 import app.morphe.extension.tiktok.settings.preference.ShimmerTitle;
@@ -247,9 +248,10 @@ public final class SessionLockOverlay {
                 requestQuiet();
                 return;
             }
-            // The feed lock alone is stricter about what counts as the feed: a video opened from
-            // a message or a search is a page of the same activity, and it is not covered.
-            boolean onFeed = budgetHold ? FeedVisibility.isOnFeed(activity)
+            // A video opened from a message, a profile, search or a link is not covered by
+            // either: it is a page of the same activity or one of its own (#692). The feed lock
+            // alone is stricter about an unknown Home tab, which the budget takes for the feed.
+            boolean onFeed = budgetHold ? FeedLock.holdCoversFeedOn(activity)
                     : FeedLock.coversFeedOn(activity);
             if (!onFeed) {
                 // Messages, profiles and search still work, which the panel says in as many
@@ -652,8 +654,9 @@ public final class SessionLockOverlay {
     private static int marginUnder(ViewGroup root, View bar) {
         root.getLocationOnScreen(ROOT_POSITION);
         bar.getLocationOnScreen(NAVIGATION_POSITION);
+        // A bar put away by its arrow keeps its place here (#766): the arrow stands in it.
         int margin = ROOT_POSITION[1] + root.getHeight() - root.getPaddingBottom()
-                - NAVIGATION_POSITION[1];
+                - NAVIGATION_POSITION[1] + Math.round(CollapsibleBar.slideOf(bar));
         return margin >= bar.getHeight() && margin < root.getHeight() / 3 ? margin : 0;
     }
 

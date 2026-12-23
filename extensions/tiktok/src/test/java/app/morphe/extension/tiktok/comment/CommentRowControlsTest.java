@@ -54,10 +54,10 @@ public class CommentRowControlsTest {
         Object cache = ReflectionHelpers.getStaticField(CommentTools.class, "RESOURCE_IDS");
         Map<String, Integer> ids = ReflectionHelpers.getField(cache, "ids");
         ids.put(activity.getPackageName() + ":tv_like_count", 0x7f000103);
-        ids.put(activity.getPackageName() + ":48.2.1:lij", 0x7f000101);
-        ids.put(activity.getPackageName() + ":48.2.1:o14", 0x7f000102);
-        ids.put(activity.getPackageName() + ":48.2.1:k45", AVATAR_ID);
-        ids.put(activity.getPackageName() + ":48.2.1:or0", HEART_ID);
+        ids.put(activity.getPackageName() + ":48.3.3:llh", 0x7f000101);
+        ids.put(activity.getPackageName() + ":48.3.3:o4j", 0x7f000102);
+        ids.put(activity.getPackageName() + ":48.3.3:k79", AVATAR_ID);
+        ids.put(activity.getPackageName() + ":48.3.3:oue", HEART_ID);
         ReflectionHelpers.<Map<View, ?>>getStaticField(CommentTools.class, "CELL_COMMENTS").clear();
         ReflectionHelpers.<Set<String>>getStaticField(CommentTools.class, "IN_FLIGHT").clear();
         ReflectionHelpers.<Set<String>>getStaticField(CommentTools.class, "BLOCKED_UIDS").clear();
@@ -90,6 +90,69 @@ public class CommentRowControlsTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
 
+    @Test public void hiddenCountsAreGoneAtBindBeforeAnyPostedTaskRuns() {
+        Settings.HIDE_COMMENT_LIKE_COUNT.save(true);
+        CommentTools.registerCommentCell(row, new Manager());
+        assertEquals(View.GONE, count.getVisibility());
+        count.setVisibility(View.VISIBLE);
+        layOut();
+        assertEquals(View.GONE, count.getVisibility());
+    }
+
+    @Test public void ownCountsFollowTheNewAuthorBeforeOldPostedCallbacksRun() {
+        String previous = CommentTools.signedInUserIdForTests;
+        Settings.HIDE_COMMENT_LIKE_COUNT.save(true);
+        Settings.KEEP_OWN_COMMENT_LIKE_COUNT.save(true);
+        try {
+            CommentTools.signedInUserIdForTests = "312";
+            Comment own = new Comment();
+            own.getUser().uid = "312";
+            CommentTools.registerCommentCell(row, new Manager());
+            assertEquals(View.GONE, count.getVisibility());
+            CommentTools.registerCommentCell(row, own);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(View.VISIBLE, count.getVisibility());
+            CommentTools.signedInUserIdForTests = "";
+            CommentTools.registerCommentCell(row, own);
+            assertEquals(View.GONE, count.getVisibility());
+            CommentTools.signedInUserIdForTests = "200";
+            bind();
+            layOut();
+            assertEquals(View.VISIBLE, count.getVisibility());
+            count.setVisibility(View.GONE);
+            CommentTools.registerCommentCell(row, own);
+            bind();
+            assertEquals("a count already gone belongs to TikTok", View.GONE, count.getVisibility());
+        } finally {
+            Settings.KEEP_OWN_COMMENT_LIKE_COUNT.resetToDefault();
+            CommentTools.signedInUserIdForTests = previous;
+        }
+    }
+
+    @Test public void aNativeZeroCountOnMyNextCommentStaysGone() {
+        String previous = CommentTools.signedInUserIdForTests;
+        Settings.HIDE_COMMENT_LIKE_COUNT.save(true);
+        Settings.KEEP_OWN_COMMENT_LIKE_COUNT.save(true);
+        try {
+            CommentTools.signedInUserIdForTests = "123";
+            bind();
+            assertEquals(View.GONE, count.getVisibility());
+            CommentTools.signedInUserIdForTests = "200";
+            Comment own = new Comment();
+            own.diggCount = 0;
+            count.setVisibility(View.GONE);
+            CommentTools.registerCommentCell(row, own);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(View.GONE, count.getVisibility());
+            count.setVisibility(View.VISIBLE);
+            layOut();
+            assertEquals(View.VISIBLE, count.getVisibility());
+        } finally {
+            Settings.KEEP_OWN_COMMENT_LIKE_COUNT.resetToDefault();
+            CommentTools.signedInUserIdForTests = previous;
+        }
+    }
+
     @Test public void bothStayWithTheSwitchesOff() {
         bind();
         assertEquals(View.VISIBLE, count.getVisibility());
@@ -108,6 +171,26 @@ public class CommentRowControlsTest {
         bind();
         assertEquals(View.VISIBLE, count.getVisibility());
         assertEquals(View.GONE, thumbsDown.getVisibility());
+    }
+
+    /**
+     * #667: where TikTok's comment_share_expose_revamp gate is on, its own or Share any comment's,
+     * the thumbs down's box holds the share arrow and Dislike is in the long-press menu. Hide the
+     * thumbs down took the box anyway, and with it the Share that Share any comment brought back.
+     */
+    @Test public void hideTheThumbsDownLeavesTheBoxWhereTikTokPutShareInIt() {
+        Settings.HIDE_COMMENT_DISLIKE.save(true);
+        try {
+            ShareAnyComment.shareGate("comment_share_expose_revamp", 1);
+            bind();
+            assertEquals("the share arrow went with the thumbs down", View.VISIBLE, thumbsDown.getVisibility());
+
+            ShareAnyComment.shareGate("comment_share_expose_revamp", 0);
+            bind();
+            assertEquals("a thumbs down still goes", View.GONE, thumbsDown.getVisibility());
+        } finally {
+            ShareAnyComment.shareGate("comment_share_expose_revamp", 0);
+        }
     }
 
     /**
@@ -308,6 +391,7 @@ public class CommentRowControlsTest {
     @SuppressWarnings("unused")
     public static final class Comment {
         private final User user = new User();
+        public long diggCount = 179;
 
         Comment() {
             user.uid = "200";

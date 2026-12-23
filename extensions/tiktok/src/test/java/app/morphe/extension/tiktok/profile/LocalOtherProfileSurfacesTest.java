@@ -92,6 +92,32 @@ public class LocalOtherProfileSurfacesTest {
         }
     }
 
+    /** Stands in for TikTok's UrlModel: a picture's addresses, made empty and filled through its setters. */
+    public static final class PictureModel {
+        java.util.List<String> urlList;
+        String uri, urlKey;
+
+        public PictureModel() {}
+
+        PictureModel(String address) {
+            urlList = java.util.Collections.singletonList(address);
+            uri = address;
+            urlKey = address;
+        }
+
+        public void setUrlList(java.util.List<String> urlList) {
+            this.urlList = urlList;
+        }
+
+        public void setUri(String uri) {
+            this.uri = uri;
+        }
+
+        public void setUrlKey(String urlKey) {
+            this.urlKey = urlKey;
+        }
+    }
+
     private ActivityController<Activity> owner;
     private Activity activity;
     private Context context;
@@ -214,6 +240,45 @@ public class LocalOtherProfileSurfacesTest {
         idle();
         assertSame(stock, row.getForeground());
         assertNull(message.getForeground());
+    }
+
+    @Test public void aKeptPictureShowsInTheTopBarOfAChatWhoseAccountBlockedYou() throws Exception {
+        // TikTok puts its Account not found picture there and runs no avatar loader.
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        LocalOtherProfilesTest.AvatarComponent bar = new LocalOtherProfilesTest.AvatarComponent(activity);
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        assertNull("nothing kept yet", bar.getForeground());
+
+        keepAvatar();
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        assertTrue(overlayOn(bar).round);
+
+        // The bar reused for someone else, or for your own account, shows TikTok's.
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser("1234"));
+        assertNull(bar.getForeground());
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        overlayOn(bar);
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser("me"));
+        assertNull(bar.getForeground());
+
+        // Pause Hushfeed and the switch off show TikTok's.
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        overlayOn(bar);
+        PausedProcess.set(true);
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        assertNull(bar.getForeground());
+        PausedProcess.set(false);
+        Settings.LOCAL_OTHER_PROFILES.save(false);
+        LocalOtherProfiles.onBlockedChatAvatar(bar, new ChatUser(NASA));
+        assertNull(bar.getForeground());
+
+        // No view, or no account, is left alone.
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        LocalOtherProfiles.onBlockedChatAvatar(null, new ChatUser(NASA));
+        LocalOtherProfiles.onBlockedChatAvatar("not a view", new ChatUser(NASA));
+        LocalOtherProfiles.onBlockedChatAvatar(bar, null);
+        assertNull(bar.getForeground());
+        assertTrue(String.join(" ", HookStatus.report()).contains(LocalOtherProfiles.FAMILY + ": "));
     }
 
     // ---- the names ----
@@ -449,6 +514,61 @@ public class LocalOtherProfileSurfacesTest {
         assertEquals("Stars", LocalOtherProfileNames.chatTitle(new TextView(activity), new ChatUser(NASA), "NASA"));
     }
 
+    @Test public void aVideoSentInAChatShowsTheSharersKeptNameAndPicture() throws Exception {
+        // The bar over it shows the sharer's picture and name, and its reply box says Message and that name.
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        com.ss.android.ugc.aweme.profile.model.User nasa = user(NASA);
+        nasa.nickname = "NASA";
+        PictureModel tiktoks = new PictureModel("https://p16.example.com/nasa.jpeg");
+        assertEquals("nothing kept yet", "NASA", LocalOtherProfileNames.sharerName(nasa, "NASA"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(nasa, "NASA", tiktoks));
+
+        saveNames("Space Agency", "space");
+        keepAvatar();
+        assertEquals("Space Agency", LocalOtherProfileNames.sharerName(nasa, "NASA"));
+        Object shown = LocalOtherProfiles.sharerAvatar(nasa, "NASA", tiktoks);
+        assertTrue("a copy of TikTok's own kind of model: " + shown, shown instanceof PictureModel);
+        PictureModel picture = (PictureModel) shown;
+        String address = LocalOtherProfiles.pictureAddress(LocalOtherProfiles.file(context, NASA, Picture.AVATAR));
+        assertEquals(java.util.Collections.singletonList(address), picture.urlList);
+        assertEquals(address, picture.uri);
+        assertEquals(address, picture.urlKey);
+        assertEquals("file", android.net.Uri.parse(address).getScheme());
+        assertEquals("TikTok's model keeps its address", "https://p16.example.com/nasa.jpeg", tiktoks.uri);
+        assertEquals(java.util.Collections.singletonList("https://p16.example.com/nasa.jpeg"), tiktoks.urlList);
+        assertEquals("and the sharer keeps the real name", "NASA", nasa.nickname);
+
+        // A name that isn't the sharer's means the bar was handed someone else, so it's left alone.
+        assertEquals("Bob", LocalOtherProfileNames.sharerName(nasa, "Bob"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(nasa, "Bob", tiktoks));
+        // Your own video and someone with nothing kept stay TikTok's.
+        com.ss.android.ugc.aweme.profile.model.User me = user("me");
+        me.nickname = "Me";
+        assertEquals("Me", LocalOtherProfileNames.sharerName(me, "Me"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(me, "Me", tiktoks));
+        com.ss.android.ugc.aweme.profile.model.User bob = user("1234");
+        bob.nickname = "Bob";
+        assertEquals("Bob", LocalOtherProfileNames.sharerName(bob, "Bob"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(bob, "Bob", tiktoks));
+        // No sharer, no name or no picture, and a model with no setters, are handed back as they came.
+        assertEquals("NASA", LocalOtherProfileNames.sharerName(null, "NASA"));
+        assertNull(LocalOtherProfileNames.sharerName(nasa, null));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(null, "NASA", tiktoks));
+        assertNull(LocalOtherProfiles.sharerAvatar(nasa, "NASA", null));
+        Object odd = new Object();
+        assertSame(odd, LocalOtherProfiles.sharerAvatar(nasa, "NASA", odd));
+
+        // Pause Hushfeed and the switch off show TikTok's.
+        PausedProcess.set(true);
+        assertEquals("NASA", LocalOtherProfileNames.sharerName(nasa, "NASA"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(nasa, "NASA", tiktoks));
+        PausedProcess.set(false);
+        Settings.LOCAL_OTHER_PROFILES.save(false);
+        assertEquals("NASA", LocalOtherProfileNames.sharerName(nasa, "NASA"));
+        assertSame(tiktoks, LocalOtherProfiles.sharerAvatar(nasa, "NASA", tiktoks));
+        assertTrue(String.join(" ", HookStatus.report()).contains(LocalOtherProfiles.FAMILY + ": "));
+    }
+
     @Test public void theEditorKeepsTheNameAndUsername() {
         Settings.LOCAL_OTHER_PROFILES.save(true);
         AlertDialog dialog = openEditor();
@@ -599,4 +719,82 @@ public class LocalOtherProfileSurfacesTest {
     private static void idle() {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
+
+    @Test public void chatCardSubstitutesOnlyEditedCountsBeforeFormatting() {
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        ChatUser user = new ChatUser(NASA);
+        Map<Metric, String> kept = fields("1200");
+        kept.put(Metric.FOLLOWING, "0");
+        assertEquals(SaveResult.SAVED, LocalOtherProfiles.saveProfile(NASA, kept, names("Space Agency", "")));
+        assertEquals(0, LocalOtherProfileNames.chatFollowing(user, 37));
+        assertEquals(1200, LocalOtherProfileNames.chatFollowers(user, 16));
+        assertEquals(16, LocalOtherProfileNames.chatFollowers(new ChatUser("1234"), 16));
+        assertEquals(16, LocalOtherProfileNames.chatFollowers(null, 16));
+        assertEquals("Space Agency", LocalOtherProfileNames.chatTitle(null, user, "NASA"));
+        assertEquals(SaveResult.SAVED, LocalOtherProfiles.saveProfile(NASA, fields("6000"), names("", "")));
+        assertEquals(37, LocalOtherProfileNames.chatFollowing(user, 37));
+        assertEquals(6000, LocalOtherProfileNames.chatFollowers(user, 16));
+        PausedProcess.set(true);
+        assertEquals(16, LocalOtherProfileNames.chatFollowers(user, 16));
+        PausedProcess.set(false);
+        Settings.LOCAL_OTHER_PROFILES.save(false);
+        assertEquals(16, LocalOtherProfileNames.chatFollowers(user, 16));
+    }
+
+    public static final class GreetingMessage {
+        private final long sender;
+        GreetingMessage(long sender) { this.sender = sender; }
+        public long getSender() { return sender; }
+    }
+
+    @Test public void theOpenedGreetingShowsTheSavedNameOnlyForItsOwnSenderAndCard() {
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        Object viewer = new Object();
+        String card = new String("same contents");
+        String other = new String("same contents");
+        GreetingMessage message = new GreetingMessage(Long.parseLong(NASA));
+        saveNames("Space Agency", "space");
+        LocalOtherProfileNames.openGreeting(viewer, card, message);
+        assertEquals("Space Agency", LocalOtherProfileNames.greetingSender(viewer, card, "NASA"));
+        assertEquals("NASA", LocalOtherProfileNames.greetingSender(viewer, other, "NASA"));
+        assertEquals("NASA", LocalOtherProfileNames.greetingSender(new Object(), card, "NASA"));
+        assertEquals(Long.parseLong(NASA), message.getSender());
+        saveNames("Stars", "");
+        assertEquals("Stars", LocalOtherProfileNames.greetingSender(viewer, card, "NASA"));
+        PausedProcess.set(true);
+        assertEquals("NASA", LocalOtherProfileNames.greetingSender(viewer, card, "NASA"));
+        PausedProcess.set(false);
+        Settings.LOCAL_OTHER_PROFILES.save(false);
+        assertEquals("NASA", LocalOtherProfileNames.greetingSender(viewer, card, "NASA"));
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        LocalOtherProfileNames.openGreeting(viewer, card, new GreetingMessage(1234));
+        assertEquals("Bob", LocalOtherProfileNames.greetingSender(viewer, card, "Bob"));
+        LocalOtherProfileNames.openGreeting(viewer, card, message);
+        LocalOtherProfileNames.openGreeting(viewer, card, null);
+        assertEquals("Bob", LocalOtherProfileNames.greetingSender(viewer, card, "Bob"));
+    }
+
+    @Test public void blockedChatUsesTheLocalNicknameBeforeFormattingTheNotice() {
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        ChatUser user = new ChatUser(NASA);
+        saveNames("Space Agency", "space");
+        assertEquals("Space Agency", LocalOtherProfileNames.chatTitle(null, user, "NASA"));
+        assertEquals("Bob", LocalOtherProfileNames.chatTitle(null, new ChatUser("1234"), "Bob"));
+        assertEquals("NASA", LocalOtherProfileNames.chatTitle(null, null, "NASA"));
+        assertEquals("Me", LocalOtherProfileNames.chatTitle(null, new ChatUser("me"), "Me"));
+        assertEquals("Space Agency", LocalOtherProfileNames.chatTitle(null, user, null));
+    }
+
+    @Test public void reusingAConversationCardDoesNotCarryOverALocalName() {
+        Settings.LOCAL_OTHER_PROFILES.save(true);
+        TextView text = new TextView(activity);
+        saveNames("Space Agency", "space");
+        text.setText(LocalOtherProfileNames.chatTitle(text, new ChatUser(NASA), "User"));
+        assertEquals("Space Agency", text.getText().toString());
+        text.setText(LocalOtherProfileNames.chatTitle(text, new ChatUser("1234"), "Bob"));
+        assertEquals(SaveResult.SAVED, LocalOtherProfiles.saveProfile(NASA, fields(""), names("Stars", "")));
+        idle();
+        assertEquals("Bob", text.getText().toString());
+    }
+
 }

@@ -10,12 +10,14 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.LogBufferManager;
 import app.morphe.extension.tiktok.Utils;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
+import app.morphe.extension.tiktok.ghostmode.LiveUnseenRoomBar;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -58,9 +60,11 @@ public final class LiveFeedFilter {
     static final String SPONSORED = "sponsored";
     static final String VERIFIED = "verified creator";
     static final String GAMING = "gaming";
+    static final String BATTLE = "battle";
     static final String CATEGORY = "hidden category";
     static final String VIEWERS = "viewers";
     static final String FOLLOWERS = "followers";
+    static final String MINUTES_LIVE = "minutes live";
 
     /** The id of TikTok's Gaming LIVE category, the room's hashtag. */
     static final long GAMING_HASHTAG_ID = 5;
@@ -122,9 +126,12 @@ public final class LiveFeedFilter {
         PAGES.incrementAndGet();
         boolean followRow = isFollowRow(requestType);
         if (followRow) FOLLOW_ROW_PAGES.incrementAndGet();
-        if (!Settings.LIVE_FEED_FILTER.get()) return items;
         try {
-            Rules rules = followRow ? Rules.blockedCreatorsOnly() : Rules.fromSettings();
+            boolean filtering = Settings.LIVE_FEED_FILTER.get();
+            Set<String> hiddenHosts = CreatorExceptions.hiddenLiveNames();
+            if (!filtering && hiddenHosts.isEmpty()) return items;
+            Rules rules = !filtering ? new Rules() : followRow ? Rules.blockedCreatorsOnly() : Rules.fromSettings();
+            rules.hiddenHosts = hiddenHosts;
             String[] reasons = new String[items.size()];
             int rooms = 0;
             int roomsKept = 0;
@@ -218,6 +225,7 @@ public final class LiveFeedFilter {
     @Nullable
     static String reason(LiveRoom room, Rules rules) {
         CreatorIdentity who = CreatorIdentity.of(room.uid, room.secUid, room.handle, room.nickname);
+        if (who.namedIn(rules.hiddenHosts)) return BLOCKED_CREATOR;
         if (rules.creators && AdvancedFeedRules.blocks(who)) return BLOCKED_CREATOR;
         if (!rules.titleWords.isEmpty() && KeywordRules.anyMatches(rules.titleWords, room.title)) return TITLE_WORD;
         if (rules.shopping && room.shopping) return SHOPPING;
@@ -226,10 +234,14 @@ public final class LiveFeedFilter {
         if (rules.anySubjective() && CreatorExceptions.excepted(who)) return null;
         if (rules.verified && room.verified()) return VERIFIED;
         if (rules.gaming && room.gaming) return GAMING;
+        if (rules.battles && room.battle) return BATTLE;
         if (!rules.categories.isEmpty() && KeywordRules.anyMatches(rules.categories, room.categoryText())) return CATEGORY;
         // A count TikTok didn't send keeps the room: an unknown is not a small number.
         if (room.viewers >= 0 && (room.viewers < rules.minViewers || room.viewers > rules.maxViewers)) return VIEWERS;
         if (room.followers >= 0 && (room.followers < rules.minFollowers || room.followers > rules.maxFollowers)) return FOLLOWERS;
+        if (room.minutesLive >= 0 && (room.minutesLive < rules.minMinutes || room.minutesLive > rules.maxMinutes)) {
+            return MINUTES_LIVE;
+        }
         return null;
     }
 
@@ -238,24 +250,30 @@ public final class LiveFeedFilter {
         Logger.printDebug(() -> "LIVE room " + room.id + " @" + room.handle
                 + (reason == null ? " kept" : " hidden: " + reason)
                 + "; viewers " + room.viewers + ", followers " + room.followers
+                + ", minutes live " + (room.minutesLive < 0 ? "unknown" : String.valueOf(room.minutesLive))
                 + ", verified " + (room.verifiedBy == null ? "no" : "by " + room.verifiedBy)
                 + ", gaming " + room.gaming + ", shopping " + room.shopping + ", sponsored " + room.sponsored
+                + ", battle " + room.battle
                 + ", categories " + room.categories + ", title " + (room.title == null ? "none" : '"' + room.title + '"'));
     }
 
     /** The settings as they stand for one page. */
     static final class Rules {
         boolean creators;
+        Set<String> hiddenHosts = Set.of();
         List<KeywordRules.Rule> titleWords = new ArrayList<>();
         boolean shopping;
         boolean sponsored;
         boolean verified;
         boolean gaming;
+        boolean battles;
         List<KeywordRules.Rule> categories = new ArrayList<>();
         long minViewers;
         long maxViewers = Long.MAX_VALUE;
         long minFollowers;
         long maxFollowers = Long.MAX_VALUE;
+        long minMinutes;
+        long maxMinutes = Long.MAX_VALUE;
 
         static Rules fromSettings() {
             Rules rules = new Rules();
@@ -268,6 +286,7 @@ public final class LiveFeedFilter {
             rules.sponsored = Settings.LIVE_HIDE_SPONSORED.get();
             rules.verified = Settings.LIVE_HIDE_VERIFIED.get();
             rules.gaming = Settings.LIVE_HIDE_GAMING.get();
+            rules.battles = Settings.LIVE_HIDE_BATTLES.get();
             // Parsed here rather than cached: the cache holds one list, the caption words above.
             String categories = Settings.LIVE_HIDDEN_CATEGORIES.get();
             if (!categories.trim().isEmpty()) rules.categories = KeywordRules.parse(categories);
@@ -277,6 +296,9 @@ public final class LiveFeedFilter {
             long[] followers = Utils.parseMinMax(Settings.LIVE_MIN_MAX_FOLLOWERS);
             rules.minFollowers = followers[0];
             rules.maxFollowers = followers[1];
+            long[] minutes = Utils.parseMinMax(Settings.LIVE_MIN_MAX_MINUTES);
+            rules.minMinutes = minutes[0];
+            rules.maxMinutes = minutes[1];
             return rules;
         }
 
@@ -289,16 +311,19 @@ public final class LiveFeedFilter {
         }
 
         boolean anySubjective() {
-            return verified || gaming || !categories.isEmpty()
+            return verified || gaming || battles || !categories.isEmpty()
                     || minViewers > 0 || maxViewers != Long.MAX_VALUE
-                    || minFollowers > 0 || maxFollowers != Long.MAX_VALUE;
+                    || minFollowers > 0 || maxFollowers != Long.MAX_VALUE
+                    || minMinutes > 0 || maxMinutes != Long.MAX_VALUE;
         }
     }
 
     /**
      * What one room says about itself, read once. A count TikTok didn't send is -1. A feed room's
-     * start_time and create_time, and its owner's create_time, all read 0 on 47.0.3, so neither a
-     * running time nor an account age rule would have anything to go on.
+     * start_time and create_time, and its owner's create_time, all read 0 on 47.0.3, so an account
+     * age rule has nothing to go on. How long the room has been on comes from its ID instead,
+     * which carries the time the room was made in its top 32 bits (#57), the way the host's pill
+     * over a LIVE watched unseen times it.
      */
     static final class LiveRoom {
         long id;
@@ -313,18 +338,27 @@ public final class LiveFeedFilter {
         @Nullable String title;
         final List<String> categories = new ArrayList<>();
         boolean gaming;
+        boolean battle;
         boolean shopping;
         boolean sponsored;
+        /** Whole minutes since the room started, or -1 when neither its start time nor its ID says. */
+        long minutesLive = -1;
 
         String categoryText() {
             return String.join("\n", categories);
         }
 
         static LiveRoom of(Object room) {
+            return of(room, System.currentTimeMillis());
+        }
+
+        static LiveRoom of(Object room, long nowMs) {
             LiveRoom live = new LiveRoom();
             live.id = number(room, "id");
             live.title = text(room, "title");
             live.viewers = number(room, "userCount");
+            long started = LiveUnseenRoomBar.startedAtMs(room, nowMs);
+            if (started > 0 && started <= nowMs) live.minutesLive = (nowMs - started) / 60_000L;
 
             Object owner = Reflect.readField(room, "owner");
             if (owner != null) {
@@ -368,6 +402,25 @@ public final class LiveFeedFilter {
             live.gaming = number(room, "isGame") > 0 || tagged || gameCategoryTitle != null
                     || number(detail, "gameTagId") > 0
                     || number(hashtag, "id") == GAMING_HASHTAG_ID || "Gaming".equalsIgnoreCase(hashtagTitle);
+
+            // TikTok labels a linked room manual_pk only with a rival, a battle ID and
+            // one of these two statuses. Ordinary co-hosts and multi-guest rooms share the link.
+            Object link = Reflect.readField(room, "linkMicInfoGson");
+            if (number(link, "channelId") > 0 && number(link, "rivalAnchorId") > 0) {
+                Object battle = Reflect.readField(link, "battleInfo");
+                Object setting = Reflect.readField(battle, "setting");
+                long status = number(setting, "status");
+                long start = number(setting, "startTimeMs");
+                long end = number(setting, "endTimeMs");
+                // Some live matches carry only a start and a duration, including overtime.
+                // With no clock fields at all, use the room's own live status.
+                long duration = number(setting, "duration");
+                boolean expired = (end > 0 && end <= nowMs)
+                        || (start > 0 && duration > 0 && (nowMs - start) / 1000 - duration
+                        >= Math.max(0, number(setting, "extraDurationSecond")));
+                live.battle = number(battle, "battleId") > 0 && (status == 1 || status == 3)
+                        && start <= nowMs && !expired;
+            }
 
             Object commerce = Reflect.readField(room, "commerceStruct");
             Object shopTags = Reflect.readField(room, "ecommerceRoomTags");

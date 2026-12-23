@@ -129,7 +129,7 @@ internal fun com.android.tools.smali.dexlib2.iface.instruction.Instruction.isMod
 /**
  * Where a list the reader opened from a grid becomes the list TikTok's profile model plays: a
  * collection, or another grid handing its loaded videos to the video page (X.0OfL.LJIIL on 47.1.4,
- * called through X.0FQL from the collection click and one other grid). It copies the grid's list
+ * called through X.0OfJ from the collection click and one other grid). It copies the grid's list
  * into the model's FeedItemList with setItems, then writes the paging on it. That FeedItemList
  * carries no profile uid and no profile parse saw it, so its getItems read ran the main feed's
  * rules (#135). R8 names the class and method; the shape and the maxCursor write name it.
@@ -162,7 +162,7 @@ internal object OpenedListFillFingerprint : Fingerprint(
  * The Following feed's loader: the static method that builds a `FollowFeedList` from the request
  * and reads its items back. It took the request and a cache on 47.5.3 (`LX/0NMJ;->LIZ`) and
  * five on 47.6.3 (`LX/0NHh;->LIZ`, a tag, a cursor and a count joining), and four on 47.7.2
- * (`LX/1Q8g;->LIZ`, the cache gone), so only
+ * (`LX/1Q5B;->LIZ`, the cache gone), so only
  * "more than one" is asked of the parameter list. The one-argument cache lookup beside it also
  * reads the items, but never logs the "feed" it was asked for.
  */
@@ -326,7 +326,7 @@ internal fun Method.countColdStartFeedItemListStores(): Int =
 /**
  * Whether a cache method holds as many cold-start stores as the filter takes: one to four for the
  * golden or the offline step on its own, or all five where R8 inlined both steps and the
- * orchestrator into one method (48.2.1's `X/08JZ.LJI`).
+ * orchestrator into one method (48.2.3's `X/08JZ.LJI`).
  */
 internal fun Method.holdsColdStartStores(): Boolean =
     countColdStartFeedItemListStores().let { it in 1..4 || it == COLD_START_STORES }
@@ -355,7 +355,7 @@ internal fun MethodReference.coldStartCall(): String =
 /**
  * The static calls [orchestrator] makes to methods answering a flag, the golden and the offline
  * method aside: where R8 outlines one of the orchestrator's own stores. 47.9.2 moved the cold
- * cache's parse and store into `LX/03PA;->LIZIZ(Ljava/lang/String;)Z`, which stores the parsed list
+ * cache's parse and store into `LX/04jO;->LIZIZ(Ljava/lang/String;)Z`, which stores the parsed list
  * and answers whether one came back, the same hit flag the orchestrator branches on. A caller keeps
  * the ones whose method holds a FeedItemList store.
  */
@@ -675,7 +675,7 @@ internal const val DYNAMIC_PATCH_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/discove
 internal const val LYNX_SSR_INFO_DESCRIPTOR = "Lcom/ss/android/ugc/aweme/search/pages/result/topsearch/core/model/LynxSSRInfo;"
 
 /**
- * The Top results list's own Lynx card holder binding a card's data into its row (LX/0PS0;->P5
+ * The Top results list's own Lynx card holder binding a card's data into its row (LX/0J8X;->P5
  * on 47.0.3, called by the results adapter's bind). The Short Drama block is bound here: TikTok
  * builds it from a streamed chunk's patches and slots it into the adapter, past the result list
  * [SearchResultRequestIdFingerprint] filters. Named by the real types among its eleven parameters:
@@ -885,7 +885,7 @@ internal object TakoFeedTriggerBindFingerprint : Fingerprint(
 /**
  * The roof variant of the feed-level Tako trigger, which sits above the normal trigger and
  * covers the same slot from the "roof" layout position. Same (VideoItemParams)V pattern. Gone on
- * 48.2.1, which keeps only the normal trigger.
+ * 48.3.3, which keeps only the normal trigger.
  */
 internal object TakoFeedTriggerRoofBindFingerprint : Fingerprint(
     definingClass = "Lcom/ss/android/ugc/aweme/feed/assem/tikbot/TakoTriggerRoof;",
@@ -896,37 +896,59 @@ internal object TakoFeedTriggerRoofBindFingerprint : Fingerprint(
     },
 )
 
-private const val TAKO_RIGHT_BOTTOM_ENTRANCE = "Lcom/ss/android/ugc/aweme/tako/otherpage/feed/mainentrance/ui/"
+private const val TAKO_CORNER = "Lcom/ss/android/ugc/aweme/tako/otherpage/feed/mainentrance/"
+internal const val TAKO_CELL = "${TAKO_CORNER}ui/TakoRightBottomInCellEntrance;"
+internal const val TAKO_OPT = "${TAKO_CORNER}opt/TakoRightBottomFixedEntranceOpt;"
 
 /**
  * The Tako bubble at the bottom right of a feed video (discussion #115), a component of its own
- * in the Tako package rather than the tikbot button or the ask bar. TikTok draws it from one of
- * two subclasses of a shared base: the fixed one that stays put while the pager scrolls and the
- * one inside each cell. Each binds through a single {@code (VideoItemParams)V} method that only
+ * in the Tako package rather than the tikbot button or the ask bar. The original fixed and
+ * in-cell entrances share a base. Each binds through a single {@code (VideoItemParams)V} method that only
  * tells the entrance's view model whether to show (Mr on 47.1.4), and each launches the
  * coroutine that applies that answer from {@code onViewCreated}, right after the base lays out.
  */
 internal object TakoRightBottomFixedEntranceBindFingerprint : Fingerprint(
-    definingClass = "${TAKO_RIGHT_BOTTOM_ENTRANCE}TakoRightBottomFixedEntrance;",
+    definingClass = "${TAKO_CORNER}ui/TakoRightBottomFixedEntrance;",
     returnType = "V",
     parameters = listOf("Lcom/ss/android/ugc/aweme/feed/model/VideoItemParams;"),
 )
 
 internal object TakoRightBottomInCellEntranceBindFingerprint : Fingerprint(
-    definingClass = "${TAKO_RIGHT_BOTTOM_ENTRANCE}TakoRightBottomInCellEntrance;",
+    definingClass = TAKO_CELL,
     returnType = "V",
     parameters = listOf("Lcom/ss/android/ugc/aweme/feed/model/VideoItemParams;"),
 )
 
 internal object TakoRightBottomFixedEntranceCreatedFingerprint : Fingerprint(
-    definingClass = "${TAKO_RIGHT_BOTTOM_ENTRANCE}TakoRightBottomFixedEntrance;",
+    definingClass = "${TAKO_CORNER}ui/TakoRightBottomFixedEntrance;",
     name = "onViewCreated",
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
 )
 
 internal object TakoRightBottomInCellEntranceCreatedFingerprint : Fingerprint(
-    definingClass = "${TAKO_RIGHT_BOTTOM_ENTRANCE}TakoRightBottomInCellEntrance;",
+    definingClass = TAKO_CELL,
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;"),
+)
+
+/** 48.3.3's second entrance binds the item itself, casting it from Object at entry. */
+internal object TakoRightBottomOptBindFingerprint : Fingerprint(
+    definingClass = TAKO_OPT,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    custom = { method, _ ->
+        method.implementation?.instructions?.firstOrNull()?.let {
+            it.opcode == Opcode.CHECK_CAST &&
+                it.getReference<com.android.tools.smali.dexlib2.iface.reference.TypeReference>()?.type ==
+                    "Lcom/ss/android/ugc/aweme/feed/model/VideoItemParams;"
+        } == true
+    },
+)
+
+internal object TakoRightBottomOptCreatedFingerprint : Fingerprint(
+    definingClass = TAKO_OPT,
     name = "onViewCreated",
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
@@ -1418,7 +1440,7 @@ internal object Lemon8CardRequestFingerprint : Fingerprint(
 )
 
 /**
- * The full-screen "people you may know" card's request builder (#478), X.07lI.LIZLLL(List, X) on
+ * The full-screen "people you may know" card's request builder (#478), X.07ao.LIZLLL(List, X) on
  * 47.9.3: it reads the last round's card results and answers a one-item list asking for card
  * type 49 (FEED_REC_USER_BIG_CARD, drawn by TTRecUserBigCardViewHolder), or an empty list when
  * TikTok's experiment is off. Its log line names the flow index it asks at.
@@ -1473,7 +1495,7 @@ internal object ShareGuideFingerprint : Fingerprint(
  * search is narrowed by the page's log_pb read, which about fifteen methods make on each build.
  *
  * <p>48.1.3 ({@code LX/0NO4;->LJLIIL}) added an object between that int and the mask, so whatever
- * follows the booleans may be an int or an object. 48.2.1 ({@code LX/0RZv;->LJLIL}) also puts a
+ * follows the booleans may be an int or an object. 48.3.3 ({@code LX/0Uyx;->LJLIIL}) also puts a
  * long and two more booleans after the first four, so past the first boolean any of those follow.
  */
 internal object LiveDrawRoomPageFingerprint : Fingerprint(
@@ -1526,10 +1548,10 @@ internal object RecUserCardSurfaceFingerprint : Fingerprint(
     strings = listOf("friend_recommend_card"),
 )
 
-internal object ProfileAdResponseReadFingerprint : Fingerprint(
+internal class ProfileAdResponseReadFingerprint(val response: String) : Fingerprint(
     filters = listOf(
         fieldAccess(
-            definingClass = PROFILE_AD_RESPONSE_DESCRIPTOR,
+            definingClass = response,
             name = "awemeList",
             type = "Ljava/util/List;",
         ),

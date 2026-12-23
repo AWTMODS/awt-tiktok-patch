@@ -125,6 +125,18 @@ public final class RegionSpoof {
         return COUNTRIES.contains(code.toUpperCase(Locale.ROOT));
     }
 
+    /** Blank selects the country default. String.trim() also removes controls such as NUL. */
+    public static boolean validTimeZoneSetting(String value) {
+        return trimZoneSpaces(value).isEmpty() || validTimeZone(value);
+    }
+
+    private static String trimZoneSpaces(String value) {
+        int first = 0, end = value.length();
+        while (first < end && Character.isSpaceChar(value.charAt(first))) first++;
+        while (end > first && Character.isSpaceChar(value.charAt(end - 1))) end--;
+        return value.substring(first, end);
+    }
+
     public static boolean validTimeZone(String value) {
         return timeZoneName(value) != null;
     }
@@ -136,9 +148,9 @@ public final class RegionSpoof {
      * an offset never follows daylight saving anyway.
      */
     @Nullable
-    private static String timeZoneName(@Nullable String value) {
+    public static String timeZoneName(@Nullable String value) {
         if (value == null) return null;
-        String typed = value.trim().replace(' ', '_');
+        String typed = trimZoneSpaces(value).replace(' ', '_');
         if (typed.isEmpty()) return null;
         for (String id : TimeZone.getAvailableIDs()) {
             if (id.equalsIgnoreCase(typed)) return id;

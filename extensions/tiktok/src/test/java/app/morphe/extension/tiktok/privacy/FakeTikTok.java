@@ -52,7 +52,7 @@ final class FakeTikTok {
                 @Query("count") int count, @Query("scene") int scene, @Query("creator_id") String creator);
 
         /**
-         * The profile's Reposts tab's own list request, in 48.2.1's shape: the same path with the
+         * The profile's Reposts tab's own list request, in 48.3.3's shape: the same path with the
          * tab's scene, carrier types and experiment flags, and two parameters without a name.
          */
         @Get("tiktok/v1/upvote/item/list")
@@ -256,13 +256,32 @@ final class FakeTikTok {
         public Call doGet(boolean addCommonParam, int maxLength, String url, Map<String, String> query,
                 List<Object> headers, Object extraInfo) {
             account.log("doGet " + url + " " + query + (addCommonParam ? "" : " without the app's query"));
+            if (account.dropping.getAsBoolean()) return new Call(null, Account.dropped());
+            if ("/aweme/v1/notice/multi/".equals(url)) return new Call(new RenamedResponse(account.noticeList(query)));
+            if ("/tiktok/notice/system_notice_box/v1/".equals(url)) {
+                try {
+                    org.json.JSONObject group = new org.json.JSONObject(query.get("group"));
+                    account.systemGets.add(group);
+                    return new Call(new RenamedResponse(account.systemPages.get(group.optString("cursor", ""))));
+                } catch (org.json.JSONException failure) {
+                    throw new AssertionError(failure);
+                }
+            }
             return new Call(new RenamedResponse(account.commentHistory(url, query)));
         }
 
         public Call doPost(int maxLength, String url, Map<String, String> query, Map<String, String> fields,
                 List<Object> headers, Object extraInfo) {
-            account.log("doPost " + url + " " + fields);
-            if ("/aweme/v1/commit/follow/user/".equals(url)) return new Call(new RenamedResponse(account.unfollow(fields)));
+            account.log("doPost " + url + " " + fields + (query.isEmpty() ? "" : " query " + query));
+            if (account.dropping.getAsBoolean()) return new Call(null, Account.dropped());
+            if ("/aweme/v1/notice/del/".equals(url)) {
+                if (!fields.isEmpty()) throw new AssertionError("a notice delete has no form: " + fields);
+                return new Call(new RenamedResponse(account.deleteNotice(query.get("notice_id"))));
+            }
+            if ("/aweme/v1/commit/follow/user/".equals(url)) {
+                return new Call(new RenamedResponse("1".equals(fields.get("type"))
+                        ? account.follow(fields) : account.unfollow(fields)));
+            }
             Object answer = account.commentDeleteAnswers.get(fields.get("cid"));
             if (answer instanceof RuntimeException) return new Call(null, (RuntimeException) answer);
             if (answer != null) return new Call(new RenamedResponse(answer));
@@ -368,7 +387,7 @@ final class FakeTikTok {
         }
     }
 
-    /** The upvote_scene 48.2.1's Reposts tab sends on your own profile (its MY_UPVOTE_TAB). */
+    /** The upvote_scene 48.3.3's Reposts tab sends on your own profile (its MY_UPVOTE_TAB). */
     static final int OWN_REPOSTS_TAB = 201;
 
     /** The reposts list body. */
@@ -443,10 +462,21 @@ final class FakeTikTok {
         final List<String> posts = new ArrayList<>();
         /** Your comments, newest first, as the comment history lists them. */
         final List<String> comments = new ArrayList<>();
+        /** Your Activity page's notifications, newest first, each made a minute before the one above. */
+        final List<String> notices = new ArrayList<>();
+        final Map<String, String> systemPages = new java.util.HashMap<>();
+        boolean activityUnavailable;
+        final List<org.json.JSONObject> systemGets = new ArrayList<>();
+        /** When each notification was made, by nid, in seconds. */
+        final Map<String, Long> noticeTimes = new java.util.concurrent.ConcurrentHashMap<>();
+        /** What deleting a notification answers instead of deleting it, by nid, as a JSON body. */
+        final Map<String, String> noticeDeleteAnswers = new java.util.concurrent.ConcurrentHashMap<>();
         /** The accounts you follow, by the id an unfollow names them with. */
         final List<String> following = new ArrayList<>();
         /** The follow status the unfollow answers with; 0 is the unfollow taking. */
         volatile int followStatusAfterUnfollow;
+        /** The follow status a follow answers with; 1 is the follow taking, below 0 leaves it out. */
+        volatile int followStatusAfterFollow = 1;
         final List<String> requests = new ArrayList<>();
         volatile String refuse;
         volatile boolean refuseUnavailable;
@@ -471,8 +501,23 @@ final class FakeTikTok {
          * one not here lists 1763000000.
          */
         final Map<String, Long> made = new java.util.concurrent.ConcurrentHashMap<>();
+        /**
+         * Comments with no text, by id: "sticker" or "audio" lists that flag the way 48.3.3's history
+         * does, anything else (a photo) neither.
+         */
+        final Map<String, String> media = new java.util.concurrent.ConcurrentHashMap<>();
         /** When another account reposted each listed video, which is never yours to go by. */
         volatile long othersRepostTime = 1_749_200_000L;
+        /**
+         * Whether TikTok drops the requests sent through its general request service now, as its
+         * network layer does once the app has been in the background a minute (48.1.3 X.0K8u).
+         */
+        volatile java.util.function.BooleanSupplier dropping = () -> false;
+
+        /** What TikTok's network layer fails a dropped request with. */
+        static RuntimeException dropped() {
+            return new IllegalStateException("X.0GrL: Drop background requests when went background for 1 minutes");
+        }
 
         /**
          * What the Reposts tab adds to its list request on your own profile. Only a list asked
@@ -522,6 +567,58 @@ final class FakeTikTok {
             return this;
         }
 
+        Account withNotices(int count, long newest) {
+            for (int index = 0; index < count; index++) {
+                notices.add("n" + index);
+                noticeTimes.put("n" + index, newest - index * 60L);
+            }
+            return this;
+        }
+
+        /**
+         * The Activity page's list as notice/multi answers it: the asked-for group's notifications
+         * older than max_time (all of them for 0), a page of the size asked for, with the oldest
+         * one's time as min_time for the next page.
+         */
+        String noticeList(Map<String, String> query) {
+            if (activityUnavailable) return "{}";
+            if (!"0".equals(query.get("scenario"))) throw new AssertionError("scenario " + query);
+            org.json.JSONObject asked;
+            try {
+                asked = new org.json.JSONArray(query.get("group_list")).getJSONObject(0);
+            } catch (org.json.JSONException notAList) {
+                throw new AssertionError("group_list " + query.get("group_list"));
+            }
+            int group = asked.optInt("group");
+            long maxTime = asked.optLong("max_time");
+            int count = asked.optInt("count");
+            List<String> older = new ArrayList<>();
+            synchronized (notices) {
+                for (String nid : notices) {
+                    if (maxTime == 0 || noticeTimes.get(nid) < maxTime) older.add(nid);
+                }
+            }
+            List<String> shown = older.subList(0, Math.min(count, older.size()));
+            StringBuilder list = new StringBuilder();
+            long oldest = 0;
+            for (String nid : shown) {
+                if (list.length() > 0) list.append(',');
+                long time = noticeTimes.get(nid);
+                oldest = time;
+                list.append("{\"nid\":\"").append(nid).append("\",\"type\":31,\"create_time\":").append(time).append('}');
+            }
+            return "{\"status_code\":0,\"notice_lists\":[{\"group\":" + group + ",\"notice_list\":[" + list
+                    + "],\"has_more\":" + (older.size() > shown.size()) + ",\"min_time\":" + oldest
+                    + ",\"max_time\":" + maxTime + "}]}";
+        }
+
+        String deleteNotice(String nid) {
+            String answer = noticeDeleteAnswers.get(nid);
+            if (answer != null) return answer;
+            Status status = remove(notices, nid);
+            return "{\"status_code\":" + status.status_code + "}";
+        }
+
         void log(String request) {
             synchronized (requests) {
                 requests.add(request);
@@ -548,7 +645,11 @@ final class FakeTikTok {
             for (String cid : page(comments, offset, count)) {
                 if (list.length() > 0) list.append(',');
                 long time = made.getOrDefault(cid, 1_763_000_000L);
-                list.append("{\"cid\":\"").append(cid).append("\",\"text\":\"said ").append(cid).append('"')
+                String kind = media.get(cid);
+                list.append("{\"cid\":\"").append(cid).append("\",\"text\":\"")
+                        .append(kind == null ? "said " + cid : "").append('"')
+                        .append(kind == null ? "" : ",\"has_sticker\":" + "sticker".equals(kind)
+                                + ",\"has_audio\":" + ("audio".equals(kind) ? 1 : 0))
                         .append(time > 0 ? ",\"create_time\":" + time : "").append('}');
             }
             return "{\"status_code\":0,\"comment_list\":[" + list + "],"
@@ -563,6 +664,21 @@ final class FakeTikTok {
             String who = fields.containsKey("sec_user_id") ? fields.get("sec_user_id") : fields.get("user_id");
             Status status = remove(following, who);
             return "{\"status_code\":" + status.status_code + ",\"follow_status\":" + followStatusAfterUnfollow + "}";
+        }
+
+        /**
+         * TikTok's follow, the unfollow's form with type 1: the account joins {@link #following}
+         * unless it's {@link #refuse}, and the answer carries {@link #followStatusAfterFollow},
+         * or no follow_status at all while that's negative.
+         */
+        String follow(Map<String, String> fields) {
+            String who = fields.containsKey("sec_user_id") ? fields.get("sec_user_id") : fields.get("user_id");
+            if (who != null && who.equals(refuse)) return "{\"status_code\":2096,\"status_msg\":\"Slow down\"}";
+            synchronized (following) {
+                following.add(who);
+            }
+            return followStatusAfterFollow < 0 ? "{\"status_code\":0}"
+                    : "{\"status_code\":0,\"follow_status\":" + followStatusAfterFollow + "}";
         }
 
         String deleteComment(String url, Map<String, String> fields) {

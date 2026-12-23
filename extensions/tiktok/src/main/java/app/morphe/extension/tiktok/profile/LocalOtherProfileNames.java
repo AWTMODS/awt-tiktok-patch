@@ -15,7 +15,9 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.profile.LocalOtherProfiles.Name;
+import app.morphe.extension.tiktok.profile.LocalProfileCounts.Metric;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -24,10 +26,10 @@ import java.util.WeakHashMap;
 
 /**
  * A display name and @username kept on this phone for someone else's profile (#599), drawn where
- * TikTok shows that account's name: the profile's header and top bar, its Inbox row and the
- * chat's title. Only the text on screen changes. TikTok's own models keep the real name and
- * @username, so a mention, a share, a copied name or link and a search still carry those, and
- * other people see them.
+ * TikTok shows that account's name: the profile's header and top bar, its Inbox row, the chat's
+ * title and the bar over a video they sent you. Only the text on screen changes. TikTok's own
+ * models keep the real name and @username, so a mention, a share, a copied name or link and a
+ * search still carry those, and other people see them.
  *
  * <p>Each hook hands back the text TikTok should show and remembers the view it went to, so a
  * name saved or cleared in the editor shows at once where it's already on screen.
@@ -97,7 +99,7 @@ public final class LocalOtherProfileNames {
     }
 
     /**
-     * The name at the top of someone else's profile and in its top bar on 48.2.1, which
+     * The name at the top of someone else's profile and in its top bar on 48.3.3, which
      * ProfileInfoOtherNicknameProtocol and its top bar twin bind (the renderers {@link #profileName}
      * hooks draw only your own). Handed over where the server's describe text, the profile's
      * nickname and the empty case meet, before TikTok measures and sets the text ({@code root} is
@@ -143,15 +145,99 @@ public final class LocalOtherProfileNames {
         }
     }
 
-    /** The name over a one-to-one chat, with the chat's IMUser. Never throws. */
-    public static String chatTitle(View text, Object user, String name) {
+    /** Chat title or profile card. The blocked notice formats the name before it has a view. */
+    public static String chatTitle(@Nullable View text, Object user, String name) {
         try {
             HookStatus.bound(LocalOtherProfiles.FAMILY, "chat title");
-            return contactName(text, Reflect.string(user, "getUid", "uid"), name);
+            String uid = Reflect.string(user, "getUid", "uid");
+            if (text == null) {
+                String kept = LocalOtherProfiles.name(uid, Name.NAME);
+                return kept == null ? name : kept;
+            }
+            return contactName(text, uid, name);
         } catch (Throwable error) {
             Logger.printException(() -> "Local edits on other profiles: could not show a chat title", error);
             return name;
         }
+    }
+
+    /**
+     * The name on the bar over a video someone sent you in a chat, as TikTok builds the bar's state
+     * (VideoExposeSharerInformationVM): the video's sharer and their nickname. The bar shows it and
+     * its reply box reads "Message" and this name. Left as is when the nickname isn't the sharer's.
+     * Never throws.
+     */
+    public static String sharerName(Object sharer, String name) {
+        try {
+            HookStatus.bound(LocalOtherProfiles.FAMILY, "sharer name");
+            if (sharer == null || name == null || !name.equals(Reflect.string(sharer, "getNickname", "nickname"))) return name;
+            String uid = Reflect.string(sharer, "getUid", "uid");
+            if (!LocalOtherProfiles.otherAccount(uid)) return name;
+            return display(uid, Name.NAME, name);
+        } catch (Throwable error) {
+            Logger.printException(() -> "Local edits on other profiles: could not show a sharer's name", error);
+            return name;
+        }
+    }
+
+    /** The chat card abbreviates both counts and selects plurals after these two reads. */
+    public static int chatFollowing(Object user, int original) {
+        return chatCount(user, Metric.FOLLOWING, original);
+    }
+
+    public static int chatFollowers(Object user, int original) {
+        return chatCount(user, Metric.FOLLOWERS, original);
+    }
+
+    private static int chatCount(Object user, Metric metric, int original) {
+        try {
+            if (!LocalOtherProfiles.enabled()) return original;
+            Number kept = LocalOtherProfiles.count(Reflect.string(user, "getUid", "uid"), metric);
+            return kept == null ? original : kept.intValue();
+        } catch (Throwable error) {
+            Logger.printException(() -> "Local edits on other profiles: could not show a chat count", error);
+            return original;
+        }
+    }
+
+    // The viewer gets the card later, without its message. Two cards with identical text
+    // compare equal even when sent by different people. Match the instance, never the text.
+    private static final Map<Object, Greeting> GREETINGS = new WeakHashMap<>();
+
+    private static final class Greeting {
+        final WeakReference<Object> card;
+        final String uid;
+
+        Greeting(Object card, String uid) {
+            this.card = new WeakReference<>(card);
+            this.uid = uid;
+        }
+    }
+
+    public static synchronized void openGreeting(Object viewer, Object card, Object message) {
+        try {
+            GREETINGS.remove(viewer);
+            if (!LocalOtherProfiles.enabled() || viewer == null || card == null || message == null) return;
+            Object sender = Reflect.invoke(message, "getSender");
+            if (sender instanceof Long && (Long) sender > 0) {
+                GREETINGS.put(viewer, new Greeting(card, sender.toString()));
+            }
+        } catch (Throwable error) {
+            Logger.printException(() -> "Local edits on other profiles: could not identify a greeting's sender", error);
+        }
+    }
+
+    /** Only the read-only sender field of the viewer, never the editor, recipient or body. */
+    public static synchronized String greetingSender(Object viewer, Object card, String original) {
+        try {
+            Greeting greeting = GREETINGS.get(viewer);
+            if (greeting != null && card != null && greeting.card.get() == card) {
+                return display(greeting.uid, Name.NAME, original);
+            }
+        } catch (Throwable error) {
+            Logger.printException(() -> "Local edits on other profiles: could not show a greeting's sender", error);
+        }
+        return original;
     }
 
     // ---- the older profile header ----

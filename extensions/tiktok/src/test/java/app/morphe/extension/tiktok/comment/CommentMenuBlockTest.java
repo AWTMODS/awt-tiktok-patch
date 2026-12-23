@@ -5,10 +5,18 @@
 package app.morphe.extension.tiktok.comment;
 
 import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
+import android.os.Looper;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.PausedProcess;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.SignedInUser;
 import app.morphe.extension.tiktok.blockauthor.BlockAuthorService;
@@ -60,6 +68,8 @@ public class CommentMenuBlockTest {
 
     public static final class UserComment extends Comment {
         public final User user;
+        public Sticker stickerStruct;
+        public List<Object> replyComments;
 
         UserComment(String cid, User user) {
             super(cid, false);
@@ -67,6 +77,178 @@ public class CommentMenuBlockTest {
         }
 
         public User getUser() { return user; }
+    }
+
+    public static final class Sticker {
+        public String id;
+        public String stickerEnterMethod;
+        Sticker(String id) { this.id = id; }
+    }
+
+    private static UserComment sticker(String cid, String author, String id) {
+        UserComment comment = new UserComment(cid, user(author));
+        comment.stickerStruct = new Sticker(id);
+        return comment;
+    }
+
+    private static BooleanSetting toggle(String key) {
+        BooleanSetting setting = (BooleanSetting) Setting.getSettingFromPath(key);
+        assertNotNull(key, setting);
+        assertFalse(setting.defaultValue);
+        return setting;
+    }
+
+    @Test public void stickerBlockHidesOnlyThatStickerAndUndoRestoresItWithoutBlockingTheAuthor() {
+        BooleanSetting block = toggle("block_sticker_from_comment");
+        StringSetting ids = (StringSetting) Setting.getSettingFromPath("blocked_sticker_ids");
+        assertNotNull(ids);
+        Settings.BLOCK_FROM_COMMENT_MENU.save(false);
+        UserComment target = sticker("1", "200", "s12");
+        Panel panel = new Panel(target);
+        String key = "hushfeed_block_sticker";
+        try {
+            assertNull(keyed(CommentMenuBlock.items(panel, menu()), key));
+            block.save(true);
+            assertEquals(2, CommentMenuBlock.panelGate(CommentMenuBlock.PANEL_GATE, 3));
+            assertNull(keyed(CommentMenuBlock.items(new Panel(new UserComment("3", user("200"))), menu()), key));
+            assertNull(keyed(CommentMenuBlock.items(new Panel(sticker("4", "200", "0")), menu()), key));
+            assertNull(keyed(CommentMenuBlock.items(new Panel(sticker("5", "100", "s12")), menu()), key));
+            Row old = keyed(CommentMenuBlock.items(panel, menu()), key);
+            assertNotNull(old);
+            target.stickerStruct = new Sticker("s123");
+            old.click.invoke();
+            assertEquals("", ids.get());
+            target.stickerStruct = new Sticker("s12");
+            View cell = new View(activity);
+            CommentTools.registerCommentCell(cell, target);
+            Row row = keyed(CommentMenuBlock.items(panel, menu()), key);
+            assertEquals("Block this sticker", row.label);
+            row.click.invoke();
+            row.click.invoke();
+            assertEquals("s12", ids.get());
+            assertTrue(requests.isEmpty());
+            assertTrue(CommentDeleteVM.POSTED.isEmpty());
+            assertEquals(View.GONE, cell.getVisibility());
+            assertEquals(1, undos.size());
+            UserComment other = sticker("2", "200", "s123");
+            UserComment own = sticker("6", "100", "s12");
+            other.replyComments = new ArrayList<>(Arrays.asList(sticker("7", "300", "s12"), own));
+            CommentMediaFilterTest.ItemList page = new CommentMediaFilterTest.ItemList(
+                    new ArrayList<>(Arrays.asList(other, target)));
+            CommentTools.onCommentListLoaded(page);
+            assertEquals(List.of(other), page.items);
+            assertEquals(List.of(own), other.replyComments);
+            ids.save("s12,s123");
+            undos.get(0).run();
+            assertEquals("s123", ids.get());
+            assertEquals(View.VISIBLE, cell.getVisibility());
+            page.items.add(target);
+            CommentTools.onCommentListLoaded(page);
+            assertEquals(List.of(target), page.items);
+        } finally {
+            block.resetToDefault();
+            ids.resetToDefault();
+        }
+    }
+
+    enum Tab { FAV_STICKER, POPULAR_STICKER, SYSTEM_EMOJI, SET_STICKERS }
+
+    static final class TrendingItem {
+        final Base stickerBase;
+        TrendingItem(long id, String thirdPartyId) { stickerBase = new Base(id, thirdPartyId); }
+    }
+
+    static final class Base {
+        final Long id;
+        final String thirdPartyStickerId;
+        Base(long id, String external) { this.id = id; thirdPartyStickerId = external; }
+    }
+
+    @Test public void theTabIsAProjectionAndTrendingFollowsLoadedPagesAndRecycledRows() {
+        BooleanSetting hideTab = toggle("hide_trending_sticker_tab");
+        BooleanSetting hideComments = toggle("hide_trending_sticker_comments");
+        List<Tab> tabs = List.of(Tab.FAV_STICKER, Tab.POPULAR_STICKER, Tab.SYSTEM_EMOJI, Tab.SET_STICKERS);
+        UserComment popular = sticker("1", "200", "123");
+        UserComment external = sticker("2", "200", "Animated1");
+        UserComment samePrefix = sticker("3", "200", "1234");
+        UserComment sameLetters = sticker("4", "200", "animated1");
+        UserComment mine = sticker("5", "100", "123");
+        try {
+            assertSame(tabs, StickerFilter.panelTabs(tabs));
+            hideTab.save(true);
+            assertEquals(List.of(Tab.FAV_STICKER, Tab.SYSTEM_EMOJI, Tab.SET_STICKERS), StickerFilter.panelTabs(tabs));
+            assertEquals(4, tabs.size());
+            hideComments.save(true);
+            View cell = new View(activity);
+            CommentTools.registerCommentCell(cell, popular);
+            assertEquals(View.VISIBLE, cell.getVisibility());
+            StickerFilter.trendingPage(List.of(new TrendingItem(123, null)), 0);
+            assertEquals(View.GONE, cell.getVisibility());
+            CommentTools.registerCommentCell(cell, samePrefix);
+            assertEquals(View.VISIBLE, cell.getVisibility());
+            StickerFilter.trendingPage(List.of(new TrendingItem(0, "Animated1")), 20);
+            CommentMediaFilterTest.ItemList page = new CommentMediaFilterTest.ItemList(
+                    new ArrayList<>(Arrays.asList(popular, external, samePrefix, sameLetters, mine)));
+            CommentTools.onCommentListLoaded(page);
+            assertEquals(Arrays.asList(samePrefix, sameLetters, mine), page.items);
+            PausedProcess.set(true);
+            assertSame(tabs, StickerFilter.panelTabs(tabs));
+            assertFalse(StickerFilter.matches(popular));
+            PausedProcess.set(false);
+            StickerFilter.trendingPage(List.of(new TrendingItem(987, null)), 0);
+            assertFalse(StickerFilter.matches(popular));
+            assertFalse(StickerFilter.matches(external));
+        } finally {
+            PausedProcess.set(false);
+            StickerFilter.trendingPage(List.of(), 0);
+            hideTab.resetToDefault();
+            hideComments.resetToDefault();
+        }
+    }
+
+    @Test public void aCachedPageWhileFilteringIsOffReplacesThePreviousTrendingList() {
+        BooleanSetting hide = toggle("hide_trending_sticker_comments");
+        UserComment previous = sticker("1", "200", "123");
+        UserComment current = sticker("2", "200", "Animated1");
+        try {
+            hide.save(true);
+            StickerFilter.trendingPage(List.of(new TrendingItem(123, null)), 0);
+            assertTrue(StickerFilter.matches(previous));
+            hide.save(false);
+            StickerFilter.trendingPage(List.of(new TrendingItem(0, " Animated1 ")), 0);
+            assertFalse(StickerFilter.matches(current));
+            hide.save(true);
+            assertFalse(StickerFilter.matches(previous));
+            assertTrue(StickerFilter.matches(current));
+        } finally {
+            StickerFilter.trendingPage(List.of(), 0);
+            hide.resetToDefault();
+        }
+    }
+
+    @Test public void trendingCommentsAreIndependentOfHidingTheTabAndKeepMyOwnStickers() {
+        BooleanSetting hideTab = toggle("hide_trending_sticker_tab");
+        BooleanSetting hideComments = toggle("hide_trending_sticker_comments");
+        UserComment popular = sticker("1", "200", "789");
+        popular.stickerStruct.stickerEnterMethod = "dm_popular_sticker_tab";
+        UserComment mine = sticker("2", "100", "789");
+        mine.stickerStruct.stickerEnterMethod = "dm_popular_sticker_tab";
+        UserComment other = sticker("3", "200", "456");
+        other.stickerStruct.stickerEnterMethod = "favourites";
+        CommentMediaFilterTest.ItemList page = new CommentMediaFilterTest.ItemList(
+                new ArrayList<>(Arrays.asList(popular, mine, other)));
+        try {
+            hideTab.save(true);
+            CommentTools.onCommentListLoaded(page);
+            assertEquals(3, page.items.size());
+            hideTab.save(false);
+            hideComments.save(true);
+            CommentTools.onCommentListLoaded(page);
+            assertEquals(Arrays.asList(mine, other), page.items);
+        } finally {
+            hideTab.resetToDefault();
+            hideComments.resetToDefault();
+        }
     }
 
     /** The menu's click callback and its second callback, both one-method interfaces. */
@@ -225,10 +407,57 @@ public class CommentMenuBlockTest {
         return found;
     }
 
+    /**
+     * #667: Send to is a row of TikTok's full menu. At 3 the share revamp opens a small popover
+     * without it, so holding a comment to share means never 3, plus the row's own gate from 1.
+     */
+    @Test public void holdingACommentToShareOpensTheFullMenuWithItsChatRow() {
+        String menu = "comment_share_expose_revamp";
+        String chat = "long_press_to_share_comment";
+        Settings.BLOCK_FROM_COMMENT_MENU.save(false);
+        Settings.COUNTRY_FROM_COMMENT_MENU.save(false);
+        boolean share = Settings.SHARE_ANY_COMMENT.get();
+        try {
+            Settings.COMMENT_SHARE_PANEL.save(true);
+            assertEquals("the full menu, not the popover", 2, CommentMenuBlock.panelGate(menu, 3));
+            for (int value : new int[]{0, 1, 2}) {
+                assertEquals("the button beside the heart is TikTok's", value, CommentMenuBlock.panelGate(menu, value));
+            }
+            assertEquals("Send to, after TikTok's check of the comment", 1, CommentMenuBlock.panelGate(chat, 0));
+            for (int value : new int[]{1, 2}) assertEquals(value, CommentMenuBlock.panelGate(chat, value));
+            assertEquals(0, CommentMenuBlock.panelGate("other", 0));
+            assertEquals(3, CommentMenuBlock.panelGate("other", 3));
+            assertEquals(3, CommentMenuBlock.panelGate(null, 3));
+
+            // Share any comment answers the same two gates, and either may be asked first.
+            Settings.SHARE_ANY_COMMENT.save(true);
+            for (String gate : new String[]{menu, chat}) {
+                for (int value : new int[]{0, 1, 2, 3}) {
+                    int answer = CommentMenuBlock.panelGate(gate, ShareAnyComment.shareGate(gate, value));
+                    assertEquals(answer, ShareAnyComment.shareGate(gate, CommentMenuBlock.panelGate(gate, value)));
+                    assertTrue(gate + " offers the share: " + answer, answer >= 1);
+                    if (menu.equals(gate)) assertTrue("never the popover: " + answer, answer < 3);
+                }
+            }
+
+            Settings.SHARE_ANY_COMMENT.save(false);
+            SettingsStatus.commentToolsEnabled = false;
+            assertEquals(3, CommentMenuBlock.panelGate(menu, 3));
+            assertEquals(0, CommentMenuBlock.panelGate(chat, 0));
+            SettingsStatus.commentToolsEnabled = true;
+            Settings.COMMENT_SHARE_PANEL.save(false);
+            assertEquals("off, the hold is TikTok's", 3, CommentMenuBlock.panelGate(menu, 3));
+            assertEquals(0, CommentMenuBlock.panelGate(chat, 0));
+        } finally {
+            Settings.COMMENT_SHARE_PANEL.resetToDefault();
+            Settings.SHARE_ANY_COMMENT.save(share);
+        }
+    }
+
     // ---- Show account country (#417) ----------------------------------------------------
 
     /**
-     * At 3, TikTok's comment share revamp opens a share-style panel the rows never reach (#417).
+     * At 3, TikTok's comment share revamp opens a small popover the rows never reach (#417).
      * 2 keeps its share button and brings the menu back, but only while a row is on.
      */
     @Test public void theShareStylePanelGivesWayToTheMenuWhileARowIsOn() {
@@ -406,6 +635,116 @@ public class CommentMenuBlockTest {
         assertSame(noReport, CommentMenuBlock.items(new Panel(new UserComment("c7", user("200"))), noReport));
         assertEquals(TOP | BOTTOM, ((Row) noReport.get(0)).style.corners);
         assertEquals(BOTTOM, ((Row) nativeRows.get(2)).style.corners);
+    }
+
+    private static final String ONLY = "hushfeed_only_commenter";
+    private static final String HIGHLIGHT = "hushfeed_highlight_commenter";
+
+    @Test public void oneSwitchAddsOnlyTheirCommentsAndHighlightAfterTheOtherRows() {
+        UserComment theirs = new UserComment("c1", user("200"));
+        Panel panel = new Panel(theirs);
+        assertNull(keyed(CommentMenuBlock.items(panel, menu()), ONLY));
+        Settings.FIND_COMMENTER.save(true);
+        try {
+            List<Object> stock = menu();
+            Row report = (Row) stock.get(2);
+            List<?> rows = CommentMenuBlock.items(panel, stock);
+            assertEquals(6, rows.size());
+            assertSame(owned(rows), rows.get(3));
+            Row only = (Row) rows.get(4);
+            Row highlight = (Row) rows.get(5);
+            assertEquals(ONLY, only.key);
+            assertEquals("Only comments by @commenter200", only.label);
+            assertEquals(HIGHLIGHT, highlight.key);
+            assertEquals("Highlight @commenter200", highlight.label);
+            assertEquals(0, only.style.corners);
+            assertEquals("the last one closes the group", BOTTOM, highlight.style.corners);
+            assertEquals(0, report.style.corners);
+
+            // Neither one acts on an account, so your own comment gets them, and so does signed out.
+            Settings.BLOCK_FROM_COMMENT_MENU.save(false);
+            assertEquals("the long press keeps the menu they are in", 2,
+                    CommentMenuBlock.panelGate(CommentMenuBlock.PANEL_GATE, 3));
+            assertNotNull(keyed(CommentMenuBlock.items(new Panel(new UserComment("c2", user("100"))), menu()), ONLY));
+            SignedInUser.idForTests = null;
+            List<?> signedOut = CommentMenuBlock.items(panel, menu());
+            assertNotNull(keyed(signedOut, ONLY));
+            assertNotNull(keyed(signedOut, HIGHLIGHT));
+            Settings.BLOCK_FROM_COMMENT_MENU.save(true);
+            assertNull(owned(CommentMenuBlock.items(panel, menu())));
+
+            // The list goes by username, so an account without one has nothing to put on it.
+            User nameless = user("300");
+            nameless.uniqueId = "";
+            nameless.nickname = "Sam";
+            List<?> named = CommentMenuBlock.items(new Panel(new UserComment("c3", nameless)), menu());
+            assertEquals("Only comments by Sam", keyed(named, ONLY).label);
+            assertNull(keyed(named, HIGHLIGHT));
+        } finally {
+            Settings.FIND_COMMENTER.resetToDefault();
+        }
+        assertNull(keyed(CommentMenuBlock.items(panel, menu()), ONLY));
+    }
+
+    @Test public void theirRowNarrowsTheOpenCommentsAndThenBringsThemBack() {
+        Settings.FIND_COMMENTER.save(true);
+        try {
+            UserComment theirs = new UserComment("c1", user("200"));
+            Panel panel = new Panel(theirs);
+            // No comment section on screen to narrow.
+            keyed(CommentMenuBlock.items(panel, menu()), ONLY).click.invoke();
+            assertEquals(List.of("Couldn't filter these comments. Open them again."), notices);
+
+            LinearLayout column = new LinearLayout(activity);
+            column.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout list = new LinearLayout(activity);
+            column.addView(list);
+            activity.setContentView(column);
+            View shown = new View(activity);
+            View stranger = new View(activity);
+            list.addView(shown);
+            list.addView(stranger);
+            CommentTools.registerCommentCell(shown, theirs);
+            CommentTools.registerCommentCell(stranger, new UserComment("c2", user("300")));
+            shadowOf(Looper.getMainLooper()).idle();
+
+            Row only = keyed(CommentMenuBlock.items(panel, menu()), ONLY);
+            only.click.invoke();
+            assertEquals(View.VISIBLE, shown.getVisibility());
+            assertEquals(View.GONE, stranger.getVisibility());
+            assertNotNull(column.findViewWithTag(OneCommenter.BAR_TAG));
+
+            Row all = keyed(CommentMenuBlock.items(panel, menu()), ONLY);
+            assertEquals("Show all comments", all.label);
+            assertEquals("someone else's comment offers them instead", "Only comments by @commenter300",
+                    keyed(CommentMenuBlock.items(new Panel(new UserComment("c2", user("300"))), menu()), ONLY).label);
+            only.click.invoke();
+            assertEquals("a row answers one tap", View.GONE, stranger.getVisibility());
+            all.click.invoke();
+            assertEquals(View.VISIBLE, stranger.getVisibility());
+            assertNull(column.findViewWithTag(OneCommenter.BAR_TAG));
+            assertEquals("nothing more was said", 1, notices.size());
+            assertTrue("and TikTok was asked for nothing", requests.isEmpty() && lookups.isEmpty());
+        } finally {
+            OneCommenter.clear();
+            Settings.FIND_COMMENTER.resetToDefault();
+        }
+    }
+
+    @Test public void theHighlightRowPutsTheUsernameOnTheListAndTakesItOff() {
+        Settings.FIND_COMMENTER.save(true);
+        try {
+            Panel panel = new Panel(new UserComment("c1", user("200")));
+            keyed(CommentMenuBlock.items(panel, menu()), HIGHLIGHT).click.invoke();
+            assertEquals("commenter200", Settings.HIGHLIGHTED_COMMENTERS.get());
+            Row off = keyed(CommentMenuBlock.items(panel, menu()), HIGHLIGHT);
+            assertEquals("Stop highlighting @commenter200", off.label);
+            off.click.invoke();
+            assertEquals("", Settings.HIGHLIGHTED_COMMENTERS.get());
+        } finally {
+            Settings.HIGHLIGHTED_COMMENTERS.resetToDefault();
+            Settings.FIND_COMMENTER.resetToDefault();
+        }
     }
 
     @Test public void aTapBlocksTheCommenterTakesTheirCommentsOutAndUndoUnblocks() {

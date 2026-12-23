@@ -27,6 +27,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -59,20 +60,22 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * #159: a LIVE panel's views inflate through its own (dark) LIVE overlay, applied with force,
  * only while Dark LIVE panels is on and its context is in dark mode, and only for themed dialogs
- * and sheet pages. The daily ranking, its guide and every fragment under them inflate through the
- * light overlay TikTok's own answer gives the ranking, also with force, the ranking's plain list
- * fragments included, and over a room the switch darkened that overlay goes over the room's theme
- * as it was before the dark app theme, which the ranking's tab strip reads its colors through
- * too, and the rows LIVE's list binders make for a list there come from the list's own light
- * context, as does the info icon a list's bottom row tints. Everything else gets TikTok's
- * inflater back untouched.
+ * and sheet pages. A stock panel (the ranking's guide) and every fragment under it inflate through
+ * the light overlay TikTok's own answer gives it, also with force, plain list fragments included,
+ * and over a room the switch darkened that overlay goes over the room's theme as it was before the
+ * dark app theme, which a tab strip under it reads its colors through too, and the rows LIVE's list
+ * binders make for a list there come from the list's own light context, as does the info icon a
+ * list's bottom row tints. The daily ranking is a dark panel on a black sheet since #159 came back
+ * (2026-12-12). Everything else gets TikTok's inflater back untouched.
  * Under the same conditions a LIVE room takes TikTok's dark app theme with force over its own light
  * one, so TikTok's generic sheets over a room open dark too, and the profile card's bio view takes
  * the link color, since its link is drawn in the view's own text color, and the card's labels
@@ -254,28 +257,26 @@ public class LivePanelThemeTest {
         return page;
     }
 
-    @Test public void theDailyRankingKeepsTikToksLightLiveTheme() {
+    @Test public void theRankingGuideKeepsTikToksLightLiveTheme() {
         LayoutInflater tiktok = LayoutInflater.from(dark);
-        assertSame("the switch starts off", tiktok, LivePanelTheme.darkLivePanel(stock(new RankListDialog()), tiktok));
+        assertSame("the switch starts off", tiktok, LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), tiktok));
 
         Settings.DARK_LIVE_PANELS.save(true);
         int lightText = textColor(new ContextThemeWrapper(dark, OVERLAY));
-        RankListDialog daily = stock(new RankListDialog());
+        PopularityRankingEducationDialog daily = stock(new PopularityRankingEducationDialog());
         LayoutInflater ranking = LivePanelTheme.darkLivePanel(daily, tiktok);
         // TikTok's own answer picks the light overlay, which wins over the room's dark theme.
         assertNotSame(tiktok, ranking);
         assertEquals(lightText, textColor(ranking.getContext()));
         assertTrue(textColor(dark) != textColor(ranking.getContext()));
-        assertSame("asked with the ranking's own context", room, daily.asked);
+        assertSame("asked with the guide's own context", room, daily.asked);
         assertTrue("the provider hook answers again afterwards", LiveControls.darkLivePanels(dark));
-        assertEquals("its first-time guide", lightText,
-            textColor(LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), tiktok).getContext()));
-        assertEquals("a ranking subclass", lightText,
-            textColor(LivePanelTheme.darkLivePanel(stock(new HourlyRanking()), tiktok).getContext()));
+        assertEquals("a guide subclass", lightText,
+            textColor(LivePanelTheme.darkLivePanel(stock(new SpotlightGuide()), tiktok).getContext()));
 
         // Its pages take their inflater from the room, so they're found by their parent fragment,
         // and the ranking is what's asked.
-        RankListDialog parent = stock(new RankListDialog());
+        PopularityRankingEducationDialog parent = stock(new PopularityRankingEducationDialog());
         assertEquals("a ranking page", lightText,
             textColor(LivePanelTheme.darkLivePanel(page(parent), tiktok).getContext()));
         assertSame("the page asks its ranking", room, parent.asked);
@@ -285,35 +286,35 @@ public class LivePanelThemeTest {
         // A dialog opened from a ranking page is an ordinary panel and keeps its own overlay.
         ShareDialog share = dialog();
         share.overlay = DARK_OVERLAY;
-        share.parent = page(stock(new RankListDialog()));
+        share.parent = page(stock(new PopularityRankingEducationDialog()));
         assertEquals("a dialog over the ranking's pages keeps its dark overlay, not the ranking's light one",
             textColor(new ContextThemeWrapper(dark, DARK_OVERLAY)), textColor(LivePanelTheme.darkLivePanel(share, tiktok).getContext()));
 
-        RankListDialog detached = stock(new RankListDialog());
+        PopularityRankingEducationDialog detached = stock(new PopularityRankingEducationDialog());
         detached.context = null;
         assertEquals("no context of its own", lightText, textColor(LivePanelTheme.darkLivePanel(detached, tiktok).getContext()));
         assertSame("asks with the inflater's", dark, detached.asked);
-        RankListDialog none = new RankListDialog();
+        PopularityRankingEducationDialog none = new PopularityRankingEducationDialog();
         none.context = room;
         assertSame("no overlay", tiktok, LivePanelTheme.darkLivePanel(none, tiktok));
-        RankListDialog outside = stock(new RankListDialog());
+        PopularityRankingEducationDialog outside = stock(new PopularityRankingEducationDialog());
         outside.lightOverlay = DARK_OVERLAY;
         assertSame("TikTok answering dark itself keeps its inflater", tiktok, LivePanelTheme.darkLivePanel(outside, tiktok));
         LayoutInflater day = LayoutInflater.from(light);
-        assertSame("light mode", day, LivePanelTheme.darkLivePanel(stock(new RankListDialog()), day));
+        assertSame("light mode", day, LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), day));
 
         ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess", ClassParameter.from(boolean.class, true));
-        assertSame("paused", tiktok, LivePanelTheme.darkLivePanel(stock(new RankListDialog()), tiktok));
-        assertSame("a page, paused", tiktok, LivePanelTheme.darkLivePanel(page(stock(new RankListDialog())), tiktok));
+        assertSame("paused", tiktok, LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), tiktok));
+        assertSame("a page, paused", tiktok, LivePanelTheme.darkLivePanel(page(stock(new PopularityRankingEducationDialog())), tiktok));
         ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess", ClassParameter.from(boolean.class, false));
         SettingsStatus.liveControlsEnabled = false;
-        assertSame("without the patch", tiktok, LivePanelTheme.darkLivePanel(stock(new RankListDialog()), tiktok));
+        assertSame("without the patch", tiktok, LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), tiktok));
     }
 
     @Test public void aPlainFragmentUnderTheRankingTakesItsLightTheme() {
         LayoutInflater tiktok = LayoutInflater.from(dark);
         GiftList list = new GiftList();
-        list.parent = page(stock(new RankListDialog()));
+        list.parent = page(stock(new PopularityRankingEducationDialog()));
         assertSame("the switch starts off", tiktok, LivePanelTheme.darkLivePage(list, tiktok));
 
         Settings.DARK_LIVE_PANELS.save(true);
@@ -321,7 +322,7 @@ public class LivePanelThemeTest {
         LivePanelTheme.stockSeen = false;
         assertSame("before any ranking", tiktok, LivePanelTheme.darkLivePage(list, tiktok));
         assertEquals("no walk before any ranking", 0, list.asked);
-        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(stock(new RankListDialog()), tiktok));
+        assertNotSame(tiktok, LivePanelTheme.darkLivePanel(stock(new PopularityRankingEducationDialog()), tiktok));
         assertTrue("a ranking inflated", LivePanelTheme.stockSeen);
         // A plain fragment takes the room's inflater, so it's found by its parents too.
         LayoutInflater rows = LivePanelTheme.darkLivePage(list, tiktok);
@@ -329,12 +330,12 @@ public class LivePanelThemeTest {
         assertNotSame(tiktok, rows);
         assertEquals(textColor(new ContextThemeWrapper(dark, OVERLAY)), textColor(rows.getContext()));
         GiftList direct = new GiftList();
-        direct.parent = stock(new RankListDialog());
+        direct.parent = stock(new PopularityRankingEducationDialog());
         assertNotSame("right under the ranking", tiktok, LivePanelTheme.darkLivePage(direct, tiktok));
 
         // LIVE's themed fragments and dialogs have their own hook, so this one leaves them alone.
-        assertSame("a ranking page", tiktok, LivePanelTheme.darkLivePage(page(stock(new RankListDialog())), tiktok));
-        assertSame("the ranking", tiktok, LivePanelTheme.darkLivePage(stock(new RankListDialog()), tiktok));
+        assertSame("a ranking page", tiktok, LivePanelTheme.darkLivePage(page(stock(new PopularityRankingEducationDialog())), tiktok));
+        assertSame("the ranking", tiktok, LivePanelTheme.darkLivePage(stock(new PopularityRankingEducationDialog()), tiktok));
         assertSame("an ordinary panel", tiktok, LivePanelTheme.darkLivePage(dialog(), tiktok));
 
         GiftList elsewhere = new GiftList();
@@ -378,7 +379,7 @@ public class LivePanelThemeTest {
         GiftList other = new GiftList();
         other.parent = dialog();
         assertSame("a panel that wasn't darkened", tiktok, LivePanelTheme.darkLivePage(other, tiktok));
-        RankListDialog ranking = stock(new RankListDialog());
+        PopularityRankingEducationDialog ranking = stock(new PopularityRankingEducationDialog());
         ranking.parent = admin;
         GiftList under = new GiftList();
         under.parent = ranking;
@@ -421,6 +422,22 @@ public class LivePanelThemeTest {
         ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess", ClassParameter.from(boolean.class, true));
         assertSame("paused", tiktok, LivePanelTheme.darkLivePanel(page(admin), tiktok));
         ReflectionHelpers.callStaticMethod(Setting.class, "setPausedForProcess", ClassParameter.from(boolean.class, false));
+    }
+
+    @Test public void aPanelStillInTheRoomCanRecreateItsReleasedThemeForANewPage() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        ShareDialog admin = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+        LivePanelTheme.darkLivePanel(admin, tiktok);
+        java.util.Map<Object, java.lang.ref.WeakReference<Context>> panels =
+                ReflectionHelpers.getStaticField(LivePanelTheme.class, "DARK_PANELS");
+        panels.get(admin).clear();
+        LayoutInflater day = LayoutInflater.from(light);
+        assertSame(day, LivePanelTheme.darkLivePanel(page(admin), day));
+        LayoutInflater list = LivePanelTheme.darkLivePanel(page(admin), tiktok);
+        assertNotSame(tiktok, list);
+        assertEquals(textColor(new ContextThemeWrapper(dark, OVERLAY)), textColor(list.getContext()));
+        assertSame(list.getContext(), LivePanelTheme.darkLivePanel(page(admin), tiktok).getContext());
     }
 
     /** A LIVE page with its view, the way the moderator settings' lists sit under the panel. */
@@ -1021,7 +1038,7 @@ public class LivePanelThemeTest {
         // The room's setTheme can run again on the same activity; the copy from before the first pass stays.
         LivePanelTheme.darkLiveRoom(live, android.R.style.Theme_Black);
 
-        RankListDialog daily = stock(new RankListDialog());
+        PopularityRankingEducationDialog daily = stock(new PopularityRankingEducationDialog());
         daily.lightOverlay = PARTIAL_OVERLAY;
         daily.context = live;
         Context ranking = LivePanelTheme.darkLivePanel(daily, LayoutInflater.from(live)).getContext();
@@ -1132,7 +1149,7 @@ public class LivePanelThemeTest {
         RuntimeEnvironment.setQualifiers("+night");
         Activity live = room();
         int roomText = textColor(live);
-        RankListDialog daily = stock(new RankListDialog());
+        PopularityRankingEducationDialog daily = stock(new PopularityRankingEducationDialog());
         daily.lightOverlay = PARTIAL_OVERLAY;
         daily.context = live;
         RankPage page = page(daily);
@@ -1158,7 +1175,7 @@ public class LivePanelThemeTest {
 
         // Outside a room TikTok's own answer is already dark: no light overlay to put back, so even
         // a page with a view keeps the context it handed over.
-        RankListDialog outside = stock(new RankListDialog());
+        PopularityRankingEducationDialog outside = stock(new PopularityRankingEducationDialog());
         outside.lightOverlay = DARK_OVERLAY;
         RankPage outsidePage = page(outside);
         outsidePage.view = new View(new ContextThemeWrapper(live, OVERLAY));
@@ -1183,7 +1200,7 @@ public class LivePanelThemeTest {
         RuntimeEnvironment.setQualifiers("+night");
         Activity live = room();
         int roomText = textColor(live);
-        RankListDialog daily = stock(new RankListDialog());
+        PopularityRankingEducationDialog daily = stock(new PopularityRankingEducationDialog());
         daily.lightOverlay = PARTIAL_OVERLAY;
         daily.context = live;
         GiftList list = new GiftList();
@@ -1207,7 +1224,7 @@ public class LivePanelThemeTest {
         assertNotNull("no attach flag", LivePanelTheme.stockRow(recycler, layout, null));
         // A room the switch never darkened keeps no light theme, so its ranking takes the overlay alone, still stock.
         Activity plainRoom = room();
-        RankListDialog plain = stock(new RankListDialog());
+        PopularityRankingEducationDialog plain = stock(new PopularityRankingEducationDialog());
         plain.lightOverlay = PARTIAL_OVERLAY;
         plain.context = plainRoom;
         GiftList plainList = new GiftList();
@@ -1243,7 +1260,7 @@ public class LivePanelThemeTest {
         RuntimeEnvironment.setQualifiers("+night");
         Activity live = room();
         int roomText = textColor(live);
-        RankListDialog daily = stock(new RankListDialog());
+        PopularityRankingEducationDialog daily = stock(new PopularityRankingEducationDialog());
         daily.lightOverlay = PARTIAL_OVERLAY;
         daily.context = live;
         GiftList list = new GiftList();
@@ -1558,21 +1575,27 @@ public class LivePanelThemeTest {
         assertEquals(PopularityRankingEducationDialog.class.getName(), LivePanelTheme.RANK_GUIDE);
         assertTrue(LivePanelTheme.isPanel(ShareDialog.class));
         assertTrue(!LivePanelTheme.isPanel(RoomFragment.class));
-        assertTrue(!LivePanelTheme.isPanel(RankListDialog.class));
+        // #159: the daily ranking is a dark panel now; only its guide on a fixed light image stays stock.
+        assertTrue("the daily ranking", LivePanelTheme.isPanel(RankListDialog.class));
+        assertTrue("a ranking subclass", LivePanelTheme.isPanel(HourlyRanking.class));
+        assertTrue(LivePanelTheme.fillPanel(RankListDialog.class));
         assertTrue(!LivePanelTheme.isPanel(PopularityRankingEducationDialog.class));
-        assertTrue("a ranking subclass stays stock too", !LivePanelTheme.isPanel(HourlyRanking.class));
+        assertTrue("a guide subclass stays stock too", !LivePanelTheme.isPanel(SpotlightGuide.class));
         assertTrue("a sheet page is a panel, not a themed page", LivePanelTheme.isPanel(LiveSheetFragment.class));
         assertTrue("a themed page isn't a panel", !LivePanelTheme.isPanel(RankPage.class));
-        RankListDialog ranking = new RankListDialog();
+        RankListDialog daily = new RankListDialog();
+        assertSame("the daily ranking isn't stock", null, LivePanelTheme.stockPanel(daily));
+        assertSame("nor are its pages", null, LivePanelTheme.stockPanel(page(daily)));
+        PopularityRankingEducationDialog ranking = new PopularityRankingEducationDialog();
         assertSame(ranking, LivePanelTheme.stockPanel(ranking));
-        HourlyRanking hourly = new HourlyRanking();
+        SpotlightGuide hourly = new SpotlightGuide();
         assertSame(hourly, LivePanelTheme.stockPanel(hourly));
-        assertSame("a page finds its ranking", ranking, LivePanelTheme.stockPanel(page(ranking)));
+        assertSame("a page finds its stock panel", ranking, LivePanelTheme.stockPanel(page(ranking)));
         assertSame(null, LivePanelTheme.stockPanel(dialog()));
         assertSame(null, LivePanelTheme.stockPanel(new RoomFragment()));
         ShareDialog share = dialog();
         share.parent = ranking;
-        assertSame("an ordinary panel over the ranking ends the walk", null, LivePanelTheme.stockPanel(share));
+        assertSame("an ordinary panel over a stock panel ends the walk", null, LivePanelTheme.stockPanel(share));
         RankPage loop = page(null);
         loop.parent = loop;
         assertSame("a parent loop ends", null, LivePanelTheme.stockPanel(loop));
@@ -1590,6 +1613,54 @@ public class LivePanelThemeTest {
             other.setColor(Color.WHITE);
             unselected.setColor(0x0D000000);
         }
+    }
+
+    /**
+     * A rounded row that paints its own fill from gradient colors and has no background, the way
+     * the daily ranking's rows are built on 48.3.3 (#159).
+     */
+    public static final class GradientRow extends FrameLayout {
+        int[] colors;
+
+        GradientRow(Context context, int[] colors) {
+            super(context);
+            this.colors = colors;
+        }
+
+        public int[] getGradientColors() {
+            return colors;
+        }
+
+        public void setGradientColors(int[] colors) {
+            this.colors = colors;
+        }
+    }
+
+    @Test public void theRankingsRowsThatPaintTheirOwnLightGradientTakeTheDarkFill() {
+        FrameLayout root = new FrameLayout(dark);
+        GradientRow white = new GradientRow(dark, new int[] {Color.WHITE, 0xFFF8F8F8});
+        TextView name = new TextView(dark);
+        name.setTextColor(0xFF161823);
+        white.addView(name);
+        // TikTok's red sits below mid gray, so this gradient is an accent, not a white tile.
+        GradientRow accent = new GradientRow(dark, new int[] {0xFFFE2C55, 0xFFFF6B81});
+        GradientRow none = new GradientRow(dark, null);
+        root.addView(white);
+        root.addView(accent);
+        root.addView(none);
+        List<View> ink = new ArrayList<>();
+
+        LivePanelTheme.darkFills(root, ink);
+        assertTrue("a light row's fill goes dark", Arrays.equals(
+                new int[] {LivePanelTheme.DARK_FILL, LivePanelTheme.DARK_FILL}, white.colors));
+        assertTrue("its name is lit over it", ink.contains(name));
+        assertTrue("an accent gradient keeps its colors", Arrays.equals(new int[] {0xFFFE2C55, 0xFFFF6B81}, accent.colors));
+        assertSame("a row with no colors stays without", null, none.colors);
+
+        int[] before = white.colors;
+        LivePanelTheme.darkFills(root, ink);
+        assertSame("a dark row isn't written again", before, white.colors);
+        assertTrue("and its name stays lit", ink.contains(name));
     }
 
     private Dialog dialogWith(View content) {
@@ -1856,7 +1927,7 @@ public class LivePanelThemeTest {
     }
 
     /**
-     * #362 (48.2.1): the "Block these keywords from your LIVEs?" prompt's sheet fills from the
+     * #362 (48.3.3): the "Block these keywords from your LIVEs?" prompt's sheet fills from the
      * dark theme, but the page in it draws its title, the line under it, the keyword chips and
      * the footer in fixed #161823 inks, and each chip sits on TikTok's white at 12%.
      */
@@ -2035,6 +2106,352 @@ public class LivePanelThemeTest {
         ReflectionHelpers.callInstanceMethod(root.getViewTreeObserver(), "dispatchOnGlobalLayout");
         assertEquals("the sheet goes black, not gray", LivePanelTheme.SHEET_FILL, white.getColor().getDefaultColor());
         assertEquals(LivePanelTheme.DARK_FILL, ((ColorDrawable) row.getBackground()).getColor());
+    }
+
+    /**
+     * A panel with no dialog of its own is watched through its view, which sits in the room's
+     * window. Its listeners leave that window's observer with the view, so the room's later
+     * layouts no longer run its fill walk or hold it, and they come back if the view does.
+     */
+    @Test public void aPanelsListenersLeaveTheRoomsWindowWithItsView() {
+        Activity room = Robolectric.buildActivity(Activity.class).setup().visible().get();
+        ViewGroup content = room.findViewById(android.R.id.content);
+        FrameLayout root = new FrameLayout(dark);
+        FrameLayout sheet = new FrameLayout(dark);
+        GradientDrawable white = new GradientDrawable();
+        white.setColor(Color.WHITE);
+        sheet.setBackground(white);
+        root.addView(sheet, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 200));
+        content.addView(root);
+        shadowOf(Looper.getMainLooper()).idle();
+        MultiLiveGuestUserInfoDialog guest = new MultiLiveGuestUserInfoDialog();
+        guest.overlay = OVERLAY;
+        guest.view = root;
+        Settings.DARK_LIVE_PANELS.save(true);
+
+        LivePanelTheme.darkLivePanel(guest, LayoutInflater.from(dark));
+        assertEquals("the sheet goes black", LivePanelTheme.SHEET_FILL, white.getColor().getDefaultColor());
+
+        content.removeView(root);
+        shadowOf(Looper.getMainLooper()).idle();
+        white.setColor(Color.WHITE);
+        content.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertEquals("the room's layouts still ran the closed panel's fill walk", Color.WHITE,
+                white.getColor().getDefaultColor());
+
+        content.addView(root);
+        shadowOf(Looper.getMainLooper()).idle();
+        content.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertEquals("the panel's view came back unwatched", LivePanelTheme.SHEET_FILL,
+                white.getColor().getDefaultColor());
+    }
+
+    /** A context that holds the panel, as a room's activity does through its fragment manager. */
+    private static final class RoomHoldingPanel extends android.content.ContextWrapper {
+        @SuppressWarnings({"unused", "FieldCanBeLocal"})
+        private final Object panel;
+
+        RoomHoldingPanel(Context base, Object panel) {
+            super(base);
+            this.panel = panel;
+        }
+    }
+
+    /**
+     * The dark context a panel inflates through wraps the room's activity, which reaches the
+     * panel. Held strongly beside the panel's weak key it kept the panel, and the whole room, for
+     * the life of the process.
+     */
+    @Test public void aDarkenedPanelIsLetGoOnceOnlyItsRoomHoldsIt() {
+        Settings.DARK_LIVE_PANELS.save(true);
+        java.lang.ref.WeakReference<Object> panel = darkenPanelItsRoomHolds();
+        // The tries settle makes for a panel with no views yet.
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        for (int attempt = 0; attempt < 20 && panel.get() != null; attempt++) {
+            System.gc();
+            System.runFinalization();
+        }
+        assertNull("the dark context kept its own panel alive", panel.get());
+    }
+
+    private java.lang.ref.WeakReference<Object> darkenPanelItsRoomHolds() {
+        ShareDialog panel = dialog();
+        LayoutInflater tiktok = LayoutInflater.from(dark).cloneInContext(new RoomHoldingPanel(dark, panel));
+        assertNotSame("the panel wasn't darkened", tiktok, LivePanelTheme.darkLivePanel(panel, tiktok));
+        return new java.lang.ref.WeakReference<>(panel);
+    }
+
+    /** A strip view's own paints are looked up once for its class, and a static one is left out. */
+    @Test public void aStripsPaintFieldsAreReadOncePerClass() {
+        java.lang.reflect.Field[] paints = paintFields(StripView.class);
+        assertEquals(3, paints.length);
+        assertSame("the class's fields were read again", paints, paintFields(StripView.class));
+        assertEquals("a static paint was counted", 0, paintFields(SharedPaintView.class).length);
+    }
+
+    private static java.lang.reflect.Field[] paintFields(Class<?> type) {
+        return ReflectionHelpers.callStaticMethod(LivePanelTheme.class, "paintFields",
+                ClassParameter.from(Class.class, type));
+    }
+
+    static final class SharedPaintView extends View {
+        static final Paint SHARED = new Paint();
+
+        SharedPaintView(Context context) {
+            super(context);
+        }
+    }
+
+    /**
+     * The shape check reads a background's color through one pixel the main thread reuses: each
+     * read starts clear and from the canvas's own origin, whatever the read before it drew or moved.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void eachShapeReadStartsFromAClearUnmovedPixel() {
+        assertEquals(Color.RED, drawnColor(new ColorDrawable(Color.RED)));
+        assertEquals("the last read's color showed through", Color.TRANSPARENT,
+                drawnColor(new ColorDrawable(Color.TRANSPARENT)));
+        int[] density = new int[1];
+        Drawable moving = new ColorDrawable(Color.TRANSPARENT) {
+            @Override public void draw(android.graphics.Canvas canvas) {
+                density[0] = canvas.getDensity();
+                canvas.setDensity(density[0] + 1);
+                canvas.translate(1000, 1000);
+            }
+        };
+        drawnColor(moving);
+        drawnColor(new ColorDrawable(Color.TRANSPARENT) {
+            @Override public void draw(android.graphics.Canvas canvas) {
+                assertEquals("the last read changed the density", density[0], canvas.getDensity());
+            }
+        });
+        assertEquals("the last read moved the canvas", Color.RED, drawnColor(new ColorDrawable(Color.RED)));
+    }
+
+    private static int drawnColor(Drawable drawable) {
+        Integer color = ReflectionHelpers.callStaticMethod(LivePanelTheme.class, "drawnColor",
+                ClassParameter.from(Drawable.class, drawable), ClassParameter.from(int.class, 10),
+                ClassParameter.from(int.class, 10));
+        assertNotNull(color);
+        return color;
+    }
+
+    /**
+     * #159 (2026-12-12): the daily ranking stayed white with Dark LIVE panels on, since it was
+     * kept on TikTok's light theme for its fixed white sheet. It inflates through its dark overlay
+     * like any panel now, its white sheet under the root goes black, a light row on it takes the
+     * tiles' fill with its dark text turned light, and its pages and their lists take its dark
+     * context.
+     */
+    @Test public void theDailyRankingGoesDarkOnABlackSheet() {
+        FrameLayout root = new FrameLayout(dark);
+        android.widget.LinearLayout sheet = new android.widget.LinearLayout(dark);
+        sheet.setOrientation(android.widget.LinearLayout.VERTICAL);
+        GradientDrawable white = new GradientDrawable();
+        white.setCornerRadii(new float[] {16f, 16f, 16f, 16f, 0f, 0f, 0f, 0f});
+        white.setColor(Color.WHITE);
+        sheet.setBackground(white);
+        TextView title = text(dark, 0xE6FFFFFF);
+        FrameLayout mine = new FrameLayout(dark);
+        mine.setBackground(new ColorDrawable(0xFFF8F8F8));
+        TextView rank = text(dark, 0xFF161823);
+        mine.addView(rank);
+        android.widget.LinearLayout.LayoutParams inset = new android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        inset.setMargins(32, 16, 32, 16);
+        sheet.addView(title);
+        sheet.addView(mine, inset);
+        root.addView(sheet, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        RankListDialog daily = new RankListDialog();
+        daily.overlay = OVERLAY;
+        daily.lightOverlay = DARK_OVERLAY;
+        daily.context = dark;
+        daily.view = root;
+        layOut(root);
+        LayoutInflater tiktok = LayoutInflater.from(dark);
+
+        assertSame("the switch starts off", tiktok, LivePanelTheme.darkLivePanel(daily, tiktok));
+        assertEquals(Color.WHITE, white.getColor().getDefaultColor());
+
+        Settings.DARK_LIVE_PANELS.save(true);
+        LayoutInflater ranking = LivePanelTheme.darkLivePanel(daily, tiktok);
+        assertNotSame(tiktok, ranking);
+        assertEquals("its own dark overlay, not TikTok's light answer",
+                textColor(new ContextThemeWrapper(dark, OVERLAY)), textColor(ranking.getContext()));
+        assertTrue("not kept stock", !LivePanelTheme.stockSeen);
+        assertEquals("the white sheet goes black", LivePanelTheme.SHEET_FILL, white.getColor().getDefaultColor());
+        assertEquals("a light row on it takes the tiles' fill", LivePanelTheme.DARK_FILL,
+                ((ColorDrawable) mine.getBackground()).getColor());
+        assertEquals("the row's dark text turns light", Color.WHITE, rank.getCurrentTextColor());
+        assertEquals("the title keeps its light color", 0xE6FFFFFF, title.getCurrentTextColor());
+
+        // Its pages and their plain lists are found by their parent fragments and take its dark context.
+        RankPage page = page(daily);
+        assertSame("a ranking page", ranking.getContext(), LivePanelTheme.darkLivePanel(page, tiktok).getContext());
+        GiftList list = new GiftList();
+        list.parent = page;
+        assertSame("a list under a ranking page", ranking.getContext(), LivePanelTheme.darkLivePage(list, tiktok).getContext());
+        assertSame("its tabs keep the context they hand over", dark, LivePanelTheme.stockContext(page, dark));
+
+        // A ranking subclass goes dark too; TikTok Light stays stock.
+        HourlyRanking hourly = new HourlyRanking();
+        hourly.overlay = OVERLAY;
+        hourly.lightOverlay = DARK_OVERLAY;
+        assertEquals(textColor(new ContextThemeWrapper(dark, OVERLAY)),
+                textColor(LivePanelTheme.darkLivePanel(hourly, tiktok).getContext()));
+        LayoutInflater day = LayoutInflater.from(light);
+        assertSame("light mode", day, LivePanelTheme.darkLivePanel(daily, day));
+    }
+
+    /**
+     * Stands in for Material's shape drawable, an app bar's own background, which TikTok's build
+     * renames along with its fill methods: a fill paint drawn under its tint.
+     */
+    public static final class ShapeFill extends Drawable {
+        private final Paint paint = new Paint();
+        private android.content.res.ColorStateList tint;
+        private android.graphics.PorterDuff.Mode tintMode = android.graphics.PorterDuff.Mode.SRC_IN;
+
+        ShapeFill(int color) {
+            paint.setColor(color);
+        }
+
+        public void setShapeAppearanceModel(Object model) {
+        }
+
+        @Override public void draw(android.graphics.Canvas canvas) {
+            paint.setColorFilter(tint == null ? null
+                    : new android.graphics.PorterDuffColorFilter(tint.getDefaultColor(), tintMode));
+            canvas.drawRect(getBounds(), paint);
+        }
+
+        @Override public void setTintList(android.content.res.ColorStateList tint) {
+            this.tint = tint;
+            invalidateSelf();
+        }
+
+        @Override public void setTintMode(android.graphics.PorterDuff.Mode mode) {
+            tintMode = mode;
+        }
+
+        @Override public void setAlpha(int alpha) {
+        }
+
+        @Override public void setColorFilter(android.graphics.ColorFilter filter) {
+        }
+
+        @Override public int getOpacity() {
+            return android.graphics.PixelFormat.TRANSLUCENT;
+        }
+    }
+
+    private static int drawn(Drawable drawable) {
+        android.graphics.Bitmap pixel = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(pixel);
+        canvas.translate(-drawable.getBounds().exactCenterX(), -drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        return pixel.getPixel(0, 0);
+    }
+
+    private android.graphics.drawable.BitmapDrawable picture(int color) {
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(16, 16, android.graphics.Bitmap.Config.ARGB_8888);
+        bitmap.eraseColor(color);
+        return new android.graphics.drawable.BitmapDrawable(dark.getResources(), bitmap);
+    }
+
+    /** The daily ranking's second-place picture: a light numeral over its top 10 rows of 16, then white at 3%. */
+    private android.graphics.drawable.BitmapDrawable numbered() {
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(16, 16, android.graphics.Bitmap.Config.ARGB_8888);
+        bitmap.eraseColor(0x08FFFFFF);
+        for (int y = 0; y < 10; y++) {
+            for (int x = 0; x < 16; x++) {
+                bitmap.setPixel(x, y, 0xFFE6E9EE);
+            }
+        }
+        return new android.graphics.drawable.BitmapDrawable(dark.getResources(), bitmap);
+    }
+
+    /**
+     * #159 (S22 2026-12-15): on the darkened daily ranking the header behind Next update stayed
+     * white, an app bar's Material shape fill under a name TikTok's build hides. The top three's
+     * names and scores stayed dark gray on the black sheet, each on a picture that's all but
+     * clear, and the ranking name chip's dark red text stayed dark on its dark fill. On device-23
+     * second and third place still did: their pictures hold a big light numeral beside the clear
+     * strip under the name, so the picture as a whole read light.
+     */
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void theDailyRankingsHeaderTopThreeAndChipReadOnItsBlackSheet() {
+        FrameLayout root = new FrameLayout(dark);
+        android.widget.LinearLayout sheet = new android.widget.LinearLayout(dark);
+        sheet.setOrientation(android.widget.LinearLayout.VERTICAL);
+        GradientDrawable white = new GradientDrawable();
+        white.setColor(Color.WHITE);
+        sheet.setBackground(white);
+        android.widget.LinearLayout header = new android.widget.LinearLayout(dark);
+        ShapeFill headerFill = new ShapeFill(Color.WHITE);
+        header.setBackground(headerFill);
+        TextView chip = text(dark, 0xFF512219);
+        chip.setBackground(new ColorDrawable(0xFFFFF1EC));
+        TextView countdown = text(dark, 0xFF161823);
+        TextView history = text(dark, 0xFFEB8D00);
+        header.addView(chip);
+        header.addView(countdown);
+        header.addView(history);
+        FrameLayout first = new FrameLayout(dark);
+        first.setBackground(picture(0x08FFFFFF));
+        TextView firstName = text(dark, 0xFF1E1E1E);
+        TextView firstScore = text(dark, 0x8F161823);
+        first.addView(firstName);
+        first.addView(firstScore);
+        // Second place: a big light numeral over the top of its picture, see-through under the name.
+        FrameLayout second = new FrameLayout(dark);
+        second.setBackground(numbered());
+        TextView onNumeral = text(dark, 0xFF161823);
+        TextView secondName = text(dark, 0xFF1E1E1E);
+        second.addView(onNumeral, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 40, Gravity.TOP));
+        second.addView(secondName, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 40, Gravity.BOTTOM));
+        FrameLayout lit = new FrameLayout(dark);
+        lit.setBackground(picture(0xFFFBE8CC));
+        TextView onLight = text(dark, 0xFF161823);
+        lit.addView(onLight);
+        sheet.addView(header, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 150));
+        sheet.addView(first, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 120));
+        sheet.addView(second, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 160));
+        sheet.addView(lit, new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 120));
+        root.addView(sheet, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        RankListDialog daily = new RankListDialog();
+        daily.overlay = OVERLAY;
+        daily.lightOverlay = DARK_OVERLAY;
+        daily.context = dark;
+        daily.view = root;
+        layOut(root);
+
+        Settings.DARK_LIVE_PANELS.save(true);
+        LivePanelTheme.darkLivePanel(daily, LayoutInflater.from(dark));
+
+        assertEquals("the sheet goes black", LivePanelTheme.SHEET_FILL, white.getColor().getDefaultColor());
+        assertEquals("the header's white shape fill takes the tiles' fill", LivePanelTheme.DARK_FILL, drawn(headerFill));
+        assertEquals("the countdown on it turns light", Color.WHITE, countdown.getCurrentTextColor());
+        assertEquals("the history pill's orange keeps its color", 0xFFEB8D00, history.getCurrentTextColor());
+        assertEquals("the chip's light fill goes dark", LivePanelTheme.DARK_FILL, ((ColorDrawable) chip.getBackground()).getColor());
+        int chipInk = chip.getCurrentTextColor();
+        assertTrue("the chip's dark red text takes a light red, not white: " + Integer.toHexString(chipInk),
+                LivePanelTheme.isLight(chipInk) && Color.red(chipInk) > Color.green(chipInk) + 60
+                        && Color.red(chipInk) > Color.blue(chipInk) + 60);
+        assertEquals("a name on an all but clear picture turns light", Color.WHITE, firstName.getCurrentTextColor());
+        assertEquals("a score keeps its see-through amount", 0x8FFFFFFF, firstScore.getCurrentTextColor());
+        assertEquals("a name on a light picture keeps its dark ink", 0xFF161823, onLight.getCurrentTextColor());
+        assertEquals("a name on the clear part of a numbered picture turns light", Color.WHITE,
+                secondName.getCurrentTextColor());
+        assertEquals("ink on the numeral itself keeps its dark ink", 0xFF161823, onNumeral.getCurrentTextColor());
+
+        // Later layouts find the fill already dark and leave the shape as it is.
+        int tinted = drawn(headerFill);
+        root.getViewTreeObserver().dispatchOnGlobalLayout();
+        assertEquals(tinted, drawn(headerFill));
+        assertEquals(Color.WHITE, countdown.getCurrentTextColor());
     }
 
     /** A plain LIVE sheet with a window, like the gift sheet: dark through its overlay, no fills of its own. */
@@ -2308,4 +2725,7 @@ public class LivePanelThemeTest {
 
     /** A ranking built on the daily one, the way TikTok splits its list dialogs into variants. */
     static class HourlyRanking extends RankListDialog { }
+
+    /** A guide built on the ranking's first-time one. */
+    static class SpotlightGuide extends PopularityRankingEducationDialog { }
 }

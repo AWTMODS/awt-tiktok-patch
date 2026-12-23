@@ -162,6 +162,94 @@ public class SettingsBackupTest {
         assertFalse(Settings.CAPTION_REGULAR_WEIGHT.get());
     }
 
+    /**
+     * #718: a backup from before Remove feed ads was split hid paid promotion through that one
+     * switch. It restores to the switches that hide the same posts, and with the switch off
+     * commission posts stay visible as they were. A file that carries the new switch is taken at
+     * its word.
+     */
+    @Test public void aBackupFromBeforeTheAdSplitHidesWhatItHid() throws Exception {
+        try {
+            adSplit(true, false, false, false, false);
+            String on = withoutKeys(SettingsBackup.create(false),
+                    Settings.HIDE_CREATOR_COMMISSION.key, Settings.HIDE_PROMOTION_ON_PROFILES.key);
+            adSplit(false, false, true, false, false);
+            String off = withoutKeys(SettingsBackup.create(false),
+                    Settings.HIDE_CREATOR_COMMISSION.key, Settings.HIDE_PROMOTION_ON_PROFILES.key);
+            adSplit(true, false, false, true, false);
+            String newer = SettingsBackup.create(false);
+
+            adSplit(false, false, false, false, false);
+            assertEquals(0, SettingsBackup.settingsNotInFile(on));
+            SettingsBackup.restore(Utils.getContext(), on, true);
+            assertAdSplit(true, true, true, true, true);
+
+            assertEquals(0, SettingsBackup.settingsNotInFile(off));
+            SettingsBackup.restore(Utils.getContext(), off, true);
+            assertAdSplit(false, false, true, false, false);
+
+            SettingsBackup.restore(Utils.getContext(), newer, true);
+            assertAdSplit(true, false, false, true, false);
+        } finally {
+            resetAdSplit();
+        }
+    }
+
+    /** And on the phone: an update keeps what was hidden, once, and a new install keeps the defaults. */
+    @Test public void anUpdateCarriesTheAdSwitchesOverOnce() {
+        try {
+            adSplit(true, true, false, false, false);
+            Settings.AD_SPLIT_CARRIED.resetToDefault();
+            Settings.migrateAdSplit(true);
+            assertAdSplit(true, true, true, true, true);
+
+            Settings.HIDE_PAID_PARTNERSHIP.save(false);
+            Settings.migrateAdSplit(true);
+            assertFalse("a second start undid the reader's pick", Settings.HIDE_PAID_PARTNERSHIP.get());
+
+            adSplit(false, true, true, false, false);
+            Settings.AD_SPLIT_CARRIED.resetToDefault();
+            Settings.migrateAdSplit(true);
+            assertAdSplit(false, false, true, false, false);
+
+            adSplit(true, true, false, false, false);
+            Settings.AD_SPLIT_CARRIED.resetToDefault();
+            Settings.migrateAdSplit(false);
+            assertAdSplit(true, true, false, false, false);
+            assertTrue("a new install would be taken for an update at its next start",
+                    Settings.AD_SPLIT_CARRIED.get());
+        } finally {
+            resetAdSplit();
+        }
+    }
+
+    private static void adSplit(boolean ads, boolean commission, boolean partnerships, boolean music,
+                                boolean profiles) {
+        Settings.REMOVE_ADS.save(ads);
+        Settings.HIDE_CREATOR_COMMISSION.save(commission);
+        Settings.HIDE_PAID_PARTNERSHIP.save(partnerships);
+        Settings.HIDE_PROMOTIONAL_MUSIC.save(music);
+        Settings.HIDE_PROMOTION_ON_PROFILES.save(profiles);
+    }
+
+    private static void assertAdSplit(boolean ads, boolean commission, boolean partnerships, boolean music,
+                                      boolean profiles) {
+        assertEquals("ads", ads, Settings.REMOVE_ADS.get());
+        assertEquals("commission posts", commission, Settings.HIDE_CREATOR_COMMISSION.get());
+        assertEquals("paid partnerships", partnerships, Settings.HIDE_PAID_PARTNERSHIP.get());
+        assertEquals("promotional music", music, Settings.HIDE_PROMOTIONAL_MUSIC.get());
+        assertEquals("on profiles", profiles, Settings.HIDE_PROMOTION_ON_PROFILES.get());
+    }
+
+    private static void resetAdSplit() {
+        Settings.REMOVE_ADS.resetToDefault();
+        Settings.HIDE_CREATOR_COMMISSION.resetToDefault();
+        Settings.HIDE_PAID_PARTNERSHIP.resetToDefault();
+        Settings.HIDE_PROMOTIONAL_MUSIC.resetToDefault();
+        Settings.HIDE_PROMOTION_ON_PROFILES.resetToDefault();
+        Settings.AD_SPLIT_CARRIED.resetToDefault();
+    }
+
     /** And on the phone: a switch left on becomes Normal once, and a boldness already chosen stays. */
     @Test public void normalWeightCaptionsLeftOnBecomesCaptionBoldnessNormalOnce() {
         Settings.CAPTION_REGULAR_WEIGHT.save(true);
@@ -291,6 +379,37 @@ public class SettingsBackupTest {
         assertEquals("the changes made after the restore were lost", 33, (int) Settings.MAX_VIDEO_SECONDS.get());
     }
 
+    @Test public void badImportedZoneLeavesSettingsAndThePreviousUndoAlone() throws Exception {
+        Settings.MAX_VIDEO_SECONDS.save(42);
+        SettingsBackup.reset(Utils.getContext());
+        String baseline = SettingsBackup.create(false);
+        for (String name : new String[]{"America/Typo", "GMT+05:30", "\0", "\001UTC", "Asia/Tokyo\0"}) {
+            JSONObject file = new JSONObject(baseline);
+            file.getJSONObject("settings").put(Settings.REGION_SPOOF.key, true)
+                    .put(Settings.SIM_SPOOF_TIME_ZONE.key, name);
+            assertEquals(SettingsBackup.Reason.VALUE, reasonFor(file.toString()));
+            assertEquals(baseline, SettingsBackup.create(false));
+        }
+        SettingsBackup.undo(Utils.getContext());
+        assertEquals(42, (int) Settings.MAX_VIDEO_SECONDS.get());
+    }
+
+    @Test public void restoreAcceptsNamedAndAutomaticZonesAndCanUndoALegacyValue() throws Exception {
+        Settings.SIM_SPOOF_TIME_ZONE.save("Legacy/Missing");
+        JSONObject file = new JSONObject(SettingsBackup.create(false));
+        file.getJSONObject("settings").put(Settings.SIM_SPOOF_TIME_ZONE.key, "America/New_York");
+        SettingsBackup.restore(Utils.getContext(), file.toString(), true);
+        assertEquals("America/New_York", Settings.SIM_SPOOF_TIME_ZONE.get());
+        SettingsBackup.undo(Utils.getContext());
+        assertEquals("Legacy/Missing", Settings.SIM_SPOOF_TIME_ZONE.get());
+        file.getJSONObject("settings").put(Settings.SIM_SPOOF_TIME_ZONE.key, "");
+        SettingsBackup.restore(Utils.getContext(), file.toString(), true);
+        assertEquals("", Settings.SIM_SPOOF_TIME_ZONE.get());
+        file.getJSONObject("settings").put(Settings.SIM_SPOOF_TIME_ZONE.key, "  ");
+        SettingsBackup.restore(Utils.getContext(), file.toString(), true);
+        assertTrue(Settings.SIM_SPOOF_TIME_ZONE.get().trim().isEmpty());
+    }
+
     @Test public void malformedLateValuesNeverPartiallyApplyOrReplaceUndo() throws Exception {
         Settings.MAX_VIDEO_SECONDS.save(42);
         SettingsBackup.reset(Utils.getContext());
@@ -417,7 +536,9 @@ public class SettingsBackupTest {
         }
         for (String key : new String[]{Settings.BLOCKED_CAPTION_WORDS.key,
                 Settings.BLOCKED_CREATORS.key, Settings.LOCAL_HIDDEN_CREATORS.key,
-                Settings.CREATOR_FILTER_EXCEPTIONS.key, Settings.LIVE_KEPT_CREATORS.key}) {
+                Settings.CREATOR_FILTER_EXCEPTIONS.key, Settings.LIVE_KEPT_CREATORS.key,
+                Settings.LIVE_HIDDEN_CREATORS.key,
+                Settings.GHOST_MODE_EXCLUSIONS.key}) {
             for (String invalid : new String[]{tooMany, tooLarge.toString()}) {
                 JSONObject backup = new JSONObject(baseline);
                 backup.getJSONObject("settings").put(key, invalid);
@@ -1533,6 +1654,94 @@ public class SettingsBackupTest {
             assertNotNull("a restore offers the restart", banner.findViewWithTag("adrmodtt_settings_action_button"));
             assertEquals("the outcome went to a toast as well", 0, ShadowToast.shownToastCount());
         }
+    }
+
+    /**
+     * A backup someone shared restores like your own, privacy switches and link settings
+     * included, and it used to say only "Settings restored". The banner now names each privacy
+     * switch it turned off and the website or app it sent links to.
+     */
+    @Test public void aRestoreNamesThePrivacySwitchesItTurnedOffAndWhereLinksGoNow() throws Exception {
+        try (var owner = Robolectric.buildActivity(
+                app.morphe.extension.tiktok.captions.CaptionToolsTest.CaptionActivity.class)
+                .setup().visible()) {
+            var activity = owner.get();
+            Utils.setContext(activity);
+            activity.findViewById(android.R.id.content).setTag(app.morphe.extension.tiktok.settings.preference.SettingsActionBanner.CONTENT_ROOT_TAG);
+            Settings.CUSTOM_SHARE_DOMAIN.save("links.example.com");
+            Settings.EXTERNAL_DOWNLOADER_PACKAGE.save("com.example.grabber");
+            Settings.BLOCK_LOCATION.save(false);
+            String theirs = SettingsBackup.create(false);
+            Settings.APP_LOCK.save(true);
+            Settings.BLOCK_WEBVIEW_JS_INTERFACES.save(true);
+            Settings.BLOCK_LOCATION.save(true);
+            Settings.CUSTOM_SHARE_DOMAIN.save("");
+            Settings.EXTERNAL_DOWNLOADER_PACKAGE.save("");
+            Uri uri = app.morphe.extension.tiktok.DocumentExportProvider.register(activity)
+                    .contents(theirs.getBytes(StandardCharsets.UTF_8)).uri;
+
+            var fragment = new TikTokPreferenceFragment();
+            Bundle arguments = new Bundle();
+            arguments.putString("morphe_settings_section", "BACKUP");
+            fragment.setArguments(arguments);
+            activity.getFragmentManager().beginTransaction()
+                    .replace(android.R.id.content, fragment).commit();
+            activity.getFragmentManager().executePendingTransactions();
+
+            var run = SettingsBackupPreference.class.getDeclaredMethod(
+                    "run", TikTokPreferenceFragment.class, int.class, Uri.class);
+            run.setAccessible(true);
+            run.invoke(null, fragment, 7312, uri);
+            Utils.awaitBackgroundTasksForTests();
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+            // Restored as the file has them: this says what happened, it doesn't hold anything back.
+            assertFalse(Settings.APP_LOCK.get());
+            assertFalse(Settings.BLOCK_WEBVIEW_JS_INTERFACES.get());
+            assertEquals("links.example.com", Settings.CUSTOM_SHARE_DOMAIN.get());
+            View banner = activity.getWindow().getDecorView().findViewWithTag("hushfeed_settings_action_banner");
+            assertNotNull("the outcome didn't reach the settings banner", banner);
+            TextView message = banner.findViewWithTag("hushfeed_settings_action_message");
+            assertEquals("That file turned off the Lock TikTok switch. "
+                    + "That file turned off the Protect external pages in TikTok's browser switch. "
+                    + "That file turned off the Block location switch. "
+                    + "That file changed the website in shared links to " + L10n.isolate("links.example.com") + ". "
+                    + "That file made the save button send links to " + L10n.isolate("com.example.grabber") + ". "
+                    + "Settings restored. Restart TikTok to apply all changes.", String.valueOf(message.getText()));
+
+            // The same file again says nothing more: nothing it carries changes anything now.
+            assertEquals(java.util.List.of(), SettingsBackup.changesWorthSaying(theirs));
+            // Clearing a custom route also changes where the next shared link goes.
+            Settings.CUSTOM_SHARE_DOMAIN.save("");
+            String own = SettingsBackup.create(false);
+            Settings.CUSTOM_SHARE_DOMAIN.save("links.example.com");
+            assertEquals(java.util.List.of("Swap the website in shared links: Default"),
+                    SettingsBackup.changesWorthSaying(own));
+        }
+    }
+
+    /** A file can't turn the proxy on today, but if a restore ever does, it names the server. */
+    @Test public void aRestoreAlsoNamesRoutesThatGoBackToDefault() {
+        Settings.CUSTOM_SHARE_DOMAIN.save("links.example.com");
+        Settings.EXTERNAL_DOWNLOADER_PACKAGE.save("org.example.downloader");
+        Map<Setting<?>, Object> updates = new LinkedHashMap<>();
+        updates.put(Settings.CUSTOM_SHARE_DOMAIN, "");
+        updates.put(Settings.EXTERNAL_DOWNLOADER_PACKAGE, "");
+        assertEquals(java.util.List.of("Swap the website in shared links: Default",
+                "Send links to another app: Default"), SettingsBackup.worthSaying(updates));
+    }
+
+    @Test public void aProxyARestoreTurnsOnIsNamed() {
+        Map<Setting<?>, Object> updates = new LinkedHashMap<>();
+        updates.put(Settings.NETWORK_PROXY, true);
+        updates.put(Settings.NETWORK_PROXY_HOST, " proxy.example.com ");
+        assertEquals(java.util.List.of("That file turned on a network proxy: " + L10n.isolate("proxy.example.com")),
+                SettingsBackup.worthSaying(updates));
+        Settings.NETWORK_PROXY.save(true);
+        assertEquals("already on here", java.util.List.of(), SettingsBackup.worthSaying(updates));
+        updates.put(Settings.NETWORK_PROXY, false);
+        assertEquals(java.util.List.of("That file turned off the Network proxy switch"),
+                SettingsBackup.worthSaying(updates));
     }
 
     private static void waitFor(String message) throws Exception {

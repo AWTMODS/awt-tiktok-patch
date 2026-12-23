@@ -26,6 +26,8 @@ private const val COPY_ON_WRITE = "Ljava/util/concurrent/CopyOnWriteArrayList;"
 private const val TOP_TAB_SCENE = "scene_get_top_tab"
 private const val BOTTOM_TAB_SCENE = "scene_get_bottom_tab"
 private val LIST_QUESTIONS = setOf("isEmpty", "size")
+// A build whose dex holds more than 65536 strings loads the later ones with const-string/jumbo.
+private val STRING_LOADS = setOf(Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO)
 
 /**
  * Whether the method is a tab list getter for [scene]: fill the tabs, hand back the list.
@@ -97,7 +99,7 @@ private fun Method.isOnlyTabModelList(classDef: ClassDef, scene: String) =
         classDef.methods.count { it.isTabModelList(classDef, scene) } == 1
 
 /**
- * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/15j2;` on
+ * The bottom tab icon's badge setters. The icon class is renamed on every build (`LX/0ru7;` on
  * 46.2.3, `LX/066P;` on 47.0.3), but its setters keep their names, and each is the one method of
  * that name and shape in the app. Every show of the red count (Inbox) or the dot (Profile) goes
  * through them; the callers that fetch the views themselves animate them and write no visibility.
@@ -492,8 +494,8 @@ internal fun Method.backPress(): BackPress? {
         val event = instructions.getOrNull(i - 2) ?: return@firstOrNull false
         post.definingClass == definingClass && post.returnType == "V" &&
             post.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/Object;", "Ljava/lang/String;") &&
-            home.opcode == Opcode.CONST_STRING && home.getReference<StringReference>()?.string == "HOME" &&
-            event.opcode == Opcode.CONST_STRING && event.getReference<StringReference>()?.string == "performClickTab" &&
+            home.opcode in STRING_LOADS && home.getReference<StringReference>()?.string == "HOME" &&
+            event.opcode in STRING_LOADS && event.getReference<StringReference>()?.string == "performClickTab" &&
             (instructions[i] as FiveRegisterInstruction).let {
                 it.registerD == (home as OneRegisterInstruction).registerA && it.registerE == (event as OneRegisterInstruction).registerA
             }
@@ -689,6 +691,58 @@ internal object SavedTabsFingerprint : Fingerprint(
     parameters = listOf(),
     strings = listOf("tab_fcp_backup_config"),
 )
+
+private const val MALL_SERVICE = "Lcom/ss/android/ugc/aweme/ecommerce/mall/ECommerceMallService;"
+
+/** Whether TikTok's Shop tab is in the bottom bar (#772): one call to the class that decides. */
+internal object ShopInBottomBarFingerprint : Fingerprint(
+    definingClass = MALL_SERVICE,
+    name = "shouldShowMallTab",
+    returnType = "Z",
+    parameters = listOf(),
+)
+
+/** The same for the Shop tab along the top of the feed. */
+internal object ShopOnTopFingerprint : Fingerprint(
+    definingClass = MALL_SERVICE,
+    name = "shouldShowMallTopTab",
+    returnType = "Z",
+    parameters = listOf(),
+)
+
+/** What TikTok asks before it shows Shop: each row's own check, and one about the account. */
+internal class ShopChecks(val bottom: MethodReference, val top: MethodReference, val account: MethodReference) {
+    /** Each check with the extension's answer to it. */
+    fun answers() = listOf(
+        bottom to "shopInBottomBar(Z)Z",
+        top to "shopOnTop(Z)Z",
+        account to "accountHasShop(Z)Z",
+    )
+}
+
+/**
+ * The checks behind the two service methods. Each calls one method of the class that decides, and
+ * that one asks its row's check, then the account's. Some two dozen other places ask the class
+ * itself, so it's the checks that get the answer. Null when the methods no longer read that way.
+ */
+internal fun shopChecks(bottomTab: Method, topTab: Method, classOf: (String) -> ClassDef?): ShopChecks? {
+    fun asked(method: Method) = method.implementation?.instructions?.toList().orEmpty()
+        .filter { it.opcode == Opcode.INVOKE_STATIC }
+        .mapNotNull { it.getReference<MethodReference>() }
+        .filter { it.returnType == "Z" && it.parameterTypes.isEmpty() }
+
+    fun behind(service: Method): List<MethodReference>? {
+        val decides = asked(service).singleOrNull() ?: return null
+        val method = classOf(decides.definingClass)?.methods?.singleOrNull {
+            it.name == decides.name && it.returnType == "Z" && it.parameterTypes.isEmpty()
+        } ?: return null
+        return asked(method).takeIf { calls -> calls.size == 2 && calls.all { it.definingClass == decides.definingClass } }
+    }
+
+    val (bottom, account) = behind(bottomTab) ?: return null
+    val (top, topAccount) = behind(topTab) ?: return null
+    return if (account.name == topAccount.name && bottom.name != top.name) ShopChecks(bottom, top, account) else null
+}
 
 internal object FirstTopTabFingerprint : Fingerprint(
     definingClass = HOME_VIEW_PAGER_ASSEM,

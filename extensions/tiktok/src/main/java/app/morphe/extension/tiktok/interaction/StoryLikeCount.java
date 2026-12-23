@@ -47,7 +47,7 @@ import app.morphe.extension.tiktok.settings.Settings;
  *
  * <p>Someone else's story usually comes with its like count empty. For one of those the story's
  * post is read once from {@link #DETAIL_PATH}, the one-post GET TikTok opens a shared link with
- * (DetailApi$IDetailApi.queryAweme in 48.2.1), and its {@code statistics.digg_count} is shown.
+ * (DetailApi$IDetailApi.queryAweme in 48.3.3), and its {@code statistics.digg_count} is shown.
  * That GET carries only the post id and where the request came from. A story view is a separate
  * request TikTok makes itself: the story view report POST ({@code /tiktok/story/view/report/v1})
  * and the play report on {@code /aweme/v1/aweme/stats/}, the two Ghost mode holds back (#39).
@@ -276,7 +276,7 @@ public final class StoryLikeCount {
     /**
      * The count under the heart. It follows the story it was last shown and the switch.
      *
-     * <p>TikTok's own count under a feed video's heart is white with a soft shadow (48.2.1's count
+     * <p>TikTok's own count under a feed video's heart is white with a soft shadow (48.2.3's count
      * style: shadow #4E000000, radius 2, down 2), and this one matches it. The story's like slot is a
      * fixed 48dp tall around a 44dp heart frame (#586), so the count starts right under the icon,
      * in the frame's own space below it, and is drawn from its top so the numbers stay inside the
@@ -286,7 +286,7 @@ public final class StoryLikeCount {
      */
     @SuppressLint("ViewConstructor")
     static final class Label extends TextView {
-        /** TikTok's feed count shadow (style aby in 48.2.1), in pixels the way the style gives it. */
+        /** TikTok's feed count shadow (style aby in 48.2.3), in pixels the way the style gives it. */
         static final int SHADOW_COLOR = 0x4E000000;
         static final float SHADOW_RADIUS = 2f;
         static final float SHADOW_DY = 2f;
@@ -317,6 +317,29 @@ public final class StoryLikeCount {
             setVisibility(GONE);
         }
 
+        @Override
+        protected void onMeasure(int widthSpec, int heightSpec) {
+            // The fixed story slot leaves about 12dp under the heart. Fit the entire
+            // number in that space, including grouping marks and the font's descent.
+            float size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12, getResources().getDisplayMetrics());
+            float current = getTextSize();
+            if (current > 0 && length() > 0) {
+                if (MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED) {
+                    int room = MeasureSpec.getSize(widthSpec) - getCompoundPaddingLeft() - getCompoundPaddingRight();
+                    float width = getPaint().measureText(getText().toString());
+                    if (room > 0 && width > 0) size = Math.min(size, current * (room - 1) / width);
+                }
+                if (MeasureSpec.getMode(heightSpec) != MeasureSpec.UNSPECIFIED) {
+                    int room = MeasureSpec.getSize(heightSpec) - getCompoundPaddingTop() - getCompoundPaddingBottom();
+                    float height = getPaint().descent() - getPaint().ascent();
+                    if (room > 0 && height > 0) size = Math.min(size, current * (room - 1) / height);
+                }
+            }
+            size = Math.max(1f, (float) Math.floor(size));
+            if (current != size) setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
+            super.onMeasure(widthSpec, heightSpec);
+        }
+
         /** Centered under the heart, as wide as its frame, pulled up to just under the icon. */
         LinearLayout.LayoutParams under(View heart) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
@@ -333,7 +356,7 @@ public final class StoryLikeCount {
         }
 
         /**
-         * The empty part of the heart's frame under its icon, from their sizes (48.2.1: a 28dp icon
+         * The empty part of the heart's frame under its icon, from their sizes (48.2.3: a 28dp icon
          * centered in a 44dp frame, so 8dp), or -1 when they aren't fixed.
          */
         static int gapUnderIcon(View heart) {

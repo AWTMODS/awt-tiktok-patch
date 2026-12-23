@@ -44,6 +44,7 @@ public final class ProfileTabChecklistPreference extends DialogPreference {
     /** Every row's key, top to bottom, as the strip will take them. */
     private final List<String> rowOrder = new ArrayList<>();
     private LinearLayout rows;
+    private ScrollView scroll;
     private String originalPicks = "";
     private boolean selectionSaved;
     /** The unsaved picks a recreated screen hands back, while it reopens the dialog. */
@@ -94,7 +95,7 @@ public final class ProfileTabChecklistPreference extends DialogPreference {
         summaryParams.setMargins(0, SettingsUi.dp(context, 14), 0, SettingsUi.dp(context, 10));
         root.addView(summary, summaryParams);
 
-        ScrollView scroll = new ScrollView(context);
+        scroll = new ScrollView(context);
         rows = new LinearLayout(context);
         rows.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(rows, new ViewGroup.LayoutParams(
@@ -121,27 +122,23 @@ public final class ProfileTabChecklistPreference extends DialogPreference {
             CheckBox check = new CheckBox(context);
             check.setText(label);
             SettingsUi.styleCheckBoxRow(check);
-            check.setTag("profile_tab_" + row.key);
+            check.setTag(memberKey(row.key));
             check.setChecked(selected.contains(row.key));
             check.setOnCheckedChangeListener((button, checked) -> {
                 if (checked) selected.add(row.key);
                 else selected.remove(row.key);
             });
             line.addView(check, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            line.addView(moveButton(row.key, label, "↑", "Move up", index > 0, -1));
-            line.addView(moveButton(row.key, label, "↓", "Move down", index < rowOrder.size() - 1, 1));
+            line.addView(moveButton(row.key, label, index > 0, -1));
+            line.addView(moveButton(row.key, label, index < rowOrder.size() - 1, 1));
             rows.addView(line, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
     }
 
-    private TextView moveButton(String key, String label, String arrow, String action, boolean enabled, int step) {
-        Context context = getContext();
-        TextView button = SettingsUi.text(context, arrow, SettingsUi.TEXT_TITLE, SettingsUi.textPrimary(),
-                Typeface.NORMAL);
-        SettingsUi.styleTextAction(button, false);
+    private TextView moveButton(String key, String label, boolean enabled, int step) {
+        TextView button = SettingsUi.moveButton(getContext(), label, step);
         button.setTag("profile_tab_" + key + (step < 0 ? "_up" : "_down"));
-        button.setContentDescription(L10n.f(context, "%1$s: %2$s", L10n.t(context, action), label));
         button.setEnabled(enabled);
         button.setClickable(true);
         button.setOnClickListener(view -> move(key, step));
@@ -157,6 +154,38 @@ public final class ProfileTabChecklistPreference extends DialogPreference {
         renderRows();
         View again = rows.findViewWithTag("profile_tab_" + key + (step < 0 ? "_up" : "_down"));
         if (again != null && again.isEnabled()) again.requestFocus();
+    }
+
+    /** The search result key of one tab's box, the tag its box carries. */
+    static String memberKey(String rowKey) {
+        return "profile_tab_" + rowKey;
+    }
+
+    /**
+     * Opens the picker on one tab's box, for a search result that names the tab (#456: the tabs
+     * are named only inside this dialog, so "stickers" found the sticker features and never the
+     * Stickers tab). The box is scrolled into sight at the list's first layout; nothing is ticked.
+     */
+    void showRowsAt(String member) {
+        showDialog(null);
+        View box = rows == null ? null : rows.findViewWithTag(member);
+        if (box == null || scroll == null) return;
+        View line = (View) box.getParent();
+        ScrollView list = scroll;
+        list.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View view, int left, int top, int right, int bottom,
+                    int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if (line.getParent() != rows) {
+                    // The rows were drawn again (an arrow, a restore) before the first layout.
+                    list.removeOnLayoutChangeListener(this);
+                    return;
+                }
+                if (line.getHeight() == 0) return;
+                list.removeOnLayoutChangeListener(this);
+                list.scrollTo(0, Math.max(0, line.getTop() - (list.getHeight() - line.getHeight()) / 2));
+            }
+        });
     }
 
     private static ProfileTabs.Row row(String key) {

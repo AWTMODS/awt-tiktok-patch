@@ -53,10 +53,36 @@ public class ShareAnyCommentTest {
         Settings.SHARE_ANY_COMMENT.save(true);
         assertEquals("the share button shows", 1, ShareAnyComment.shareGate(button, 0));
         assertEquals("the chat row checks the comment, as TikTok's 1 does", 1, ShareAnyComment.shareGate(chat, 0));
-        assertEquals("TikTok's share panel on long press stays", 3, ShareAnyComment.shareGate(button, 3));
+        assertEquals("TikTok's popover on long press isn't this switch's to change", 3, ShareAnyComment.shareGate(button, 3));
         assertEquals("TikTok's always-on chat row stays", 2, ShareAnyComment.shareGate(chat, 2));
         assertEquals("any other gate is TikTok's", 0, ShareAnyComment.shareGate("comment_panel_full_page", 0));
         assertEquals(0, ShareAnyComment.shareGate(null, 0));
+    }
+
+    /**
+     * #667: the box beside a comment's heart is TikTok's share arrow at a gate of 1 or more and its
+     * thumbs down below that. What TikTok was last answered says which, after this switch.
+     */
+    @Test public void theBoxBesideTheHeartFollowsTheLastAnswerTheShareGateGot() {
+        String button = "comment_share_expose_revamp";
+        ShareAnyComment.shareGate(button, 0);
+        assertFalse("TikTok left it at 0: the thumbs down", ShareAnyComment.shareButtonBesideHeart());
+        ShareAnyComment.shareGate(button, 1);
+        assertTrue("TikTok's own 1: the share arrow", ShareAnyComment.shareButtonBesideHeart());
+        ShareAnyComment.shareGate("long_press_to_share_comment", 0);
+        ShareAnyComment.shareGate("comment_panel_full_page", 0);
+        assertTrue("other gates leave it", ShareAnyComment.shareButtonBesideHeart());
+        ShareAnyComment.shareGate(button, 0);
+        assertFalse(ShareAnyComment.shareButtonBesideHeart());
+
+        Settings.SHARE_ANY_COMMENT.save(true);
+        ShareAnyComment.shareGate(button, 0);
+        assertTrue("the switch's 1 puts the share arrow there", ShareAnyComment.shareButtonBesideHeart());
+        ShareAnyComment.shareGate(button, 3);
+        assertTrue(ShareAnyComment.shareButtonBesideHeart());
+        Settings.SHARE_ANY_COMMENT.save(false);
+        ShareAnyComment.shareGate(button, 0);
+        assertFalse(ShareAnyComment.shareButtonBesideHeart());
     }
 
     @Test public void theExportCountsTheReadAndTheLift() {

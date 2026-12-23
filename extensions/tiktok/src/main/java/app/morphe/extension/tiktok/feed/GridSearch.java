@@ -37,6 +37,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
+import app.morphe.extension.tiktok.download.GridPicker;
 import app.morphe.extension.tiktok.feedfilter.KeywordRules;
 import app.morphe.extension.tiktok.feedfilter.SoundIdentity;
 import app.morphe.extension.tiktok.settings.L10n;
@@ -44,7 +45,8 @@ import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.preference.SettingsUi;
 
 /**
- * Search on Liked and Favorites grids. A chip at the top of the grid opens a box that narrows what
+ * Search on Liked and Favorites grids, and inside one collection of Favorites (#672), where it
+ * looks through that collection's videos alone. A chip at the top of the grid opens a box that narrows what
  * the grid draws to the loaded videos whose caption, creator or sound holds every word typed, in
  * any case. TikTok keeps the whole list, so its paging, the order chip and the video page go on
  * over every loaded video, and a cleared search puts the sorted grid back. While a search is on the
@@ -78,10 +80,14 @@ public final class GridSearch {
         return Settings.GRID_SEARCH.get() && !Setting.isPaused();
     }
 
-    /** Whether this adapter's grid takes a search: a Liked or Favorites tab. */
+    /**
+     * Whether this adapter's grid takes a search: a Liked or Favorites tab, or a collection's
+     * folder, whose adapter holds that collection's videos and no others.
+     */
     static boolean searchable(Object adapter) {
         int tab = GridSort.tabOf(adapter);
-        return tab == GridSort.TAB_LIKED || tab == GridSort.TAB_FAVORITES || tab == GridSort.TAB_FAVORITE_VIDEOS;
+        return tab == GridSort.TAB_LIKED || tab == GridSort.TAB_FAVORITES || tab == GridSort.TAB_FAVORITE_VIDEOS
+                || tab == GridSort.TAB_COLLECTION;
     }
 
     static String queryOf(Object adapter) {
@@ -148,12 +154,22 @@ public final class GridSearch {
         // Rebuilt from this list, so a video TikTok let go isn't held on to.
         Map<Object, String> texts = new IdentityHashMap<>(list.size());
         List<Object> out = new ArrayList<>();
-        for (Object video : list) {
-            String text = texts.get(video);
-            if (text == null && known != null) text = known.get(video);
+        for (Object row : list) {
+            // A collection folder's rows wrap their video, and its header row wraps none: the
+            // header stays above the results, and a row is searched by its video (48.2.3).
+            Object video = row;
+            if (GridPicker.wrapsPost(row)) {
+                video = GridSort.postOf(row);
+                if (video == null) {
+                    out.add(row);
+                    continue;
+                }
+            }
+            String text = texts.get(row);
+            if (text == null && known != null) text = known.get(row);
             // A video read before TikTok filled in its caption is read again.
             if (text == null || text.startsWith("\n")) text = haystack(video);
-            texts.put(video, text);
+            texts.put(row, text);
             boolean all = true;
             for (String word : words) {
                 if (!text.contains(word)) {
@@ -161,7 +177,7 @@ public final class GridSearch {
                     break;
                 }
             }
-            if (all) out.add(video);
+            if (all) out.add(row);
         }
         if (adapter != null) {
             synchronized (QUERIES) {
@@ -418,9 +434,18 @@ public final class GridSearch {
             count.setText("");
             return;
         }
-        int matches = ((List<?>) shown).size();
+        int matches = videoRows((List<?>) shown);
         count.setText(matches == 0 ? L10n.t("No videos match")
-                : L10n.f("%1$s of %2$s", String.valueOf(matches), String.valueOf(loaded.size())));
+                : L10n.f("%1$s of %2$s", String.valueOf(matches), String.valueOf(videoRows(loaded))));
+    }
+
+    /** The rows of {@code rows} that hold a video, so a collection's header row isn't counted. */
+    static int videoRows(List<?> rows) {
+        int count = 0;
+        for (Object row : rows) {
+            if (!GridPicker.wrapsPost(row) || GridSort.postOf(row) != null) count++;
+        }
+        return count;
     }
 
     /** The search box, narrowing the grid as it's typed in. Done keeps the search, Clear takes it off. */

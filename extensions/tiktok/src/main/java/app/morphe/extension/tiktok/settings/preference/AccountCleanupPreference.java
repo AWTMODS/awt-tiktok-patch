@@ -24,6 +24,7 @@ public final class AccountCleanupPreference extends Preference implements Immedi
     static final String FAVORITES_KEY = "action_clear_favorites";
     static final String COMMENTS_KEY = "action_remove_comments";
     static final String UNFOLLOW_KEY = "action_unfollow_not_following_back";
+    static final String NOTIFICATIONS_KEY = "action_remove_notifications";
 
     @Override public boolean actsOnTap() {
         return true;
@@ -49,11 +50,21 @@ public final class AccountCleanupPreference extends Preference implements Immedi
                 setTitle(L10n.t(context, "Remove all comments"));
                 setSummary(L10n.t(context, "Deletes every comment you've posted one after another."));
                 break;
+            case NOTIFICATIONS_AND_SYSTEM:
+                setKey("action_remove_activity_and_system_notifications");
+                setTitle(L10n.t(context, "Remove Activity and system notifications"));
+                setSummary(L10n.t(context, "Delete notifications from both lists in this account. "
+                        + "This also removes them on your other devices."));
+                break;
+            case NOTIFICATIONS:
+                setKey(NOTIFICATIONS_KEY);
+                setTitle(L10n.t(context, "Remove all notifications"));
+                setSummary(L10n.t(context, "Deletes every notification on your Activity page one after another."));
+                break;
             case NOT_FOLLOWING_BACK:
                 setKey(UNFOLLOW_KEY);
                 setTitle(L10n.t(context, "Unfollow accounts that don't follow you back"));
-                setSummary(L10n.t(context, "Checks your followers first and says how many it found, then "
-                        + "unfollows them one after another. Accounts that follow you back stay."));
+                setSummary(L10n.t(context, "Check who doesn't follow you back, then pick who to unfollow."));
                 break;
             default:
                 setKey(FAVORITES_KEY);

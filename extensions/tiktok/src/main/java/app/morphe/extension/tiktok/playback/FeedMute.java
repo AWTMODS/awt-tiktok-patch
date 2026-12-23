@@ -119,6 +119,8 @@ public final class FeedMute {
      */
     private static final Object OWED = new Object();
     private static volatile boolean videoPlayed;
+    /** The first frame and even progress can arrive behind the launch cover. Only its tap counts. */
+    private static volatile boolean firstTapPending;
     private static volatile WeakReference<Object> owedSession = new WeakReference<>(null);
     private static volatile WeakReference<Object> owedPage = new WeakReference<>(null);
     /**
@@ -272,6 +274,7 @@ public final class FeedMute {
     /** Asks again for the focus TikTok last held for the feed. Main thread. */
     private static void requestHeldFocus() {
         focusOwed = false;
+        if (mixAudio()) return;
         Object session = lastSessionHelper.get();
         if (session != null) requestSessionFocus(session);
         Context context = Utils.getContext();
@@ -417,24 +420,59 @@ public final class FeedMute {
         onVideoPlaying();
     }
 
+    /** Block author provides the launch cover even when Mute feed videos wasn't selected. */
+    static void holdForFirstTap() {
+        synchronized (OWED) {
+            videoPlayed = false;
+            firstTapPending = true;
+        }
+    }
+
+    /** A different page or a trip away discards requests from the covered video. */
+    static void cancelFirstTap() {
+        if (!firstTapPending) return;
+        synchronized (OWED) {
+            firstTapPending = false;
+            owedSession.clear();
+            owedPage.clear();
+        }
+    }
+
+    static void onFirstTap() {
+        if (firstTapPending) takeVideoFocus(true);
+    }
+
     /** {@link #onVideoPlaying(Object)} with the controller unknown. Any thread. */
     public static void onVideoPlaying() {
-        if (!SettingsStatus.feedMuteEnabled) return;
+        if (!SettingsStatus.feedMuteEnabled || firstTapPending) return;
+        takeVideoFocus(false);
+    }
+
+    private static void takeVideoFocus(boolean tapped) {
         lastPlayingAt = SystemClock.uptimeMillis();
         if (videoPlayed) return;
         Object session;
         Object page;
         synchronized (OWED) {
-            if (videoPlayed) return;
+            if (videoPlayed || firstTapPending != tapped) return;
+            firstTapPending = false;
             videoPlayed = true;
-            session = owedSession.get();
-            page = owedPage.get();
+            boolean muted = tapped && isMuted();
+            if (muted) {
+                // No grant while muted. Unmuting later still needs the requests we intercepted.
+                lastSessionHelper = owedSession;
+                lastPageHelper = owedPage;
+            }
+            boolean skip = muted || mixAudio();
+            session = skip ? null : owedSession.get();
+            page = skip ? null : owedPage.get();
             owedSession = new WeakReference<>(null);
             owedPage = new WeakReference<>(null);
             if (session != null) grantedSession = new WeakReference<>(session);
             if (page != null) grantedPage = new WeakReference<>(page);
         }
         Utils.runOnMainThread(() -> {
+            if (mixAudio()) return;
             // Through TikTok's own requests, so a muted feed still turns them down below.
             if (session != null) requestSessionFocus(session);
             Context context = Utils.getContext();
@@ -455,7 +493,8 @@ public final class FeedMute {
 
     /** Main thread. */
     private static void startLeaveCheck() {
-        if (leaveCheckRunning || !videoPlayed || !Settings.FOCUS_WAITS_FOR_VIDEO.get()) return;
+        if (!SettingsStatus.feedMuteEnabled || leaveCheckRunning || !videoPlayed
+                || !Settings.FOCUS_WAITS_FOR_VIDEO.get()) return;
         leaveCheckRunning = true;
         Utils.runOnMainThreadDelayed(LEAVE_CHECK, LEAVE_CHECK_MS);
     }
@@ -638,7 +677,7 @@ public final class FeedMute {
 
     /** SimAudioFocusManager's per-session request. True turns it down. Any thread. */
     public static boolean holdSessionFocus(Object helper) {
-        if (helper == null || !SettingsStatus.feedMuteEnabled) return false;
+        if (helper == null || (!firstTapPending && !SettingsStatus.feedMuteEnabled)) return false;
         if (waitForVideo(helper, false)) return true;
         if (!feedInFront || !lastPlayFeed) return false;
         synchronized (SESSION_HELPERS) {
@@ -650,7 +689,7 @@ public final class FeedMute {
 
     /** The page helper's transient request, made on each resume. True turns it down. Any thread. */
     public static boolean holdPageFocus(Object helper) {
-        if (helper == null || !SettingsStatus.feedMuteEnabled) return false;
+        if (helper == null || (!firstTapPending && !SettingsStatus.feedMuteEnabled)) return false;
         if (waitForVideo(helper, true)) return true;
         if (!feedInFront || !lastPlayFeed) return false;
         synchronized (PAGE_HELPERS) {
@@ -660,10 +699,19 @@ public final class FeedMute {
         return holdBack("page focus held back");
     }
 
+    private static boolean mixAudio() {
+        return SettingsStatus.feedMuteEnabled && Settings.MIX_AUDIO.get();
+    }
+
     /** Keeps a request for when a video plays, if none has since TikTok came to the front. */
     private static boolean waitForVideo(Object helper, boolean page) {
+        if (mixAudio()) {
+            FOCUS_HELD.incrementAndGet();
+            HookStatus.bound(HOOK_FAMILY, "other audio kept playing");
+            return true;
+        }
         synchronized (OWED) {
-            if (videoPlayed || !Settings.FOCUS_WAITS_FOR_VIDEO.get()) {
+            if (!firstTapPending && (videoPlayed || !Settings.FOCUS_WAITS_FOR_VIDEO.get())) {
                 // Switched off while one waited: TikTok's next request goes through as it is.
                 owedSession = new WeakReference<>(null);
                 owedPage = new WeakReference<>(null);
@@ -691,7 +739,8 @@ public final class FeedMute {
      * while it waits for a video only the hold's resume brings it.
      */
     public static boolean isHoldingFocus() {
-        return (feedInFront && lastPlayFeed && isMuted()) || owedPage.get() != null;
+        return firstTapPending || mixAudio() || (feedInFront && lastPlayFeed && isMuted())
+                || owedPage.get() != null;
     }
 
     private static List<Object> keys(WeakHashMap<Object, ?> map) {
@@ -720,6 +769,7 @@ public final class FeedMute {
             // The saved choice, like the line above: Pause reads every switch as off, which would
             // report a button the reader never turned off.
             lines.add("Mute button on the feed: " + (Settings.FEED_MUTE_BUTTON.savedValue() ? "shown" : "turned off"));
+            if (Settings.MIX_AUDIO.savedValue()) lines.add("Keep music playing alongside TikTok: on");
             lines.add("Other apps play until a video starts: " + (Settings.FOCUS_WAITS_FOR_VIDEO.savedValue() ? "on" : "off"));
             // One player plays many videos, so this counts players, not videos.
             lines.add("Feed players muted since TikTok started: " + SILENCED.get());
@@ -799,6 +849,7 @@ public final class FeedMute {
         lastPlayFeed = false;
         refreshOwed = false;
         focusOwed = false;
+        firstTapPending = false;
         forgetPlayedVideo();
         leaveCheckRunning = false;
         lastPlayingAt = 0L;

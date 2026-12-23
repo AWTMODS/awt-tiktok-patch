@@ -22,6 +22,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableContainer;
@@ -67,11 +68,16 @@ public final class LivePanelTheme {
     static final String SHEET = "com.bytedance.android.live.design.view.sheet.LiveSheetFragment";
     /** The base of every themed LIVE fragment: sheet pages, the room's own and the ranking's pages. */
     static final String THEMED_FRAGMENT = "com.bytedance.android.live.design.resource.theme.LiveThemeAwareFragment";
-    /** The daily ranking, whose sheet backgrounds are fixed light drawables it sets itself. */
+    /**
+     * The daily ranking. Its sheet is a fixed white rounded shape it sets on its root itself (dt0,
+     * dsz, dsy and dt1 on 48.3.3, solid #FFFFFF or a theme color), so it was left stock light until
+     * #159 came back for it (2026-12-12). It's a dark panel now: the white sheet goes black like
+     * the guest panel's, found by its width, and its pages and lists take its dark context.
+     */
     static final String RANK_LIST = "com.bytedance.android.live.rank.impl.list.RankListDialog";
     /** The trending ranking's first-time guide over the daily ranking, drawn on a fixed light image. */
     static final String RANK_GUIDE = "com.bytedance.android.live.rank.impl.list.view.PopularityRankingEducationDialog";
-    private static final Set<String> STOCK_PANELS = new HashSet<>(Arrays.asList(RANK_LIST, RANK_GUIDE));
+    private static final Set<String> STOCK_PANELS = new HashSet<>(Arrays.asList(RANK_GUIDE));
 
     private static final int OTHER = 0;
     private static final int PANEL = 1;
@@ -100,8 +106,13 @@ public final class LivePanelTheme {
     private static final Map<Activity, Resources.Theme> LIGHT_SCREENS = Collections.synchronizedMap(new WeakHashMap<>());
     /** Set once a panel has been darkened, so until then no fragment walks up its parents for one. */
     static volatile boolean panelSeen;
-    /** Each darkened panel with the dark context its views inflated through. */
-    private static final Map<Object, Context> DARK_PANELS = Collections.synchronizedMap(new WeakHashMap<>());
+    /**
+     * Each darkened panel with the dark context its views inflated through. The context is held
+     * weakly: it wraps the room's activity, which reaches the panel through its fragment manager,
+     * so a strong one kept its own key alive, and with it a closed room's whole activity. The
+     * panel's inflater and views hold the context for as long as the panel has them.
+     */
+    private static final Map<Object, WeakReference<Context>> DARK_PANELS = Collections.synchronizedMap(new WeakHashMap<>());
     /** The Compose views of LIVE pages under a darkened panel, which take the dark palette. */
     private static final Map<View, Boolean> DARK_COMPOSE = Collections.synchronizedMap(new WeakHashMap<>());
     /** The name of the Dark constant of TikTok's Compose palette modes (X.0hLJ on 48.0.2: Auto, Light, Dark). */
@@ -151,7 +162,7 @@ public final class LivePanelTheme {
             "com.bytedance.android.live.liveinteract.multiguestv3.main.media.guest.previewv1.PreviewDialogFragment";
     /**
      * The "Block these keywords from your LIVEs?" prompt a LIVE shows after you flag comments
-     * (#362, 48.2.1): a sheet whose fill reads the dark theme, with a page inside it whose title,
+     * (#362, 48.2.3): a sheet whose fill reads the dark theme, with a page inside it whose title,
      * line under it, keyword chips and footer are fixed #161823 inks, so they read dark on black.
      * The chips sit on TikTok's white at 12%.
      */
@@ -164,16 +175,22 @@ public final class LivePanelTheme {
     static final int SHEET_FILL = 0xFF000000;
     /**
      * Class name pieces of the panels whose own fixed light fills get swapped: the profile card,
-     * the fan club, both quality pickers, the quick gift's card, the guest panels and the block
-     * keywords prompt.
+     * the fan club, both quality pickers, the quick gift's card, the guest panels, the block
+     * keywords prompt and the daily ranking.
      */
     private static final String[] FILL_PANELS = {".fansclub.", ".superfan.", ".livesdk.profile.",
-            QUALITY_PICKER, TALENT_QUALITY_PICKER, QUICK_GIFT, GUEST_PANEL, BLOCK_KEYWORDS_PROMPT, BLOCK_KEYWORDS_PAGE};
+            QUALITY_PICKER, TALENT_QUALITY_PICKER, QUICK_GIFT, GUEST_PANEL, BLOCK_KEYWORDS_PROMPT, BLOCK_KEYWORDS_PAGE,
+            RANK_LIST};
     /** The panels whose own view is their sheet, lit even where its fill was dark already. */
     private static final String[] SHEET_PANELS = {QUALITY_PICKER, TALENT_QUALITY_PICKER, QUICK_GIFT,
             BLOCK_KEYWORDS_PROMPT, BLOCK_KEYWORDS_PAGE};
-    /** The guest panels' white sheets, kept so a sheet is known again once its fill went dark. */
-    private static final Map<View, Boolean> GUEST_SHEETS = Collections.synchronizedMap(new WeakHashMap<>());
+    /**
+     * The panels whose white sheet sits inside the page they show, known by its width: the guest
+     * panels and the daily ranking (its sheet is a ConstraintLayout under its root, #159).
+     */
+    private static final String[] WIDE_SHEET_PANELS = {GUEST_PANEL, RANK_LIST};
+    /** The wide panels' white sheets, kept so a sheet is known again once its fill went dark. */
+    private static final Map<View, Boolean> WIDE_SHEETS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final int LIGHT_NAVIGATION_BAR_FLAG = 0x10;
     private static final int SETTLE_TRIES = 5;
     private static final long SETTLE_DELAY_MS = 100;
@@ -279,7 +296,7 @@ public final class LivePanelTheme {
             settle(panel);
             // The panel's dark overlay keeps TikTok's grays while AMOLED dark mode is off (#372).
             Context dark = new AmoledThemeWrapper(context, overlay);
-            DARK_PANELS.put(panel, dark);
+            DARK_PANELS.put(panel, new WeakReference<>(dark));
             panelSeen = true;
             return inflater.cloneInContext(dark);
         } catch (Throwable failure) {
@@ -323,45 +340,93 @@ public final class LivePanelTheme {
             if ((window == null && !fills) || WATCHED.put(root, Boolean.TRUE) != null) {
                 return;
             }
-            View watched = root;
-            Window under = window;
-            // The text and icons on a swapped fill, found again on each layout.
-            List<View> ink = new ArrayList<>();
-            ViewTreeObserver observer = watched.getViewTreeObserver();
+            PanelWatch watch = new PanelWatch(panel, root, window, fills);
             if (fills) {
-                darkPanelFills(panel, watched, ink);
-                observer.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-                    @Override
-                    public void onGlobalLayout() {
-                        try {
-                            darkPanelFills(panel, watched, ink);
-                        } catch (Throwable failure) {
-                            Logger.printException(() -> "Could not darken a LIVE panel's fills", failure);
-                        }
-                    }
-                });
+                darkPanelFills(panel, root, watch.ink);
             }
-            observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                @Override
-                public boolean onPreDraw() {
-                    try {
-                        if (under != null) {
-                            darkNavigationBar(under);
-                        }
-                        for (View view : ink) {
-                            lightInk(view);
-                        }
-                    } catch (Throwable failure) {
-                        if (!frameFailureLogged) {
-                            frameFailureLogged = true;
-                            Logger.printException(() -> "Could not keep a LIVE panel dark", failure);
-                        }
-                    }
-                    return true;
-                }
-            });
+            watch.listen(root.getViewTreeObserver());
+            root.addOnAttachStateChangeListener(watch);
         } catch (Throwable failure) {
             Logger.printException(() -> "Could not settle a LIVE panel", failure);
+        }
+    }
+
+    /**
+     * A settled panel's listeners: its fills swapped on each layout, and its navigation bar and
+     * ink checked before each frame. They follow the root in and out of its window. A panel with
+     * no dialog of its own is watched through its view, which sits in the room's window, so the
+     * listeners stayed on that window's observer for the room's whole life after the panel went,
+     * running the fill walk on every layout and holding the panel and its views.
+     */
+    private static final class PanelWatch implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnGlobalLayoutListener, ViewTreeObserver.OnPreDrawListener {
+        private final Object panel;
+        private final View root;
+        private final Window under;
+        private final boolean fills;
+        /** The text and icons on a swapped fill, found again on each layout. */
+        final List<View> ink = new ArrayList<>();
+
+        PanelWatch(Object panel, View root, Window under, boolean fills) {
+            this.panel = panel;
+            this.root = root;
+            this.under = under;
+            this.fills = fills;
+        }
+
+        void listen(ViewTreeObserver observer) {
+            // Taken off first: listeners added before the root was attached move to the window's
+            // observer with it, and the attach that moved them comes here too.
+            stop(observer);
+            if (fills) {
+                observer.addOnGlobalLayoutListener(this);
+            }
+            observer.addOnPreDrawListener(this);
+        }
+
+        private void stop(ViewTreeObserver observer) {
+            if (observer.isAlive()) {
+                observer.removeOnGlobalLayoutListener(this);
+                observer.removeOnPreDrawListener(this);
+            }
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            listen(view.getViewTreeObserver());
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            // Still the window's observer here: the view lets go of its window after this call.
+            stop(view.getViewTreeObserver());
+        }
+
+        @Override
+        public void onGlobalLayout() {
+            try {
+                darkPanelFills(panel, root, ink);
+            } catch (Throwable failure) {
+                Logger.printException(() -> "Could not darken a LIVE panel's fills", failure);
+            }
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            try {
+                if (under != null) {
+                    darkNavigationBar(under);
+                }
+                for (View view : ink) {
+                    lightInk(view);
+                }
+            } catch (Throwable failure) {
+                if (!frameFailureLogged) {
+                    frameFailureLogged = true;
+                    Logger.printException(() -> "Could not keep a LIVE panel dark", failure);
+                }
+            }
+            return true;
         }
     }
 
@@ -506,6 +571,7 @@ public final class LivePanelTheme {
         }
         boolean dark = fillHolder(view) && darkBackground(view, view == sheet ? SHEET_FILL : DARK_FILL);
         dark |= darkCard(view);
+        dark |= darkGradient(view);
         dark |= darkPaints(view);
         if (dark || view == sheet) {
             filled.add(view);
@@ -536,27 +602,33 @@ public final class LivePanelTheme {
 
     /**
      * The panel's sheet in its window: its own view for the panels above, and for a guest panel
-     * its white sheet, which sits inside the page the panel shows rather than at its root.
+     * or the daily ranking its white sheet, which sits inside the page the panel shows rather
+     * than at its root.
      */
     static View sheet(Object panel, View root) {
         View own = sheet(panel);
-        if (own != null || root == null || root.getWidth() <= 0 || !guestPanel(panel)) {
+        if (own != null || root == null || root.getWidth() <= 0 || !wideSheetPanel(panel)) {
             return own;
         }
-        return guestSheet(root, root.getWidth(), 0);
+        return wideSheet(root, root.getWidth(), 0);
     }
 
-    private static boolean guestPanel(Object panel) {
-        return hasClassName(panel.getClass(), GUEST_PANEL);
+    private static boolean wideSheetPanel(Object panel) {
+        for (String name : WIDE_SHEET_PANELS) {
+            if (hasClassName(panel.getClass(), name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     * Swaps the panel's light fills once it can tell them apart: a guest panel's sheet is known
-     * from its rows by its width, so its fills wait for the window's first layout, which comes
-     * before its first frame.
+     * Swaps the panel's light fills once it can tell them apart: a guest panel's or the daily
+     * ranking's sheet is known from its rows by its width, so its fills wait for the window's
+     * first layout, which comes before its first frame.
      */
     private static void darkPanelFills(Object panel, View root, List<View> ink) {
-        if (root.getWidth() <= 0 && guestPanel(panel)) {
+        if (root.getWidth() <= 0 && wideSheetPanel(panel)) {
             return;
         }
         darkFills(root, sheet(panel, root), ink);
@@ -567,21 +639,21 @@ public final class LivePanelTheme {
      * before, whose fill has gone dark since (Login2, 2026-11-13: the sheet under the Request
      * button is a #FFFFFF shape the page's own views sit on).
      */
-    private static View guestSheet(View view, int width, int depth) {
+    private static View wideSheet(View view, int width, int depth) {
         if (view.getVisibility() != View.VISIBLE || depth > MAX_TREE_DEPTH) {
             return null;
         }
-        if (GUEST_SHEETS.containsKey(view)) {
+        if (WIDE_SHEETS.containsKey(view)) {
             return view;
         }
         if (view.getWidth() >= width && lightSolid(view.getBackground())) {
-            GUEST_SHEETS.put(view, Boolean.TRUE);
+            WIDE_SHEETS.put(view, Boolean.TRUE);
             return view;
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
-                View found = guestSheet(group.getChildAt(i), width, depth + 1);
+                View found = wideSheet(group.getChildAt(i), width, depth + 1);
                 if (found != null) {
                     return found;
                 }
@@ -676,7 +748,112 @@ public final class LivePanelTheme {
             }
             return colors != null && colors.getDefaultColor() == fill;
         }
+        if (shapeFill(background)) {
+            return darkShape(view, background, fill);
+        }
         return false;
+    }
+
+    /** Each Material shape background this gave the dark fill, with that fill. */
+    private static final Map<Drawable, Integer> SHAPE_FILLS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Class<?>, Boolean> SHAPE_TYPES = new ConcurrentHashMap<>();
+
+    /**
+     * True for a Material shape drawable, the background an app bar makes for itself. The daily
+     * ranking's header is one, white behind its Next update line and Ranking history pill on the
+     * black sheet (#159, S22 2026-12-15). TikTok's build renames the class and its fill methods,
+     * so it's known by the shape method its interface keeps.
+     */
+    static boolean shapeFill(Drawable background) {
+        if (background == null) {
+            return false;
+        }
+        Class<?> type = background.getClass();
+        Boolean known = SHAPE_TYPES.get(type);
+        if (known == null) {
+            boolean shape = false;
+            if (!type.getName().startsWith("android.")) {
+                for (Method method : type.getMethods()) {
+                    if ("setShapeAppearanceModel".equals(method.getName()) && method.getParameterTypes().length == 1) {
+                        shape = true;
+                        break;
+                    }
+                }
+            }
+            known = shape;
+            SHAPE_TYPES.put(type, known);
+        }
+        return known;
+    }
+
+    /**
+     * Gives a light Material shape fill the dark one through its tint, which the drawable lays
+     * over its fill paint, since its fill color can't be reached by name; true when its fill is
+     * the dark one.
+     */
+    private static boolean darkShape(View view, Drawable background, int fill) {
+        Integer given = SHAPE_FILLS.get(background);
+        if (given != null && given == fill) {
+            return true;
+        }
+        Integer color = drawnColor(background, view.getWidth(), view.getHeight());
+        if (color == null || !lightFill(color)) {
+            return color != null && color == fill;
+        }
+        background.mutate();
+        background.setTintMode(PorterDuff.Mode.SRC_IN);
+        background.setTint(fill);
+        SHAPE_FILLS.put(background, fill);
+        view.invalidate();
+        return true;
+    }
+
+    /**
+     * The color a background draws at its middle, read by drawing it into one pixel, or null
+     * while neither it nor its view has a size yet.
+     */
+    private static Integer drawnColor(Drawable drawable, int width, int height) {
+        Rect bounds = drawable.getBounds();
+        if (bounds.isEmpty()) {
+            if (width <= 0 || height <= 0) {
+                return null;
+            }
+            // The size its view gives it on the next draw anyway.
+            drawable.setBounds(0, 0, width, height);
+            bounds = drawable.getBounds();
+        }
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            Bitmap pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            try {
+                return drawnPixel(drawable, bounds, pixel, new Canvas(pixel));
+            } finally {
+                pixel.recycle();
+            }
+        }
+        // The layout passes that ask run on the main thread, a few times a frame, so they share one.
+        if (mainPixel == null) {
+            mainPixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            mainCanvas = new Canvas(mainPixel);
+        }
+        return drawnPixel(drawable, bounds, mainPixel, mainCanvas);
+    }
+
+    /** The main thread's pixel for {@link #drawnColor}, made on its first use. */
+    private static Bitmap mainPixel;
+    private static Canvas mainCanvas;
+
+    private static int drawnPixel(Drawable drawable, Rect bounds, Bitmap pixel, Canvas canvas) {
+        pixel.eraseColor(Color.TRANSPARENT);
+        int density = canvas.getDensity();
+        int saved = canvas.save();
+        try {
+            canvas.translate(-bounds.exactCenterX(), -bounds.exactCenterY());
+            drawable.draw(canvas);
+        } finally {
+            canvas.restoreToCount(saved);
+            if (canvas.getDensity() != density) canvas.setDensity(density);
+        }
+        return pixel.getPixel(0, 0);
     }
 
     /**
@@ -704,6 +881,68 @@ public final class LivePanelTheme {
         return color == DARK_FILL;
     }
 
+    /**
+     * A rounded layout that paints its own fill from a list of gradient colors, with no
+     * background, gets the dark fill when every color is a light one; true when its fill is the
+     * dark one. The daily ranking's rows are built this way (#159, 48.2.3: each row draws a white
+     * rectangle through its delegate, so its names, lit for the dark sheet, read white on white).
+     * A gradient with any darker color in it is an accent, not a white tile, and keeps its colors.
+     */
+    private static boolean darkGradient(View view) {
+        Method[] pair = gradientMethods(view.getClass());
+        if (pair.length == 0) {
+            return false;
+        }
+        try {
+            Object colors = pair[0].invoke(view);
+            if (!(colors instanceof int[]) || ((int[]) colors).length == 0) {
+                return false;
+            }
+            boolean light = true;
+            boolean dark = true;
+            for (int color : (int[]) colors) {
+                light &= lightFill(color);
+                dark &= color == DARK_FILL;
+            }
+            if (dark || !light) {
+                return dark;
+            }
+            int[] fill = new int[((int[]) colors).length];
+            Arrays.fill(fill, DARK_FILL);
+            pair[1].invoke(view, (Object) fill);
+            view.invalidate();
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException failure) {
+            Logger.printException(() -> "Could not darken a LIVE row's gradient fill", failure);
+            return false;
+        }
+    }
+
+    /** Each view class's public getGradientColors()[I and setGradientColors([I)V, or none. */
+    private static final Map<Class<?>, Method[]> GRADIENT_METHODS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Method[] NO_GRADIENT = new Method[0];
+
+    private static Method[] gradientMethods(Class<?> type) {
+        Method[] pair = GRADIENT_METHODS.get(type);
+        if (pair != null) {
+            return pair;
+        }
+        pair = NO_GRADIENT;
+        if (!type.getName().startsWith("android.")) {
+            try {
+                Method get = type.getMethod("getGradientColors");
+                Method set = type.getMethod("setGradientColors", int[].class);
+                if (get.getReturnType() == int[].class) {
+                    pair = new Method[] {get, set};
+                }
+            } catch (NoSuchMethodException | RuntimeException missing) {
+                // Not a view that paints its own gradient fill.
+            }
+        }
+        GRADIENT_METHODS.put(type, pair);
+        return pair;
+    }
+
     private static boolean hasSuperName(Class<?> type, String simpleName) {
         for (Class<?> current = type.getSuperclass(); current != null; current = current.getSuperclass()) {
             if (simpleName.equals(current.getSimpleName())) {
@@ -727,10 +966,7 @@ public final class LivePanelTheme {
         }
         boolean changed = false;
         boolean dark = false;
-        for (Field field : type.getDeclaredFields()) {
-            if (field.getType() != Paint.class || Modifier.isStatic(field.getModifiers())) {
-                continue;
-            }
+        for (Field field : paintFields(type)) {
             try {
                 field.setAccessible(true);
                 Paint paint = (Paint) field.get(view);
@@ -754,6 +990,27 @@ public final class LivePanelTheme {
             view.invalidate();
         }
         return dark;
+    }
+
+    /**
+     * Each view class's own Paint fields, read once: the fill walk asks for every plain view of a
+     * panel on each layout, and every getDeclaredFields() call copies the class's whole field list.
+     */
+    private static final Map<Class<?>, Field[]> PAINT_FIELDS = new ConcurrentHashMap<>();
+
+    static Field[] paintFields(Class<?> type) {
+        Field[] fields = PAINT_FIELDS.get(type);
+        if (fields == null) {
+            List<Field> paints = new ArrayList<>();
+            for (Field field : type.getDeclaredFields()) {
+                if (field.getType() == Paint.class && !Modifier.isStatic(field.getModifiers())) {
+                    paints.add(field);
+                }
+            }
+            fields = paints.toArray(new Field[0]);
+            PAINT_FIELDS.put(type, fields);
+        }
+        return fields;
     }
 
     /**
@@ -792,7 +1049,30 @@ public final class LivePanelTheme {
         if (view.getVisibility() != View.VISIBLE || KEEP_LIGHT.containsKey(view) || depth > MAX_TREE_DEPTH) {
             return;
         }
-        if ((area != null && !Rect.intersects(area, treeRect(view))) || ownBackdrop(view.getBackground(), seeThroughDark)) {
+        if (area != null && !meets(area, view)) {
+            return;
+        }
+        Drawable background = view.getBackground();
+        if (background instanceof BitmapDrawable && view instanceof ViewGroup
+                && !darkPicture((BitmapDrawable) background, seeThroughDark)) {
+            // A picture can be light in one part and clear in another, and the part under the ink
+            // is what it reads against. The daily ranking's second and third places each hold a
+            // big light numeral beside the see-through strip their name and score sit on (#159).
+            List<View> over = new ArrayList<>();
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                gatherInk(group.getChildAt(i), area, over, depth + 1, seeThroughDark);
+            }
+            Rect pictureArea = treeRect(view);
+            for (View found : over) {
+                if (!ink.contains(found)
+                        && darkUnder((BitmapDrawable) background, pictureArea, treeRect(found), seeThroughDark)) {
+                    ink.add(found);
+                }
+            }
+            return;
+        }
+        if (ownBackdrop(background, seeThroughDark)) {
             return;
         }
         if (view instanceof TextView || view instanceof ImageView) {
@@ -815,6 +1095,26 @@ public final class LivePanelTheme {
      * every view cover every other.
      */
     private static Rect treeRect(View view) {
+        long origin = treeOrigin(view);
+        int x = (int) (origin >> 32);
+        int y = (int) origin;
+        return new Rect(x, y, x + view.getWidth(), y + view.getHeight());
+    }
+
+    /**
+     * Whether the view's {@link #treeRect} meets {@code area}, as {@link Rect#intersects} answers,
+     * without a Rect for each view the ink walk passes.
+     */
+    private static boolean meets(Rect area, View view) {
+        long origin = treeOrigin(view);
+        int x = (int) (origin >> 32);
+        int y = (int) origin;
+        return area.left < x + view.getWidth() && x < area.right
+                && area.top < y + view.getHeight() && y < area.bottom;
+    }
+
+    /** The view's left in its tree in the high half, its top in the low half. */
+    private static long treeOrigin(View view) {
         float left = 0;
         float top = 0;
         View current = view;
@@ -828,9 +1128,7 @@ public final class LivePanelTheme {
             left -= current.getScrollX();
             top -= current.getScrollY();
         }
-        int x = Math.round(left);
-        int y = Math.round(top);
-        return new Rect(x, y, x + view.getWidth(), y + view.getHeight());
+        return ((long) Math.round(left) << 32) | (Math.round(top) & 0xFFFFFFFFL);
     }
 
     /**
@@ -886,7 +1184,105 @@ public final class LivePanelTheme {
             }
             return false;
         }
+        if (shapeFill(background)) {
+            Integer color = SHAPE_FILLS.get(background);
+            if (color == null) {
+                color = drawnColor(background, 0, 0);
+            }
+            return color == null || !darkBackdrop(color, seeThroughDark);
+        }
+        if (background instanceof BitmapDrawable) {
+            return !darkPicture((BitmapDrawable) background, seeThroughDark);
+        }
         return true;
+    }
+
+    /** Points read across a background picture, on each side. */
+    private static final int PICTURE_SAMPLES = 8;
+    /** Each background picture's pixels at those points, read once. */
+    private static final Map<Bitmap, int[]> PICTURE_PIXELS = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * True for a background picture that's dark or all but clear nearly everywhere, so the ink
+     * over it reads against what's under it. The daily ranking's first place sits on a picture
+     * like that, a white at 3% over the black sheet, with its name and score in TikTok's dark
+     * gray (#159, S22 2026-12-15). With {@code seeThroughDark} a pixel less than half opaque
+     * counts as dark, the way a see-through fill does.
+     */
+    private static boolean darkPicture(BitmapDrawable picture, boolean seeThroughDark) {
+        try {
+            Bitmap bitmap = picture.getBitmap();
+            if (bitmap == null || bitmap.isRecycled() || bitmap.getWidth() <= 0 || bitmap.getHeight() <= 0
+                    || (Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE)) {
+                return false;
+            }
+            int[] pixels = PICTURE_PIXELS.get(bitmap);
+            if (pixels == null) {
+                pixels = new int[PICTURE_SAMPLES * PICTURE_SAMPLES];
+                for (int row = 0; row < PICTURE_SAMPLES; row++) {
+                    for (int column = 0; column < PICTURE_SAMPLES; column++) {
+                        int x = (2 * column + 1) * bitmap.getWidth() / (2 * PICTURE_SAMPLES);
+                        int y = (2 * row + 1) * bitmap.getHeight() / (2 * PICTURE_SAMPLES);
+                        pixels[row * PICTURE_SAMPLES + column] = bitmap.getPixel(x, y);
+                    }
+                }
+                PICTURE_PIXELS.put(bitmap, pixels);
+            }
+            int shown = picture.getAlpha();
+            int light = 0;
+            for (int pixel : pixels) {
+                int alpha = Color.alpha(pixel) * shown / 255;
+                if (!darkBackdrop((alpha << 24) | (pixel & 0x00FFFFFF), seeThroughDark)) {
+                    light++;
+                }
+            }
+            // A few bright specks (a sparkle, an outline) don't make it a light backdrop.
+            return light * 8 <= pixels.length;
+        } catch (RuntimeException failure) {
+            return false;
+        }
+    }
+
+    /** Points read across the part of a picture under one piece of ink, on each side. */
+    private static final int UNDER_SAMPLES = 4;
+
+    /**
+     * Whether the part of a view's background picture under {@code inkArea} is dark or all but
+     * clear, the way {@link #darkPicture} judges a whole picture. Both areas are in the same tree's
+     * coordinates, and the picture fills its view. Ink off the picture sits on the dark sheet.
+     */
+    private static boolean darkUnder(BitmapDrawable picture, Rect pictureArea, Rect inkArea, boolean seeThroughDark) {
+        Rect under = new Rect(inkArea);
+        if (pictureArea.width() <= 0 || pictureArea.height() <= 0 || !under.intersect(pictureArea)) {
+            return true;
+        }
+        try {
+            Bitmap bitmap = picture.getBitmap();
+            if (bitmap == null || bitmap.isRecycled() || bitmap.getWidth() <= 0 || bitmap.getHeight() <= 0
+                    || (Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE)) {
+                return false;
+            }
+            int shown = picture.getAlpha();
+            int light = 0;
+            for (int row = 0; row < UNDER_SAMPLES; row++) {
+                for (int column = 0; column < UNDER_SAMPLES; column++) {
+                    int viewX = under.left + (2 * column + 1) * under.width() / (2 * UNDER_SAMPLES);
+                    int viewY = under.top + (2 * row + 1) * under.height() / (2 * UNDER_SAMPLES);
+                    int x = Math.min(bitmap.getWidth() - 1,
+                            Math.max(0, (viewX - pictureArea.left) * bitmap.getWidth() / pictureArea.width()));
+                    int y = Math.min(bitmap.getHeight() - 1,
+                            Math.max(0, (viewY - pictureArea.top) * bitmap.getHeight() / pictureArea.height()));
+                    int pixel = bitmap.getPixel(x, y);
+                    int alpha = Color.alpha(pixel) * shown / 255;
+                    if (!darkBackdrop((alpha << 24) | (pixel & 0x00FFFFFF), seeThroughDark)) {
+                        light++;
+                    }
+                }
+            }
+            return light * 8 <= UNDER_SAMPLES * UNDER_SAMPLES;
+        } catch (RuntimeException failure) {
+            return false;
+        }
     }
 
     private static boolean darkBackdrop(int color, boolean seeThroughDark) {
@@ -899,9 +1295,9 @@ public final class LivePanelTheme {
 
     /**
      * Turns a view's dark gray ink light on a dark fill: a text color keeps its see-through
-     * amount, and an icon of one dark ink on a clear ground is drawn white. Colored text, photos
-     * and colored art keep their look. It runs before every frame, so it only writes what TikTok
-     * changed back.
+     * amount, and an icon of one dark ink on a clear ground is drawn white. Dark colored text
+     * takes a light shade of its own color. Bright colored text, photos and colored art keep
+     * their look. It runs before every frame, so it only writes what TikTok changed back.
      */
     static void lightInk(View view) {
         if (view instanceof TextView) {
@@ -909,6 +1305,8 @@ public final class LivePanelTheme {
             int color = text.getCurrentTextColor();
             if (darkInk(color)) {
                 text.setTextColor(lightened(color));
+            } else if (dimColor(color)) {
+                text.setTextColor(lifted(color));
             }
         } else if (view instanceof ImageView) {
             lightIcon((ImageView) view);
@@ -929,6 +1327,35 @@ public final class LivePanelTheme {
     /** White with the ink's own see-through amount. */
     static int lightened(int color) {
         return (color & 0xFF000000) | 0x00FFFFFF;
+    }
+
+    /** Below this brightness (HSV value) a colored ink can't be read on a dark fill. */
+    private static final float DIM_VALUE = 0.5f;
+    /** How bright and how strongly colored a dim colored ink becomes. */
+    private static final float LIFTED_VALUE = 0.95f;
+    private static final float LIFTED_SATURATION = 0.6f;
+
+    /**
+     * True for a colored ink too dark to read on a dark fill: the daily ranking's ranking name
+     * chip is a dark red #512219 that stayed on the chip's dark fill (#159, S22 2026-12-15).
+     * TikTok's bright accents, its red and its orange, read fine there and keep their color.
+     */
+    static boolean dimColor(int color) {
+        if (Color.alpha(color) == 0 || darkInk(color)) {
+            return false;
+        }
+        float[] hsv = new float[3];
+        Color.colorToHSV(color, hsv);
+        return hsv[2] < DIM_VALUE;
+    }
+
+    /** A light shade of the ink's own color, with its own see-through amount. */
+    static int lifted(int color) {
+        float[] hsv = new float[3];
+        Color.colorToHSV(color, hsv);
+        hsv[1] = Math.min(hsv[1], LIFTED_SATURATION);
+        hsv[2] = LIFTED_VALUE;
+        return Color.HSVToColor(Color.alpha(color), hsv);
     }
 
     private static void lightIcon(ImageView image) {
@@ -1120,8 +1547,17 @@ public final class LivePanelTheme {
                 return null;
             }
             if (kind == PANEL) {
-                Context dark = DARK_PANELS.get(current);
-                return dark != null && LiveControls.darkLivePanels(context) ? dark : null;
+                WeakReference<Context> held = DARK_PANELS.get(current);
+                if (held == null || !LiveControls.darkLivePanels(context)) return null;
+                Context dark = held.get();
+                if (dark == null) {
+                    // A fragment can outlive its old view tree. Rebuild its theme for the new page.
+                    int overlay = themeOverlay(current, context);
+                    if (overlay == 0) return null;
+                    dark = new AmoledThemeWrapper(context, overlay);
+                    DARK_PANELS.put(current, new WeakReference<>(dark));
+                }
+                return dark;
             }
             current = Reflect.invoke(current, "getParentFragment");
         }
@@ -1974,8 +2410,9 @@ public final class LivePanelTheme {
 
     /**
      * True for a themed LIVE dialog or a LIVE sheet page, by TikTok's own class names. A panel
-     * that paints its own fixed light backgrounds isn't one, subclasses included, or the dark
-     * overlay's light text lands on white: the daily ranking's title and its guide's text (#159).
+     * drawn on a fixed light image isn't one, subclasses included, or the dark overlay's light
+     * text lands on white: the ranking guide's text (#159). The daily ranking is one since its
+     * white sheet goes black with it.
      */
     static boolean isPanel(Class<?> type) {
         return panelType(type) == PANEL;
@@ -1983,9 +2420,10 @@ public final class LivePanelTheme {
 
     /**
      * The panel itself when it paints its own fixed light backgrounds, else the one it sits under
-     * by its parent fragments, or null. The daily ranking's pages and lists are fragments of their
-     * own, which take their inflater from the room, not from the ranking's. The walk stops at an
-     * ordinary panel, so a dialog opened from the ranking's pages keeps its dark overlay.
+     * by its parent fragments, or null. A stock panel's pages and lists are fragments of their
+     * own, which take their inflater from the room, not from the panel's. The walk stops at an
+     * ordinary panel, so a dialog opened from a stock panel's pages keeps its dark overlay, and
+     * the daily ranking's pages find the dark ranking first.
      */
     static Object stockPanel(Object panel) {
         Object current = panel;

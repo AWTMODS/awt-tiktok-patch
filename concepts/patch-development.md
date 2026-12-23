@@ -1,14 +1,14 @@
 # App and patch development map
 
-This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-12-12. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
+This guide maps the TikTok app Hushfeed modifies to the code and release checks that make a patch. Its version and patch counts were last synced with the source on 2026-12-22. The generated [patch catalog](../patches-list.json) is the current source of truth for patch names and compatibility.
 
 ## What Adrmodtt ships
 
 Adrmodtt is a Morphe patch bundle, not a TikTok APK. Morphe Manager takes a TikTok APK chosen by the user, applies the selected patches, and signs the result with the user's existing key. The patch definitions and the runtime code they inject live in separate Gradle modules.
 
-Source snapshot: version 0.88.0, 163 patch entries. Those come from gradle.properties and patches-list.json.
+Source snapshot: version 0.89.0, 166 patch entries. Those come from gradle.properties and patches-list.json.
 
-Published bundle: version 0.88.0, 163 patches. Those come from patches-bundle.json and the release it names.
+Published bundle: version 0.89.0, 166 patches. Those come from patches-bundle.json and the release it names.
 
 The source runs ahead of the published bundle until the next release ships. The index moves only after a new bundle is published and verified, which is the release sequence described in CONTRIBUTING.md. Do not hand-edit the index to make the two match.
 
@@ -20,12 +20,12 @@ Keep every Unreleased bullet under a `###` group. The release cutter preserves t
 | --- | --- |
 | App | Global TikTok |
 | Package | com.zhiliaoapp.musically |
-| Supported version | 48.2.1 |
-| Version code | 2024802010 |
+| Supported version | 48.3.3 |
+| Version code | 2024803030 |
 | APK signer SHA-256 | 9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba |
 | Extension minimum Android API | 23 |
 
-Global TikTok is the target. PineDrama has its own repo, [HushPine](https://github.com/SysAdminDoc/HushPine). TikTok Lite and regional package variants aren't patch targets.
+Global TikTok is the target. Since v0.84.0 TikTok Lite (`com.zhiliaoapp.musically.go`) is a second one for the patches that declare it through `tiktokAndLite()` or `tiktokLite()`. Lite is its own compile, so a TikTok hook never carries over to it by itself. PineDrama has its own repo, [HushPine](https://github.com/SysAdminDoc/HushPine). Regional package variants aren't patch targets.
 
 The target identity is centralized in [AppCompatibilities.kt](../patches/src/main/kotlin/app/morphe/patches/shared/compat/AppCompatibilities.kt). Patch definitions normally use that compatibility object instead of copying package names, signer hashes, or version codes into each patch. The README's [Supported target](../README.md#supported-target) section is the user-facing version record, and its install steps keep naming the build the published release patches, since that's what people install. When the target moves, update AppCompatibilities.kt from the reviewed APK and add one line under Supported target in the form ``- Next release: TikTok X.Y.Z, [on APKMirror](link) since YYYY-MM-DD (version code ...), SHA-256 `...`.`` The release's index step moves the install steps onto that build and drops the line.
 
@@ -69,7 +69,7 @@ The delivered bundle contains classes.dex, extensions/tiktok.mpe, and extensions
 | :extensions:shared | Shared runtime extension payload |
 | :extensions:shared:library | Shared settings, utility, and diagnostic code used by extensions and tests |
 
-The Morphe Gradle plugin and the default extension namespace are configured in settings.gradle.kts. The current plugin pin is 1.3.4. The version catalog pins patcher 2.0.0 and the README holds the Manager floor at 2.0.0 (morphe-desktop 1.19.0 is the first CLI on it). Keep those pins compatible because Manager refuses a bundle built for a newer patcher. The TikTok extension compiles for Java 11 with API 23 as its floor. The shared library compiles for Java 17, also with API 23 as its floor. Module build files declare which payload name each extension produces. The stub modules let source compile against host types; they are not a substitute for checking the real APK.
+The Morphe Gradle plugin and the default extension namespace are configured in settings.gradle.kts. The settings plugin (`software.morphe.patches`, from the Gradle Plugin Portal) is pinned there, the patcher in `gradle/libs.versions.toml`, and the README's install steps name the Morphe Manager floor. Keep those pins compatible because Manager refuses a bundle built for a newer patcher. The TikTok extension compiles for Java 11 with API 23 as its floor. The shared library compiles for Java 17, also with API 23 as its floor. Module build files declare which payload name each extension produces. The stub modules let source compile against host types; they are not a substitute for checking the real APK.
 
 ## Where to look first
 
@@ -90,16 +90,16 @@ The Morphe Gradle plugin and the default extension namespace are configured in s
 
 The runtime code is grouped by feature under extensions/tiktok/src/main/java/app/morphe/extension/tiktok/. Current package folders are accountmanagement, blockauthor, captions, capture, cleardisplay, comment, commentsort, diagnostics, download, externalbrowser, favorites, featurecontrols, featuregatelab, feed, feedfilter, foldable, follow, font, ghostmode, inbox, interaction, live, misc, navigation, network, notinterested, offline, playback, popups, privacy, profile, publishdate, repost, search, seekbar, seen, settings, share, speed, spoof, storage, telemetry, theme, translation, upload, and wellbeing. Search the generated patch catalog by display name first, then follow its dependencies into the Kotlin and Java sources.
 
-The current catalog's 163 patches are grouped as follows:
+The current catalog's 166 patches are grouped as follows:
 
 | Manager category | Patches |
 | --- | ---: |
-| Comments | 17 |
+| Comments | 18 |
 | Downloads | 5 |
 | Feed | 21 |
 | Inbox | 13 |
 | Interaction | 21 |
-| Interface | 15 |
+| Interface | 17 |
 | Performance | 11 |
 | Playback | 22 |
 | Privacy | 17 |

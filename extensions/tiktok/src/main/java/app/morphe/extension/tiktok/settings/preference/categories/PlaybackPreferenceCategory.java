@@ -22,6 +22,7 @@ import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.SwitchListPreference;
 import app.morphe.extension.tiktok.playback.PlaybackQuality;
+import app.morphe.extension.tiktok.playback.SdrPlayback;
 import app.morphe.extension.tiktok.speed.HoldSpeedHud;
 import app.morphe.extension.tiktok.speed.PlaybackSpeedPatch;
 import java.util.ArrayList;
@@ -35,10 +36,15 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         setTitle("Playback");
     }
 
+    private static boolean hasQualitySettings() {
+        return SettingsStatus.playbackQualityEnabled || SettingsStatus.sdrPlaybackEnabled
+                || SettingsStatus.videoGrayscaleEnabled || SettingsStatus.h264PlaybackEnabled;
+    }
+
     /** Whether this page has anything on it. The row into it asks the same question. */
     public static boolean isAvailable() {
-        return SettingsStatus.playbackQualityEnabled || SettingsStatus.sdrPlaybackEnabled
-                || SettingsStatus.h264PlaybackEnabled || SettingsStatus.playbackSpeedEnabled
+        return hasQualitySettings() || SettingsStatus.videoCoverDelayEnabled
+                || SettingsStatus.playbackSpeedEnabled || SettingsStatus.longPressSpeedLockEnabled
                 || SettingsStatus.autoAdvanceEnabled || SettingsStatus.videoFitEnabled
                 || SettingsStatus.fullScreenHoldEnabled || SettingsStatus.fullScreenNextVideosEnabled
                 || SettingsStatus.storyControlsEnabled
@@ -49,6 +55,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                 || SettingsStatus.liteBackgroundPlayEnabled
                 || SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
                 || SettingsStatus.stopVideoLoopingEnabled || SettingsStatus.resumeVideoAfterScrollEnabled
+                || SettingsStatus.keepForYouListEnabled
                 // The comment sheet switch is a playback switch, and on a bundle with the
                 // comment tools and none of the players it is the only thing on this page.
                 || SettingsStatus.commentToolsEnabled;
@@ -77,23 +84,46 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "also lose the Auto scroll switch beside videos. Works with "
                             + "Auto-advance off too.",
                     Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION));
+            addPreference(new TogglePreference(context, "Hide the Auto scroll icon on videos",
+                    "Hides TikTok's floating Auto scroll icon on videos while leaving Auto scroll "
+                            + "in the hold menu alone.",
+                    Settings.AUTO_ADVANCE_HIDE_INDICATOR));
+            addPreference(new TogglePreference(context, "Show Auto scroll in the hold menu",
+                    "Puts TikTok's own Auto scroll in the menu you get when you press and hold a "
+                            + "video, without Auto-advance. Nothing scrolls until you turn Auto "
+                            + "scroll on there. Restart TikTok to apply this.",
+                    Settings.AUTO_SCROLL_IN_MENU));
             addPreference(new TogglePreference(context, "Auto-advance in search results",
                     "Also turns on TikTok's own Auto scroll for videos opened from search. "
                             + "Restart TikTok to apply this.",
                     Settings.AUTO_ADVANCE_SEARCH));
         }
         if (SettingsStatus.fullScreenNextVideosEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Landscape"));
             addPreference(new TogglePreference(context, "Keep the next videos in full screen",
                     "Full screen opens with just your video on most pages, so there's nothing to "
                             + "swipe to. This brings the videos after it along.",
                     Settings.FULL_SCREEN_NEXT_VIDEOS));
+            addPreference(new TogglePreference(context, "Full screen button on vertical videos",
+                    "Open a vertical video in landscape. On For You, swipe up for wide videos.",
+                    Settings.FULL_SCREEN_BUTTON));
+            addPreference(new TogglePreference(context, "Clear display in landscape",
+                    "Hide controls right away. Tap the video and use the three-dot menu to turn this off.",
+                    Settings.FULL_SCREEN_CLEAR));
+            addPreference(new TogglePreference(context, "Choose a collection in landscape",
+                    "Pick a collection when you add a video to Favorites.",
+                    Settings.FULL_SCREEN_COLLECTIONS));
+            addPreference(new TogglePreference(context, "Black landscape menu",
+                    "Give the three-dot menu a solid black background.",
+                    Settings.FULL_SCREEN_BLACK_MENU));
         }
         // None of these is auto-advance, and under its heading they read as parts of it: each keeps
         // you on the video you're on, paused behind the comments, held or stopped at its end, or
         // picked up where you left it.
         if (SettingsStatus.commentToolsEnabled || SettingsStatus.fullScreenHoldEnabled
                 || SettingsStatus.storyControlsEnabled || SettingsStatus.liveControlsEnabled
-                || SettingsStatus.stopVideoLoopingEnabled || SettingsStatus.resumeVideoAfterScrollEnabled) {
+                || SettingsStatus.stopVideoLoopingEnabled || SettingsStatus.resumeVideoAfterScrollEnabled
+                || SettingsStatus.keepForYouListEnabled) {
             addPreference(new SectionHeadingPreference(context, "Staying on a video"));
         }
         if (SettingsStatus.commentToolsEnabled) {
@@ -202,10 +232,18 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "A LIVE you swipe to comes back with its chat, gifts and buttons showing. This "
                             + "keeps clear screen on from room to room until you turn it off.",
                     Settings.KEEP_LIVE_CLEAR_SCREEN));
+            addPreference(new TogglePreference(context, "Pinch to zoom in LIVEs",
+                    "Reopen a portrait LIVE. Spread two fingers to zoom in and hide chat. Lift a finger to go back.",
+                    Settings.PINCH_LIVE_ZOOM));
             addPreference(new TogglePreference(context, "Hide LIVE chat",
                     "Hides the chat messages that scroll over a LIVE's video. The comment box and "
                             + "the room's buttons stay.",
                     Settings.HIDE_LIVE_CHAT));
+            addPreference(new ChoicePreference(context, "Translate LIVE chat", Settings.LIVE_CHAT_TRANSLATION,
+                    new String[]{"TikTok default", "Automatic", "Manual only"},
+                    new String[]{"default", "always", "never"})
+                    .withNote("Reopen the LIVE to apply. Automatic uses TikTok's translator for new comments "
+                            + "in supported languages. You can still translate individual comments."));
             addPreference(new TogglePreference(context, "Offer full screen in more LIVEs",
                     "TikTok shows its full screen button only in LIVEs streamed from a computer or "
                             + "a shared screen. This shows it in every other LIVE with a wide video.",
@@ -341,6 +379,20 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     Settings.RESUME_VIDEO_AFTER_SCROLL
             ));
         }
+        if (SettingsStatus.keepForYouListEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Keep the For You list after a restart",
+                    "For You opens at the video you left, even after TikTok was closed. The videos "
+                            + "around it come back too, and new ones follow below. Kept for two days.",
+                    Settings.KEEP_FOR_YOU_LIST
+            ));
+        }
+        if (SettingsStatus.videoCoverDelayEnabled) {
+            addPreference(new TogglePreference(context, "Delay video covers",
+                    "Stop cover images from flashing as you swipe. They still appear if a video takes a while to load.",
+                    Settings.DELAY_VIDEO_COVERS));
+        }
         // How the player itself behaves: the bar, the frame, the sound and what happens when you
         // leave. The bar rows were on App and the frame rows under Quality, which they aren't.
         if (SettingsStatus.showSeekbarEnabled || SettingsStatus.seekbarThumbnailEnabled
@@ -418,10 +470,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
         }
         if (SettingsStatus.videoFitEnabled) {
             TogglePreference fit = new TogglePreference(context, "Fit the video to the screen",
-                    "Show the whole video instead of cropping it to the window. Nothing changes "
-                            + "on a tall phone, where it already fits. On a folding phone opened "
-                            + "up, a squarer screen or a split view the sides or the ends stop "
-                            + "being cut off. Photo slideshows get the same treatment on a squarer screen.",
+                    "TikTok can crop the sides even on a tall phone. Turn this on to see the whole video. "
+                            + "It also fits photo slideshows on squarer screens.",
                     Settings.FIT_VIDEO_TO_SCREEN);
             TogglePreference fill = new TogglePreference(context, "Fill the screen with the video",
                     "Crop the video until it covers the whole window. On a tall phone the black "
@@ -475,6 +525,12 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "folding phone's front screen. A squarer one, like the big screen "
                             + "opened up, still shows the whole video.",
                     Settings.FIT_FILLS_TALL_SCREEN));
+            // #647: the top of a fitted video sat behind For You and Following.
+            addPreference(new TogglePreference(context, "Keep the video below the top tabs",
+                    "With Fit the video to the screen on, a video in the main feed starts under "
+                            + "TikTok's top tabs instead of behind them, and gets a little smaller "
+                            + "when it has to.",
+                    Settings.FIT_BELOW_TOP_TABS));
             addPreference(fill);
             // #505: Fill leaves wide and square videos whole (#394); this crops them too.
             addPreference(new TogglePreference(context, "Fill wide videos too",
@@ -484,6 +540,17 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             addPreference(stretch);
             addPreference(blend);
             if (middle != null) addPreference(middle);
+            // #756: the edges of the black bars, on an OLED screen that shows them for hours.
+            addPreference(new TogglePreference(context, "Shift wide videos",
+                    "For OLED screens. Each landscape or square video sits a little higher or lower "
+                            + "than the last, so its edges don't stay on the same pixels. The buttons "
+                            + "and the caption stay put.",
+                    Settings.SHIFT_WIDE_VIDEOS));
+            addPreference(new TogglePreference(context, "Blurred backdrop for wide videos",
+                    "Fill the black space above and below a landscape or square video with a blurred, "
+                            + "darkened picture of it. It's one tiny still per video, taken as the "
+                            + "video starts, so it doesn't move and costs next to no battery.",
+                    Settings.WIDE_VIDEO_BACKDROP));
         }
         if (SettingsStatus.feedMuteEnabled) {
             addPreference(new TogglePreference(context, "Mute feed videos",
@@ -495,6 +562,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Opening TikTok or your messages no longer pauses music from another app. "
                             + "TikTok takes the sound while a video plays and gives it back when you leave the video.",
                     Settings.FOCUS_WAITS_FOR_VIDEO));
+            addPreference(new TogglePreference(context, "Keep music playing alongside TikTok",
+                    "Let other apps keep playing even when a video has sound. "
+                            + "This takes priority over waiting for a video to start.",
+                    Settings.MIX_AUDIO));
         }
         if (SettingsStatus.keepPulledSoundsEnabled) {
             addPreference(new TogglePreference(context, "Play sounds TikTok pulled",
@@ -558,8 +629,10 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
             }
         }
 
-        if (SettingsStatus.playbackSpeedEnabled) {
+        if (SettingsStatus.playbackSpeedEnabled || SettingsStatus.longPressSpeedLockEnabled) {
             addPreference(new SectionHeadingPreference(context, "Speed"));
+        }
+        if (SettingsStatus.playbackSpeedEnabled) {
             addPreference(new TogglePreference(context, "Remember the last speed",
                     "Keep the speed you chose for the next video. Off, each new video "
                             + "starts at 1x and a manual choice lasts for that video only.",
@@ -646,8 +719,20 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                         Settings.SEE_THROUGH_LOCK_PROMPT));
             }
         }
-        if (SettingsStatus.playbackQualityEnabled || SettingsStatus.sdrPlaybackEnabled
-                || SettingsStatus.h264PlaybackEnabled) {
+        if (SettingsStatus.longPressSpeedLockEnabled) {
+            TogglePreference unlocked = new TogglePreference(context, "Turn off the pull-down speed lock",
+                    "Pulling down while you hold a video won't lock its speed anymore. Holding still speeds "
+                            + "it up, and letting go always ends it. Turns off Lock the hold speed with a pull "
+                            + "down in Feed screen.",
+                    Settings.DISABLE_LONG_PRESS_SPEED_LOCK);
+            // The switch that forces the lock on is its opposite, so only one of them stays on.
+            unlocked.setOnPreferenceChangeListener((preference, value) -> {
+                if (Boolean.TRUE.equals(value)) Settings.ENABLE_LONG_PRESS_SPEED_LOCK.save(false);
+                return true;
+            });
+            addPreference(unlocked);
+        }
+        if (hasQualitySettings()) {
             addPreference(new SectionHeadingPreference(context, "Quality"));
         }
         if (SettingsStatus.playbackQualityEnabled) {
@@ -669,16 +754,30 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     Settings.PLAYBACK_BITRATE_LIMIT, limitLabels, limits)
                     .withNote("A video heavier than this plays a lighter version. "
                             + "If none fits, it plays its lightest one."));
+            addPreference(new TogglePreference(context, "Allow hardware decoding at startup",
+                    "Lets TikTok use your phone's video decoder from the first video. "
+                            + "It can still switch to software when needed.",
+                    Settings.HARDWARE_DECODE));
+        }
+        if (SettingsStatus.videoGrayscaleEnabled) {
+            addPreference(new TogglePreference(context, "Grayscale videos",
+                    "Plays feed and search videos in black and white. The controls keep their colors. "
+                            + "This can use more battery.",
+                    Settings.GRAYSCALE_VIDEOS));
         }
         if (SettingsStatus.sdrPlaybackEnabled) {
             addPreference(new TogglePreference(context, "Play SDR instead of HDR",
                     "HDR videos light the screen extra bright. This plays the standard (SDR) "
-                            + "version instead, so the screen doesn't jump to full brightness. "
-                            + "On Android 13 and later it also draws videos inside TikTok instead "
-                            + "of on a layer of their own, so one with no standard version "
-                            + "(Dolby Vision, HDR10+) stays at normal brightness. "
-                            + "It can use a little more battery.",
+                            + "version instead, so the screen doesn't jump to full brightness.",
                     Settings.PLAY_SDR));
+            if (SdrPlayback.windowToneMaps()) {
+                addPreference(new TogglePreference(context, "Draw videos inside TikTok",
+                        "Draws videos inside TikTok instead of on a layer of their own, so a video "
+                                + "with no standard version (Dolby Vision, HDR10+) stays at normal "
+                                + "brightness too. That takes more work and a little more battery, so "
+                                + "turn it off if the feed feels choppy. Needs Play SDR instead of HDR.",
+                        Settings.PLAY_SDR_IN_WINDOW));
+            }
         }
         if (SettingsStatus.h264PlaybackEnabled) {
             addPreference(new TogglePreference(context, "Prefer H.264 video",

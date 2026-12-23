@@ -15,10 +15,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceIdCache;
 import app.morphe.extension.tiktok.cleardisplay.RememberClearDisplayPatch;
+import app.morphe.extension.tiktok.feed.CollapsibleBar;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -44,16 +47,16 @@ import java.util.WeakHashMap;
  * {@link View#isShown} does not check: it reads visibility flags up the tree and nothing else.
  */
 public final class FeedVisibility {
-    private static final String[] HOME_TAB_RESOURCE_NAMES = {"48.2.1:q41"};
-    private static final String[] INBOX_TAB_RESOURCE_NAMES = {"48.2.1:q42"};
-    private static final String[] PROFILE_TAB_RESOURCE_NAMES = {"48.2.1:q43"};
+    private static final String[] HOME_TAB_RESOURCE_NAMES = {"48.3.3:q7a"};
+    private static final String[] INBOX_TAB_RESOURCE_NAMES = {"48.3.3:q7b"};
+    private static final String[] PROFILE_TAB_RESOURCE_NAMES = {"48.3.3:q7c"};
     /**
      * The bottom Friends tab, the id FriendsTabProtocol loads on every declared build (one before
      * Home's). A build with no such view answers null and the tab is simply not covered.
      */
-    private static final String[] FRIENDS_TAB_RESOURCE_NAMES = {"48.2.1:q40"};
-    private static final String[] COMMENT_SHEET_RESOURCE_NAMES = {"48.2.1:rby"};
-    private static final String[] COMMENT_TITLE_RESOURCE_NAMES = {"48.2.1:y4z"};
+    private static final String[] FRIENDS_TAB_RESOURCE_NAMES = {"48.3.3:q7_"};
+    private static final String[] COMMENT_SHEET_RESOURCE_NAMES = {"48.3.3:rf9"};
+    private static final String[] COMMENT_TITLE_RESOURCE_NAMES = {"48.3.3:y9_"};
     // Built once: the sheet check runs on every layout pass of the feed's window.
     private static final String COMMENT_SHEET_DIAGNOSTIC_NAME =
             "sheet (" + joinResourceNames(COMMENT_SHEET_RESOURCE_NAMES) + ")";
@@ -129,7 +132,7 @@ public final class FeedVisibility {
 
     public static void onDetailResume(Object page) {
         detailPage(page).resumed = true;
-        app.morphe.extension.tiktok.playback.PausePlayback.onPlaybackPageChanged();
+        app.morphe.extension.tiktok.playback.PausePlayback.onDetailReturned(page);
     }
 
     public static void onDetailPause(Object page) {
@@ -141,7 +144,8 @@ public final class FeedVisibility {
 
     public static void onDetailVisibility(Object page, boolean visible) {
         detailPage(page).visible = visible;
-        app.morphe.extension.tiktok.playback.PausePlayback.onPlaybackPageChanged();
+        if (visible) app.morphe.extension.tiktok.playback.PausePlayback.onDetailReturned(page);
+        else app.morphe.extension.tiktok.playback.PausePlayback.onPlaybackPageChanged();
     }
 
     public static void onDetailDestroyed(Object page) {
@@ -165,6 +169,17 @@ public final class FeedVisibility {
             if (state.resumed && state.visible && view != null && view.isShown()) return true;
         }
         return false;
+    }
+
+    /** Prefer the viewer over the feed it covers when both still have a creator row. */
+    public static View visibleVideoPage(Activity activity) {
+        if (isStoryVisible(activity)) return storyPagerReference.get();
+        for (PageState state : DETAIL_PAGES.values()) {
+            View view = state.view.get();
+            if (state.resumed && state.visible && view != null && view.isShown()
+                    && activityOf(view) == activity && !isScrolledAway(view)) return view;
+        }
+        return null;
     }
 
     /** The visible native detail fragment, feed pager, or activity before a pager exists. */
@@ -209,6 +224,11 @@ public final class FeedVisibility {
         return MAIN_ACTIVITY.equals(name) || DETAIL_PAGER.equals(name);
     }
 
+    /** The main feed's own window, For You and Following, with no opened video over it. */
+    public static boolean isMainFeed(Object activity) {
+        return activity instanceof Activity && MAIN_ACTIVITY.equals(activity.getClass().getName());
+    }
+
     public static boolean isDetailPager(Object activity) {
         return activity instanceof Activity && DETAIL_PAGER.equals(activity.getClass().getName());
     }
@@ -234,6 +254,18 @@ public final class FeedVisibility {
         if (homeTab.isShown() && !isScrolledAway(homeTab)) return homeTab.isSelected();
         if (cleared(activity, homeTab)) return true;
         return isDetailVisible() && !isStoryVisible(activity);
+    }
+
+    /**
+     * @return {@link #isOnFeed}'s answer with the videos opened from somewhere else left out: a
+     *         detail page on screen is a video from a profile's grid, a search or a message, not
+     *         the feed. For the daily hold, whose panel says messages, profiles and search still
+     *         work, and which stopped every video opened from them while the budget was locked
+     *         for the day (#692). An unknown Home tab still answers "assume the feed" when no
+     *         detail page shows, so a TikTok build that renames the tab keeps its hold.
+     */
+    public static boolean isOnFeedItself(Activity activity) {
+        return !isDetailVisible() && isOnFeed(activity);
     }
 
     /**
@@ -328,6 +360,9 @@ public final class FeedVisibility {
      * than losing the button. A tab whose ancestor is GONE, which is what the story viewer does
      * to the main content, fails {@link View#isShown} first and falls to the detail-page
      * registry as before.
+     *
+     * <p>A bottom bar put away by its own arrow (#766) counts as where TikTok laid it out: the feed
+     * is still in front, and only the tabs have moved.
      */
     private static boolean isScrolledAway(View tab) {
         Rect rect = new Rect(0, 0, tab.getWidth(), tab.getHeight());
@@ -337,7 +372,8 @@ public final class FeedVisibility {
         while (parent instanceof View) {
             View group = (View) parent;
             rect.offset(child.getLeft() + Math.round(child.getTranslationX()) - group.getScrollX(),
-                    child.getTop() + Math.round(child.getTranslationY()) - group.getScrollY());
+                    child.getTop() + Math.round(child.getTranslationY() - CollapsibleBar.slideOf(child))
+                            - group.getScrollY());
             // Only an ancestor that has laid out and clips its children can hide anything. A
             // group that draws outside itself is why FLAG_CLIP_CHILDREN exists, and a group
             // that has not laid out has no box to judge against: taking either as proof the tab
@@ -445,6 +481,12 @@ public final class FeedVisibility {
         return !isCommentSheetVisible(activity);
     }
 
+    /** A gesture can take a swipe away from another screen, so require a real video feed. */
+    public static boolean onVideoFeed(Activity activity) {
+        return !isDetailPager(activity) && !isDetailVisible() && !isStoryVisible(activity)
+                && onFeedTab(activity) && feedPagerOnScreen(activity, true);
+    }
+
     /** The pager every video feed scrolls in, For You's and Following's alike. */
     static final String FEED_PAGER = "com.ss.android.ugc.aweme.common.widget.VerticalViewPager";
 
@@ -544,6 +586,25 @@ public final class FeedVisibility {
         View friends = tab(activity, "Friends", FRIENDS_TAB_RESOURCE_NAMES, friendsTabReference,
                 reference -> friendsTabReference = reference);
         return friends != null && friends.isShown() && !isScrolledAway(friends) && friends.isSelected();
+    }
+
+    /**
+     * Whether the page over the bottom tab bar plays the feed's videos: a tab with a video feed's
+     * pager on screen, Home's For You and Following or the bottom bar's own Friends. Null while
+     * something else lies over that page or it's swiped aside for a creator's profile, where the
+     * answer is whatever it was. Clear display counts as the feed it clears.
+     */
+    @Nullable
+    public static Boolean videoTab(Activity activity) {
+        if (isDetailVisible() || isStoryVisible(activity)) return null;
+        View tab = homeTab(activity);
+        if (tab == null || !tab.isSelected()) {
+            tab = tab(activity, "Friends", FRIENDS_TAB_RESOURCE_NAMES, friendsTabReference,
+                    reference -> friendsTabReference = reference);
+        }
+        if (tab == null || !tab.isSelected() || tab.getVisibility() != View.VISIBLE) return false;
+        if (isScrolledAway(tab) || !tab.isShown() && !onlyItsBarIsHidden(tab)) return null;
+        return feedPagerOnScreen(activity, true);
     }
 
     /**

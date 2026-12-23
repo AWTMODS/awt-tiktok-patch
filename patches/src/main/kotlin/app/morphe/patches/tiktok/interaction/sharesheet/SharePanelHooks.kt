@@ -22,6 +22,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -32,9 +34,9 @@ private const val VIEW = "Landroid/view/View;"
 private const val RECYCLER = "Landroidx/recyclerview/widget/RecyclerView;"
 private const val TOOLS = "Lapp/morphe/extension/tiktok/share/ShareSheetTools;"
 
-// ACTIONS_LIST_IDS in ShareSheetTools: 48.2.1 bri (id/bri, 0x7f0a0136, the panel's actions list;
+// ACTIONS_LIST_IDS in ShareSheetTools: 48.3.2 bxc (id/bxc, 0x7f0a0141, the panel's actions list;
 // 48.1.3 had it as ae1, 0x7f0a0138).
-internal val SHARE_ACTION_IDS = setOf(0x7f0a0136)
+internal val SHARE_ACTION_IDS = setOf(0x7f0a0141)
 
 internal data class SharePanelRow(val castIndex: Int, val register: Int)
 
@@ -156,7 +158,34 @@ internal fun MutableMethod.notifyPanelBound() {
     }
 }
 
+/** Each action layout creates its own LinearLayoutManager after finding the row. */
+internal fun MutableMethod.bindActionOrientation() {
+    val code = implementation!!.instructions.toList()
+    val orientations = code.withIndex().filter { (_, instruction) ->
+        instruction.opcode == Opcode.INVOKE_DIRECT &&
+            instruction.getReference<MethodReference>()?.toString() ==
+                "Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(Landroid/content/Context;IZ)V"
+    }
+    check(orientations.size == 2) { "Share actions: expected both layout managers on the native action bar" }
+    // The panel stores each manager in its own field right after construction. Use that
+    // receiver, even if another patch has inserted a call before the original prologue.
+    val slots = orientations.map { (index, instruction) ->
+        val init = instruction as FiveRegisterInstruction
+        val store = code.getOrNull(index + 1)
+        val field = store?.getReference<FieldReference>()
+        check(store is TwoRegisterInstruction && store.opcode == Opcode.IPUT_OBJECT &&
+            field?.definingClass == definingClass && field.type == "Landroidx/recyclerview/widget/LinearLayoutManager;" &&
+            store.registerA == init.registerC) { "Share actions: missing local manager assignment" }
+        Triple(index, store.registerB, init.registerE)
+    }
+    slots.asReversed().forEach { (index, self, axis) ->
+        addInstruction(index + 1, "invoke-static {v$self, v$axis}, $TOOLS->actionOrientation(Landroid/view/View;I)V")
+    }
+}
+
 internal fun hookSharePanel() {
     val method = resolveSharePanel(classDefByStrings(PANEL_MARKER))
-    mutableClassDefBy(method.definingClass).findMutableMethodOf(method).notifyPanelBound()
+    val panel = mutableClassDefBy(method.definingClass).findMutableMethodOf(method)
+    panel.notifyPanelBound()
+    panel.bindActionOrientation()
 }

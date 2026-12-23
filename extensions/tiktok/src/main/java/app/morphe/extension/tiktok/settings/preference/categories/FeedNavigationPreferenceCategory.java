@@ -7,14 +7,21 @@ package app.morphe.extension.tiktok.settings.preference.categories;
 import android.content.Context;
 import android.preference.PreferenceScreen;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.tiktok.navigation.BottomBarHeight;
 import app.morphe.extension.tiktok.navigation.BottomTabIcons;
+import app.morphe.extension.tiktok.navigation.ShortcutBottomTab;
 import app.morphe.extension.tiktok.navigation.StartPage;
+import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
+import app.morphe.extension.tiktok.settings.preference.SwitchListPreference;
 import app.morphe.extension.tiktok.settings.preference.TabSelectionPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
@@ -68,6 +75,16 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                 "The Following and For You names above the feed go away. Swiping between the feeds and the search button stay as they are.",
                 Settings.HIDE_FEED_TAB_STRIP
         ));
+        if (SettingsStatus.feedNavigationEnabled) {
+            addPreference(new InputTextPreference(context, "For You tab name",
+                    "Leave this blank to keep TikTok's name.", Settings.FOR_YOU_TAB_NAME));
+            addPreference(new InputTextPreference(context, "Following tab name",
+                    "Leave this blank to keep TikTok's name.", Settings.FOLLOWING_TAB_NAME));
+            addPreference(new TogglePreference(context, "Black feed tab names",
+                    "Show For You and Following in black.", Settings.BLACK_FEED_NAMES));
+            addPreference(new TogglePreference(context, "Hide the line under the selected feed tab",
+                    "The tab names stay visible.", Settings.HIDE_FEED_TAB_UNDERLINE));
+        }
         addPreference(new TogglePreference(
                 context,
                 "Filter bottom tabs",
@@ -109,6 +126,14 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                             + "with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it "
                             + "takes the place of Friends or Discover there.",
                     Settings.COMMUNITY_BOTTOM_TAB
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Shop in the bottom bar",
+                    "Shop takes the second spot in the bottom bar, in place of Friends, Discover or "
+                            + "Community. What it shows is up to TikTok Shop, so it can be empty in a "
+                            + "country that doesn't have it.",
+                    Settings.SHOP_BOTTOM_TAB
             ));
         }
         addPreference(new ChoicePreference(context, "Open TikTok on", Settings.START_PAGE,
@@ -156,6 +181,13 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                             + "Home replaces it while that's on.",
                     Settings.SEARCH_BOTTOM_TAB
             ));
+            // Only pages TikTok's own menus open by a route it carries, so every pick opens.
+            addPreference(new ChoicePreference(context, "Extra button in the bottom bar", Settings.BOTTOM_SHORTCUT_TAB,
+                    new String[]{"None", "Watch history", "Activity center", "Favorites", "Settings and privacy"},
+                    new String[]{ShortcutBottomTab.OFF, ShortcutBottomTab.WATCH_HISTORY, ShortcutBottomTab.ACTIVITY_CENTER,
+                            ShortcutBottomTab.FAVORITES, ShortcutBottomTab.TIKTOK_SETTINGS})
+                    .withNote("One more button after your last bottom tab. A tap opens the TikTok page picked here, "
+                            + "and your other tabs stay where they are."));
         }
         addPreference(new TogglePreference(
                 context,
@@ -196,6 +228,7 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                     Settings.INBOX_TAB_FLIPS_READ_RECEIPTS
             ));
         }
+        if (SettingsStatus.feedNavigationEnabled) addHoldMenu(context);
         addPreference(new TogglePreference(
                 context,
                 "Keep For You on a Home tap",
@@ -217,6 +250,9 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                         + "The inbox itself still shows what came in.",
                 Settings.HIDE_TAB_BADGES
         ));
+        addPreference(new TogglePreference(context, "Hide the floating Inbox count",
+                "Hide the bubble above Inbox and keep the count on the tab.",
+                Settings.HIDE_INBOX_BUBBLE));
         // Left out on a build where the getter for TikTok's icon experiment wasn't found.
         if (SettingsStatus.bottomTabIconsEnabled) {
             addPreference(new ChoicePreference(context, "Bottom bar icons", Settings.BOTTOM_TAB_ICON_STYLE,
@@ -291,6 +327,45 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                 "Hide bottom tabs TikTok adds later unless you allow them.",
                 Settings.BOTTOM_NAVIGATION_BLOCK_NEW_TABS
         ));
+    }
+
+    /** The menu on a held Home, Inbox or Profile tab (#762), and what's in each tab's. */
+    private void addHoldMenu(Context context) {
+        addPreference(new TogglePreference(
+                context,
+                "Menu on a held bottom tab",
+                "Press and hold Home, Inbox or Profile for a small menu above the tab. Pick what's in each "
+                        + "one below. While it's on, it takes the place of the other long presses on those tabs.",
+                Settings.TAB_HOLD_MENU
+        ));
+        addHoldMenuItems(context, "tab_hold_menu_home", "In the Home menu", Arrays.asList(
+                new SwitchListPreference.Item(L10n.t(context, "Search"), Settings.HOLD_HOME_SEARCH),
+                new SwitchListPreference.Item(L10n.t(context, "Following"), Settings.HOLD_HOME_FOLLOWING),
+                new SwitchListPreference.Item(L10n.t(context, "Friends"), Settings.HOLD_HOME_FRIENDS),
+                new SwitchListPreference.Item(L10n.t(context, "Your other feed tabs"), Settings.HOLD_HOME_OTHER_TABS),
+                new SwitchListPreference.Item(L10n.t(context, "Hushfeed settings"), Settings.HOLD_HOME_SETTINGS)));
+        addPreference(new TogglePreference(
+                context,
+                "Hidden feed tabs in the Home menu",
+                "Feed tabs you turned off above stay in the Home menu, with no name above the feed. "
+                        + "Swiping between the feeds reaches them too. Restart TikTok to apply this.",
+                Settings.HOLD_HOME_HIDDEN_TABS
+        ));
+        if (SettingsStatus.hideReadReceiptsEnabled) {
+            addHoldMenuItems(context, "tab_hold_menu_inbox", "In the Inbox menu", Collections.singletonList(
+                    new SwitchListPreference.Item(L10n.t(context, "Hide read receipts"), Settings.HOLD_INBOX_READ_RECEIPTS)));
+        }
+        addHoldMenuItems(context, "tab_hold_menu_profile", "In the Profile menu", Arrays.asList(
+                new SwitchListPreference.Item(L10n.t(context, "Hushfeed settings"), Settings.HOLD_PROFILE_SETTINGS),
+                new SwitchListPreference.Item(L10n.t(context, "Watch history"), Settings.HOLD_PROFILE_WATCH_HISTORY),
+                new SwitchListPreference.Item(L10n.t(context, "Activity center"), Settings.HOLD_PROFILE_ACTIVITY_CENTER),
+                new SwitchListPreference.Item(L10n.t(context, "Switch account"), Settings.HOLD_PROFILE_SWITCH_ACCOUNT)));
+    }
+
+    private void addHoldMenuItems(Context context, String key, String title, List<SwitchListPreference.Item> items) {
+        addPreference(new SwitchListPreference(context, key, title,
+                "With nothing picked, holding the tab does what it did before.", items,
+                "In the menu: %1$s", "Nothing in the menu."));
     }
 
     private void addTabName(Context context, String title, StringSetting setting) {

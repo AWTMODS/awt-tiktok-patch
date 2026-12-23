@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config;
 public class ProfileTabsTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 
-    /** What the patch writes for 48.2.1, cut to the tabs a profile usually shows. */
+    /** What the patch writes for 48.3.3, cut to the tabs a profile usually shows. */
     private static final Map<Integer, String> NAMES = ProfileTabs.parseTabNames(
             "0=profile_tab_public_post,2=profile_tab_like,6=profile_tab_favorite,10=profile_tab_private,"
                     + "12=profile_tab_ecommerce_showcase,15=profile_tab_repost,16=profile_tab_sticker_store,"
@@ -118,11 +118,17 @@ public class ProfileTabsTest {
         assertEquals(Set.of(ProfileTabs.VIDEOS, "profile_tab_cast"), ProfileTabs.namesFor("Videos\ncast"));
     }
 
+    @Test public void aProfileWithOnlyPickedTabsKeepsJustVideosOnBothLayouts() {
+        Set<String> hidden = ProfileTabs.namesFor("videos, repost, sticker, like, favorite, private");
+        assertEquals(List.of(0), ProfileTabs.filter(List.of(0, 16, 10, 15, 6, 2), NAMES, hidden));
+        assertEquals(List.of(0), ProfileTabs.filter(List.of(15, 0, 16), NAMES, hidden));
+    }
+
     @Test public void theStripIsNeverLeftEmpty() {
         List<Integer> types = Arrays.asList(15, 2);
-        assertSame(types, ProfileTabs.filter(types, NAMES, ProfileTabs.namesFor("repost, like")));
+        assertEquals(List.of(15), ProfileTabs.filter(types, NAMES, ProfileTabs.namesFor("repost, like")));
         List<Integer> all = Arrays.asList(0, 10);
-        assertSame("every tab picked, so TikTok's strip", all,
+        assertEquals("every tab picked, so leave just Videos", List.of(0),
                 ProfileTabs.filter(all, NAMES, ProfileTabs.namesFor("videos, private")));
     }
 

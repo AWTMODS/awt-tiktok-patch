@@ -366,9 +366,22 @@ public final class ContentMarkerFilters {
      * The mini games tagged "Playable" that For You serves as posts (#486). TikTok marks one by
      * its aweme type alone: its own check, the static Aweme to boolean that the Playable tag, the
      * game preloader and the repost guard all ask, is getAwemeType() == 260.
+     *
+     * <p>Ordinary videos can link one of those games too (#697): a TikTok Minis anchor over the
+     * caption, with the game's icon and name, that opens the game. TikTok finds that anchor by
+     * its type, an AnchorCommonStruct whose getType() is MINIS_ANCHOR's 96 (48.3.3's X.11ey
+     * LIZJ, the share link builder), so this switch takes those videos as well.
+     *
+     * <p>48.3.3 keeps MINIS_ANCHOR at 96 (LX/08vj;) and its feed anchor (LX/0Dan;) reads the
+     * post's anchor list. A post can also carry the anchor alone, as the Anchor getAnchor()
+     * answers, or link the game through TikTok's mini app card: a MicroAppInfo whose type is
+     * 2, the value its own isGame() compares against. TikTok's anchor picker shows that card for
+     * any post with one (LX/0D95;, "iron_man"), so a game linked either way goes too.
      */
     public static class PlayableGameFilter implements IFilter {
         static final int AWEME_TYPE_PLAYABLE = 260;
+        static final int ANCHOR_TYPE_MINIS = 96;
+        static final int MICRO_APP_TYPE_GAME = 2;
 
         @Override
         public boolean getEnabled() {
@@ -377,7 +390,26 @@ public final class ContentMarkerFilters {
 
         @Override
         public boolean getFiltered(Aweme item) {
-            return item.getAwemeType() == AWEME_TYPE_PLAYABLE;
+            if (item.getAwemeType() == AWEME_TYPE_PLAYABLE) return true;
+            Object anchors = Reflect.property(item, "getAnchors", "anchors");
+            if (anchors instanceof Collection) {
+                for (Object anchor : (Collection<?>) anchors) {
+                    if (isMinisAnchor(anchor)) return true;
+                }
+            }
+            if (isMinisAnchor(Reflect.property(item, "getAnchor", "anchor"))) return true;
+            Object microApp = Reflect.property(item, "getMicroAppInfo", "microAppInfo");
+            if (microApp == null) return false;
+            Object kind = Reflect.property(microApp, "getType", "type");
+            return kind instanceof Number && ((Number) kind).intValue() == MICRO_APP_TYPE_GAME;
+        }
+
+        /** An AnchorCommonStruct of the Minis type, bare or wrapped in an Anchor as its anchorInfo. */
+        private static boolean isMinisAnchor(Object anchor) {
+            if (anchor == null) return false;
+            Object common = Reflect.property(anchor, "getAnchorInfo", "anchorInfo");
+            Object type = Reflect.property(common != null ? common : anchor, "getType", "type");
+            return type instanceof Number && ((Number) type).intValue() == ANCHOR_TYPE_MINIS;
         }
     }
 

@@ -62,6 +62,11 @@ final class MediaJobScheduler {
     private static final ArrayDeque<Ended> ENDED = new ArrayDeque<>();
     /** The job this worker thread is running, so what its save tells the reader is kept with it. */
     private static final ThreadLocal<Job> CURRENT = new ThreadLocal<>();
+
+    static VideoStore.Selection videoDestination() {
+        Job job = CURRENT.get();
+        return job == null ? null : job.destination;
+    }
     /**
      * Network saves waiting for an unmetered network under Save only on Wi-Fi, oldest first. Off
      * the executor, so they hold no worker and no slot in its line, and their time starts only
@@ -113,6 +118,7 @@ final class MediaJobScheduler {
 
         final String label;
         final String key;
+        final VideoStore.Selection destination = VideoStore.capture(Utils.hasContext() ? Utils.getContext() : null);
         /** Saves that had to end before this one could start, counted as it was accepted. */
         final int ahead;
         private final Runnable work;
@@ -215,8 +221,13 @@ final class MediaJobScheduler {
             } finally {
                 // Over, whichever way: the record closes whether the save worked or not.
                 SaveRecords.close(record);
-                // A place in the executor's line came free for a save that waited for Wi-Fi.
-                if (!PARKED.isEmpty() && SaveNetwork.allowed()) releaseParked();
+                // A place in the executor's line came free for a save that waited for Wi-Fi. Read
+                // under the list's lock: a save parked on another thread must not look missing.
+                boolean waiting;
+                synchronized (PARKED) {
+                    waiting = !PARKED.isEmpty();
+                }
+                if (waiting && SaveNetwork.allowed()) releaseParked();
             }
         }
 

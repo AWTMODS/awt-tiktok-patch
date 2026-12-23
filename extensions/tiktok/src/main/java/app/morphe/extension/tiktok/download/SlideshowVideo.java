@@ -264,7 +264,7 @@ public final class SlideshowVideo {
         }
         Context app = context.getApplicationContext();
         SaveProgress progress = SaveProgress.queued(1, Settings.DOWNLOAD_PROGRESS.get());
-        boolean checkSaved = Settings.CHECK_SAVED_VIDEOS.get();
+        boolean checkSaved = !VideoStore.privateSave(app) && Settings.CHECK_SAVED_VIDEOS.get();
         // Read as the save is accepted: a forget in settings while it runs leaves it unrecorded.
         long archiveGeneration = SavedVideoArchive.generation();
         AtomicBoolean asking = new AtomicBoolean();
@@ -293,7 +293,8 @@ public final class SlideshowVideo {
                     Utils.showToastShort(making);
                 }
                 SaveProgress.Outcome outcome = progress.run(index -> saved[0] = make(app, sources, chosenClips,
-                        Collections.singletonList(new Sound(sound, sources.size(), whole)), seconds, name, path, progress, silent));
+                        Collections.singletonList(new Sound(sound, sources.size(), whole)), seconds, name, path, progress, silent,
+                        MediaDates.timeToStamp(aweme)));
                 if (saved[0] == null) {
                     Utils.showToastLong(outcome.stop == SaveProgress.Stop.SERVER_WAIT
                             ? SaveProgress.message(outcome, "")
@@ -301,7 +302,7 @@ public final class SlideshowVideo {
                             ? L10n.t("Save stopped when Wi-Fi dropped. Retry on Wi-Fi.")
                             : L10n.t("Couldn't make the video. Try again."));
                 } else {
-                    if (checkSaved) SavedVideoArchive.rememberQuietly(app, id, saved[0], archiveGeneration);
+                    if (checkSaved && !saved[0].inVault) SavedVideoArchive.rememberQuietly(app, id, saved[0], archiveGeneration);
                     SaveNotice.savedVideo(silent[0]
                             ? L10n.f("Saved to %1$s, but without sound", path)
                             : L10n.f("Saved the photos as a video in %1$s", path), saved[0]);
@@ -341,7 +342,8 @@ public final class SlideshowVideo {
         List<String> sound = soundSources(aweme);
         Sound under = new Sound(sound, photos.size(), playsWholeSound(photos.size(), false, sound));
         return make(app, photos, null, Collections.singletonList(under),
-                seconds(Settings.PHOTO_VIDEO_SECONDS.get()), name, path, SaveProgress.begin(1), new boolean[]{false});
+                seconds(Settings.PHOTO_VIDEO_SECONDS.get()), name, path, SaveProgress.begin(1), new boolean[]{false},
+                MediaDates.timeToStamp(aweme));
     }
 
     /**
@@ -355,7 +357,7 @@ public final class SlideshowVideo {
         String name = DownloadFilenameFormatter.formatSelectedVideoName(plan.first);
         String path = DownloadFilenameFormatter.destinationPath(plan.first, false);
         return make(app, plan.photos, null, plan.sounds, seconds(Settings.PHOTO_VIDEO_SECONDS.get()), name, path,
-                SaveProgress.begin(1), new boolean[]{false});
+                SaveProgress.begin(1), new boolean[]{false}, MediaDates.timeToStamp(plan.first));
     }
 
     /** One post's run of photos in a video, and where the sound that goes under them comes from. */
@@ -413,8 +415,8 @@ public final class SlideshowVideo {
      * those go here.
      */
     private static MediaFileWriter.Saved make(Context app, List<List<String>> photos, List<List<String>> clips,
-            List<Sound> sounds, int seconds, String name, String path, SaveProgress progress, boolean[] silent)
-            throws IOException {
+            List<Sound> sounds, int seconds, String name, String path, SaveProgress progress, boolean[] silent,
+            long time) throws IOException {
         Maker stand = makerForTests;
         if (stand != null) return stand.make(name, seconds, sounds, clips);
         List<File> temporary = new ArrayList<>();
@@ -453,7 +455,7 @@ public final class SlideshowVideo {
                 Logger.printException(() -> "The photo video goes out without its sound", noSound);
                 silent[0] = true;
             }
-            return MediaFileWriter.publishForResult(app, result, name, "video/mp4", path, true);
+            return MediaDates.publish(app, result, name, "video/mp4", path, true, time);
         } finally {
             for (File file : temporary) {
                 if (!MediaCache.delete(file)) Logger.printInfo(() -> "Could not remove a photo video temporary file");
@@ -744,6 +746,10 @@ public final class SlideshowVideo {
      * download last: it's drawn again into the photos' video, so a logo would go with it.
      */
     static List<String> clipSources(Object video) {
+        if (!DownloadsPatch.shouldRemoveWatermark()) {
+            List<String> marked = VideoDownloads.urls(VideoDownloads.stampedAddress(video));
+            if (!marked.isEmpty()) return marked;
+        }
         List<String> sources = new ArrayList<>();
         for (String[] field : new String[][]{{"getDownloadNoWatermarkAddr", "downloadNoWatermarkAddr"},
                 {"getPlayAddr", "playAddr"}, {"getDownloadAddr", "downloadAddr"}}) {

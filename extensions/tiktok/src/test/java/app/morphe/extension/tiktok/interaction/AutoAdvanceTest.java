@@ -365,6 +365,36 @@ public class AutoAdvanceTest {
         assertTrue(AutoAdvance.available(true));
     }
 
+    /**
+     * #674, #638: TikTok's own Auto scroll row shows in the hold menu with Auto-advance off. The
+     * feed gate and the row's flag open, nothing starts the scroll, and the hide switch wins.
+     */
+    @Test public void theMenuRowShowsWithoutAutoAdvanceAndStartsNothing() {
+        Settings.AUTO_ADVANCE.save(false);
+        assertFalse("the row showed with its switch off", AutoAdvance.panelAvailable(false));
+        Settings.AUTO_SCROLL_IN_MENU.save(true);
+        try {
+            assertTrue("the hold menu has no Auto scroll row", AutoAdvance.panelAvailable(false));
+            assertTrue("TikTok's auto scroll can't run from the row", AutoAdvance.available(false));
+            assertTrue("a tablet's Auto scroll switch didn't follow the gate", AutoAdvance.railAvailable(true));
+            FeedView feed = new FeedView();
+            var control = new AutoAdvance.Control(feed.indicator);
+            var state = new AtomicReference<>(State.AUTO_SCROLL_STATE_STOP);
+            control.update(state::get, () -> fail("the row's switch started the scroll"), () -> fail("Not running"));
+            assertTrue("the gate is read as the cell is built, so this needs a restart",
+                    Settings.AUTO_SCROLL_IN_MENU.rebootApp);
+
+            Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.save(true);
+            assertFalse("the hide switch lost to the row", AutoAdvance.panelAvailable(false));
+            assertFalse("the gate stayed open for a hidden row", AutoAdvance.available(false));
+            assertFalse("the switch is offered while the row is hidden", Settings.AUTO_SCROLL_IN_MENU.isAvailable());
+        } finally {
+            Settings.AUTO_SCROLL_IN_MENU.resetToDefault();
+            Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.resetToDefault();
+        }
+        assertFalse(AutoAdvance.available(false));
+    }
+
     /** The panel's Auto scroll action can be hidden on its own; the feed gate is not touched. */
     @Test public void theHideSwitchTakesOnlyThePanelAction() {
         Settings.AUTO_ADVANCE.save(true);
@@ -405,6 +435,32 @@ public class AutoAdvanceTest {
         }
         assertTrue("each video cell builds its rail once, so flipping the switch needs a restart",
                 Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.rebootApp);
+    }
+
+    /** #732: hiding the floating icon on videos leaves the hold menu choice alone. */
+    @Test public void hidingTheFloatingIconLeavesTheHoldMenuChoiceAlone() {
+        Settings.AUTO_ADVANCE.save(false);
+        Settings.AUTO_ADVANCE_HIDE_INDICATOR.save(true);
+        try {
+            assertTrue("the floating icon was not hidden", AutoAdvance.indicatorHidden());
+            assertFalse("the on-video rail button stayed visible", AutoAdvance.railAvailable(true));
+            assertTrue("hiding the floating icon removed a native hold-menu row", AutoAdvance.panelAvailable(true));
+            assertTrue("the menu switch became unavailable", Settings.AUTO_SCROLL_IN_MENU.isAvailable());
+
+            Settings.AUTO_SCROLL_IN_MENU.save(true);
+            assertTrue("hiding the floating icon removed the hold-menu row", AutoAdvance.panelAvailable(false));
+            assertTrue("hiding the floating icon closed the feed gate for the hold menu", AutoAdvance.available(false));
+
+            Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.save(true);
+            assertFalse("the hold-menu hide switch did not hide the menu row", AutoAdvance.panelAvailable(true));
+            assertTrue("the floating icon still hides when both are on", AutoAdvance.indicatorHidden());
+        } finally {
+            Settings.AUTO_ADVANCE_HIDE_PANEL_ACTION.resetToDefault();
+            Settings.AUTO_SCROLL_IN_MENU.resetToDefault();
+            Settings.AUTO_ADVANCE_HIDE_INDICATOR.resetToDefault();
+        }
+        assertFalse("turning the switch off restored the floating icon", AutoAdvance.indicatorHidden());
+        assertTrue("turning the switch off restored the rail button", AutoAdvance.railAvailable(true));
     }
     @Test public void aCollectedFeedViewEndsTheControlsWork() {
         FeedView view = new FeedView();

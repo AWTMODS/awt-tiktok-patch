@@ -13,6 +13,10 @@ import app.morphe.patches.tiktok.profile.ProfileFixtures.assertStockKept
 import app.morphe.patches.tiktok.profile.ProfileFixtures.chain
 import app.morphe.patches.tiktok.profile.ProfileFixtures.classes
 import app.morphe.util.RegisterLiveness
+import app.morphe.util.addInstructions
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import app.morphe.util.getReference
 import app.morphe.util.numberOfParameterRegisters
 import com.android.tools.smali.dexlib2.Opcode
@@ -46,6 +50,130 @@ class LocalProfileNameAnchorsTest {
         /** What the @username's long press loads before it copies the username. */
         const val COPY_USERNAME = "profile_copy_user_name"
     }
+
+    @Test fun `the blocked notice reads the kept name before formatting and keeps the report action`() {
+        val method = chatMethod("""
+            if-eqz v6, :empty
+            invoke-virtual {v6}, Lcom/ss/android/ugc/aweme/im/common/model/BaseContact;->getNickName()Ljava/lang/String;
+            move-result-object v3
+            if-nez v3, :format
+            :empty
+            const-string v3, ""
+            :format
+            aput-object v3, v1, v0
+            invoke-virtual {v2, v0, v1}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+            move-result-object v2
+            return-object v2
+        """)
+        method.addChatNameHook(method.noticeNameSite()!!)
+        val code = method.code()
+        val hook = code.indexOfFirst { it.called()?.contains("->chatTitle(") == true }
+        val args = code[hook].registers()
+        assertEquals(listOf(6, 3), args.drop(1))
+        assertEquals(Opcode.CONST_4, code[hook - 1].opcode)
+        assertEquals(args[0], (code[hook - 1] as OneRegisterInstruction).registerA)
+        assertFalse(args[0] in listOf(0, 1, 2, 3, 6))
+        assertEquals(3, (code[hook + 1] as OneRegisterInstruction).registerA)
+        assertEquals(Opcode.IF_NEZ, code[hook + 2].opcode)
+        assertEquals(Opcode.APUT_OBJECT, (code[hook + 2] as BuilderOffsetInstruction).target.location.instruction!!.opcode)
+    }
+
+    @Test fun `both sources of the card name pass the kept name to the first text only`() {
+        val source = """
+            check-cast v5, Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/viewholder/template/profileitem/ProfileReusedUISlot;
+            check-cast v4, $IM_USER
+            if-nez v1, :show
+            invoke-virtual {v4}, Lcom/ss/android/ugc/aweme/im/common/model/BaseContact;->getDisplayName()Ljava/lang/String;
+            move-result-object v1
+            :show
+            invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+            const-string v1, "other"
+            invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+            return-void
+        """
+        val method = chatMethod(source)
+        method.addChatNameHook(method.cardNameSite()!!)
+        val code = method.code()
+        val hook = code.single { it.called()?.contains("->chatTitle(") == true }
+        assertEquals(listOf(3, 4, 1), hook.registers())
+        assertEquals(hook, (code[2] as BuilderOffsetInstruction).target.location.instruction)
+        assertTrue(chatMethod(source.replace(":show\n            invoke-virtual {v3", ":show\n            const/4 v4, 0\n            invoke-virtual {v3")).cardNameSite() == null)
+        assertTrue(chatMethod(source.replace("ProfileReusedUISlot", "OtherSlot")).cardNameSite() == null)
+        val bypass = source.replace("if-nez v1, :show", "nop")
+            .replace("check-cast v4, $IM_USER", "if-nez v1, :show\ncheck-cast v4, $IM_USER")
+        assertTrue("a branch skips the user", chatMethod(bypass).cardNameSite() == null)
+    }
+
+    @Test fun `a card where another field still needs the name is left alone`() {
+        val method = chatMethod("""
+            check-cast v5, Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/viewholder/template/profileitem/ProfileReusedUISlot;
+            check-cast v4, $IM_USER
+            invoke-virtual {v4}, Lcom/ss/android/ugc/aweme/im/common/model/BaseContact;->getDisplayName()Ljava/lang/String;
+            move-result-object v1
+            invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+            invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+            return-void
+        """)
+        assertTrue(method.cardNameSite() == null)
+    }
+
+    @Test fun `both chat counts change only between the getter and the card formatter`() {
+        Fixtures.forEachDeclared { apk ->
+            val bind = classes(apk).values.asSequence().flatMap { it.methods.asSequence() }
+                .single { it.cardCountsSite() != null }
+            val site = bind.cardCountsSite()!!
+            val patched = MutableMethod(bind).apply { addCardCountsHook(site) }
+            val code = patched.code()
+            val hook = code.subList(site.index, site.index + 4)
+            val user = code[site.index - 4].registers().single()
+            assertEquals("$IM_USER->getFollowingCount()I", code[site.index - 4].called())
+            assertEquals("$IM_USER->getFollowerCount()I", code[site.index - 2].called())
+            assertEquals(listOf(user), code[site.index - 2].registers())
+            for ((offset, method) in listOf(0 to "chatFollowing", 2 to "chatFollowers")) {
+                val value = (code[site.index - 3 + offset] as OneRegisterInstruction).registerA
+                assertEquals("$EXTENSION->$method(Ljava/lang/Object;I)I", hook[offset].called())
+                assertEquals(listOf(user, value), hook[offset].registers())
+                assertEquals(value, (hook[offset + 1] as OneRegisterInstruction).registerA)
+            }
+            assertOnlyReads(hook, setOf("$EXTENSION->chatFollowing", "$EXTENSION->chatFollowers"))
+            assertStockKept(bind, patched, 4, at = site.index)
+        }
+    }
+
+    @Test fun `only the sender line of an opened greeting uses the local name`() {
+        Fixtures.forEachDeclared { apk ->
+            val classes = classes(apk)
+            val open = classes.getValue(GREETING_VM).methods.single { it.greetingOpenSite() != null }
+            val start = open.greetingOpenSite()!!
+            val noted = MutableMethod(open).apply { addGreetingOpenHook(start) }
+            val opening = noted.code()
+            val message = opening[start.index - 2].registers().single()
+            val card = (opening[start.index - 1] as OneRegisterInstruction).registerA
+            val viewer = open.implementation!!.registerCount - open.numberOfParameterRegisters
+            assertEquals(listOf(viewer, card, message), opening[start.index].registers())
+            assertOnlyReads(listOf(opening[start.index]), setOf("$EXTENSION->openGreeting"))
+            assertStockKept(open, noted, 1, at = start.index)
+
+            val show = classes.values.asSequence().flatMap { it.methods.asSequence() }
+                .single { it.greetingSenderSite() != null }
+            val line = show.greetingSenderSite()!!
+            val patched = MutableMethod(show).apply { addGreetingSenderHook(line) }
+            val code = patched.code()
+            val read = code[line.index - 1] as TwoRegisterInstruction
+            val firstArg = show.implementation!!.registerCount - show.numberOfParameterRegisters + 1
+            assertEquals("senderText", code[line.index - 1].getReference<FieldReference>()!!.name)
+            assertEquals(listOf(firstArg, read.registerB, read.registerA), code[line.index].registers())
+            assertEquals(read.registerA, (code[line.index + 1] as OneRegisterInstruction).registerA)
+            assertEquals(read.registerA, code[line.index + 2].registers().last())
+            assertOnlyReads(code.subList(line.index, line.index + 2), setOf("$EXTENSION->greetingSender"))
+            assertStockKept(show, patched, 2, at = line.index)
+        }
+    }
+
+    private fun chatMethod(body: String) = MutableMethod(
+        ImmutableMethod("Lapp/Chat;", "draw", emptyList(), "V", AccessFlags.STATIC.value,
+            null, null, ImmutableMethodImplementation(8, emptyList(), null, null)),
+    ).apply { addInstructions(0, body.trimIndent()) }
 
     private fun Instruction.registers(): List<Int> = (this as? FiveRegisterInstruction)?.let {
         listOf(it.registerC, it.registerD, it.registerE, it.registerF, it.registerG).take(it.registerCount)

@@ -6,7 +6,12 @@ import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
 import android.view.Gravity;
+import android.view.Surface;
+import android.view.SurfaceControl;
+import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowManager;
@@ -15,6 +20,7 @@ import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.PausedProcess;
+import app.morphe.extension.tiktok.download.PlayerLayers;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import com.ss.android.ugc.aweme.detail.ui.DetailActivity;
@@ -27,6 +33,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowSurfaceView;
 
 /**
  * See-through status bar (#145): on the main feed the spacer TikTok keeps above each video for
@@ -48,8 +55,8 @@ public class SeeThroughStatusBarTest {
     public void setUp() {
         Utils.setContext(RuntimeEnvironment.getApplication());
         VideoOverlayHider.resolveForTests("view_rootview", CELL_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:ff9", SPACER_ID);
-        VideoOverlayHider.resolveForTests("48.2.1:y2e", BAND_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:fkz", SPACER_ID);
+        VideoOverlayHider.resolveForTests("48.3.3:y6p", BAND_ID);
         VideoOverlayHider.resolveForTests("player_view", PLAYER_ID);
         VideoOverlayHider.resolveForTests("cover", COVER_ID);
     }
@@ -65,8 +72,8 @@ public class SeeThroughStatusBarTest {
         SettingsStatus.videoFitEnabled = false;
         PausedProcess.set(false);
         VideoOverlayHider.resolveForTests("view_rootview", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:ff9", 0);
-        VideoOverlayHider.resolveForTests("48.2.1:y2e", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:fkz", 0);
+        VideoOverlayHider.resolveForTests("48.3.3:y6p", 0);
         VideoOverlayHider.resolveForTests("player_view", 0);
         VideoOverlayHider.resolveForTests("cover", 0);
         Utils.setContext(RuntimeEnvironment.getApplication());
@@ -189,6 +196,78 @@ public class SeeThroughStatusBarTest {
             VideoOverlayHider.applyTo(activity);
             assertEquals(View.INVISIBLE, band.getVisibility());
         }
+    }
+
+    /** A wide video can play with black bands inside the same portrait surface as the last video. */
+    @Test
+    @Config(sdk = 33)
+    public void aWideLayerInAPortraitSurfaceKeepsBothEdgesUnderTheClock() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            Utils.setContext(activity);
+            feedCell(activity, View.INVISIBLE);
+            FrameLayout cell = activity.findViewById(CELL_ID);
+            FrameLayout player = new FrameLayout(activity);
+            player.setId(PLAYER_ID);
+            cell.addView(player, new FrameLayout.LayoutParams(1440, 2966));
+            SurfaceControl parent = new SurfaceControl.Builder().setName("feed").build();
+            SurfaceTexture texture = new SurfaceTexture(0);
+            Surface layer = new Surface(texture);
+            try {
+                SurfaceView surface = new SurfaceView(activity) {
+                    @Override public SurfaceControl getSurfaceControl() { return parent; }
+                };
+                player.addView(surface, new FrameLayout.LayoutParams(1440, 2560, Gravity.CENTER));
+                View cover = new View(activity);
+                cover.setId(COVER_ID);
+                cell.addView(cover, new FrameLayout.LayoutParams(1440, 2966));
+                layOut(cell, 1440, 2966);
+                Settings.SEE_THROUGH_STATUS_BAR.save(true);
+                PlayerLayers.shown(layer, parent, 720, 1280);
+                VideoOverlayHider.applyTo(activity);
+                assertTrue(surface.getScaleX() > 1f);
+
+                // The player can replace the layer without laying out the surface again.
+                PlayerLayers.shown(layer, parent, 960, 720);
+                assertEquals(960, PlayerLayers.under(surface).width);
+                surface.getViewTreeObserver().dispatchOnPreDraw();
+                assertEquals("the 4:3 picture lost both edges", 1f, surface.getScaleX(), 0f);
+                assertEquals(1f, surface.getScaleY(), 0f);
+                assertEquals(1f, cover.getScaleX(), 0f);
+                VideoOverlayHider.applyTo(activity);
+                assertEquals("the next layout cropped it again", 1f, surface.getScaleX(), 0f);
+
+                PlayerLayers.detached(layer);
+                VideoOverlayHider.applyTo(activity);
+                assertTrue("no layer size, keep the usual fill", surface.getScaleX() > 1f);
+                assertEquals(surface.getScaleX(), cover.getScaleX(), 0f);
+            } finally {
+                PlayerLayers.detached(layer);
+                layer.release();
+                texture.release();
+                parent.release();
+            }
+        }
+    }
+
+    @Test
+    public void aDirectSurfaceUsesItsBufferShapeWhenKnown() {
+        Rect frame = new Rect();
+        SurfaceHolder holder = new ShadowSurfaceView.FakeSurfaceHolder() {
+            @Override public Rect getSurfaceFrame() { return frame; }
+        };
+        SurfaceView surface = new SurfaceView(RuntimeEnvironment.getApplication()) {
+            @Override public SurfaceHolder getHolder() { return holder; }
+        };
+        surface.layout(0, 106, 1080, 2074);
+        float fill = SeeThroughStatusBar.fillScale(2180, surface);
+        assertTrue("empty frame, use the view", fill > 1f);
+        frame.set(0, 0, 960, 720);
+        assertEquals(1f, SeeThroughStatusBar.fillScale(2180, surface), 0f);
+        frame.set(0, 0, 720, 720);
+        assertEquals(1f, SeeThroughStatusBar.fillScale(2180, surface), 0f);
+        frame.set(0, 0, 720, 1280);
+        assertEquals(fill, SeeThroughStatusBar.fillScale(2180, surface), 0f);
     }
 
     /**
@@ -430,6 +509,122 @@ public class SeeThroughStatusBarTest {
             // it rather than working the center out, so this asks whether one is still set.
             assertFalse("off kept the moved pivot", surface.isPivotSet());
             assertFalse(SeeThroughStatusBar.anyFilled());
+        }
+    }
+
+    /**
+     * As the comments open TikTok reads the scale off the video, shrinks it above the sheet, and
+     * writes back what it read once they've closed (#766). That's the scale this wrote, but it was
+     * taken for a zoom of TikTok's own: left alone, it grew from the center again and a 70 px band
+     * showed under the picture until the next video.
+     */
+    @Test
+    public void theScaleTikTokGivesBackAfterTheCommentsIsOurOwn() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            Utils.setContext(activity);
+            feedCell(activity, View.INVISIBLE);
+            FrameLayout cell = activity.findViewById(CELL_ID);
+            FrameLayout player = new FrameLayout(activity);
+            player.setId(PLAYER_ID);
+            SurfaceView surface = new SurfaceView(activity);
+            player.addView(surface, new FrameLayout.LayoutParams(1080, 1920, Gravity.CENTER));
+            cell.addView(player, new FrameLayout.LayoutParams(1080, 2199));
+            layOut(player, 1080, 2199);
+            surface.setTranslationY(-70.5f);
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
+            VideoOverlayHider.applyTo(activity);
+            float read = surface.getScaleY();
+            assertTrue("never grown", read > 1f);
+
+            surface.setScaleX(0.4f);
+            surface.setScaleY(0.4f);
+            surface.setTranslationY(-600f);
+            VideoOverlayHider.applyTo(activity);
+            assertEquals("TikTok's own size over the comments was changed", 0.4f, surface.getScaleY(), 0f);
+
+            surface.setScaleX(read);
+            surface.setScaleY(read);
+            surface.setTranslationY(-70.5f);
+            VideoOverlayHider.applyTo(activity);
+            float scale = surface.getScaleY();
+            float top = surface.getTop() + surface.getTranslationY() + surface.getPivotY() * (1f - scale);
+            float bottom = top + 1920 * scale;
+            assertTrue("a band over the picture: " + top, top <= 0f);
+            assertTrue("a band under the picture: " + bottom, bottom >= 2199f);
+
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(false);
+            VideoOverlayHider.applyTo(activity);
+            assertEquals("off didn't put the picture back", 1f, surface.getScaleY(), 0f);
+            assertFalse(SeeThroughStatusBar.anyFilled());
+        }
+    }
+
+    /**
+     * S22 on Android 16 with gesture navigation (48.3.2, 1080x2316): TikTok lays a 9:16 surface out
+     * at top=107, bottom=2027 (off-center inside the 2316 px full-height player) and shifts it up
+     * by -91.5 px, needing 1.207x scale (up to 1.251x on 1080x2400). Both fill cleanly from the
+     * edge-covering pivot while keeping 2:3 and pushed-past-edge surfaces untouched (#145).
+     */
+    @Test
+    public void aGestureNavOffCenterPortraitSurfaceFillsEdgeToEdge() {
+        try (var controller = Robolectric.buildActivity(Activity.class).setup().visible()) {
+            Activity activity = controller.get();
+            Utils.setContext(activity);
+            feedCell(activity, View.INVISIBLE);
+            FrameLayout cell = activity.findViewById(CELL_ID);
+            FrameLayout player = new FrameLayout(activity);
+            player.setId(PLAYER_ID);
+            SurfaceView surface = new SurfaceView(activity);
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(1080, 1920, Gravity.TOP);
+            params.topMargin = 107;
+            player.addView(surface, params);
+            cell.addView(player, new FrameLayout.LayoutParams(1080, 2316));
+            View cover = new View(activity);
+            cover.setId(COVER_ID);
+            cell.addView(cover, new FrameLayout.LayoutParams(1080, 2316));
+            layOut(player, 1080, 2316);
+            layOut(cover, 1080, 2316);
+            surface.setTranslationY(-91.5f);
+            assertEquals(107, surface.getTop());
+            assertEquals(2027, surface.getBottom());
+
+            Settings.SEE_THROUGH_STATUS_BAR.save(true);
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(true);
+            VideoOverlayHider.applyTo(activity);
+            float scale = surface.getScaleY();
+            assertEquals(scale, surface.getScaleX(), 0f);
+            assertTrue("gesture-nav 9:16 video didn't fill: " + scale, scale > 1.2f && scale <= SeeThroughStatusBar.MAX_FILL_SCALE);
+            float top = surface.getTop() + surface.getTranslationY() + surface.getPivotY() * (1f - scale);
+            float bottom = top + 1920 * scale;
+            assertTrue("picture stopped short of top: " + top, top <= 0f);
+            assertTrue("picture stopped short of bottom: " + bottom, bottom >= 2316f);
+            assertTheStillIsOnThePicture(surface, cover, cell);
+
+            // 20:9 gesture navigation (1080x2400): 9:16 still fills cleanly.
+            FrameLayout tall = new FrameLayout(activity);
+            SurfaceView tallSurface = new SurfaceView(activity);
+            tall.addView(tallSurface, new FrameLayout.LayoutParams(1080, 1920, Gravity.CENTER));
+            layOut(tall, 1080, 2400);
+            float tallScale = SeeThroughStatusBar.fillScale(2400, tallSurface);
+            assertTrue("20:9 gesture-nav 9:16 video didn't fill: " + tallScale,
+                    tallScale * 1920 >= 2400 && tallScale <= SeeThroughStatusBar.MAX_FILL_SCALE);
+
+            // A 2:3 portrait video (1080x1620) would crop too much and keeps its bands.
+            SurfaceView narrower = new SurfaceView(activity);
+            narrower.layout(0, 348, 1080, 1968);
+            assertEquals("a 2:3 video was over-cropped", 1f, SeeThroughStatusBar.fillScale(2316, narrower), 0f);
+
+            // A surface already shifted past the top edge is left alone.
+            surface.setTranslationY(-120f);
+            assertEquals("surface shifted above top was scaled", 1f, SeeThroughStatusBar.fillScale(2316, surface), 0f);
+
+            surface.setTranslationY(-91.5f);
+            Settings.SEE_THROUGH_STATUS_BAR.save(false);
+            Settings.SEE_THROUGH_BOTTOM_BAR.save(false);
+            VideoOverlayHider.applyTo(activity);
+            assertEquals("off didn't restore scale", 1f, surface.getScaleY(), 0f);
+            assertFalse("off kept moved pivot", surface.isPivotSet());
         }
     }
 

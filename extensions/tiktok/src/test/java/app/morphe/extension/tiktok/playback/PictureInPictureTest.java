@@ -10,6 +10,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.app.PictureInPictureParams;
 import android.app.RemoteAction;
 import android.content.Context;
@@ -184,18 +185,18 @@ public class PictureInPictureTest {
         assertFalse(PictureInPicture.pageSelectPaused(false, true));
 
         Activity activity = owner.get();
-        assertEquals("no window, TikTok's answer stands", 1, PictureInPicture.pageSelectPaused(1));
-        assertEquals(0, PictureInPicture.pageSelectPaused(0));
+        assertTrue("no window, TikTok's answer stands", PictureInPicture.pageSelectPaused(1));
+        assertFalse(PictureInPicture.pageSelectPaused(0));
         try {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<>(activity));
-            assertEquals("opened, but not in the window yet", 1, PictureInPicture.pageSelectPaused(1));
+            assertTrue("opened, but not in the window yet", PictureInPicture.pageSelectPaused(1));
             activity.enterPictureInPictureMode(new PictureInPictureParams.Builder().build());
-            assertEquals(0, PictureInPicture.pageSelectPaused(1));
-            assertEquals(0, PictureInPicture.pageSelectPaused(0));
+            assertFalse(PictureInPicture.pageSelectPaused(1));
+            assertFalse(PictureInPicture.pageSelectPaused(0));
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<Activity>(null));
         }
-        assertEquals(1, PictureInPicture.pageSelectPaused(1));
+        assertTrue(PictureInPicture.pageSelectPaused(1));
     }
 
     /**
@@ -209,18 +210,18 @@ public class PictureInPictureTest {
         assertTrue(PictureInPicture.pageSelectVisible(false, true));
 
         Activity activity = owner.get();
-        assertEquals("no window, TikTok's answer stands", 0, PictureInPicture.pageSelectVisible(0));
-        assertEquals(1, PictureInPicture.pageSelectVisible(1));
+        assertFalse("no window, TikTok's answer stands", PictureInPicture.pageSelectVisible(0));
+        assertTrue(PictureInPicture.pageSelectVisible(1));
         try {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<>(activity));
-            assertEquals("opened, but not in the window yet", 0, PictureInPicture.pageSelectVisible(0));
+            assertFalse("opened, but not in the window yet", PictureInPicture.pageSelectVisible(0));
             activity.enterPictureInPictureMode(new PictureInPictureParams.Builder().build());
-            assertEquals(1, PictureInPicture.pageSelectVisible(0));
-            assertEquals(1, PictureInPicture.pageSelectVisible(1));
+            assertTrue(PictureInPicture.pageSelectVisible(0));
+            assertTrue(PictureInPicture.pageSelectVisible(1));
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<Activity>(null));
         }
-        assertEquals(0, PictureInPicture.pageSelectVisible(0));
+        assertFalse(PictureInPicture.pageSelectVisible(0));
     }
 
     /**
@@ -234,17 +235,17 @@ public class PictureInPictureTest {
         assertTrue(PictureInPicture.playerForeground(false, true));
 
         Activity activity = owner.get();
-        assertEquals("no window, TikTok's answer stands", 0, PictureInPicture.playerForeground(0));
-        assertEquals(1, PictureInPicture.playerForeground(1));
+        assertFalse("no window, TikTok's answer stands", PictureInPicture.playerForeground(0));
+        assertTrue(PictureInPicture.playerForeground(1));
         try {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<>(activity));
-            assertEquals("opened, but not in the window yet", 0, PictureInPicture.playerForeground(0));
+            assertFalse("opened, but not in the window yet", PictureInPicture.playerForeground(0));
             activity.enterPictureInPictureMode(new PictureInPictureParams.Builder().build());
-            assertEquals(1, PictureInPicture.playerForeground(0));
+            assertTrue(PictureInPicture.playerForeground(0));
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "opened", new WeakReference<Activity>(null));
         }
-        assertEquals(0, PictureInPicture.playerForeground(0));
+        assertFalse(PictureInPicture.playerForeground(0));
     }
 
     /** #413: previous, play or pause, then next, when the video is in a pager and the window has room. */
@@ -769,6 +770,67 @@ public class PictureInPictureTest {
         assertEquals(View.VISIBLE, tabs.getVisibility());
     }
 
+    private PictureInPictureParams feedWindowParams(boolean playing) {
+        return ReflectionHelpers.callStaticMethod(PictureInPicture.class, "params",
+                ClassParameter.from(Activity.class, owner.get()), ClassParameter.from(View.class, video),
+                ClassParameter.from(boolean.class, playing));
+    }
+
+    @Test public void feedEntryUsesOnlyTheVisibleVideoForTheTransition() {
+        video.offsetLeftAndRight(-20);
+        video.offsetTopAndBottom(48);
+        Rect visible = new Rect();
+        assertTrue(video.getGlobalVisibleRect(visible));
+        assertTrue(visible.width() < video.getWidth());
+        Settings.PICTURE_IN_PICTURE.save(false);
+        assertNull(ReflectionHelpers.getField(feedWindowParams(true), "mSourceRectHint"));
+        Settings.PICTURE_IN_PICTURE.save(true);
+        assertNull(ReflectionHelpers.getField(feedWindowParams(false), "mSourceRectHint"));
+        Rect hint = ReflectionHelpers.getField(feedWindowParams(true), "mSourceRectHint");
+        assertNotNull(hint);
+        assertTrue(visible.contains(hint));
+        assertEquals(visible.height(), hint.height());
+        assertEquals(Math.round(visible.height() * 4f / 7), hint.width());
+        assertEquals(visible.exactCenterX(), hint.exactCenterX(), 0.5f);
+        video.setVisibility(View.GONE);
+        assertNull(ReflectionHelpers.getField(feedWindowParams(true), "mSourceRectHint"));
+    }
+
+    private Rect liveEntryHint(View source, Rational shape) {
+        PictureInPictureParams.Builder builder = new PictureInPictureParams.Builder()
+                .setAspectRatio(shape).setActions(java.util.Collections.emptyList());
+        PictureInPicture.hintLiveTransition(builder, source, shape);
+        PictureInPictureParams params = builder.build();
+        assertEquals(shape, ReflectionHelpers.<Rational>getField(params, "mAspectRatio"));
+        assertTrue(ReflectionHelpers.<List<?>>getField(params, "mUserActions").isEmpty());
+        return ReflectionHelpers.getField(params, "mSourceRectHint");
+    }
+
+    @Test public void liveEntryCropsThePlayingSurfaceToTheNativeWindowShape() {
+        Rational square = new Rational(1, 1);
+        Settings.PICTURE_IN_PICTURE.save(false);
+        assertNull(liveEntryHint(video, square));
+        Settings.PICTURE_IN_PICTURE.save(true);
+        Rect visible = new Rect();
+        assertTrue(video.getGlobalVisibleRect(visible));
+        assertTrue(visible.height() > visible.width());
+        int top = visible.top + (visible.height() - visible.width()) / 2;
+        assertEquals(new Rect(visible.left, top, visible.right, top + visible.width()),
+                liveEntryHint(video, square));
+        Rational tall = new Rational(1, 2);
+        int width = Math.round(visible.height() / 2f);
+        int left = visible.left + (visible.width() - width) / 2;
+        assertEquals(new Rect(left, visible.top, left + width, visible.bottom), liveEntryHint(video, tall));
+        assertEquals(visible, liveEntryHint(video, null));
+        assertNull(liveEntryHint(null, square));
+        assertNull(liveEntryHint(new TextureView(owner.get()), square));
+        video.setVisibility(View.GONE);
+        assertNull(liveEntryHint(video, square));
+        video.setVisibility(View.VISIBLE);
+        setPaused(true);
+        assertNull(liveEntryHint(video, square));
+    }
+
     /** A plain activity isn't a feed window, so leaving it opens nothing, switch on or off. */
     @Test public void leavingAnotherScreenOpensNothing() {
         Settings.PICTURE_IN_PICTURE.save(true);
@@ -848,6 +910,49 @@ public class PictureInPictureTest {
         PictureInPicture.onModeChanged(activity, false);
         assertEquals(View.VISIBLE, bannerText.getVisibility());
         assertEquals(View.VISIBLE, caption.getVisibility());
+    }
+
+    /**
+     * #413: a LIVE watched unseen already has Hushfeed's line up when it goes small. TikTok then
+     * shows the LIVE in a dialog of its own over the room, and the line moves in there with it. The
+     * line was still kept as one of the room's, so what's beside it went: the dialog's picture,
+     * which left the room's last frame standing still under it (48.3.2 on the S22).
+     */
+    @Test public void theLineMovingIntoTikToksDialogLeavesTheDialogsPictureShowing() {
+        Settings.PICTURE_IN_PICTURE.save(true);
+        Activity activity = owner.get();
+        FrameLayout content = (FrameLayout) cell.getParent();
+        TextView line = new TextView(activity);
+        content.addView(line, new FrameLayout.LayoutParams(400, 20));
+        PictureInPicture.keepInLiveWindow(line);
+        relayout();
+        PictureInPicture.onModeChanged(activity, true);
+        assertEquals("kept with the room's video", View.VISIBLE, line.getVisibility());
+        assertEquals(View.INVISIBLE, caption.getVisibility());
+
+        Dialog dialog = new Dialog(activity);
+        FrameLayout picture = new FrameLayout(activity);
+        picture.addView(new TextureView(activity), new FrameLayout.LayoutParams(400, 800));
+        dialog.setContentView(picture);
+        dialog.show();
+        try {
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            content.removeView(line);
+            ((ViewGroup) picture.getParent()).addView(line, new FrameLayout.LayoutParams(400, 20));
+            assertTrue("the line moves once the dialog is up", line.isAttachedToWindow());
+            decor.getViewTreeObserver().dispatchOnPreDraw();
+            decor.getViewTreeObserver().dispatchOnPreDraw();
+            assertEquals("the picture TikTok shows the LIVE in", View.VISIBLE, picture.getVisibility());
+            assertEquals(View.VISIBLE, line.getVisibility());
+            assertEquals("the room under it keeps only its video", View.VISIBLE, video.getVisibility());
+            assertEquals(View.INVISIBLE, caption.getVisibility());
+
+            PictureInPicture.onModeChanged(activity, false);
+            assertEquals(View.VISIBLE, picture.getVisibility());
+            assertEquals(View.VISIBLE, caption.getVisibility());
+        } finally {
+            dialog.dismiss();
+        }
     }
 
     /**
@@ -1318,11 +1423,49 @@ public class PictureInPictureTest {
 
     /**
      * #554: on the emulator the first arrow landed on a room whose stream took over half a minute
-     * to start, and the window showed the last room's frame, frozen, all that time. The next
-     * room's own video is read for a picture; with none after a moment the last room's video
-     * goes, view and all, and the window says the room has no picture yet, until it has one.
+     * to start, and the window showed the last room's frame, frozen, all that time. Once the next
+     * room has a video of its own with no picture yet, the last room's goes, view and all. Nothing
+     * is laid over the window: the black cover this once had got stuck over LIVEs that were
+     * playing (#413).
      */
-    @Test public void aNextRoomWithNoPictureYetIsCoveredInsteadOfShowingTheLastRoomsFrame() {
+    @Test public void aNextRoomWithNoPictureYetHidesTheLastRoomsFrameAndLaysNothingOverTheWindow() {
+        Settings.PICTURE_IN_PICTURE.save(true);
+        Activity activity = owner.get();
+        FrameLayout content = (FrameLayout) cell.getParent();
+        activity.enterPictureInPictureMode(new PictureInPictureParams.Builder().build());
+        PictureInPicture.onModeChanged(activity, true);
+        ViewGroup window = activity.findViewById(android.R.id.content);
+        int inWindow = window.getChildCount();
+        boolean[] picture = {false};
+        List<View> read = new ArrayList<>();
+        ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures", pictureReader(picture, read));
+        try {
+            PictureInPicture.liveRoomMoving(activity, content);
+            PictureInPicture.liveRoomSettled(activity);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(8000));
+            assertEquals("no other video is up, so this may be the next room's now",
+                    View.VISIBLE, video.getVisibility());
+
+            // The next room's page comes in late, its stream still starting.
+            TextureView nextVideo = nextRoom(activity, content);
+            decor.getViewTreeObserver().dispatchOnPreDraw();
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
+            assertTrue("its own video is the one read", read.contains(nextVideo));
+            assertEquals("the last room's frame goes with its own view", View.INVISIBLE, video.getVisibility());
+            assertTrue(nextVideo.isShown());
+            assertEquals("nothing is laid over the window", inWindow, window.getChildCount());
+
+            PictureInPicture.liveWindowGone(activity);
+            assertEquals(View.VISIBLE, video.getVisibility());
+            assertEquals(View.VISIBLE, cell.getVisibility());
+        } finally {
+            ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
+                    ReflectionHelpers.getStaticField(PictureInPicture.class, "PIXEL_COPY"));
+        }
+    }
+
+    /** #554: the looks end with the next room's picture, and the last room's frame stays hidden behind it. */
+    @Test public void theLooksEndWhenTheNextRoomsPictureComes() {
         Settings.PICTURE_IN_PICTURE.save(true);
         Activity activity = owner.get();
         FrameLayout content = (FrameLayout) cell.getParent();
@@ -1333,50 +1476,29 @@ public class PictureInPictureTest {
         ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures", pictureReader(picture, read));
         try {
             PictureInPicture.liveRoomMoving(activity, content);
+            TextureView nextVideo = nextRoom(activity, content);
             PictureInPicture.liveRoomSettled(activity);
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
-            assertNull("not covered at once", cover(decor));
-
+            assertEquals("not hidden at once", View.VISIBLE, video.getVisibility());
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
-            View cover = cover(decor);
-            assertNotNull("the window says the room has no picture yet", cover);
-            assertTrue(cover.isShown());
-            assertEquals("the last room's frame goes with its own view", View.INVISIBLE, video.getVisibility());
-
-            // The next room's page comes in late, its stream still starting.
-            FrameLayout next = new FrameLayout(activity);
-            TextureView nextVideo = new TextureView(activity);
-            next.addView(nextVideo, new FrameLayout.LayoutParams(400, 700));
-            content.addView(next, new FrameLayout.LayoutParams(400, 700));
-            relayout();
-            decor.getViewTreeObserver().dispatchOnPreDraw();
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
-            assertTrue("its own video is the one read", read.contains(nextVideo));
-            assertTrue("still no picture, so still covered", cover.isShown());
             assertEquals(View.INVISIBLE, video.getVisibility());
 
             picture[0] = true;
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
             decor.getViewTreeObserver().dispatchOnPreDraw();
-            assertFalse("its picture came, so the cover goes", cover.isShown());
             assertTrue(nextVideo.isShown());
             assertEquals(View.INVISIBLE, video.getVisibility());
             int reads = read.size();
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
-            assertEquals("and nothing more is read", reads, read.size());
-
-            PictureInPicture.liveWindowGone(activity);
-            assertEquals(View.VISIBLE, video.getVisibility());
-            assertEquals(View.VISIBLE, cell.getVisibility());
-            assertNull(cover(decor));
+            assertEquals("nothing more is read", reads, read.size());
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
                     ReflectionHelpers.getStaticField(PictureInPicture.class, "PIXEL_COPY"));
         }
     }
 
-    /** #554: a next room whose picture comes in time is never covered, and an arrow that went nowhere isn't either. */
-    @Test public void aNextRoomWithItsPictureIsNeverCovered() {
+    /** #554: with the next room's picture in time, or an arrow that went nowhere, nothing is hidden. */
+    @Test public void aNextRoomWithItsPictureLeavesTheLastRoomsViewToTikTok() {
         Settings.PICTURE_IN_PICTURE.save(true);
         Activity activity = owner.get();
         FrameLayout content = (FrameLayout) cell.getParent();
@@ -1394,7 +1516,6 @@ public class PictureInPictureTest {
             relayout();
             PictureInPicture.liveRoomSettled(activity);
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
-            assertNull(cover(decor));
             assertEquals("the last room's view is left to TikTok", View.VISIBLE, video.getVisibility());
             assertEquals(List.of(nextVideo), read);
 
@@ -1405,7 +1526,6 @@ public class PictureInPictureTest {
             ReflectionHelpers.callStaticMethod(PictureInPicture.class, "liveRoomStayed",
                     ClassParameter.from(Activity.class, activity));
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
-            assertNull(cover(decor));
             assertEquals(View.VISIBLE, video.getVisibility());
             assertTrue(video.isShown());
         } finally {
@@ -1416,11 +1536,11 @@ public class PictureInPictureTest {
 
     /**
      * #554: on the emulator TikTok's main thread was busy for seconds while the next room came in,
-     * so the room settled late and every look at it came late. Counting looks, the window said the
-     * room had no picture only 5 s after the arrow. The wait is the clock's, from the arrow, so the
-     * first look past it covers the window.
+     * so the room settled late and every look at it came late. Counting looks, the last room's
+     * frame stayed for 5 s after the arrow. The wait is the clock's, from the arrow, so the first
+     * look past it hides that frame.
      */
-    @Test public void aRoomThatSettlesLateIsCoveredAtTheFirstLookPastTheWait() {
+    @Test public void aRoomThatSettlesLateLosesTheLastRoomsFrameAtTheFirstLookPastTheWait() {
         Settings.PICTURE_IN_PICTURE.save(true);
         Activity activity = owner.get();
         FrameLayout content = (FrameLayout) cell.getParent();
@@ -1435,11 +1555,8 @@ public class PictureInPictureTest {
             // TikTok's main thread is busy with the next room for nearly 3 s.
             ShadowSystemClock.advanceBy(2900, TimeUnit.MILLISECONDS);
             PictureInPicture.liveRoomSettled(activity);
-            View cover = cover(decor);
-            assertNotNull("the first look comes 2.9 s after the arrow, so the window says so then", cover);
-            assertTrue(cover.isShown());
             assertEquals("after reading the next room's video once", List.of(nextVideo), read);
-            assertEquals(View.INVISIBLE, video.getVisibility());
+            assertEquals("the first look comes 2.9 s after the arrow", View.INVISIBLE, video.getVisibility());
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
                     ReflectionHelpers.getStaticField(PictureInPicture.class, "PIXEL_COPY"));
@@ -1447,12 +1564,11 @@ public class PictureInPictureTest {
     }
 
     /**
-     * #413: a LIVE that played in the window stayed black under the cover for good, since no read
-     * of it ever saw its picture move (a still stream, or a surface the reads can't copy). The
-     * cover comes down once the wait is well past, the last room's frame still hidden behind the
-     * next room's own video, and the looks stop.
+     * #413: no read ever sees some LIVEs' picture move (a still stream, or a surface the reads
+     * can't copy). The looks stop once the wait is well past, with the next room's own video
+     * showing and the last room's frame still hidden.
      */
-    @Test public void theNoPictureCoverComesDownWhenThePictureNeverReads() {
+    @Test public void theLooksStopWhenThePictureNeverReads() {
         Settings.PICTURE_IN_PICTURE.save(true);
         Activity activity = owner.get();
         FrameLayout content = (FrameLayout) cell.getParent();
@@ -1465,20 +1581,13 @@ public class PictureInPictureTest {
             PictureInPicture.liveRoomMoving(activity, content);
             TextureView nextVideo = nextRoom(activity, content);
             PictureInPicture.liveRoomSettled(activity);
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2000));
-            View cover = cover(decor);
-            assertNotNull(cover);
-            assertTrue(cover.isShown());
-
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(
-                    PictureInPicture.NO_PICTURE_GIVE_UP_MS - 2000 + PictureInPicture.PICTURE_CHECK_MS));
-            assertNull("the cover came down", cover(decor));
+                    PictureInPicture.NO_PICTURE_GIVE_UP_MS + PictureInPicture.PICTURE_CHECK_MS));
             assertTrue(nextVideo.isShown());
             assertEquals("the last room's frame stays hidden", View.INVISIBLE, video.getVisibility());
             int reads = read.size();
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(10));
-            assertEquals("and the looks stopped", reads, read.size());
-            assertNull(cover(decor));
+            assertEquals("the looks stopped", reads, read.size());
 
             PictureInPicture.liveWindowGone(activity);
             assertEquals(View.VISIBLE, video.getVisibility());
@@ -1526,10 +1635,9 @@ public class PictureInPictureTest {
 
     /**
      * #413: with no video in the window but the last room's, TikTok has given that view to the next
-     * room, so the cover hid the next room's picture with it. Once the wait is well past, the view
-     * shows again as the cover comes down.
+     * room, so it's never hidden and the next room's picture shows in it as it comes.
      */
-    @Test public void aViewTheNextRoomTookOverShowsAgainWhenTheCoverComesDown() {
+    @Test public void aViewTheNextRoomTookOverIsNeverHidden() {
         Settings.PICTURE_IN_PICTURE.save(true);
         Activity activity = owner.get();
         FrameLayout content = (FrameLayout) cell.getParent();
@@ -1541,70 +1649,12 @@ public class PictureInPictureTest {
         try {
             PictureInPicture.liveRoomMoving(activity, content);
             PictureInPicture.liveRoomSettled(activity);
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2000));
-            assertNotNull(cover(decor));
-            assertEquals(View.INVISIBLE, video.getVisibility());
-
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(
-                    PictureInPicture.NO_PICTURE_GIVE_UP_MS - 2000 + PictureInPicture.PICTURE_CHECK_MS));
-            assertNull(cover(decor));
-            assertEquals(View.VISIBLE, video.getVisibility());
+            for (int second = 0; second <= PictureInPicture.NO_VIDEO_GIVE_UP_MS / 1000 + 5; second++) {
+                Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+                assertEquals("hidden " + second + " s in", View.VISIBLE, video.getVisibility());
+            }
             assertTrue(video.isShown());
             assertTrue("no video was the next room's, so none was read", read.isEmpty());
-        } finally {
-            ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
-                    ReflectionHelpers.getStaticField(PictureInPicture.class, "PIXEL_COPY"));
-        }
-    }
-
-    /**
-     * #554: the window's black line was added but never seen on the emulator, which went on
-     * showing the last room's frame: a video surface can be composed above the window, or punch
-     * its hole through a line drawn before it. The cover is raised above every view beside it and
-     * carries a surface of its own set on top of the window, and that surface is never taken for
-     * one of the window's videos, nor read for the next room's picture.
-     */
-    @Test public void theNoPictureCoverIsOnTopOfTheWindowsVideosAndNeverOneOfThem() {
-        Settings.PICTURE_IN_PICTURE.save(true);
-        Activity activity = owner.get();
-        FrameLayout content = (FrameLayout) cell.getParent();
-        // TikTok raises the room's page.
-        content.setTranslationZ(8);
-        activity.enterPictureInPictureMode(new PictureInPictureParams.Builder().build());
-        PictureInPicture.onModeChanged(activity, true);
-        List<View> read = new ArrayList<>();
-        ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
-                pictureReader(new boolean[] {false}, read));
-        try {
-            PictureInPicture.liveRoomMoving(activity, content);
-            TextureView nextVideo = nextRoom(activity, content);
-            PictureInPicture.liveRoomSettled(activity);
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2000));
-            View line = cover(decor);
-            assertNotNull(line);
-            View cover = line;
-            while (cover.getParent() instanceof View && ((View) cover.getParent()).getId() != android.R.id.content) {
-                cover = (View) cover.getParent();
-            }
-            ViewGroup host = (ViewGroup) cover.getParent();
-            for (int i = 0; i < host.getChildCount(); i++) {
-                View beside = host.getChildAt(i);
-                if (beside != cover) assertTrue("drawn after every view beside it", cover.getZ() > beside.getZ());
-            }
-            SurfaceView own = null;
-            if (cover instanceof ViewGroup) {
-                for (int i = 0; i < ((ViewGroup) cover).getChildCount(); i++) {
-                    View child = ((ViewGroup) cover).getChildAt(i);
-                    if (child instanceof SurfaceView) own = (SurfaceView) child;
-                }
-            }
-            assertNotNull("the cover carries a surface of its own", own);
-            int layer = ReflectionHelpers.getField(own, "mSubLayer");
-            assertTrue("set on top of the window", layer > 0);
-            assertFalse("never one of the window's videos", PictureInPicture.videoViews(decor).contains(own));
-            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000));
-            assertFalse("nor read for the next room's picture", read.contains(own));
-            assertTrue("the next room's own video still is", read.contains(nextVideo));
         } finally {
             ReflectionHelpers.setStaticField(PictureInPicture.class, "pictures",
                     ReflectionHelpers.getStaticField(PictureInPicture.class, "PIXEL_COPY"));
@@ -1648,21 +1698,6 @@ public class PictureInPictureTest {
         } catch (ReflectiveOperationException missing) {
             throw new AssertionError("no picture reader", missing);
         }
-    }
-
-    /** The window's "no picture yet" line, while it's attached. */
-    private static View cover(View root) {
-        if (root instanceof TextView && root.isAttachedToWindow()
-                && "No picture from this LIVE yet".equals(((TextView) root).getText().toString())) {
-            return root;
-        }
-        if (!(root instanceof ViewGroup)) return null;
-        ViewGroup group = (ViewGroup) root;
-        for (int i = 0; i < group.getChildCount(); i++) {
-            View found = cover(group.getChildAt(i));
-            if (found != null) return found;
-        }
-        return null;
     }
 
     /**

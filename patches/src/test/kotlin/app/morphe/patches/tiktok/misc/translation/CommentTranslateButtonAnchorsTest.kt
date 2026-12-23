@@ -245,15 +245,24 @@ class CommentTranslateButtonAnchorsTest {
             }
             val targets = findCommentTranslateButtonTargets(byType::get) { visit -> byType.values.forEach(visit) }
             val writes = findHeaderToggleWrites(targets.stateWrite) { visit -> byType.values.forEach(visit) }
-            assertEquals("$version: the header's on and off buttons", 2, writes.size)
-            val handed = writes.map { write ->
-                val before = write.method.implementation!!.instructions.toList().subList(0, write.index)
-                before.last {
-                    it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == write.valueRegister
-                }.getReference<FieldReference>()?.let { "${it.definingClass}->${it.name}" }
+            val byHeader = writes.groupBy { write ->
+                write.method.implementation!!.instructions
+                    .filter { it.opcode == Opcode.CHECK_CAST }
+                    .mapNotNull { it.getReference<TypeReference>()?.type }
+                    .first { it == COMMENT_HEADER_PAGE || it == MANAGEMENT_HEADER }
             }
-            assertEquals("$version: one turns translation on, the other off",
-                setOf("Ljava/lang/Boolean;->TRUE", "Ljava/lang/Boolean;->FALSE"), handed.toSet())
+            assertEquals(setOf(COMMENT_HEADER_PAGE, MANAGEMENT_HEADER), byHeader.keys)
+            for ((header, buttons) in byHeader) {
+                assertEquals("$version: $header on and off buttons", 2, buttons.size)
+                val handed = buttons.map { write ->
+                    val before = write.method.implementation!!.instructions.toList().subList(0, write.index)
+                    before.last {
+                        it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.registerA == write.valueRegister
+                    }.getReference<FieldReference>()?.let { "${it.definingClass}->${it.name}" }
+                }
+                assertEquals("$version: one turns translation on, the other off",
+                    setOf("Ljava/lang/Boolean;->TRUE", "Ljava/lang/Boolean;->FALSE"), handed.toSet())
+            }
 
             val sourceType = targets.stateWrite.parameterTypes[1].toString()
             val call = writes.first().method.implementation!!.instructions.toList()[writes.first().index]
@@ -413,14 +422,14 @@ class CommentTranslateButtonAnchorsTest {
         parameters: List<String> = emptyList(),
     ) = method("LIZIZ", parameters, "Z", 2, owner = owner, static = static).apply {
         val value = if (readsLazy) {
-            "invoke-interface { v0 }, LX/01tu;->getValue()Ljava/lang/Object;\nmove-result-object v0"
+            "invoke-interface { v0 }, LX/01rg;->getValue()Ljava/lang/Object;\nmove-result-object v0"
         } else {
             "const/4 v0, 0x0"
         }
         addInstructionsWithLabels(
             0,
             """
-                sget-object v0, $owner->LIZ:LX/01tu;
+                sget-object v0, $owner->LIZ:LX/01rg;
                 $value
                 $unwrap
                 return v0
@@ -463,7 +472,7 @@ class CommentTranslateButtonAnchorsTest {
     private fun toggleWrite(
         key: String = TOGGLE_STATE_KEY,
         static: Boolean = true,
-        parameters: List<String> = listOf("Ljava/lang/Boolean;", "LX/0s3F;"),
+        parameters: List<String> = listOf("Ljava/lang/Boolean;", "LX/0u7s;"),
         owner: String = TOGGLE_OWNER,
         opening: String = "",
     ) = method("LJIIL", parameters, "V", 4, owner = owner, static = static).apply {

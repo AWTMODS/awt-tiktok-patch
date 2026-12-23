@@ -10,12 +10,10 @@
 
 $WalkPackage = 'com.zhiliaoapp.musically'
 
-# Labels the walk never taps, by text or content description, in every language a walk phone
-# runs. Each one acts on a real account or another person (a follow, a like, a message, a post,
-# a block) or changes Adrmodtt's settings in one tap (a quick setup or preset). A walk only
-# opens screens and sheets and leaves them with Back, so nothing it needs to touch can match.
-$WalkDeniedLabel = '(?i)^\W*(follow|follow back|unfollow|message|send|post|repost|like|add friends?|add (a )?person|add people|invite|confirm|block|report|delete|remove|log ?out|switch account|download|save|duet|stitch|go live|subscribe|buy|shop now|install|claim|back to defaults|use "|' +
-    'segui|segui anche tu|smetti di seguire|messaggio|invia|pubblica|ripubblica|metti mi piace|mi piace|aggiungi amic[oi]|aggiungi person[ae]|invita|conferma|blocca|segnala|elimina|rimuovi|esci|cambia account|scarica|salva|duetto|vai in live|iscriviti|acquista|installa|riscatta|ripristina predefiniti|usa ")\b'
+# Labels the walk never taps, by text or content description: common.ps1's $OutwardActionWords,
+# the ones that act on a real account or another person or change settings in one tap. A walk
+# only opens screens and sheets and leaves them with Back, so nothing it needs to touch can match.
+$WalkDeniedLabel = "(?i)^\W*($OutwardActionWords)\b"
 
 # TikTok's labels the walk looks for, as regexes over every language a walk phone runs. TikTok
 # takes its language from its own settings, over the phone's and Android's per-app locale, so a
@@ -58,6 +56,9 @@ $WalkConsentDeclineLabel = '^(Don.t allow|Non consentire)$'
 # What the walk opens. MainFeed is swiped first, OtherFeeds are visited from it and Tabs are the
 # bottom tabs after Home. The receipt's profile name comes from walk-receipt.ps1's $WalkProfilePackages.
 $WalkProfiles = @{
+    'com.zhiliaoapp.musically.go' = @{
+        Package = 'com.zhiliaoapp.musically.go'; App = 'TikTok Lite'; Labels = @{}
+    }
     'com.zhiliaoapp.musically' = @{
         Package = 'com.zhiliaoapp.musically'; App = 'TikTok'; Labels = $WalkLabels
         MainFeed = 'ForYou'; MainFeedName = 'For You'; OtherFeeds = @('Following'); Tabs = @('Friends', 'Inbox', 'Profile'); Activity = $true
@@ -81,7 +82,8 @@ function Get-WalkPlannedScreens {
     .SYNOPSIS
         Every screen a PASS walk of this profile reaches, in walk order.
     #>
-    param([Parameter(Mandatory = $true)][hashtable]$AppProfile, [Parameter(Mandatory = $true)][string[]]$AdrmodttPages)
+    param([Parameter(Mandatory = $true)][hashtable]$AppProfile, [Parameter(Mandatory = $true)][string[]]$HushfeedPages)
+    if ($AppProfile.Package -ceq 'com.zhiliaoapp.musically.go') { return 'launch', 'settings: launcher shortcut' }
     $screens = [Collections.Generic.List[string]]::new()
     $screens.Add('launch'); $screens.Add("feed: $($AppProfile.MainFeedName)")
     $screens.Add('sheet: comments'); $screens.Add('sheet: share')
@@ -99,18 +101,27 @@ function Get-WalkPlannedScreens {
 function Get-AdrmodttTranslations {
     <#
     .SYNOPSIS
-        Every translation of each English settings string, read from the extension's
-        L10nTranslations<Language>.java tables: English text -> list of translated texts.
+        Every translation of each English settings string. Read the inputs to gen-l10n.py
+        since the generated Java tables are compressed.
     #>
     param([Parameter(Mandatory = $true)][string]$Root)
-    $dir = Join-Path $Root 'extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings'
+    $dir = Join-Path $Root 'extensions/tiktok/src/main/l10n'
     $rows = @{}
-    foreach ($file in Get-ChildItem -LiteralPath $dir -Filter 'L10nTranslations?*.java') {
-        $source = [IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8)
-        foreach ($m in [regex]::Matches($source, 'table\.put\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)')) {
-            $english = [regex]::Unescape($m.Groups[1].Value)
-            if (-not $rows.ContainsKey($english)) { $rows[$english] = [Collections.Generic.List[string]]::new() }
-            $rows[$english].Add([regex]::Unescape($m.Groups[2].Value))
+    function Add-WalkTranslation([string]$English, [string]$Translation) {
+        $key = $English.Replace('\n', "`n")
+        if (-not $rows.ContainsKey($key)) { $rows[$key] = [Collections.Generic.List[string]]::new() }
+        $rows[$key].Add($Translation.Replace('\n', "`n"))
+    }
+    foreach ($file in Get-ChildItem -LiteralPath $dir -File) {
+        if ($file.Extension -eq '.tsv') {
+            foreach ($line in [IO.File]::ReadLines($file.FullName)) {
+                $fields = $line -split "`t", 2
+                if ($fields.Count -eq 2) { Add-WalkTranslation $fields[0] $fields[1] }
+            }
+        } elseif ($file.Extension -eq '.csv' -and $file.Name -ne 'en.csv') {
+            foreach ($row in Import-Csv -LiteralPath $file.FullName -Encoding UTF8) {
+                Add-WalkTranslation $row.source $row.target
+            }
         }
     }
     $rows

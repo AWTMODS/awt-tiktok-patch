@@ -15,8 +15,11 @@ import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
+import app.morphe.patches.tiktok.profile.PROFILE_BACKGROUND_COMPONENT
+import app.morphe.patches.tiktok.profile.backgroundJsonReader
 import app.morphe.patches.tiktok.shared.requireLocals
 import app.morphe.util.addInstruction
+import app.morphe.util.addInstructions
 import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -44,8 +47,20 @@ internal object ProfileConversionFingerprint : Fingerprint(
 )
 
 /** Hands the method's ProfileUser parameter to the extension before anything reads it. */
-private fun MutableMethod.filterProfileUserParameter(parameterIndex: Int) {
+internal fun MutableMethod.filterProfileUserParameter(parameterIndex: Int, reader: String?) {
     val register = if (AccessFlags.STATIC.isSet(accessFlags)) "p$parameterIndex" else "p${parameterIndex + 1}"
+    if (reader != null) {
+        requireLocals(PATCH_NAME, 2)
+        addInstructions(
+            0,
+            """
+                move-object/from16 v0, $register
+                const-class v1, $reader
+                invoke-static { v0, v1 }, $PROFILE_SHORTCUTS_CLASS_DESCRIPTOR->onProfileData(${PROFILE_USER_DESCRIPTOR}Ljava/lang/Class;)V
+            """,
+        )
+        return
+    }
     addInstruction(
         0,
         "invoke-static/range { $register .. $register }, " +
@@ -61,7 +76,7 @@ val hideProfileShortcutsPatch = bytecodePatch(
     description = "Hides the shortcuts you pick from the row under a profile's bio, like " +
         "TikTok Studio or Your orders, and the profile tabs you pick, like Reposts or Liked " +
         "videos, with the tabs that stay in your order. It can hide the Thoughts bubble, the " +
-        "Add bio prompt and the tip bubbles on your own profile, plus Balance and the TikTok " +
+        "Add bio, Add college and post idea prompts and the tip bubbles on your own profile, plus Balance and the TikTok " +
         "Minis icons in your profile's menu, and close the Get Coins page and coin package " +
         "sheets as they open. It can " +
         "also turn Thoughts on for accounts " +
@@ -99,6 +114,24 @@ val hideProfileShortcutsPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out the Add bio half of Hide tips on your profile on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // The "+ Add college" pill under your bio (#647), behind the same switch. Held by
+        // ProfileAddBioAnchorsTest.
+        val addSchool = try {
+            ProfileAddSchoolViewFingerprint.method.let { it to it.addSchoolReturns(PATCH_NAME) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the Add college half of Hide tips on your profile on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
+        // The post idea over your posts (#767), behind the same switch. Held by
+        // ProfileAddBioAnchorsTest.
+        val postIdea = try {
+            ProfilePostIdeaFingerprint.method.let { it to it.postIdea(PATCH_NAME) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the post idea half of Hide tips on your profile on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         // TikTok's message tips on your own profile (#546), behind the same switch. Held by
         // ProfileAddBioAnchorsTest too.
         val tips = try {
@@ -128,6 +161,15 @@ val hideProfileShortcutsPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out Hide Balance in the newer profile menu on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
+        // The Minis icon card's own view (#697), wherever the menu places it. Held by
+        // ProfileMenuCellsAnchorsTest.
+        val minisCard = try {
+            ProfileMinisCardViewFingerprint.method.also { it.requireLocals(PATCH_NAME, 1) }
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[$PATCH_NAME] Left out the Minis icon card's view on ${packageMetadata.versionName}: ${problem.message}")
+            null
+        }
         // Hide coin purchases (#565): the Get Coins web page Balance links to and the pay SDK's
         // recharge page or sheet close as they open. Held by CoinPurchasePagesAnchorsTest.
         val coinPages = try {
@@ -155,8 +197,9 @@ val hideProfileShortcutsPatch = bytecodePatch(
             println("[$PATCH_NAME] Left out Hide profile tabs on ${packageMetadata.versionName}: ${problem.message}")
             null
         }
-        OwnProfileConversionFingerprint.method.filterProfileUserParameter(0)
-        ProfileConversionFingerprint.method.filterProfileUserParameter(1)
+        val reader = classDefByOrNull(PROFILE_BACKGROUND_COMPONENT)?.backgroundJsonReader()
+        OwnProfileConversionFingerprint.method.filterProfileUserParameter(0, reader)
+        ProfileConversionFingerprint.method.filterProfileUserParameter(1, reader)
 
         if (thoughts != null) {
             val (avatar, store, visibility) = thoughts
@@ -170,6 +213,16 @@ val hideProfileShortcutsPatch = bytecodePatch(
         if (addBio != null) {
             val (bind, show) = addBio
             bind.hideAddBio(show)
+        }
+        if (addSchool != null) {
+            val (builder, returns) = addSchool
+            builder.hideAddSchool(returns)
+        }
+        if (postIdea != null) {
+            val (grid, idea) = postIdea
+            grid.leaveOutPostIdea(idea)
+        }
+        if (addBio != null || addSchool != null || postIdea != null) {
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableAddBio()V",
@@ -191,7 +244,8 @@ val hideProfileShortcutsPatch = bytecodePatch(
             sections.watchProfileMenuSections()
         }
         platformLists?.filterProfilePlatformComponents()
-        if (menuCells != null || platformLists != null) {
+        minisCard?.leaveOutMinisCard(PATCH_NAME)
+        if (menuCells != null || platformLists != null || minisCard != null) {
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableProfileMenuCells()V",
@@ -209,6 +263,13 @@ val hideProfileShortcutsPatch = bytecodePatch(
             SettingsStatusLoadFingerprint.method.addInstruction(
                 0,
                 "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableThoughtsSwitch()V",
+            )
+        }
+        if (platformLists != null) {
+            platformLists.offerHighlights()
+            SettingsStatusLoadFingerprint.method.addInstruction(
+                0,
+                "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableStoryHighlights()V",
             )
         }
         if (profileTabs != null) {

@@ -32,6 +32,8 @@ import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.navigation.FrontWindow;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -50,43 +52,45 @@ import java.util.WeakHashMap;
  * content, which keeps recycled views correct: a hidden row that gets reused for
  * something else is shown again on the next pass.
  *
- * Resource ids are TikTok 47.5.3's, the declared target. 47.4.3's list, rows and header were read
- * off the S22's live Inbox on 2026-10-20, and 47.5.3's names are the same views found again in its
- * dex by the classes and layouts that load them. No older build's name is kept as a fallback:
- * TikTok hands the same short names out again on every build, and an older build's name is some
- * other view on this one (47.1.4's list was l91, and 47.4.3's l92 was the header).
+ * Resource ids are TikTok 48.3.3's, the declared target. The list, its rows and the header were
+ * read off the S22's live 48.2.3 Inbox on 2026-12-15 (#679) and followed into 48.3.2's layouts; the "Say hi to" row and the suggested
+ * accounts names are the views their classes and layouts load in the dex. No older build's name
+ * is kept as a fallback: TikTok hands the same short names out again on every build, and an older
+ * build's name is some other view on this one. Three moves took the header bar for the list
+ * (47.4.3's l92, 48.2.1's mmp, 48.2.3's mmn), and every pass then walked the header's controls as
+ * rows and showed Add people again right after hiding it.
  * <pre>
- *   op2        bottom navigation, the Inbox tab (looked up by FeedVisibility)
- *   l89        the Inbox RecyclerView
- *   v0g        a system notice row, with its title in br_
- *   w3x        the root of a chat row: a single chat, a group chat or the message requests row
+ *   q7b        bottom navigation, the Inbox tab (looked up by FeedVisibility)
+ *   mod        the Inbox RecyclerView, under moe (mq7 beside them is the header bar)
+ *   wk3        a system notice row, with its title in dje
+ *   xow        the root of a chat row: a single chat, a group chat or the message requests row
  *   tv_request_unread_count  the request count, which only the message requests row has
- *   oo6        the root of a "Say hi to" row, an account suggested with Follow and a wave
+ *   q6f        the root of a "Say hi to" row, an account suggested with Follow and a wave
  *   user_name  the title of a chat row or a "Say hi to" row
- *   wtk        a title inside the horizontal stories tray
- *   q5n        the suggested accounts section header, holding u4_
- *   u4_        the suggested accounts section title
- *   fyu        remove an account from suggested accounts
- *   fh0        header, add people
- *   kpy        header, search
- *   l8a        header, activity status
+ *   yer        a title inside the horizontal stories tray
+ *   rmz        the suggested accounts section header, holding voa
+ *   voa        the suggested accounts section title
+ *   hn6        remove an account from suggested accounts
+ *   h5i        header, add people
+ *   m__        header, search
+ *   mof        header, activity status
  * </pre>
  */
 public final class InboxFilter {
-    private static final String[] LIST_IDS = {"48.2.1:mmp"};
-    private static final String[] SYSTEM_ROW_IDS = {"48.2.1:wfy"};
-    private static final String[] CHAT_ROW_IDS = {"48.2.1:xkm"};
+    private static final String[] LIST_IDS = {"48.3.3:mod"};
+    private static final String[] SYSTEM_ROW_IDS = {"48.3.3:wk3"};
+    private static final String[] CHAT_ROW_IDS = {"48.3.3:xow"};
     private static final String[] MESSAGE_REQUESTS_IDS = {"tv_request_unread_count"};
-    private static final String[] SAY_HI_ROW_IDS = {"48.2.1:q36"};
-    private static final String[] SYSTEM_ROW_TITLE_IDS = {"48.2.1:dcz"};
+    private static final String[] SAY_HI_ROW_IDS = {"48.3.3:q6f"};
+    private static final String[] SYSTEM_ROW_TITLE_IDS = {"48.3.3:dje"};
     private static final String[] USER_ROW_TITLE_IDS = {"user_name"};
-    private static final String[] STORIES_TITLE_IDS = {"48.2.1:yaf"};
-    private static final String[] SUGGESTED_HEADER_IDS = {"48.2.1:rjq"};
-    private static final String[] SUGGESTED_TITLE_IDS = {"48.2.1:vk4"};
-    private static final String[] SUGGESTED_REMOVE_IDS = {"48.2.1:hiz"};
-    private static final String[] HEADER_ADD_PEOPLE_IDS = {"48.2.1:h0v"};
-    private static final String[] HEADER_SEARCH_IDS = {"48.2.1:m7l"};
-    private static final String[] HEADER_ACTIVITY_STATUS_IDS = {"48.2.1:mky"};
+    private static final String[] STORIES_TITLE_IDS = {"48.3.3:yer"};
+    private static final String[] SUGGESTED_HEADER_IDS = {"48.3.3:rmz"};
+    private static final String[] SUGGESTED_TITLE_IDS = {"48.3.3:voa"};
+    private static final String[] SUGGESTED_REMOVE_IDS = {"48.3.3:hn6"};
+    private static final String[] HEADER_ADD_PEOPLE_IDS = {"48.3.3:h5i"};
+    private static final String[] HEADER_SEARCH_IDS = {"48.3.3:m__"};
+    private static final String[] HEADER_ACTIVITY_STATUS_IDS = {"48.3.3:mof"};
 
     /** One dismissal at a time, so bulk clearing does not hammer TikTok's API. */
     private static final long DISMISS_INTERVAL_MS = 300L;
@@ -373,12 +377,10 @@ public final class InboxFilter {
     }
 
     /**
-     * Called as TikTok is about to keep the "Create a story" card the server sends with the story
-     * feed, the page the full-screen viewer adds after the last story (#449). True leaves it
-     * unkept, the state TikTok is in when the server sends none, so the viewer never adds the
-     * page. A card already kept this session stays until TikTok restarts.
+     * The server's upload card is kept until restart. The viewer builds the close friends
+     * prompt locally on each pass. Neither belongs to the list of actual stories (#449).
      */
-    public static boolean dropStoryUploadCard(Object card) {
+    public static boolean dropStoryUploadCard(Object cardOrSource) {
         try {
             boolean drop = Settings.HIDE_STORY_UPLOAD_CARD.get();
             HookStatus.bound("create a story page", drop ? "card dropped" : "card kept");
@@ -431,6 +433,90 @@ public final class InboxFilter {
         }
     }
 
+    /** Set while the story viewer's page read under way on this thread is one a tray's viewer makes. */
+    private static final ThreadLocal<Boolean> VIEWER_FROM_TRAY = new ThreadLocal<>();
+    /** Each story viewer class's getters whose answer lists the items it opened with, found once. */
+    private static final Map<Class<?>, Method[]> VIEWER_MODEL_GETTERS = new HashMap<>();
+
+    /**
+     * Called at the top of the full-screen story viewer's own page list, with the viewer (#449).
+     * On 48.3.3 it builds its pages from its model's items itself for most of the ways it opens,
+     * past {@link #dropStoryPage} and {@link #onStoryListRead}, so a story whose circle the tray
+     * hid was still a page to swipe to. Every tray item the model holds is asked here, the ones
+     * never bound on screen too. A viewer opened from a profile or a video holds no tray items,
+     * and its pages are left as they are: that story was asked for.
+     */
+    public static void onStoryViewerRead(Object viewer) {
+        boolean fromTray = false;
+        try {
+            if (viewer != null && Settings.HIDE_INBOX_SUGGESTED_STORIES.get()) {
+                for (Method getter : viewerModelGetters(viewer.getClass())) {
+                    Object items = app.morphe.extension.tiktok.blockauthor.Reflect.invoke(getter.invoke(viewer), "listGetAll");
+                    if (!(items instanceof Iterable)) continue;
+                    for (Object item : (Iterable<?>) items) {
+                        // Only a tray's items say whether the viewer follows their account.
+                        if (!(app.morphe.extension.tiktok.blockauthor.Reflect.invoke(item, "isUnfollow") instanceof Boolean)) {
+                            continue;
+                        }
+                        fromTray = true;
+                        noteStoryAccount(item, isSuggestedStory(item));
+                    }
+                }
+            }
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Story viewer read failed", ex);
+        }
+        if (fromTray) VIEWER_FROM_TRAY.set(Boolean.TRUE);
+        else VIEWER_FROM_TRAY.remove();
+    }
+
+    /**
+     * Called with each list the story viewer's own page read hands back. Only the viewer a tray
+     * opened loses pages, the stories of accounts the viewer doesn't follow, and only while the
+     * switch is on. The same list comes back when nothing goes.
+     */
+    public static List<?> storyViewerPages(List<?> pages) {
+        boolean fromTray = VIEWER_FROM_TRAY.get() != null;
+        VIEWER_FROM_TRAY.remove();
+        if (!fromTray) return pages;
+        HookStatus.bound("suggested stories", "viewer list read");
+        return storyPages(pages);
+    }
+
+    /**
+     * The no-argument getters on {@code viewer} and its parents whose answer has TikTok's
+     * {@code listGetAll()}: the viewer's model, under whatever name this build gives its getter.
+     */
+    private static Method[] viewerModelGetters(Class<?> viewer) {
+        synchronized (VIEWER_MODEL_GETTERS) {
+            Method[] known = VIEWER_MODEL_GETTERS.get(viewer);
+            if (known != null) return known;
+        }
+        List<Method> found = new ArrayList<>();
+        Set<String> names = new HashSet<>();
+        for (Class<?> type = viewer; type != null && type != Object.class; type = type.getSuperclass()) {
+            for (Method method : type.getDeclaredMethods()) {
+                if (method.getParameterTypes().length != 0 || Modifier.isStatic(method.getModifiers())) continue;
+                try {
+                    Class<?> answer = method.getReturnType();
+                    if (answer.isPrimitive() || answer.isArray() || answer.getName().startsWith("java.")) continue;
+                    answer.getMethod("listGetAll");
+                } catch (NoSuchMethodException | LinkageError other) {
+                    continue;
+                }
+                if (!names.add(method.getName())) continue;
+                method.setAccessible(true);
+                found.add(method);
+            }
+        }
+        Method[] getters = found.toArray(new Method[0]);
+        if (getters.length == 0) Logger.printInfo(() -> "Story viewer " + viewer.getName() + " has no model getter");
+        synchronized (VIEWER_MODEL_GETTERS) {
+            VIEWER_MODEL_GETTERS.put(viewer, getters);
+        }
+        return getters;
+    }
+
     private static String authorUid(Object story) {
         Object author = app.morphe.extension.tiktok.blockauthor.Reflect.property(story, "getAuthor", "author");
         String uid = app.morphe.extension.tiktok.blockauthor.Reflect.string(author, "getUid", "uid");
@@ -440,6 +526,7 @@ public final class InboxFilter {
     /** Forgets the accounts noted for the story viewer, for the tests. */
     static void resetStoryAccountsForTests() {
         SUGGESTED_STORY_UIDS.clear();
+        VIEWER_FROM_TRAY.remove();
     }
 
     /** Called at the top of TikTok's bind of the Widget circle at the end of the stories tray. */
@@ -703,11 +790,17 @@ public final class InboxFilter {
                 return;
             }
 
+            StoryTray.refresh();
             ViewGroup rows = (ViewGroup) list;
             for (int index = 0; index < rows.getChildCount(); index++) {
                 View row = rows.getChildAt(index);
                 if (fullFilter) {
-                    setRowHidden(row, shouldHideRow(activity, row));
+                    boolean hide = shouldHideRow(activity, row);
+                    if (!hide && isStoriesTray(activity, row) && trayEmptied(row)) {
+                        collapseTray(row);
+                    } else {
+                        setRowHidden(row, hide);
+                    }
                 } else {
                     applyStoriesOnly(activity, row);
                 }
@@ -760,9 +853,83 @@ public final class InboxFilter {
         boolean wasStories = STORY_ROWS.remove(row) != null;
         if (stories) {
             STORY_ROWS.put(row, Boolean.TRUE);
-            setRowHidden(row, Settings.HIDE_INBOX_STORIES.get());
+            boolean hide = Settings.HIDE_INBOX_STORIES.get();
+            if (!hide && trayEmptied(row)) {
+                collapseTray(row);
+            } else {
+                setRowHidden(row, hide);
+            }
         } else if (wasStories) {
             setRowHidden(row, false);
+        }
+    }
+
+    /**
+     * Whether Hushfeed's own switches took every circle out of the tray. The circles go one by one
+     * as TikTok binds them, so a tray that follows nobody with a story or LIVE up, with its Create
+     * circle and the suggested ones hidden, stood empty at full height between the Inbox title and
+     * the chats (#679). The row holds the circles itself, or a list directly inside it does. A tray
+     * with no circles yet, or one TikTok left empty itself, isn't Hushfeed's to take away.
+     */
+    static boolean trayEmptied(View row) {
+        ViewGroup cells = circlesOf(row);
+        if (cells == null) {
+            return false;
+        }
+        for (int index = 0; index < cells.getChildCount(); index++) {
+            if (cells.getChildAt(index).getVisibility() != View.GONE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static ViewGroup circlesOf(View row) {
+        if (!(row instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup group = (ViewGroup) row;
+        if (holdsHiddenCircle(group)) {
+            return group;
+        }
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View child = group.getChildAt(index);
+            if (child instanceof ViewGroup && holdsHiddenCircle((ViewGroup) child)) {
+                return (ViewGroup) child;
+            }
+        }
+        return null;
+    }
+
+    private static boolean holdsHiddenCircle(ViewGroup group) {
+        for (int index = 0; index < group.getChildCount(); index++) {
+            if (ORIGINAL_CELL_SIZES.containsKey(group.getChildAt(index))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Takes an emptied tray's height away while it stays shown, so TikTok goes on binding its
+     * circles. The next pass after one of them shows again (a new story, a switch turned off) gives
+     * the height back through {@link #setRowHidden}.
+     */
+    private static void collapseTray(View row) {
+        ViewGroup.LayoutParams params = row.getLayoutParams();
+        if (params == null) {
+            return;
+        }
+        if (params.height != 0 && !ORIGINAL_HEIGHTS.containsKey(row)) {
+            ORIGINAL_HEIGHTS.put(row, params.height);
+        }
+        if (row.getVisibility() != View.VISIBLE) {
+            row.setVisibility(View.VISIBLE);
+        }
+        if (params.height != 0) {
+            params.height = 0;
+            row.setLayoutParams(params);
+            skipThisFrame(row);
         }
     }
 
@@ -1212,11 +1379,13 @@ public final class InboxFilter {
                 skipThisFrame(row);
             }
         } else {
-            int restored = original != null ? original : ViewGroup.LayoutParams.WRAP_CONTENT;
+            int own = original != null ? original : ViewGroup.LayoutParams.WRAP_CONTENT;
+            int restored = StoryTray.trayHeight(row, own);
             if (row.getVisibility() != View.VISIBLE || params.height != restored) {
                 row.setVisibility(View.VISIBLE);
                 params.height = restored;
                 row.setLayoutParams(params);
+                if (restored != own) skipThisFrame(row);
             }
         }
     }

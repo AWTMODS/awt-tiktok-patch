@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.tiktok.SettingsContextRule;
@@ -141,6 +142,72 @@ public class FollowListsTest {
         assertEquals("next", asked.get(2).get("page_token"));
     }
 
+    @Test public void searchFollowsTheReturnedOffsetEvenWithOverlapsAndKeepsTheWholeCursor() throws JSONException {
+        String first = new JSONObject(page("followers", true, 300, "a", "1", "2")).put("offset", 25).toString();
+        String second = new JSONObject(page("followers", true, 200, "b", "2")).put("offset", 41).toString();
+        Result result = read(Kind.FOLLOWERS, pages(first, second, page("followers", false, 0, null, "3")));
+        assertEquals(End.DONE, result.end);
+        assertEquals(Arrays.asList("1", "2", "3"), uids(result));
+        assertEquals("25", asked.get(1).get("offset"));
+        assertEquals("41", asked.get(2).get("offset"));
+        assertEquals("200", asked.get(2).get("max_time"));
+        assertEquals("b", asked.get(2).get("page_token"));
+        assertEquals("100", asked.get(2).get("user_id"));
+        assertEquals("MS4wown", asked.get(2).get("sec_user_id"));
+    }
+
+    @Test public void searchFindsAnAccountAfterFiveThousandWithoutSendingAQueryToServerSearch() {
+        SignedInUser.secIdForTests = "secure";
+        FollowLists.gapForTests = 0;
+        List<Account> shown = new ArrayList<>();
+        FollowLists.sourceForTests = (path, query) -> {
+            assertEquals(FollowLists.FOLLOWERS_PATH, path);
+            assertEquals("100", query.get("user_id"));
+            assertEquals("secure", query.get("sec_user_id"));
+            assertFalse(query.containsKey("search_string"));
+            int offset = Integer.parseInt(query.get("offset"));
+            assertTrue(offset <= 5000);
+            if (offset > 0) assertEquals("token" + offset, query.get("page_token"));
+            String[] ids = new String[Math.min(FollowLists.PAGE, 5001 - offset)];
+            for (int i = 0; i < ids.length; i++) ids[i] = Integer.toString(offset + i + 1);
+            return page("followers", offset < 5000, 6000 - offset, "token" + (offset + ids.length), ids);
+        };
+        try {
+            Result result = FollowLists.readFollowersForSearch("100", new AtomicBoolean(), shown::addAll);
+            assertEquals(End.DONE, result.end);
+            assertEquals(5001, shown.size());
+            assertTrue(shown.get(5000).matches("@USER5001"));
+            assertTrue(shown.get(5000).matches(" name 5001 "));
+            assertFalse(shown.get(5000).matches("@name 5001"));
+            assertFalse(shown.get(0).matches("MS4w1"));
+        } finally {
+            FollowLists.sourceForTests = null;
+            FollowLists.gapForTests = -1;
+            SignedInUser.secIdForTests = null;
+        }
+    }
+
+    @Test public void aSwitchedAccountNeverReceivesOrStartsTheOtherAccountsSearch() {
+        List<Account> shown = new ArrayList<>();
+        List<String> owners = new ArrayList<>();
+        FollowLists.sourceForTests = (path, query) -> {
+            owners.add(query.get("user_id"));
+            SignedInUser.idForTests = "101";
+            return page("followers", false, 0, null, "1");
+        };
+        try {
+            for (int i = 0; i < 2; i++) {
+                Result result = FollowLists.readFollowersForSearch("100", new AtomicBoolean(), shown::addAll);
+                assertEquals(End.STOPPED, result.end);
+                assertTrue(result.accounts.isEmpty());
+            }
+            assertTrue(shown.isEmpty());
+            assertEquals(List.of("100"), owners);
+        } finally {
+            FollowLists.sourceForTests = null;
+        }
+    }
+
     @Test public void theFollowingListIsReadFromItsOwnPath() throws JSONException {
         Result result = read(Kind.FOLLOWING, pages(page("followings", false, 0, null, "7")));
         assertEquals(Arrays.asList("7"), uids(result));
@@ -150,7 +217,7 @@ public class FollowListsTest {
     @Test public void aReplyThatPointsBackAtItselfEndsTheRead() throws JSONException {
         String same = page("followers", true, 1700000100L, null, "1", "2");
         Result result = read(Kind.FOLLOWERS, pages(same, same, same));
-        assertEquals(End.DONE, result.end);
+        assertEquals(End.FAILED, result.end);
         assertEquals(Arrays.asList("1", "2"), uids(result));
         assertEquals(2, asked.size());
     }
@@ -169,7 +236,7 @@ public class FollowListsTest {
                 page("followers", true, 300, null),
                 page("followers", true, 200, null),
                 page("followers", true, 100, null, "never asked for")));
-        assertEquals(End.DONE, result.end);
+        assertEquals(End.FAILED, result.end);
         assertEquals(Arrays.asList("1"), uids(result));
         assertEquals(4, asked.size());
     }
@@ -312,6 +379,183 @@ public class FollowListsTest {
         } finally {
             FollowLists.sourceForTests = null;
             FollowLists.gapForTests = -1;
+        }
+    }
+
+    /**
+     * #663: TikTok counts accounts its list never gives (banned, deactivated or hidden ones), so
+     * the profile said 489 where the check read 479 and nothing explained the ten. The list's own
+     * total comes out with what the list gave, the number on the profile stands in when the list
+     * names none, and a list cut at the cap reports no gap.
+     */
+    @Test public void theCheckSaysHowManyAccountsTikTokCountsAgainstWhatItListed() throws JSONException {
+        List<String> heard = new ArrayList<>();
+        FollowLists.CheckProgress progress = new FollowLists.CheckProgress() {
+            @Override public void following(int count) {
+                heard.add("following " + count);
+            }
+
+            @Override public void followers(int count) {
+            }
+
+            @Override public void followingOf(int count, int total) {
+                heard.add(count + " of " + total);
+            }
+        };
+        String following = new JSONObject().put("status_code", 0).put("has_more", false).put("total", 5)
+                .put("followings", new JSONArray().put(user("1", 1, 0)).put(user("2", 2, 1)).put(user("3", 1, 0)))
+                .toString();
+        String followers = new JSONObject().put("status_code", 0).put("has_more", false).put("total", 40)
+                .put("followers", new JSONArray().put(user("3", 0, 1))).toString();
+        FollowLists.sourceForTests = byPath(following, followers);
+        FollowLists.gapForTests = 0;
+        try {
+            FollowLists.NotFollowingBack check = FollowLists.notFollowingBack(new AtomicBoolean(), progress);
+            assertEquals(End.DONE, check.end);
+            assertEquals(Arrays.asList("1"), new ArrayList<>(check.accounts.keySet()));
+            assertEquals("TikTok's count", 5, check.counted);
+            assertEquals("what its list gave", 3, check.listed);
+            assertEquals(2, check.unlisted());
+            assertFalse(check.capped);
+            assertEquals(Arrays.asList("3 of 5"), heard);
+
+            // Nobody to unfollow, and the gap still comes out.
+            FollowLists.sourceForTests = byPath(new JSONObject().put("status_code", 0).put("has_more", false)
+                    .put("total", 4).put("followings", new JSONArray().put(user("2", 2, 1))).toString(), null);
+            check = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertTrue(check.accounts.isEmpty());
+            assertEquals(3, check.unlisted());
+
+            // A list that names no total: the number on the profile stands in.
+            String plain = new JSONObject().put("status_code", 0).put("has_more", false)
+                    .put("followings", new JSONArray().put(user("2", 2, 1)).put(user("4", 2, 1))).toString();
+            FollowLists.sourceForTests = byPath(plain, null);
+            SignedInUser.followingCountForTests = 9;
+            check = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertEquals(9, check.counted);
+            assertEquals(7, check.unlisted());
+
+            // Neither known, or a list as long as the count: nothing to report.
+            SignedInUser.followingCountForTests = 0;
+            check = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertEquals(-1, check.counted);
+            assertEquals(0, check.unlisted());
+            SignedInUser.followingCountForTests = 2;
+            assertEquals(0, FollowLists.notFollowingBack(new AtomicBoolean(), quiet()).unlisted());
+        } finally {
+            SignedInUser.followingCountForTests = 0;
+            FollowLists.sourceForTests = null;
+            FollowLists.gapForTests = -1;
+        }
+        // Cut at the cap, the rest were never read, so they don't count as hidden.
+        FollowLists.NotFollowingBack capped = new FollowLists.NotFollowingBack(new LinkedHashMap<>(), End.DONE,
+                new LinkedHashMap<>(), 12_000, FollowLists.MAX_ROWS, true);
+        assertEquals(0, capped.unlisted());
+        // The read itself carries the total, and a reply without one keeps the last.
+        Result result = read(Kind.FOLLOWING, pages(
+                new JSONObject(page("followings", true, 50L, null, "1")).put("total", 7).toString(),
+                page("followings", false, 40L, null, "2")));
+        assertEquals(7, result.total);
+        assertEquals(Arrays.asList("1", "2"), uids(result));
+        assertEquals(-1, read(Kind.FOLLOWING, pages(page("followings", false, 40L, null, "2"))).total);
+        assertEquals("a total of 0 is no count", -1, FollowLists.parse(
+                new JSONObject(page("followings", false, 1L, null)).put("total", 0).toString(), Kind.FOLLOWING).total);
+    }
+
+    @Test public void profileCountersWinEvenWhenBothPageTotalsMatchTheRows() throws JSONException {
+        SignedInUser.followingCountForTests = 12;
+        SignedInUser.followerCountForTests = 8;
+        List<Integer> totals = new ArrayList<>();
+        FollowLists.gapForTests = 0;
+        FollowLists.sourceForTests = pages(
+                new JSONObject().put("total", 2).put("followings", new JSONArray()
+                        .put(user("1", 1, 0)).put(user("2", 1, 0)).put(user("2", 1, 0))).toString(),
+                page("followers", false, 0, null, "1"));
+        try {
+            FollowLists.NotFollowingBack found = FollowLists.notFollowingBack(new AtomicBoolean(),
+                    new FollowLists.CheckProgress() {
+                        @Override public void following(int count) { }
+                        @Override public void followers(int count) { }
+                        @Override public void followingOf(int count, int total) { totals.add(total); }
+                        @Override public void followingDone(int listed, int counted) { totals.add(counted - listed); }
+                    });
+            assertEquals(Arrays.asList(12, 10), totals);
+            assertEquals(10, found.unlisted());
+            assertEquals(8, found.followersCounted);
+            assertEquals(1, found.followersListed);
+            assertEquals(Set.of("2"), found.accounts.keySet());
+        } finally {
+            SignedInUser.followingCountForTests = 0;
+            SignedInUser.followerCountForTests = 0;
+            FollowLists.gapForTests = -1;
+            FollowLists.sourceForTests = null;
+        }
+    }
+
+    @Test public void restrictedRowsNeedAnActualIdAndStillExcludeMutuals() throws JSONException {
+        JSONArray users = new JSONArray().put(user("1", 1, 0).put("is_blocked", true))
+                .put(user("2", 1, 0).put("user_canceled", 1))
+                .put(user("3", 1, 0).put("is_geo_blocked_profile", true))
+                .put(user("4", 1, 0).put("show_user_ban_dialog", true))
+                .put(user("5", 1, 0).put("user_inactive", true))
+                .put(user("6", 2, 1).put("user_canceled", true))
+                .put(user("7", 1, 0).put("user_inactive", true))
+                .put(new JSONObject().put("user_inactive", true).put("follow_status", 1))
+                .put(new JSONObject().put("user_inactive", true).put("follow_status", 1).put("uid", 0).put("user_id", 8))
+                .put(new JSONObject().put("user_canceled", true).put("follow_status", 1).put("user_id", "0"))
+                .put(new JSONObject().put("user_canceled", true).put("follow_status", 1).put("uid", JSONObject.NULL));
+        FollowLists.sourceForTests = pages(new JSONObject().put("total", 18).put("followings", users).toString(),
+                page("followers", false, 0, null, "7"));
+        FollowLists.gapForTests = 0;
+        try {
+            FollowLists.NotFollowingBack found = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertEquals(8, found.listed);
+            assertEquals(10, found.unlisted());
+            assertEquals(Set.of("2", "3", "4", "5", "8"), found.restricted);
+            assertEquals(Set.of("1", "2", "3", "4", "5", "8"), found.accounts.keySet());
+            assertEquals("MS4w1", found.accounts.get("1"));
+            for (String id : found.restricted) assertEquals("use only the raw id", "", found.accounts.get(id));
+        } finally {
+            FollowLists.gapForTests = -1;
+            FollowLists.sourceForTests = null;
+        }
+    }
+
+    @Test public void aPartialScanDoesNotInventMissingProfilesOrOfferAnyone() throws JSONException {
+        String following = new JSONObject().put("total", 11).put("followings", new JSONArray()
+                .put(user("1", 1, 0))).toString();
+        String stalled = page("followers", true, 1, null, "2");
+        FollowLists.gapForTests = 0;
+        try {
+            FollowLists.sourceForTests = pages(following, stalled, stalled);
+            FollowLists.NotFollowingBack found = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertEquals(End.FAILED, found.end);
+            assertTrue(found.accounts.isEmpty());
+            assertEquals(0, found.unlisted());
+
+            FollowLists.sourceForTests = pages(following);
+            AtomicBoolean stop = new AtomicBoolean();
+            found = FollowLists.notFollowingBack(stop, new FollowLists.CheckProgress() {
+                @Override public void following(int count) { stop.set(true); }
+                @Override public void followers(int count) { fail("stopped before reading followers"); }
+            });
+            assertEquals(End.STOPPED, found.end);
+            assertTrue(found.accounts.isEmpty());
+            assertEquals(0, found.unlisted());
+
+            FollowLists.sourceForTests = (path, query) -> {
+                if (FollowLists.FOLLOWING_PATH.equals(path)) return following;
+                JSONArray users = new JSONArray();
+                for (int i = 0; i <= FollowLists.MAX_ROWS; i++) users.put(new JSONObject().put("uid", i + 2));
+                return new JSONObject().put("followers", users).toString();
+            };
+            found = FollowLists.notFollowingBack(new AtomicBoolean(), quiet());
+            assertEquals(End.CAPPED, found.end);
+            assertTrue(found.accounts.isEmpty());
+            assertEquals(0, found.unlisted());
+        } finally {
+            FollowLists.gapForTests = -1;
+            FollowLists.sourceForTests = null;
         }
     }
 

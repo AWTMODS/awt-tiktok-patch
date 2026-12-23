@@ -6,9 +6,11 @@
 .DESCRIPTION
     Works in its own detached worktree under the temp folder, made from origin/main, so the main
     checkout can hold anything. A rerun picks up at the first unfinished step. A fix goes in the
-    worktree as a commit; the rerun then rebuilds the bundle and repeats apply and walk, not the
-    tests. Commits landing on main after the cut stay out of this release. A walk takes the first
-    free device and never waits for one, and anything but PASS stops the run.
+    worktree as a commit; the rerun then runs the tests and lint again (Gradle redoes only what
+    the fix touched), rebuilds the bundle and repeats apply and walk. Commits landing on main
+    after the cut stay out of this release. A walk takes the first
+    free device and never waits for one. TikTok Lite uses the same device for a launch and
+    settings shortcut check. Both apps have to pass before publishing.
 
     Device, key and fixture details live in the untracked JSON file $env:HUSH_RELEASE_CONFIG
     names, under this repo's name:
@@ -37,6 +39,7 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../common.ps1')
 . (Join-Path $PSScriptRoot '../patch-target.ps1')
+. (Join-Path $PSScriptRoot '../device-lease.ps1')
 
 # What differs from repo to repo.
 $Repo = @{
@@ -69,7 +72,11 @@ $statusFile = if ($env:HUSH_RELEASE_STATE_DIR) { Join-Path $env:HUSH_RELEASE_STA
 function Say([string]$Text) { Write-Host "[release] $Text" -ForegroundColor Cyan }
 function Get-RepoEnv([string]$Name) { [Environment]::GetEnvironmentVariable("$($Repo.Prefix)_$Name") }
 function Get-PatchList { Get-Content -LiteralPath (Join-Path $work 'patches-list.json') -Raw | ConvertFrom-Json }
-function Get-Targets { @(Get-DeclaredPatchTargets -PatchList (Get-PatchList)) }
+function Get-Targets([switch]$IncludeLite) {
+    $catalog = Get-PatchList
+    Get-DeclaredPatchTargets -PatchList $catalog
+    if ($IncludeLite) { Get-PatchTarget -PatchList $catalog -Lite }
+}
 function Save-State { $state | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $statePath -Encoding utf8NoBOM }
 
 function Get-MachineConfig {
@@ -114,6 +121,7 @@ function Invoke-Queued([string]$Label, [scriptblock]$Command) {
 
 function Get-Apk([string]$Package, [string]$PackageVersion) {
     $folders = @((Get-RepoEnv 'FIXTURE_DIR')) + @((Get-MachineConfig).fixtureDirs) | Where-Object { $_ }
+    if ($Package -ceq 'com.zhiliaoapp.musically.go') { $folders = $folders | ForEach-Object { Join-Path $_ 'lite' } }
     foreach ($folder in $folders) {
         $found = @(Get-ChildItem -LiteralPath $folder -Filter "$($Package)_$PackageVersion-*.apk" -File -ErrorAction SilentlyContinue | Sort-Object Name)
         if ($found) { return $found[0].FullName }
@@ -166,12 +174,23 @@ function Step-cut {
     Invoke-Gradle @(':patches:generatePatchesList')
     Invoke-ReleaseText guide
     Invoke-Program py.exe '-3.13' -X utf8 (Join-Path $work 'tools/gen-release-notes.py')
-    Invoke-Git add -A
-    if (git.exe -C $work status --porcelain) { Invoke-Git commit -q -m "chore(release): prepare $Version for publication" }
+    # Commit only tracked release outputs, even if other paths were staged before a retry.
+    $outputs = @('gradle.properties', 'README.md', 'CHANGELOG.md', 'patches-list.json', 'concepts/patch-development.md',
+        'extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/preference/ReleaseNotesData.java')
+    $outputs += @(git.exe -C $work ls-tree -r --name-only HEAD -- extensions/tiktok/src/main/l10n/notes)
+    if ($LASTEXITCODE -ne 0) { throw 'Could not list the tracked release notes.' }
+    if (git.exe -C $work diff HEAD --name-only -- @outputs) {
+        Invoke-Git commit --only -q -m "chore(release): prepare $Version for publication" -- @outputs
+    }
     Push-Main
 }
 
-function Step-test { Invoke-Gradle $Repo.Tests }
+function Step-test {
+    $tested = (git.exe -C $work rev-parse HEAD).Trim()
+    Invoke-Gradle $Repo.Tests
+    if ((git.exe -C $work rev-parse HEAD).Trim() -ne $tested) { throw 'HEAD moved during tests. Rerun the release.' }
+    $state.head = $tested
+}
 
 function Step-bundle {
     Invoke-Gradle @(':patches:buildAndroid')
@@ -189,23 +208,25 @@ function Step-bundle {
     Copy-Item -LiteralPath $built -Destination $assets -Force
     $state.bundle = (Get-FileHash -Algorithm SHA256 -LiteralPath $bundlePath).Hash.ToLowerInvariant()
     [IO.File]::WriteAllText((Join-Path $assets 'SHA256SUMS.txt'), "$($state.bundle)  $bundleName`n", [Text.UTF8Encoding]::new($false))
-    $state.head = (git.exe -C $work rev-parse HEAD).Trim()
+    if ((git.exe -C $work rev-parse HEAD).Trim() -ne $state.head) { throw 'HEAD moved during the bundle build. Rerun the release.' }
     Say "$($state.bundle)  $bundleName"
 }
 
 function Step-apply {
-    foreach ($target in Get-Targets) {
+    foreach ($target in Get-Targets -IncludeLite) {
+        $lite = $target.PackageName -ceq 'com.zhiliaoapp.musically.go'
         foreach ($packageVersion in @($target.PackageVersions)) {
             $apk = Get-Apk $target.PackageName $packageVersion
             $scratch = Join-Path $stateDir "apply-$($target.PackageName)-$packageVersion"
             New-Item -ItemType Directory -Force -Path $scratch | Out-Null
             Say "applying every patch to $($target.PackageName) $packageVersion"
             Invoke-Queued "apply $($target.PackageName)" {
-                & (Join-Path $work 'scripts/verify-all-patches.ps1') -Apk $apk -DesktopJar (Get-RepoEnv 'DESKTOP_JAR') -WorkDir $scratch -Bundle $bundlePath
+                & (Join-Path $work 'scripts/verify-all-patches.ps1') -Apk $apk -DesktopJar (Get-RepoEnv 'DESKTOP_JAR') -WorkDir $scratch -Bundle $bundlePath -Lite:$lite
             }
             Remove-Item -LiteralPath $scratch -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
+    $state.appliedWithLite = $state.bundle
 }
 
 function Test-DeviceFree([string]$Device) {
@@ -214,35 +235,59 @@ function Test-DeviceFree([string]$Device) {
     # Anything unreadable in someone else's lease file counts as busy.
     $record = try { Get-Content -LiteralPath $lease -Raw | ConvertFrom-Json -DateKind String } catch { $null }
     $until = [DateTimeOffset]::MinValue
-    if (-not $record -or -not [DateTimeOffset]::TryParse([string]$record.expiresUtc, [ref]$until) -or $until -gt [DateTimeOffset]::UtcNow) {
-        Say "$Device is leased to $($record.project) ($($record.purpose))"
-        return $false
-    }
-    Say "$Device has a lapsed lease from $($record.project), clearing it"
-    Remove-Item -LiteralPath $lease -Force
-    return $true
+    # A lapsed lease is still held (device-lease.ps1 never reclaims one): its test may be running yet.
+    $lapsed = $record -and [DateTimeOffset]::TryParse([string]$record.expiresUtc, [ref]$until) -and $until -le [DateTimeOffset]::UtcNow
+    Say "$Device is leased to $($record.project) ($($record.purpose))$(if ($lapsed) { ', lapsed: once that run is stopped, delete ' + $lease })"
+    return $false
 }
 
 function Get-Attached { @(adb.exe devices | Select-String '^(\S+)\s+device$' | ForEach-Object { $_.Matches[0].Groups[1].Value }) }
 function Unlock-Avd([string]$Device, [string]$Pin) { if ($Pin) { foreach ($step in @('keyevent', '82'), @('text', $Pin), @('keyevent', '66')) { Start-Sleep -Seconds 2; adb.exe -s $Device shell input @step | Out-Null } } }
+function New-WalkLease([string]$Device) {
+    New-DeviceLease -LeaseDir (Get-RepoEnv 'DEVICE_LEASE_DIR') -Serial $Device -Project $Repo.Name `
+        -ChatIdentity (Get-RepoEnv 'CHAT_IDENTITY') -Purpose 'TikTok walk, ART verification and Lite smoke'
+}
+
+function Close-WalkDevice($Device) {
+    try {
+        if ($Device.Started) {
+            Assert-DeviceLease -Lease $Device.Lease -Serial $Device.Serial
+            if ((adb.exe -s $Device.Serial emu avd name 2>$null | Select-Object -First 1) -ceq $Device.Avd) {
+                adb.exe -s $Device.Serial emu kill 2>$null | Out-Null
+            }
+        }
+    } finally { Remove-DeviceLease -Lease $Device.Lease -WarnOnFailure }
+}
+
 function Start-Avd([string]$Name) {
-    foreach ($running in Get-Attached | Where-Object { $_ -like 'emulator-*' }) {
-        if ("$(adb.exe -s $running emu avd name 2>$null)" -like "$Name *") {
-            if (Test-DeviceFree $running) { return @{ Serial = $running; Started = $false } }
+    $running = @(Get-Attached | Where-Object { $_ -like 'emulator-*' })
+    foreach ($device in $running) {
+        if ((adb.exe -s $device emu avd name 2>$null | Select-Object -First 1) -ceq $Name) {
+            if (Test-DeviceFree $device) { return @{ Serial = $device; Started = $false; Lease = New-WalkLease $device } }
             return $null
         }
     }
-    $started = "emulator-$(5600 + 2 * (Get-Random -Maximum 40))"
-    Say "starting $Name on $started"
-    Start-Process (Join-Path $env:ANDROID_HOME 'emulator/emulator.exe') -WindowStyle Hidden -ArgumentList @(
-        '-avd', $Name, '-port', $started.Substring(9), '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot-load', '-no-snapshot-save', '-gpu', 'host', '-cores', '2', '-memory', '3072')
-    $deadline = (Get-Date).AddMinutes(5)
-    while ((Get-Date) -lt $deadline) {
-        Start-Sleep -Seconds 5
-        if ("$(adb.exe -s $started shell getprop sys.boot_completed 2>$null)" -match '1') { Unlock-Avd $started (Get-MachineConfig).pins.$Name; return @{ Serial = $started; Started = $true } }
-    }
-    adb.exe -s $started emu kill 2>$null | Out-Null
-    throw "$Name didn't boot in five minutes."
+    $hosts = @(Get-CimInstance Win32_Process -Filter "Name LIKE 'qemu-system%.exe'")
+    if ($running.Count -ge 2 -or $hosts.Count -ge 2 -or $hosts.CommandLine -like "*-avd $Name *") { return $null }
+    $started = 0..39 | ForEach-Object { "emulator-$(5600 + 2 * $_)" } |
+        Where-Object { $_ -notin $running -and (Test-DeviceFree $_) } | Select-Object -First 1
+    if (-not $started) { return $null }
+    $device = @{ Serial = $started; Started = $true; Avd = $Name; Lease = New-WalkLease $started }
+    try {
+        Say "starting $Name on $started"
+        Start-Process (Join-Path $env:ANDROID_HOME 'emulator/emulator.exe') -WindowStyle Hidden -ArgumentList @(
+            '-avd', $Name, '-port', $started.Substring(9), '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot-load', '-no-snapshot-save', '-gpu', 'host', '-cores', '2', '-memory', '3072')
+        $deadline = (Get-Date).AddMinutes(5)
+        while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 5
+            Assert-DeviceLease -Lease $device.Lease -Serial $started
+            if ((adb.exe -s $started shell getprop sys.boot_completed 2>$null) -ne '1') { continue }
+            if ((adb.exe -s $started emu avd name 2>$null | Select-Object -First 1) -cne $Name) { throw "Wrong device on $started." }
+            Unlock-Avd $started (Get-MachineConfig).pins.$Name
+            return $device
+        }
+        throw "$Name didn't boot in five minutes."
+    } catch { Close-WalkDevice $device; throw }
 }
 
 function Select-Device([string]$Package) {
@@ -254,7 +299,7 @@ function Select-Device([string]$Package) {
             $avd = Start-Avd $candidate.Substring(4)
             if ($avd) { $avd.Name = $candidate; return $avd }
         } elseif ($candidate -in $attached -and (Test-DeviceFree $candidate)) {
-            return @{ Name = $candidate; Serial = $candidate; Started = $false }
+            return @{ Name = $candidate; Serial = $candidate; Started = $false; Lease = New-WalkLease $candidate }
         }
     }
     throw "Every device for $Package is busy or offline: $($candidates -join ', '). Check whether a lease holder is idle, then rerun."
@@ -263,41 +308,71 @@ function Select-Device([string]$Package) {
 function Step-walk {
     $config = Get-MachineConfig
     $appNames = (Get-PatchList).appNames
+    $liteTarget = Get-PatchTarget -PatchList (Get-PatchList) -Lite
+    $liteApk = Get-Apk $liteTarget.PackageName $liteTarget.PackageVersion
     Set-Item "Env:$($Repo.Prefix)_CHAT_IDENTITY" "release-$($Repo.Name)-$Version"
     foreach ($target in Get-Targets) {
         $package = $target.PackageName
         # A walk that passed on this exact bundle stands.
-        if ($state.walks[$package] -and $state.walks[$package].bundle -eq $state.bundle) { Say "$package already walked on this bundle"; continue }
+        if ($state.walks[$package] -and $state.walks[$package].lite -eq $liteTarget.PackageVersion -and $state.walks[$package].bundle -eq $state.bundle) {
+            Say "$package and Lite already checked on this bundle"
+            continue
+        }
         $device = Select-Device $package
-        $key = @($config.keys.($device.Name), $config.keys.($device.Serial), $config.keys.default) | Where-Object { $_ } | Select-Object -First 1
-        $patchArgs = @{ Apk = Get-Apk $package $target.PackageVersion; OutDir = (Join-Path $stateDir "patched-$package") }
-        foreach ($property in $key.PSObject.Properties) { $patchArgs[$property.Name] = $property.Value }
-        New-Item -ItemType Directory -Force -Path $patchArgs.OutDir | Out-Null
-        $receipt = Join-Path $stateDir "walk-$package.json"
-        Remove-Item -LiteralPath $receipt -Force -ErrorAction SilentlyContinue
-        $walkArgs = @{ Serial = $device.Serial; Package = $package; Bundle = $bundlePath; Out = $receipt; PatchArgs = $patchArgs }
-        # The walk runs ART's verifier after its PASS under the same lease, so no other task
-        # can take the phone between the two.
-        if ($package -eq $Repo.Verify) { $walkArgs.VerifyCleanApk = $patchArgs.Apk }
-        Say "walking $package on $($device.Serial)"
+        $patchArgs = $null
+        $receipt = $null
+        $liteReceipt = $null
         try {
-            Invoke-Queued "walk $package" { & (Join-Path $work 'scripts/walk-app.ps1') @walkArgs }
+            $key = @($config.keys.($device.Name), $config.keys.($device.Serial), $config.keys.default) | Where-Object { $_ } | Select-Object -First 1
+            $patchArgs = @{ Apk = Get-Apk $package $target.PackageVersion; OutDir = (Join-Path $stateDir "patched-$package") }
+            foreach ($property in $key.PSObject.Properties) { $patchArgs[$property.Name] = $property.Value }
+            New-Item -ItemType Directory -Force -Path $patchArgs.OutDir | Out-Null
+            $receipt = Join-Path $stateDir "walk-$package.json"
+            Remove-Item -LiteralPath $receipt -Force -ErrorAction SilentlyContinue
+            $walkArgs = @{ Serial = $device.Serial; Package = $package; Bundle = $bundlePath; Out = $receipt; PatchArgs = $patchArgs }
+            $litePatch = @{} + $patchArgs
+            $litePatch.Apk = $liteApk
+            $litePatch.OutDir = Join-Path $patchArgs.OutDir 'lite'
+            $liteReceipt = Join-Path $stateDir 'lite/walk.json'
+            Remove-Item -LiteralPath $liteReceipt -Force -ErrorAction SilentlyContinue
+            if ($package -eq $Repo.Verify) { $walkArgs.VerifyCleanApk = $patchArgs.Apk }
+            Say "walking $package on $($device.Serial)"
+            Invoke-Queued "walk $package" {
+                $driver = Join-Path $work 'scripts/walk-app.ps1'
+                $lease = $device.Lease
+                & $driver @walkArgs -DeviceLease $lease
+                if ($LASTEXITCODE -ne 0) { throw 'TikTok failed its walk or ART verification.' }
+                Update-DeviceLease -Lease $lease -LeaseMinutes 30
+                & $driver -DeviceLease $lease -Serial $device.Serial -Package $liteTarget.PackageName -Bundle $bundlePath -Out $liteReceipt -PatchArgs $litePatch
+                if ($LASTEXITCODE -ne 0) { throw 'TikTok Lite failed its launch or settings shortcut check.' }
+            }
         } catch {
-            $why = if (Test-Path -LiteralPath $receipt) { @((Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json).problems) -join '; ' }
+            $failedReceipt = if ($liteReceipt -and (Test-Path -LiteralPath $liteReceipt)) { $liteReceipt } else { $receipt }
+            $why = if ($failedReceipt -and (Test-Path -LiteralPath $failedReceipt)) { @((Get-Content -LiteralPath $failedReceipt -Raw | ConvertFrom-Json).problems) -join '; ' }
             throw "$package didn't pass the walk or the verifier: $why ($($_.Exception.Message))"
         } finally {
-            if ($device.Started) { adb.exe -s $device.Serial emu kill 2>$null | Out-Null }
-            Remove-Item -LiteralPath $patchArgs.OutDir -Recurse -Force -ErrorAction SilentlyContinue
+            Close-WalkDevice $device
+            if ($patchArgs.OutDir) { Remove-Item -LiteralPath $patchArgs.OutDir -Recurse -Force -ErrorAction SilentlyContinue }
         }
         $walk = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
         if ($walk.result -ne 'PASS') { throw "The walk of $package ended $($walk.result): $($walk.problems -join '; ')" }
+        $liteWalk = Get-Content -LiteralPath $liteReceipt -Raw | ConvertFrom-Json
+        if ($liteWalk.result -cne 'PASS' -or $liteWalk.profile -cne 'tiktok-lite-smoke-v1' -or $liteWalk.appVersion -cne $liteTarget.PackageVersion -or
+            $liteWalk.serial -cne $walk.serial -or $liteWalk.bundleSha256 -cne $state.bundle -or $walk.bundleSha256 -cne $state.bundle) {
+            throw 'TikTok Lite did not pass on the same device and release bundle.'
+        }
         $label = if ($config.labels.($device.Serial)) { $config.labels.($device.Serial) } else { 'an Android emulator' }
         $state.walks[$package] = @{ app = $appNames.$package; version = $target.PackageVersion; device = $label; screens = $walk.screens; patches = @($target.PatchNames).Count; bundle = $state.bundle }
+        $state.walks[$package].lite = $liteWalk.appVersion
         Save-State
     }
 }
 
 function Step-publish {
+    if ($state.appliedWithLite -cne $state.bundle -or -not $state.walks[$Repo.Verify].lite -or $state.walks[$Repo.Verify].bundle -cne $state.bundle -or
+        (Get-FileHash -LiteralPath $bundlePath -Algorithm SHA256).Hash -ine $state.bundle) {
+        throw 'The release needs a matching Lite apply and launch check. Rerun from apply.'
+    }
     $text = Read-ReleaseText
     $notes = Join-Path $stateDir 'notes.md'
     Invoke-ReleaseText github-notes --version $Version --intro (Write-Text 'intro.txt' $text.Intro) --out $notes
@@ -336,8 +411,10 @@ function Step-index {
     $devices = @($state.walks.Values | ForEach-Object { $_.device } | Select-Object -Unique) -join ' and '
     Invoke-ReleaseText index --version $Version --created $created --readme-summary (Write-Text 'readme.txt' $text.README) `
         --bundle-summary (Write-Text 'bundle.txt' $text.Manager) --device-line "This bundle ran through a whole-app walk of $apps on $devices with no crash." "--fixture-dirs=$((@((Get-RepoEnv 'FIXTURE_DIR')) + @((Get-MachineConfig).fixtureDirs) | Where-Object { $_ }) -join ';')"
-    Invoke-Git add -A
-    if (git.exe -C $work status --porcelain) { Invoke-Git commit -q -m "chore(release): point Manager to the verified $Version bundle" }
+    $outputs = @('patches-bundle.json', 'README.md', '.github/ISSUE_TEMPLATE/bug_report.yml', 'concepts/patch-development.md')
+    if (git.exe -C $work diff HEAD --name-only -- @outputs) {
+        Invoke-Git commit --only -q -m "chore(release): point Manager to the verified $Version bundle" -- @outputs
+    }
     Push-Main
     $hosted = gh api "repos/$repository/contents/patches-bundle.json" -H 'Accept: application/vnd.github.raw' | ConvertFrom-Json
     if ($hosted.version -ne $Version) { throw "GitHub's patches-bundle.json reads $($hosted.version), not $Version." }
@@ -372,11 +449,11 @@ $global:LASTEXITCODE = 0
 
 if ($DryRun) {
     if (-not (Test-Path -LiteralPath (Join-Path $work '.git'))) { $work = $root }
-    foreach ($target in Get-Targets) {
+    foreach ($target in Get-Targets -IncludeLite) {
         foreach ($packageVersion in @($target.PackageVersions)) {
             try { Say "$($target.PackageName) ${packageVersion}: $(Get-Apk $target.PackageName $packageVersion)" } catch { $problems.Add($_.Exception.Message) }
         }
-        if (-not (Get-MachineConfig).walk.($target.PackageName)) { $problems.Add("No walk devices configured for $($target.PackageName)") }
+        if ($target.PackageName -cne 'com.zhiliaoapp.musically.go' -and -not (Get-MachineConfig).walk.($target.PackageName)) { $problems.Add("No walk devices configured for $($target.PackageName)") }
     }
     Say "attached: $((Get-Attached) -join ', ')"
     $problems | ForEach-Object { Write-Host "[release] problem: $_" -ForegroundColor Red }
@@ -405,15 +482,16 @@ $state = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $stat
     @{ done = @{}; head = ''; bundle = ''; walks = @{}; started = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
 }
 if ($From) { foreach ($step in $Steps[$Steps.IndexOf($From)..($Steps.Count - 1)]) { [void]$state.done.Remove($step) } }
-# A fix committed in the worktree needs a new bundle and a new walk, but not another test run.
-if ($state.head -and -not $state.done.ContainsKey('publish') -and (git.exe -C $work rev-parse HEAD).Trim() -ne $state.head) {
-    Say 'HEAD moved since the bundle was built, so bundle, apply and walk run again'
-    foreach ($step in 'bundle', 'apply', 'walk') { [void]$state.done.Remove($step) }
+# A fix committed in the worktree ships, so it goes through the tests and lint again (Gradle reruns
+# only what it touched) before a new bundle and a new walk.
+if ($state.done.ContainsKey('test') -and -not $state.done.ContainsKey('publish') -and (git.exe -C $work rev-parse HEAD).Trim() -ne $state.head) {
+    Say 'HEAD changed since testing, so test, bundle, apply and walk run again'
+    foreach ($step in 'test', 'bundle', 'apply', 'walk') { [void]$state.done.Remove($step) }
 }
 
 foreach ($step in $Steps) {
     if ($state.done.ContainsKey($step)) { continue }
-    if ($step -notin 'cut', 'index' -and (git.exe -C $work status --porcelain)) {
+    if ($step -notin 'cut', 'index' -and (git.exe -C $work status --porcelain --untracked-files=normal)) {
         Set-Status $step 'failed' "Uncommitted changes in $work"
         throw "Commit the changes in $work first, then rerun."
     }
@@ -422,6 +500,9 @@ foreach ($step in $Steps) {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     try {
         & "Step-$step"
+        if ($step -in 'test', 'bundle' -and (git.exe -C $work status --porcelain --untracked-files=normal)) {
+            throw "Uncommitted changes appeared during $step. Commit them and rerun."
+        }
     } catch {
         Save-State
         Set-Status $step 'failed' $_.Exception.Message
