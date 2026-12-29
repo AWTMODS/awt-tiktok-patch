@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feedfilter;
 
@@ -47,7 +47,7 @@ public class PineDramaPromoCardTest {
         assertTrue(CardFilters.shouldSkipPineDramaMidInsert());
     }
 
-    @Test public void pausedAdrmodttKeepsTheCard() {
+    @Test public void pausedHushfeedKeepsTheCard() {
         Settings.HIDE_MINI_DRAMAS.save(true);
         PausedProcess.set(true);
         assertFalse(CardFilters.shouldSkipPineDramaMidInsert());

@@ -200,7 +200,7 @@ val showExactCountsPatch = bytecodePatch(
     name = "Show exact counts",
     description = "Shows likes, comments and other counts as full numbers, like 1,234,567 " +
         "instead of 1.2M, or the ones under 10,000 short, like 4.3K. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+        "AWTMODS settings > Feed screen.",
     default = true,
 ) {
     category("Feed")

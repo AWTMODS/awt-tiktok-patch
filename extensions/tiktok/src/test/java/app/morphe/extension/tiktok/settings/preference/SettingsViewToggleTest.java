@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.settings.preference;
 
@@ -29,7 +29,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.AdrmodttPause;
+import app.morphe.extension.shared.settings.HushfeedPause;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -97,7 +97,7 @@ public class SettingsViewToggleTest {
 
     @After public void restore() throws Exception {
         if (owner != null) owner.close();
-        Method reset = AdrmodttPause.class.getDeclaredMethod("resetForTests");
+        Method reset = HushfeedPause.class.getDeclaredMethod("resetForTests");
         reset.setAccessible(true);
         reset.invoke(null);
         Settings.SETTINGS_AS_LIST.resetToDefault();
@@ -339,9 +339,9 @@ public class SettingsViewToggleTest {
 
     @Test public void theListViewComesBackOnTheNextOpenEvenWhilePaused() throws Exception {
         Settings.SETTINGS_AS_LIST.save(true);
-        Method pause = AdrmodttPause.class.getDeclaredMethod("pauseForTests", AdrmodttPause.Reason.class);
+        Method pause = HushfeedPause.class.getDeclaredMethod("pauseForTests", HushfeedPause.Reason.class);
         pause.setAccessible(true);
-        pause.invoke(null, AdrmodttPause.Reason.SWITCH);
+        pause.invoke(null, HushfeedPause.Reason.SWITCH);
         openHome();
         assertEquals("Show settings by category",
                 String.valueOf(keyed(SettingsViewTogglePreference.KEY).getTitle()));

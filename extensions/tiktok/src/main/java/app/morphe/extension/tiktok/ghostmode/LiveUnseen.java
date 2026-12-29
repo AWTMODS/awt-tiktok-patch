@@ -51,7 +51,7 @@ public final class LiveUnseen {
             "com_bytedance_retrofit2_CallServerInterceptor__executeCall$___twin___";
     /** How many held enters are kept to send later; the oldest goes first. */
     static final int HELD_LIMIT = 8;
-    static final String HELD_MESSAGE = "Hushfeed Ghost mode kept this LIVE from seeing you";
+    static final String HELD_MESSAGE = "AWTMODS Ghost mode kept this LIVE from seeing you";
     /** The reason TikTok's room page gives itself for leaving when its room enter failed. */
     static final String ENTER_FAILED = "ENTER_FAILED";
     /** The hook in front of the room page's leave, by its name in the diagnostics. */

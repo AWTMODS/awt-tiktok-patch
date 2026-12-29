@@ -217,12 +217,12 @@ public final class SettingsHeaderPreference extends Preference {
 
     private static LinearLayout createHeader(Context context, String title, Runnable onBack, boolean compact) {
         LinearLayout header = new LinearLayout(context);
-        header.setTag("adrmodtt_page_header");
+        header.setTag("hushfeed_page_header");
         header.setOrientation(LinearLayout.VERTICAL);
         header.setPaddingRelative(0, SettingsUi.dp(context, 4), 0, SettingsUi.dp(context, 4));
         header.setBackgroundColor(SettingsUi.background());
         LinearLayout toolbar = new LinearLayout(context);
-        toolbar.setTag("adrmodtt_toolbar");
+        toolbar.setTag("hushfeed_toolbar");
         toolbar.setGravity(Gravity.CENTER_VERTICAL);
         toolbar.setPaddingRelative(0, 0, SettingsUi.dp(context, 16), 0);
         ImageView back = new ImageView(context);
@@ -241,7 +241,7 @@ public final class SettingsHeaderPreference extends Preference {
         if (compact) return header;
         TextView heading = SettingsUi.text(context, title, headingSizeSp(context, title),
                 SettingsUi.textPrimary(), 1);
-        heading.setTag("adrmodtt_page_title");
+        heading.setTag("hushfeed_page_title");
         heading.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         heading.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
         SettingsUi.markHeading(heading);

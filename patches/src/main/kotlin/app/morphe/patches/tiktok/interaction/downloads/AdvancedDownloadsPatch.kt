@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -344,7 +344,7 @@ val advancedDownloadsPatch = bytecodePatch(
         "a save button on the video, and pick videos on a profile grid to save in one run (or " +
         "delete your own picked posts). A video already on the phone saves with no connection. " +
         "Starts off. Turn it on in " +
-        "Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons " +
+        "AWTMODS settings > Downloads. The save button's switch is in Feed screen > Buttons " +
         "on videos.",
 ) {
     category("Downloads")

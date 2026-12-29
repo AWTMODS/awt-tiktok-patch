@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -108,7 +108,7 @@ private fun resolveSearchEnabledBoundary(): MutableMethod {
 val hideFeedSearchButtonPatch = bytecodePatch(
     name = "Hide feed search button",
     description = "Removes the search button from the top right of the feed and the one over " +
-        "the video while comments are open. Starts off. Turn it on in Adrmodtt settings > Feed screen.",
+        "the video while comments are open. Starts off. Turn it on in AWTMODS settings > Feed screen.",
     default = true,
 ) {
     category("Feed")

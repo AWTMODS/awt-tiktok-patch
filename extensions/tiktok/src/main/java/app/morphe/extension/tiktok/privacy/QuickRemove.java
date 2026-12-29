@@ -133,7 +133,7 @@ public final class QuickRemove {
         };
         Executor executor = executorForTests;
         if (executor != null) executor.execute(work);
-        else new Thread(work, "Hushfeed quick remove").start();
+        else new Thread(work, "AWTMODS quick remove").start();
         return true;
     }
 

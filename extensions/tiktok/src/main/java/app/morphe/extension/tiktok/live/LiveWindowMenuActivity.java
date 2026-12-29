@@ -62,7 +62,7 @@ public final class LiveWindowMenuActivity extends Activity {
     protected void onCreate(Bundle state) {
         setTheme(android.R.style.Theme_Translucent_NoTitleBar);
         super.onCreate(state);
-        setTitle(L10n.t("Hushfeed menu"));
+        setTitle(L10n.t("AWTMODS menu"));
         if (getIntent() != null && getIntent().getBooleanExtra(EXTRA_FEED, false)) {
             if (LiveWindowMenu.windowPost() == null) {
                 Utils.showToastShort(L10n.t("No video selected. Open a video first."));

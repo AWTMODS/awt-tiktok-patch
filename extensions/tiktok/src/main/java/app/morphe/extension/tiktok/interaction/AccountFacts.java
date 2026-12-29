@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.interaction;
 
@@ -88,7 +88,7 @@ public final class AccountFacts {
     static final String VALUE_COPIED = "Copied to the clipboard";
     static final String UNKNOWN = "Unknown (TikTok didn't send it)";
     static final String ALL_HIDDEN =
-            "Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.";
+            "Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.";
     /** Tags on a bar's two texts, so the colors can be put back after the dialog's styling. */
     static final String BAR_LABEL = "account_facts_bar_label";
     static final String BAR_VALUE = "account_facts_bar_value";

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feed;
 
@@ -2505,7 +2505,7 @@ public class GridSortTest {
         assertEquals("off, TikTok's own announcement stands", 0, quiet.refreshes);
     }
 
-    @Test public void pausedAdrmodttAndUnknownChoicesLeaveTikToksOrder() {
+    @Test public void pausedHushfeedAndUnknownChoicesLeaveTikToksOrder() {
         List<Aweme> grid = grid();
         Settings.PROFILE_GRID_SORT.save("newest");
         setPaused(true);

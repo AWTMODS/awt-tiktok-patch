@@ -27,7 +27,7 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 val openExternalLinksPatch = bytecodePatch(
     name = "Open external links directly",
     description = "Opens website links from profiles, stories, chats and videos in your phone's own " +
-        "browser instead of TikTok's built-in one. On by default. Turn it off in Hushfeed settings > " +
+        "browser instead of TikTok's built-in one. On by default. Turn it off in AWTMODS settings > " +
         "Privacy.",
     default = true,
 ) {

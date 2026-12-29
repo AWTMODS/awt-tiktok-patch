@@ -231,7 +231,7 @@ val keepUnsentMessagesPatch = bytecodePatch(
     description = "Keeps a message in your chat when the other person unsends it, instead of " +
         "removing it, and can mark it as unsent. A button removes the kept messages. Messages you " +
         "unsend yourself are still removed. It can also change a message's text, or show one of " +
-        "yours as theirs, on this phone only. Starts off. Turn it on in Hushfeed settings > Inbox.",
+        "yours as theirs, on this phone only. Starts off. Turn it on in AWTMODS settings > Inbox.",
 ) {
     category("Inbox")
     dependsOn(settingsPatch, sharedExtensionPatch)

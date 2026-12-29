@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.looping
 
@@ -97,7 +97,7 @@ val storyControlsPatch = bytecodePatch(
     name = "Story controls",
     description = "Lets a story replay when it ends instead of moving on and keeps a photo " +
         "story on screen until you tap or swipe. It can also show the like count under the like " +
-        "button on someone else's story. Starts off. Turn it on in Hushfeed settings > Playback.",
+        "button on someone else's story. Starts off. Turn it on in AWTMODS settings > Playback.",
     default = true,
 ) {
     category("Playback")

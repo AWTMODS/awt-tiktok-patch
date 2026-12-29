@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.comment;
 
@@ -73,7 +73,7 @@ public class StickerCreatorTest {
         assertEquals("Make a sticker from a photo", pill.getContentDescription().toString());
     }
 
-    @Test public void aPageWithNoGridOrAPausedAdrmodttGetsNone() {
+    @Test public void aPageWithNoGridOrAPausedHushfeedGetsNone() {
         FrameLayout empty = new FrameLayout(context());
         StickerCreator.onFavouritesPage(empty);
         assertNull(empty.findViewWithTag(StickerCreator.PILL_TAG));

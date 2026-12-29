@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.comment;
 
@@ -211,7 +211,7 @@ public final class CommentMenuBlock {
                 else built.retired = true;
             }
             HookStatus.threw(FAMILY, "menu row", failure);
-            Logger.printException(() -> "Could not add Hushfeed's rows to the comment menu", failure);
+            Logger.printException(() -> "Could not add AWTMODS's rows to the comment menu", failure);
             return sameRow(items, row) ? items : row;
         }
     }

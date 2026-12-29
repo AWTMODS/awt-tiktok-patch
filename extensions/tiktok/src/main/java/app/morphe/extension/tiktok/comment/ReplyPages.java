@@ -134,7 +134,7 @@ final class ReplyPages {
     /** Starts a load on a thread of its own, or returns null when no thread could start. */
     static Load start(Fetcher fetcher, String itemId, List<Missing> threads, Listener listener) {
         Load load = new Load();
-        boolean started = Utils.runOnOwnThread("Hushfeed reply pages", () -> {
+        boolean started = Utils.runOnOwnThread("AWTMODS reply pages", () -> {
             Outcome outcome = new Outcome();
             try {
                 run(fetcher, itemId, threads, load, outcome,

@@ -65,7 +65,7 @@ internal fun pickerLauncherEntry(manifest: Document): Element {
         throw PatchException(
             "Custom launcher icon: the icon picker expects TikTok's only home screen entry to be " +
                 "$TIKTOK_LAUNCHER, and this TikTok lists ${names.ifEmpty { listOf("none") }.joinToString()}. " +
-                "Nothing was changed. Patch with Pick the icon in Hushfeed off.",
+                "Nothing was changed. Patch with Pick the icon in AWTMODS off.",
         )
     }
     return entries.single()

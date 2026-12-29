@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.network;
 
@@ -52,7 +52,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * domain TikTok starts using shows up in a debug log.
  */
 final class ProxyRelay {
-    private static final String THREAD_NAME = "Adrmodtt proxy relay";
+    private static final String THREAD_NAME = "AWTMODS proxy relay";
     private static final long THREAD_STACK_BYTES = 128 * 1024L;
     private static final int BACKLOG = 64;
     /**

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.searchautoplay
 
@@ -128,7 +128,7 @@ val stopSearchAutoplayPatch = bytecodePatch(
     name = PATCH,
     description = "Stops videos in search results from playing by themselves. Each one shows " +
         "its cover until you open it, so searching stays quiet. Starts off. Turn it on in " +
-        "Adrmodtt settings > App.",
+        "AWTMODS settings > App.",
 ) {
     category("Search")
     dependsOn(settingsPatch, sharedExtensionPatch)

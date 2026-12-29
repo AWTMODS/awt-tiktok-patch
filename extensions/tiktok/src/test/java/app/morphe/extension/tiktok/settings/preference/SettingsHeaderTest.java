@@ -194,7 +194,7 @@ public class SettingsHeaderTest {
         assertFalse("the name ran out of room", name.getLayout().getEllipsisCount(0) > 0);
     }
 
-    @Test public void theLauncherIconShowsOnlyWhenTheBuildGaveTikTokAdrmodttsIcon() throws Exception {
+    @Test public void theLauncherIconShowsOnlyWhenTheBuildGaveTikTokHushfeedsIcon() throws Exception {
         TikTokPreferenceFragment home = openHome();
         Activity activity = home.getActivity();
         ScreenColors colors = ScreenColors.current();

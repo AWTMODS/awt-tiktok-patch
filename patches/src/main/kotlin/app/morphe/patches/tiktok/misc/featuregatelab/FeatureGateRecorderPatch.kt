@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -17,7 +17,7 @@ val featureGateRecorderPatch = bytecodePatch(
     name = "Feature Gate Recorder",
     description = "Records which hidden TikTok settings the app reads while you use it, and " +
         "which ones changed. It's a research tool and changes nothing in TikTok. Start a " +
-        "recording in Adrmodtt settings > Diagnostics.",
+        "recording in AWTMODS settings > Diagnostics.",
     default = false,
 ) {
     category("Settings")

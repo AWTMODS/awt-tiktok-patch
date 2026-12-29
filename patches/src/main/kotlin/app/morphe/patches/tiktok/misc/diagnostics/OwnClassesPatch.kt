@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.diagnostics
 
@@ -12,13 +12,13 @@ import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-internal const val OWN_CLASSES_ASSET = "assets/adrmodtt-classes-v1.txt"
+internal const val OWN_CLASSES_ASSET = "assets/hushfeed-classes-v1.txt"
 
 /** The extension dex files the TikTok extension patch adds, as extendWith names them. */
 internal val OWN_EXTENSION_DEX = listOf("extensions/shared.mpe", "extensions/tiktok.mpe")
 
 /**
- * Lists every class Adrmodtt's extension adds under app/, so the diagnostic report can tell one
+ * Lists every class Hushfeed's extension adds under app/, so the diagnostic report can tell one
  * of its own from a class another bundle added under the same package.
  */
 internal val ownClassesPatch = patch {

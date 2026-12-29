@@ -1,4 +1,4 @@
-package app.adrmodtt.verification.gestures;
+package app.hushfeed.verification.gestures;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Instrumentation;

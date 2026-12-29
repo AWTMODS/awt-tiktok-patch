@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feed;
 
@@ -49,7 +49,7 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 /**
  * The drag handle and Top, Back and End buttons on long grids (#378): off until asked for, gone
- * while Adrmodtt is paused, up only while a long grid moves, and the jumps they make.
+ * while Hushfeed is paused, up only while a long grid moves, and the jumps they make.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
@@ -177,7 +177,7 @@ public class GridPositionTest {
         }
     }
 
-    @Test public void pausingAdrmodttTakesTheControlsOffTheGrid() {
+    @Test public void pausingHushfeedTakesTheControlsOffTheGrid() {
         try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
             RecyclerView grid = gridOnScreen(controller.get(), 200);
             shownRail(grid);

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.privacy
 
@@ -21,7 +21,7 @@ val aiProfilingGovernorPatch = bytecodePatch(
     name = "Stop on-device AI profiling",
     description = "Lets you stop TikTok's built-in AI engine from starting, so it doesn't get a " +
         "copy of everything TikTok logs about your use. TikTok works as if the engine weren't " +
-        "there. Starts off. Turn it on in Adrmodtt settings > Privacy.",
+        "there. Starts off. Turn it on in AWTMODS settings > Privacy.",
 ) {
     category("Privacy")
     dependsOn(sharedExtensionPatch, settingsPatch)

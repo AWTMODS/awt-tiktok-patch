@@ -121,7 +121,7 @@ public final class LivePipRecord {
     private static final long SETTLED_MS = 700;
 
     /** What the Share switch's button opens (#413): Hushfeed's menu, or the phone's share sheet. */
-    public static final String[] OPENS_LABELS = {"Hushfeed menu", "Your phone's share sheet"};
+    public static final String[] OPENS_LABELS = {"AWTMODS menu", "Your phone's share sheet"};
     public static final String[] OPENS_VALUES = {"menu", "sheet"};
     static final String OPENS_SHEET = "sheet";
 
@@ -402,9 +402,9 @@ public final class LivePipRecord {
         PendingIntent pending = PendingIntent.getBroadcast(context, 3, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (menuWanted()) {
-            String label = L10n.t("Hushfeed menu");
+            String label = L10n.t("AWTMODS menu");
             boolean recording = state == STOP || state == SAVING;
-            String description = recording ? L10n.t("Hushfeed menu, recording") : label;
+            String description = recording ? L10n.t("AWTMODS menu, recording") : label;
             return new RemoteAction(menuIcon(recording), label, description, pending);
         }
         return new RemoteAction(Icon.createWithResource("android", android.R.drawable.ic_menu_share),

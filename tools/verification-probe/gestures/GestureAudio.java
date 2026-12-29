@@ -1,4 +1,4 @@
-package app.adrmodtt.verification.gestures;
+package app.hushfeed.verification.gestures;
 
 /** Audio restoration uses the unmuted index because Android reports zero while muted. */
 final class GestureAudio {

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.inbox;
 
@@ -615,7 +615,7 @@ final class StreakMessenger {
                 switch (method.getName()) {
                     case "equals": return proxy == arguments[0];
                     case "hashCode": return System.identityHashCode(proxy);
-                    default: return "Hushfeed streak spark listener";
+                    default: return "AWTMODS streak spark listener";
                 }
             }
             waiter.heard(arguments == null ? new Object[0] : arguments);

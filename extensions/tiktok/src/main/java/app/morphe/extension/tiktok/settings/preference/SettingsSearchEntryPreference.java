@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -21,8 +21,8 @@ import app.morphe.extension.tiktok.settings.L10n;
  */
 @SuppressWarnings("deprecation")
 public final class SettingsSearchEntryPreference extends Preference {
-    public static final String KEY = "adrmodtt_search_entry";
-    public static final String ROW_TAG = "adrmodtt_search_entry_row";
+    public static final String KEY = "hushfeed_search_entry";
+    public static final String ROW_TAG = "hushfeed_search_entry_row";
 
     public SettingsSearchEntryPreference(Context context, OnPreferenceClickListener listener) {
         super(context);

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.blockauthor;
 
@@ -71,7 +71,7 @@ public final class LiveRoomBlock {
     private static VideoAuthor pendingUndo;
     private static int undoGeneration;
 
-    /** True while the switch is on and Adrmodtt isn't paused. */
+    /** True while the switch is on and Hushfeed isn't paused. */
     static boolean enabled() {
         return Settings.BLOCK_AUTHOR_BUTTON.get() && !Setting.isPaused();
     }

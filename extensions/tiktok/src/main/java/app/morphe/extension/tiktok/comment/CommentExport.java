@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -331,7 +331,7 @@ public final class CommentExport {
                 + (repliesComplete ? "Every reply thread was loaded to its end, though TikTok leaves out "
                         + "replies it hides or that were deleted."
                         : "Some replies couldn't be loaded, so they aren't included.")
-                + (truncated ? " The sheet had more comments loaded than Hushfeed keeps, so the "
+                + (truncated ? " The sheet had more comments loaded than AWTMODS keeps, so the "
                         + "later ones aren't in this file either." : ""));
         JSONArray comments = new JSONArray();
         for (Row row : rows) {
@@ -384,7 +384,7 @@ public final class CommentExport {
 
     // ---- the picker and the write -------------------------------------------------------
 
-    private static final String FRAGMENT_TAG = "adrmodtt_comment_export";
+    private static final String FRAGMENT_TAG = "hushfeed_comment_export";
     private static final int REQUEST = 0x4345;
 
     /** What the tap saw, held for the picker's answer. Main thread only. */

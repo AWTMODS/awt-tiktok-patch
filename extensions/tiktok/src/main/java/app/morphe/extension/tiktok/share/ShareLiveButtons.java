@@ -167,7 +167,7 @@ public final class ShareLiveButtons {
         switch (built.kind) {
             case RECORD: return LiveRecordChip.menuLabel();
             case AUTO_TAP: return LiveAutoTap.menuLabel();
-            case MENU: return L10n.t("Hushfeed menu");
+            case MENU: return L10n.t("AWTMODS menu");
             default: return LiveUnseenButton.menuLabel();
         }
     }

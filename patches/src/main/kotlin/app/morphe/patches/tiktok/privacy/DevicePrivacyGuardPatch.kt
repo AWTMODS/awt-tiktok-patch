@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.privacy
 
@@ -199,7 +199,7 @@ val devicePrivacyGuardPatch = bytecodePatch(
     description = "Stops TikTok reading what you copied and gives it a blank advertising ID. " +
         "Can also hide a VPN connection and root status with details about root tools, " +
         "and give TikTok a new device identity. " +
-        "Each switch starts off in Hushfeed settings > Privacy. Changing Hide root needs a restart. " +
+        "Each switch starts off in AWTMODS settings > Privacy. Changing Hide root needs a restart. " +
         "TikTok can see a new device identity.",
 ) {
     category("Privacy")

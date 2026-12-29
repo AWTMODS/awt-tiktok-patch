@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feed;
 
@@ -54,7 +54,7 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * TikTok's own footer can load past that while it's in sight, as it does at the end of any grid.
  */
 public final class GridSearch {
-    static final String CHIP_TAG = "adrmodtt_grid_search_chip";
+    static final String CHIP_TAG = "hushfeed_grid_search_chip";
     /** Any run of spaces, the ideographic and no-break ones a CJK or phone keyboard types too. */
     private static final Pattern SPACES = Pattern.compile("[\\s\\p{Z}]+");
 

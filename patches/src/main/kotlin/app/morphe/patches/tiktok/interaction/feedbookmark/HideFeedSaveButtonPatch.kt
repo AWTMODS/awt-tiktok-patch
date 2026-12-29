@@ -48,7 +48,7 @@ internal object FeedFavoriteStateFingerprint : Fingerprint(
 val hideFeedSaveButtonPatch = bytecodePatch(
     name = "Hide feed save button",
     description = "Removes the Favorites button from the right side of the feed, for a cleaner " +
-        "screen. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+        "screen. Starts off. Turn it on in AWTMODS settings > Feed screen.",
     default = true,
 ) {
     category("Feed")

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.share;
 
@@ -72,7 +72,7 @@ final class VideoStickerEditor {
                             case "hashCode":
                                 return System.identityHashCode(proxy);
                             case "toString":
-                                return "Adrmodtt video sticker";
+                                return "AWTMODS video sticker";
                             default:
                                 return null;
                         }

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -46,7 +46,7 @@ val subtitleToolsPatch = bytecodePatch(
     description = "Lets you make captions bigger, change their background and keep them in " +
         "clear display, bring back TikTok's captions switch where it's missing, skip the part of " +
         "a video whose caption has a promo word you list, and save subtitle files with downloaded " +
-        "videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo " +
+        "videos. Starts off. Turn it on in AWTMODS settings > Feed screen, Feed filter for promo " +
         "words, and Downloads for subtitle files.",
 ) {
     category("Playback")

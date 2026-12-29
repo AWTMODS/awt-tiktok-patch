@@ -70,7 +70,7 @@ private data class OpenDebugTargets(
  *
  * TikTok 47.0.3 can already include that singleton in the support group. Removing it first avoids
  * duplicate Compose keys, which otherwise leave the later, natively sorted row on screen. With
- * Hide the Adrmodtt row on (#264) the extension leaves it out, so it shows nowhere in the list.
+ * Hide the Hushfeed row on (#264) the extension leaves it out, so it shows nowhere in the list.
  * The insert stays branch-free: an if-eqz here crashed ART's JIT compiling this method.
  */
 internal fun settingsRowMoveToFrontInstructions(
@@ -437,7 +437,7 @@ val settingsPatch = bytecodePatch(
             // APK or patch mix without that row (#460) still gets the page and every other patch.
             if (OpenDebugCellVmDefaultStateFingerprint.methodOrNull == null) {
                 println(
-                    "[Settings] Left out the Hushfeed row in TikTok's settings on " +
+                    "[Settings] Left out the AWTMODS row in TikTok's settings on " +
                         "${packageMetadata.versionName}: the Open Debug row wasn't found. " +
                         "Holding Home still opens the page.",
                 )

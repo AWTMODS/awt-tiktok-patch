@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.branding
 
@@ -63,7 +63,7 @@ internal const val CLEAN_NOTE_PATH =
         "C55.12,75.9 61.1,69.86 61.1,62.4L61.1,45.3Z"
 
 /** The drawable a supplied picture is added as. */
-internal const val PICTURE_NAME = "adrmodtt_launcher_picture"
+internal const val PICTURE_NAME = "hushfeed_launcher_picture"
 
 /** An adaptive icon's layer is 108dp, which is 432 pixels on the densest (xxxhdpi) screens. */
 internal const val MIN_PICTURE_SIDE = 432
@@ -76,8 +76,8 @@ private const val MAX_PICTURE_MEGABYTES = 8
 private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
 
 /** The colors the Material You style draws with, which [MATERIAL_YOU_COLORS] fills in. */
-internal const val ICON_BACKGROUND_COLOR = "adrmodtt_launcher_background"
-internal const val ICON_GLYPH_COLOR = "adrmodtt_launcher_glyph"
+internal const val ICON_BACKGROUND_COLOR = "hushfeed_launcher_background"
+internal const val ICON_GLYPH_COLOR = "hushfeed_launcher_glyph"
 
 /**
  * The looks this patch offers. Each one only rewrites the adaptive icon, so it shows on Android 8
@@ -112,14 +112,14 @@ internal const val STATUS_ICON = "status_icon_l"
 /** What the status bar shows for TikTok's notifications (Discussion #114). */
 internal enum class NotificationIcon(val key: String, val label: String) {
     TIKTOK("tiktok", "TikTok's note"),
-    ADRMODTT("adrmodtt", "Adrmodtt's H"),
+    HUSHFEED("hushfeed", "AWTMODS's H"),
 }
 
 /**
- * Adrmodtt's H as a status bar icon, white on clear inside the 20dp middle a status bar icon
+ * Hushfeed's H as a status bar icon, white on clear inside the 20dp middle a status bar icon
  * keeps to. Android draws only the shape, in the status bar's own color, so it's one path.
  */
-internal const val ADRMODTT_STATUS_ICON =
+internal const val HUSHFEED_STATUS_ICON =
     "<vector xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
         "    android:width=\"24dp\" android:height=\"24dp\"\n" +
         "    android:viewportWidth=\"24\" android:viewportHeight=\"24\">\n" +
@@ -132,7 +132,7 @@ val customLauncherIconPatch = patch(
     name = "Custom launcher icon",
     description = "Gives TikTok's home screen icon a themed version that takes your " +
         "wallpaper's color on Android 13 and up. The options can also make it black, plain, " +
-        "Material You, any background color or your own picture, and put Adrmodtt's H in the " +
+        "Material You, any background color or your own picture, and put AWTMODS's H in the " +
         "status bar. Only patching again without it puts the old icons back.",
     default = false,
 ) {
@@ -177,14 +177,14 @@ val customLauncherIconPatch = patch(
         values = NotificationIcon.entries.associate { it.label to it.key },
         title = "Notification icon",
         description = "The small icon TikTok's notifications show in the status bar. TikTok's " +
-            "note keeps it as it is. Adrmodtt's H swaps it for a sharp H on every screen.",
+            "note keeps it as it is. AWTMODS's H swaps it for a sharp H on every screen.",
         required = false,
     )
     val iconPicker by booleanOption(
         key = "iconPicker",
         default = false,
-        title = "Pick the icon in Hushfeed",
-        description = "Puts every icon style in Hushfeed's settings under Appearance, so you can " +
+        title = "Pick the icon in AWTMODS",
+        description = "Puts every icon style in AWTMODS's settings under Appearance, so you can " +
             "switch the home screen icon without patching again. A picture or background color " +
             "you set here shows up there as Your icon and starts as the one in use. Android 8 " +
             "and up. Some home screens drop the icon when it changes, so add it back from the app list.",
@@ -277,7 +277,7 @@ val customLauncherIconPatch = patch(
             // An anydpi file wins over TikTok's xhdpi picture on every screen, and the picture
             // itself stays byte for byte, so only a configuration is added.
             res.resolve("drawable-anydpi/$STATUS_ICON.xml").apply { parentFile.mkdirs() }
-                .writeText(ADRMODTT_STATUS_ICON, Charsets.UTF_8)
+                .writeText(HUSHFEED_STATUS_ICON, Charsets.UTF_8)
         }
         BuildDetails.applied(resourceFile(BUILD_DETAILS_ASSET), "customLauncherIcon")
         releaseResourceTable()

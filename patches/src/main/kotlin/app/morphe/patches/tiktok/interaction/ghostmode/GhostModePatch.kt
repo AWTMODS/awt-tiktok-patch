@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  * Follows eduardo3677-ai/tiktok-patches-for-morphe.
@@ -828,7 +828,7 @@ val ghostModePatch = bytecodePatch(
         "you're typing. What TikTok already recorded stays. Each of the three has its own switch " +
         "under it, and separate ones hide your online status, let you watch LIVEs unseen, " +
         "keep your likes on the phone and open shared links without saying who shared them. " +
-        "Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see all of these but " +
+        "Starts off. Turn it on in AWTMODS settings > Privacy. TikTok can see all of these but " +
         "keeping your likes on the phone.",
 ) {
     category("Privacy")

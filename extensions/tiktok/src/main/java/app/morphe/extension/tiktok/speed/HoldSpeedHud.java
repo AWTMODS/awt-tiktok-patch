@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.speed;
 
@@ -57,7 +57,7 @@ import java.util.TreeSet;
  * the video already had opens the padlock, and that one is TikTok's unlock.
  *
  * <p>There is one bubble at most. A new hold, letting go, the video on screen changing, the window
- * losing focus (a pause, a dialog, the notification shade), Adrmodtt Pause and the switch going off
+ * losing focus (a pause, a dialog, the notification shade), Hushfeed Pause and the switch going off
  * each take it down, and a recreated activity drops it with its old views.
  *
  * <p>{@link Settings#HOLD_SPEED_HUD_STYLE} picks how the bubble looks: {@link #PILL}, the wide

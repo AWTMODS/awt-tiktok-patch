@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.captions;
 
@@ -122,7 +122,7 @@ public class CaptionsAvailableTest {
     }
 
     @Test
-    public void aPausedAdrmodttLeavesTikTokAlone() {
+    public void aPausedHushfeedLeavesTikTokAlone() {
         Settings.KEEP_CAPTIONS_AVAILABLE.save(true);
         PausedProcess.set(true);
         assertEquals(0, CaptionsAvailable.captionsRow(0));

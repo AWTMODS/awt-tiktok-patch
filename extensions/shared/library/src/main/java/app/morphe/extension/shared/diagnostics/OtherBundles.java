@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.shared.diagnostics;
 
@@ -31,15 +31,15 @@ import app.morphe.extension.shared.Utils;
  * Names the code other patch bundles added to this TikTok, and says whose code the latest crash
  * died in, for the diagnostic report.
  *
- * <p>Two reports so far crashed in code Adrmodtt never touched: another bundle picked beside it
+ * <p>Two reports so far crashed in code Hushfeed never touched: another bundle picked beside it
  * had rewritten or added to TikTok, and it took a round of questions to find that out. TikTok's
  * own dex holds no class under {@code app/} (none in any of 47.9.3's dex files), and every Morphe
  * or ReVanced style bundle puts its extension there ({@code app/morphe/extension},
  * {@code app/revanced/extension}, {@code app/ftl/extension}). So any {@code app/} class that is not
- * Adrmodtt's came from another bundle. A bundle that only rewrites TikTok's own classes adds
+ * Hushfeed's came from another bundle. A bundle that only rewrites TikTok's own classes adds
  * nothing here and cannot be seen this way.
  *
- * <p>Which classes are Adrmodtt's comes from the list the patch writes into the APK, since another
+ * <p>Which classes are Hushfeed's comes from the list the patch writes into the APK, since another
  * bundle can put classes under the same packages or ship its own copy of the shared library. An
  * APK patched before that list existed goes by package name.
  *
@@ -51,14 +51,14 @@ import app.morphe.extension.shared.Utils;
 public final class OtherBundles {
     public static final String TITLE = "OTHER PATCH BUNDLES";
 
-    /** Adrmodtt's own extension packages, as dex type descriptor prefixes. */
+    /** Hushfeed's own extension packages, as dex type descriptor prefixes. */
     private static final String[] OWN_PACKAGES = {
             "Lapp/morphe/extension/shared/", "Lapp/morphe/extension/tiktok/",
     };
-    /** Libraries Adrmodtt's extension ships under their own names (the MP3 encoder). */
+    /** Libraries Hushfeed's extension ships under their own names (the MP3 encoder). */
     private static final String[] OWN_LIBRARIES = {"de.sciss.jump3r."};
-    /** The patch's list of the classes Adrmodtt's extension adds under app/, one descriptor a line. */
-    private static final String OWN_CLASSES_ASSET = "adrmodtt-classes-v1.txt";
+    /** The patch's list of the classes Hushfeed's extension adds under app/, one descriptor a line. */
+    private static final String OWN_CLASSES_ASSET = "hushfeed-classes-v1.txt";
     /** Over ten times the list's size in 0.81, so only a damaged asset trips it. */
     private static final int OWN_CLASSES_MAX_BYTES = 4 << 20;
     /** An APK patched before the list existed, or one whose list can't be read. */
@@ -97,7 +97,7 @@ public final class OtherBundles {
     /** Starts the scan on a thread of its own, once, so a report asked for later has it ready. */
     public static void prefetch() {
         if (result != null || !SCAN_STARTED.compareAndSet(false, true)) return;
-        boolean started = Utils.runOnOwnThread("adrmodtt-other-bundles", () -> {
+        boolean started = Utils.runOnOwnThread("hushfeed-other-bundles", () -> {
             try {
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
                 scanThread = android.os.Process.myTid();
@@ -189,7 +189,7 @@ public final class OtherBundles {
         return apks;
     }
 
-    /** Every non-Adrmodtt {@code app/} package in these APKs' dex files, grouped four names deep. */
+    /** Every non-Hushfeed {@code app/} package in these APKs' dex files, grouped four names deep. */
     static Map<String, Integer> scan(List<File> apks) throws IOException {
         Set<String> classes = new HashSet<>();
         for (File apk : apks) {
@@ -310,7 +310,7 @@ public final class OtherBundles {
         return listed != null ? listed.contains(descriptor) : ownByName(descriptor);
     }
 
-    /** Under Adrmodtt's package names, which a bundle built from the same template shares. */
+    /** Under Hushfeed's package names, which a bundle built from the same template shares. */
     private static boolean ownByName(String descriptor) {
         for (String own : OWN_PACKAGES) {
             if (descriptor.startsWith(own)) return true;
@@ -320,7 +320,7 @@ public final class OtherBundles {
                 && descriptor.indexOf('/', "Lapp/morphe/extension/".length()) < 0;
     }
 
-    /** The classes the patch listed as Adrmodtt's, or null when there is no list to go by. */
+    /** The classes the patch listed as Hushfeed's, or null when there is no list to go by. */
     private static Set<String> ownClasses() {
         Set<String> listed = ownClasses;
         if (listed == null) {
@@ -374,17 +374,17 @@ public final class OtherBundles {
     /** Whose code a class name is, for one stack frame, with the APK's scan when there is one. */
     static String owner(String className, Scan scan) {
         String descriptor = "L" + className.replace('.', '/') + ";";
-        if (isOwn(descriptor)) return "Adrmodtt";
+        if (isOwn(descriptor)) return "Hushfeed";
         for (String library : OWN_LIBRARIES) {
-            if (className.startsWith(library)) return "Adrmodtt";
+            if (className.startsWith(library)) return "Hushfeed";
         }
         if (className.startsWith("app.") && className.indexOf('.', 4) > 0) {
             String group = group(descriptor);
-            // A saved crash outlives an update, so its frames can name a class an earlier Adrmodtt
+            // A saved crash outlives an update, so its frames can name a class an earlier Hushfeed
             // had and this one renamed, which no list holds. When no bundle in this APK has
-            // classes under that name, it was Adrmodtt's.
+            // classes under that name, it was Hushfeed's.
             if (scan != null && scan.failure == null && !scan.packages.containsKey(group) && ownByName(descriptor)) {
-                return "Adrmodtt (an earlier build)";
+                return "Hushfeed (an earlier build)";
             }
             return "another patch bundle (" + group + ")";
         }

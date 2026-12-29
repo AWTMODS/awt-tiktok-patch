@@ -1141,7 +1141,7 @@ public class VideoFitTest {
         // Not paused, the line goes.
         Settings.FIT_VIDEO_TO_SCREEN.save(true);
         try {
-            assertFalse(VideoFit.Report.INSTANCE.lines().contains("Adrmodtt is paused, so videos keep TikTok's size"));
+            assertFalse(VideoFit.Report.INSTANCE.lines().contains("Hushfeed is paused, so videos keep TikTok's size"));
         } finally {
             Settings.FIT_VIDEO_TO_SCREEN.save(false);
         }

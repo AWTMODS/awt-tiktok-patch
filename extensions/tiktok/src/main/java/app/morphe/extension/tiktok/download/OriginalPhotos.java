@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -128,7 +128,7 @@ public final class OriginalPhotos {
      * So it only stands aside where it matters: a chosen photo that really is a live photo
      * would come down as a video, and that save stays TikTok's whole.
      *
-     * @return true when Adrmodtt took the save, so TikTok's own must not run.
+     * @return true when Hushfeed took the save, so TikTok's own must not run.
      */
     public static boolean startPhotos(Object aweme, Set<?> indices, boolean video) {
         if (video && anyChosenIsLive(aweme, indices)) return false;

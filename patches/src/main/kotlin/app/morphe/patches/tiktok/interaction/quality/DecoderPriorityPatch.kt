@@ -54,7 +54,7 @@ val decoderPriorityPatch = bytecodePatch(
     name = "Decode videos at low priority",
     description = "Opens your phone's video decoder without real-time priority. Try it if videos " +
         "keep freezing for a moment on a phone with a new Snapdragon chip. Starts off. Turn it on " +
-        "in Hushfeed settings > Playback.",
+        "in AWTMODS settings > Playback.",
 ) {
     category("Playback")
     compatibleWith(*AppCompatibilities.tiktok())

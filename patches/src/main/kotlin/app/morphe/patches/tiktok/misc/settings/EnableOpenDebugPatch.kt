@@ -58,7 +58,7 @@ internal fun crashReporterStartContext(classDef: ClassDef, method: Method): Stri
 val enableOpenDebugPatch = bytecodePatch(
     name = "Diagnostic tools",
     description = "Adds logs and reports you can save or share when something goes wrong, so " +
-        "a problem is easier to report and fix. Starts off. Turn it on in Adrmodtt settings > " +
+        "a problem is easier to report and fix. Starts off. Turn it on in AWTMODS settings > " +
         "Diagnostics.",
 ) {
     category("Settings")

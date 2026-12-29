@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -84,7 +84,7 @@ internal val authorRowPatch = bytecodePatch {
 val showAuthorRegionPatch = bytecodePatch(
     name = "Show author region",
     description = "Shows the country a video was posted from next to the creator's name. " +
-        "Starts off. Turn it on in Adrmodtt settings > Feed screen.",
+        "Starts off. Turn it on in AWTMODS settings > Feed screen.",
 ) {
     category("Feed")
     // Lite's author row is hooked once for this and Always show publish date, and Lite's country

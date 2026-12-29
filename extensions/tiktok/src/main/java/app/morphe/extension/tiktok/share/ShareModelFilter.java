@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -159,7 +159,7 @@ public final class ShareModelFilter {
         return resolveHidden(hiddenSetting(surface).get(), Settings.SHARE_HIDDEN_ITEMS.get());
     }
 
-    /** The same, from the saved lists: the settings row shows these even while Adrmodtt is paused. */
+    /** The same, from the saved lists: the settings row shows these even while Hushfeed is paused. */
     public static String savedHiddenItems(ShareSurface surface) {
         return resolveHidden(hiddenSetting(surface).savedValue(), Settings.SHARE_HIDDEN_ITEMS.savedValue());
     }

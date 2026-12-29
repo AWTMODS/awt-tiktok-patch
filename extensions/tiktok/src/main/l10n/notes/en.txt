@@ -979,54 +979,54 @@
 
 ## 0.82.0 (2026-11-12)
 
-* Adrmodtt now supports TikTok 47.7.3, and only that one. 47.7.2 isn't supported anymore. Grab the 47.7.3 bundle or APK from APKMirror and patch it with the same signing key, so your login and settings carry over.
-* Adrmodtt builds on Morphe patcher 2.3.0 now, so it needs Morphe Manager 2.5.0 or newer, or morphe-desktop 2.1.1 on a computer. Older Managers refuse the bundle.
-* `Jump to a date on Liked grids` puts a button in the Liked grid's top corner. Pick a year, then a month or the whole year, and your likes start there, so older ones load without scrolling through everything newer. Newest likes in the same menu goes back. It starts off and lives in Adrmodtt settings > Feed screen, under the grid sort rows (#350).
+* Hushfeed now supports TikTok 47.7.3, and only that one. 47.7.2 isn't supported anymore. Grab the 47.7.3 bundle or APK from APKMirror and patch it with the same signing key, so your login and settings carry over.
+* Hushfeed builds on Morphe patcher 2.3.0 now, so it needs Morphe Manager 2.5.0 or newer, or morphe-desktop 2.1.1 on a computer. Older Managers refuse the bundle.
+* `Jump to a date on Liked grids` puts a button in the Liked grid's top corner. Pick a year, then a month or the whole year, and your likes start there, so older ones load without scrolling through everything newer. Newest likes in the same menu goes back. It starts off and lives in Hushfeed settings > Feed screen, under the grid sort rows (#350).
 * `Show where commenters are from` also checks the country field on a commenter's account, and uses it only when it holds a two letter code (#201).
-* `Long press on Profile opens my watch history` makes holding the Profile tab show the watch history kept on your phone, so the long press on For You can keep opening Adrmodtt settings. A tap on Profile works as before. It starts off, sits under `Keep my own watch history` and needs the `Feed tab navigation` patch (#172).
-* `Long-press Profile to switch accounts` brings back holding the Profile tab to pick another of your accounts, for accounts where TikTok left that hold out. A tap on Profile works as before, and while `Long-press Profile for Watch history` is on, that one gets the hold. It starts off, lives in Adrmodtt settings > Feed tabs and takes a TikTok restart (#388).
-* `Discover in the bottom bar` puts Discover where Friends sits in the bottom bar, the layout TikTok gives Indonesia, and your region and feed stay as they are. It starts off, lives in Adrmodtt settings > Feed tabs and takes a TikTok restart (#98).
+* `Long press on Profile opens my watch history` makes holding the Profile tab show the watch history kept on your phone, so the long press on For You can keep opening Hushfeed settings. A tap on Profile works as before. It starts off, sits under `Keep my own watch history` and needs the `Feed tab navigation` patch (#172).
+* `Long-press Profile to switch accounts` brings back holding the Profile tab to pick another of your accounts, for accounts where TikTok left that hold out. A tap on Profile works as before, and while `Long-press Profile for Watch history` is on, that one gets the hold. It starts off, lives in Hushfeed settings > Feed tabs and takes a TikTok restart (#388).
+* `Discover in the bottom bar` puts Discover where Friends sits in the bottom bar, the layout TikTok gives Indonesia, and your region and feed stay as they are. It starts off, lives in Hushfeed settings > Feed tabs and takes a TikTok restart (#98).
 * `Friends in the top tabs` moves Friends up to the tabs along the top of the feed, just left of Following, and Discover takes its spot in the bottom bar, the layout TikTok gives Indonesia. Your region and feed stay as they are (#98).
 * The Feature Gate Lab can override experiments TikTok reads as a whole object, like the home tab layout. It couldn't reach those before. An override changes only the fields you give it, and it still applies when TikTok sent your account nothing for that experiment (#98).
-* The diagnostic report names the code other patch bundles added to your TikTok, or says there's none. A bundle built from the same template as Adrmodtt, with the same package names, no longer counts as Adrmodtt's own code. When the last crash happened inside one of them, it says which, even when TikTok's own code passed the error along. When a report runs long, `Copy quick report` now drops only the oldest events and keeps every other part whole, this one included. It also lists the last five times Android closed TikTok and why, where it used to show only the last one (#275).
+* The diagnostic report names the code other patch bundles added to your TikTok, or says there's none. A bundle built from the same template as Hushfeed, with the same package names, no longer counts as Hushfeed's own code. When the last crash happened inside one of them, it says which, even when TikTok's own code passed the error along. When a report runs long, `Copy quick report` now drops only the oldest events and keeps every other part whole, this one included. It also lists the last five times Android closed TikTok and why, where it used to show only the last one (#275).
 * The diagnostic export has a Font section. It shows which font TikTok's text went out in, whether an imported font loaded (and if it didn't, why), and the Samsung font style on Galaxy phones (#346).
-* Settings an update adds get a small dot after their name in Adrmodtt settings, and the closed section they sit in gets one too, so you can spot what's new. A dot goes away after the visit that shows it, and a fresh install starts with none (#349).
-* `Startup message` shows a message you write each time TikTok opens, with an optional title. Turn off `Close with Back or a tap outside` and only its OK button closes it. Its `Don't show again` button hides that message until you change its title or text, or install or update TikTok again. Rotating the phone or changing TikTok's theme keeps a message you haven't closed on screen, and doesn't bring back one you have. It starts off and lives in Adrmodtt settings > App (#347).
-* `Check for Adrmodtt updates` tells you in TikTok when a newer Adrmodtt is out. Once a day at most, when TikTok opens, it asks GitHub for the latest release, and a newer one gets a card listing the first few things it changes. Update opens Morphe Manager (or the release page if Manager isn't installed) and Dismiss hides the card for that release. The request carries your Adrmodtt version and nothing else, and the switch starts off. Find it in Adrmodtt settings > App, under the startup message rows (#377).
+* Settings an update adds get a small dot after their name in Hushfeed settings, and the closed section they sit in gets one too, so you can spot what's new. A dot goes away after the visit that shows it, and a fresh install starts with none (#349).
+* `Startup message` shows a message you write each time TikTok opens, with an optional title. Turn off `Close with Back or a tap outside` and only its OK button closes it. Its `Don't show again` button hides that message until you change its title or text, or install or update TikTok again. Rotating the phone or changing TikTok's theme keeps a message you haven't closed on screen, and doesn't bring back one you have. It starts off and lives in Hushfeed settings > App (#347).
+* `Check for Hushfeed updates` tells you in TikTok when a newer Hushfeed is out. Once a day at most, when TikTok opens, it asks GitHub for the latest release, and a newer one gets a card listing the first few things it changes. Update opens Morphe Manager (or the release page if Manager isn't installed) and Dismiss hides the card for that release. The request carries your Hushfeed version and nothing else, and the switch starts off. Find it in Hushfeed settings > App, under the startup message rows (#377).
 * With a color picked in `AMOLED dark theme`'s options, Profile, Inbox and TikTok's other full pages take that color too. Before, they stayed black. The light look and the video feed don't change (#348).
 * `Block P2P video relay` also takes out the LIVE relay's two leftover libraries, about 1 MB more. The split APK bundle never had them, so nothing changes for those installs (#70).
 * `Bend the video at the edges` makes the glass pill's rim bend the blurred video behind it the way the edge of real glass does, and it gives the colors there a small lift. It sits under `Blur the video behind the bar`, starts off and needs Android 13 or newer (#231).
 * Three new switches under the ring switches, `Remove rings on the feed`, `Remove rings in comments` and `Remove rings on profiles`, pick where the story and LIVE rings come off. All three start on, so nothing changes until you turn one off (#351).
 * `Accent color` has two new options, `Like color` and `Save color`. They paint the heart on a video you liked and the bookmark on one you saved, in the feed and in their tap animations, with a preset or a color code you type. They work in light, dark and AMOLED, and with or without a new accent. Both start on TikTok's own red and yellow, which changes nothing (#369).
-* `Hide On this day` takes the On this day memory off the front of the Inbox's stories tray, and the stories after it move up into its place. It starts off and sits under `Hide stories tray` in Adrmodtt settings > Inbox (#358).
-* `Hide profile pictures in comments` takes the commenter's picture off every comment and reply. The name and the comment move over to the left, so there's no empty space where the picture was. It starts off, sits under `Hide the thumbs down on comments` in Adrmodtt settings > Comments and takes a TikTok restart (#352).
+* `Hide On this day` takes the On this day memory off the front of the Inbox's stories tray, and the stories after it move up into its place. It starts off and sits under `Hide stories tray` in Hushfeed settings > Inbox (#358).
+* `Hide profile pictures in comments` takes the commenter's picture off every comment and reply. The name and the comment move over to the left, so there's no empty space where the picture was. It starts off, sits under `Hide the thumbs down on comments` in Hushfeed settings > Comments and takes a TikTok restart (#352).
 * `Custom hold speed` under Playback takes any speed you type, like 1.8 or 2.3, for holding a video and for the pull-down lock under it. It takes the place of `Speed while you hold the video`, and leaving it empty keeps that row's pick (#357).
 * `Check for already-saved videos` covers `Save the original sound` too. Save a sound you already have, even from a different video that uses it, and you get Open or Save again instead of a second copy (#356).
 * `Phone model for effects` under `Report a newer phone to effects` lets you pick the phone the effects server hears about, since an effect turned down for one phone can open for another. Tap it for a list of recent Galaxy and Pixel phones, or pick `Type another model` at the bottom and enter any model yourself. Left alone it stays the Galaxy S24 Ultra (#176).
-* `Keep clear screen in the next LIVE` carries clear screen from one LIVE room to the next one you swipe to, so the chat, gifts and buttons stay hidden until you turn clear screen off. It starts off and sits in Adrmodtt settings > Playback, next to `Offer clear screen in every LIVE room` (#354).
-* `LIVE feed countries` under Adrmodtt settings > Region asks the LIVE feed for rooms from the countries you list, like BR, MX, taking turns page by page. TikTok doesn't say which country a room comes from, so this steers the feed instead of filtering it, and a room from somewhere else can still turn up. Nothing else in TikTok sees the change. It needs the `Region spoof` patch but none of its switches, and it starts empty (#355).
+* `Keep clear screen in the next LIVE` carries clear screen from one LIVE room to the next one you swipe to, so the chat, gifts and buttons stay hidden until you turn clear screen off. It starts off and sits in Hushfeed settings > Playback, next to `Offer clear screen in every LIVE room` (#354).
+* `LIVE feed countries` under Hushfeed settings > Region asks the LIVE feed for rooms from the countries you list, like BR, MX, taking turns page by page. TikTok doesn't say which country a room comes from, so this steers the feed instead of filtering it, and a room from somewhere else can still turn up. Nothing else in TikTok sees the change. It needs the `Region spoof` patch but none of its switches, and it starts empty (#355).
 * The diagnostic export has a Captions line. For each For You video it says whether TikTok sent caption tracks, and when it sent none, the reason TikTok gave, like not authorized or language not supported. That way an account whose captions never show can tell whether TikTok sends any at all (#217).
-* Two new switches in Adrmodtt settings > Comments, `Hide the close button in comments` and `Hide the expand button in comments`, each take one button off the top of the comments, and the buttons beside it move over into its place. Back or a swipe down still closes comments. TikTok only shows the expand button to some accounts. Both start off (#371).
+* Two new switches in Hushfeed settings > Comments, `Hide the close button in comments` and `Hide the expand button in comments`, each take one button off the top of the comments, and the buttons beside it move over into its place. Back or a swipe down still closes comments. TikTok only shows the expand button to some accounts. Both start off (#371).
 * `Hide the search button on the feed` also hides the magnifying glass TikTok puts over the shrunken video while comments are open (#371).
-* `Invisible controls button` puts a small eye at the top left of the main feed. Tap it and the buttons, caption and tabs turn invisible but keep working where they are, which helps against burn-in on OLED screens. Tap the eye again and they're back. Your choice sticks across videos and restarts. The eye stays off other tabs, comments, Clear display and videos you open from a profile or search, and Pause brings everything back. `Keep the caption in sight` under it leaves the creator's name, the caption and the music line showing. Both start off and sit in Adrmodtt settings > Feed screen, under `Keep faded controls in Clear display` (#374).
-* `Hide Send to new group` takes the gray Send to new group button off the share sheet when you've picked two or more people, so Send separately is the only button left. It starts off and sits under `Hide the Send to row` in Adrmodtt settings > Share sheet (#375).
-* `AMOLED dark theme` has a switch now. `AMOLED dark mode` in Adrmodtt settings > App starts on, and turning it off brings back TikTok's own dark grays after a restart, so you can keep the patch in and still pick plain dark mode. The color you picked in the patch's options stays for when it's on. Pause Adrmodtt turns it off too (#372).
+* `Invisible controls button` puts a small eye at the top left of the main feed. Tap it and the buttons, caption and tabs turn invisible but keep working where they are, which helps against burn-in on OLED screens. Tap the eye again and they're back. Your choice sticks across videos and restarts. The eye stays off other tabs, comments, Clear display and videos you open from a profile or search, and Pause brings everything back. `Keep the caption in sight` under it leaves the creator's name, the caption and the music line showing. Both start off and sit in Hushfeed settings > Feed screen, under `Keep faded controls in Clear display` (#374).
+* `Hide Send to new group` takes the gray Send to new group button off the share sheet when you've picked two or more people, so Send separately is the only button left. It starts off and sits under `Hide the Send to row` in Hushfeed settings > Share sheet (#375).
+* `AMOLED dark theme` has a switch now. `AMOLED dark mode` in Hushfeed settings > App starts on, and turning it off brings back TikTok's own dark grays after a restart, so you can keep the patch in and still pick plain dark mode. The color you picked in the patch's options stays for when it's on. Pause Hushfeed turns it off too (#372).
 * `Make sticker` in a video's share sheet opens TikTok's own sticker editor for that video, so you can trim it, add text and save it as an animated sticker, even on videos where TikTok doesn't show its Create sticker button. If the editor can't open, the video's cover becomes the sticker like before (#214).
-* `Automatically record LIVEs you enter` starts recording a LIVE's stream the moment you walk into the room. Swipe on to the next LIVE and that one starts recording too, while the one you left finishes saving in the background. Tap Stop and it stays stopped until you leave and come back. Screen recordings still need your tap and Android's permission. It starts off and sits under `Record LIVEs you watch` in Adrmodtt settings > Playback. Thanks to Hiiva for building it (#363).
-* `Drag handle and jump buttons on grids` shows a handle at the edge of a long profile, Liked or sound grid while it moves, with Top, Back and End buttons beside it. Back returns to where you were before the last jump. It starts off and lives in Adrmodtt settings > Feed screen (#378).
-* `Bottom bar icons` in Adrmodtt settings > Feed tabs picks one of the icon sets TikTok is testing for the bottom bar, or leaves it to TikTok, which is how it starts. It takes a TikTok restart (#285).
+* `Automatically record LIVEs you enter` starts recording a LIVE's stream the moment you walk into the room. Swipe on to the next LIVE and that one starts recording too, while the one you left finishes saving in the background. Tap Stop and it stays stopped until you leave and come back. Screen recordings still need your tap and Android's permission. It starts off and sits under `Record LIVEs you watch` in Hushfeed settings > Playback. Thanks to Hiiva for building it (#363).
+* `Drag handle and jump buttons on grids` shows a handle at the edge of a long profile, Liked or sound grid while it moves, with Top, Back and End buttons beside it. Back returns to where you were before the last jump. It starts off and lives in Hushfeed settings > Feed screen (#378).
+* `Bottom bar icons` in Hushfeed settings > Feed tabs picks one of the icon sets TikTok is testing for the bottom bar, or leaves it to TikTok, which is how it starts. It takes a TikTok restart (#285).
 * With `Log diagnostics` on, the report keeps TikTok's answer to every LIVE like, so a like TikTok refused can be told from one that never left the phone (#380).
 * The settings screen now comes in Thai. Thanks to @MangaThatsFine (#381).
-* `Pin more chats` lets you pin more than 5 chats in the Inbox. TikTok's app stops you at 5 even though its website doesn't, and pins you make there already show up in the app. It starts off, sits under `Show inbox filters` in Adrmodtt settings > Inbox and takes a TikTok restart (#385).
-* `Hide voice comments` takes voice comments out of a comment thread, replies included, the way `Hide picture comments` does for pictures and stickers. Your own voice comments stay. It starts off and sits under `Hide picture comments` in Adrmodtt settings > Comments.
-* `Also filter it` follows up a tap on the Not interested button. A short list offers the video's creator, its sound and up to three of its hashtags, and the one you pick goes on the feed filter's own list, so those videos stay gone even after TikTok forgets the feedback. Undo on the banner takes it back off. Cancel just closes the list, and the feedback still goes to TikTok. The sound is offered only while `Hide videos with blocked sounds` is on. It starts off and sits under `Show the Not interested button` in Adrmodtt settings > Feed screen.
+* `Pin more chats` lets you pin more than 5 chats in the Inbox. TikTok's app stops you at 5 even though its website doesn't, and pins you make there already show up in the app. It starts off, sits under `Show inbox filters` in Hushfeed settings > Inbox and takes a TikTok restart (#385).
+* `Hide voice comments` takes voice comments out of a comment thread, replies included, the way `Hide picture comments` does for pictures and stickers. Your own voice comments stay. It starts off and sits under `Hide picture comments` in Hushfeed settings > Comments.
+* `Also filter it` follows up a tap on the Not interested button. A short list offers the video's creator, its sound and up to three of its hashtags, and the one you pick goes on the feed filter's own list, so those videos stay gone even after TikTok forgets the feedback. Undo on the banner takes it back off. Cancel just closes the list, and the feedback still goes to TikTok. The sound is offered only while `Hide videos with blocked sounds` is on. It starts off and sits under `Show the Not interested button` in Hushfeed settings > Feed screen.
 * A hashtag on a word list now hides only that tag. `#cat` used to hide `#cats` and `#catholic` too, and now it leaves them alone, which is what you'd expect from a tag. Write `cat` without the # to catch every word that has it. Tags written together, like `#fyp#cat`, still count one by one. The Turkish dotted and dotless i and the Greek final sigma now match on word lists and blocked sound names however they're typed, and the keycap emoji no longer counts as a hashtag.
-* `Search Liked and Favorites grids` puts a Search button at the top of the Liked and Favorites tabs. Type a word from a caption, a creator's name or a sound and the grid shows only the loaded videos that have it, in any case, with a count of how many match. While a search is on, the grid keeps loading on its own so it looks past the first screen. Clear brings the whole grid back in its sort order. Turning the switch off (or Pause) clears the search too, so turning it back on shows the whole grid with its Search button. It starts off and sits under `Jump to a date on Liked grids` in Adrmodtt settings > Feed screen.
-* `Fold long comments` cuts a long comment down to its first 4 lines with "more" at the end, and a tap on more opens the rest right in that row. Replies and the creator's comments fold the same way. `Fold after` sets how many lines show, from 1 to 20. It starts off and sits under `Links in comments open` in Adrmodtt settings > Comments.
-* `Pause before the feed` puts a short countdown in front of For You the first time it opens after TikTok starts or comes back from the background. Continue lights up when the count ends, and Leave TikTok sends the app away instead. Messages, profiles and search open without it, and a trip to messages doesn't start the count over. It's in seconds (0 to 60), starts at 0 (off) and sits under `Don't start the first video` in Adrmodtt settings > Screen time. Making it shorter waits a day when `Wait a day to loosen the budget` is on, like the budget's own numbers.
+* `Search Liked and Favorites grids` puts a Search button at the top of the Liked and Favorites tabs. Type a word from a caption, a creator's name or a sound and the grid shows only the loaded videos that have it, in any case, with a count of how many match. While a search is on, the grid keeps loading on its own so it looks past the first screen. Clear brings the whole grid back in its sort order. Turning the switch off (or Pause) clears the search too, so turning it back on shows the whole grid with its Search button. It starts off and sits under `Jump to a date on Liked grids` in Hushfeed settings > Feed screen.
+* `Fold long comments` cuts a long comment down to its first 4 lines with "more" at the end, and a tap on more opens the rest right in that row. Replies and the creator's comments fold the same way. `Fold after` sets how many lines show, from 1 to 20. It starts off and sits under `Links in comments open` in Hushfeed settings > Comments.
+* `Pause before the feed` puts a short countdown in front of For You the first time it opens after TikTok starts or comes back from the background. Continue lights up when the count ends, and Leave TikTok sends the app away instead. Messages, profiles and search open without it, and a trip to messages doesn't start the count over. It's in seconds (0 to 60), starts at 0 (off) and sits under `Don't start the first video` in Hushfeed settings > Screen time. Making it shorter waits a day when `Wait a day to loosen the budget` is on, like the budget's own numbers.
 * `Blur the video behind the bar` shows the video in the glass pill again on TikTok 47.7.3. The player now draws a smaller picture than the space it fills on screen, and the blur asked for a part of it that didn't exist, so every read failed and the pill stayed plain glass. LIVE previews in For You are found again too, since the LIVE player now builds its picture layer on its own (#259).
-* With `See-through bottom bar` or `See-through status bar` on, a video no longer shrinks for a moment and grows back right after you swipe to it. As each video starts TikTok puts the picture back to its own size, and for a moment lays the player out a little shorter, and Adrmodtt now fills the picture again for the player's real size before each frame is shown (#390).
-* Saving works again behind a proxy app whose fake-IP mode answers with an IPv6 address from its own private range, like mihomo's `fdfe:dcba:9876::/64`. Adrmodtt only knew the narrower fc00::/18 range, so every video and photo save stopped with "Media URL resolves to a non-public address". Any private IPv6 range a fake-IP proxy hands out counts now, and when a save is still turned down for a local address, the message names the range instead of saying nothing (#387).
+* With `See-through bottom bar` or `See-through status bar` on, a video no longer shrinks for a moment and grows back right after you swipe to it. As each video starts TikTok puts the picture back to its own size, and for a moment lays the player out a little shorter, and Hushfeed now fills the picture again for the player's real size before each frame is shown (#390).
+* Saving works again behind a proxy app whose fake-IP mode answers with an IPv6 address from its own private range, like mihomo's `fdfe:dcba:9876::/64`. Hushfeed only knew the narrower fc00::/18 range, so every video and photo save stopped with "Media URL resolves to a non-public address". Any private IPv6 range a fake-IP proxy hands out counts now, and when a save is still turned down for a local address, the message names the range instead of saying nothing (#387).
 * A comment row could show the translated text of the comment it held before. TikTok reuses rows as you scroll, and a row it reused for a picture or sticker comment kept listening for the old comment's translation, so a translation landing for that comment afterwards (from `Auto translate comments`, say) showed up in the wrong row until you scrolled. A row now stops listening for its old comment as soon as it gets a new one. With `Auto translate comments` on, a row could also keep the other video's comment when you opened one video's comments right after another's, because the translation request went out while TikTok was still filling the row in. It now waits until the row is done (#383).
 * With `Hide unpersonalized For You videos` on, a For You batch that's nothing but fill-in now keeps just its first video instead of all of them, so far fewer unpicked videos slip through while the feed still has somewhere to go. Thanks to @yokkkoso (#391).
 * A mouse wheel or touchpad scroll over the daily hold, the tap to start stop, the App lock screen, the Start page cover or the profile grid's sort hold no longer scrolls what's behind it. A hold too tall for the screen scrolls itself instead.
@@ -1046,7 +1046,7 @@
 * With `Let other apps play until a video starts` on, your music comes back about a quarter second after you leave a paused video for the inbox, a chat or a profile. It used to stay quiet for a second or two first (#283).
 * A bio handle with a period and a date stuck to it, like @john.doe11/30/24, stays plain text now. In 0.81.0 it linked only the part before the period, which opened a different account (#247).
 * With `Long-press Profile for Watch history` on, holding Profile opens Watch history again after you remove your second account. Before, the hold did nothing until TikTok rebuilt its tab bar (#341).
-* Adrmodtt adds less lag when a video opens from Search or Explore. The part that hides buttons on videos rebuilt its whole lookup list on every screen layout while the page opened, and now builds it once. With `Playback quality` set, each video's addresses get checked once too, instead of again in every place the player asks (#344).
+* Hushfeed adds less lag when a video opens from Search or Explore. The part that hides buttons on videos rebuilt its whole lookup list on every screen layout while the page opened, and now builds it once. With `Playback quality` set, each video's addresses get checked once too, instead of again in every place the player asks (#344).
 * LIVE Auto tap taps the host's side of the stream now. In a battle or a room with guests it used to tap near the middle, hit the other creator's half and open their profile card, which stopped it after a second. If a tap still opens a card, the next start in that room skips that spot (#335).
 * With `LIVE recording source` set to Screen, a recording keeps going after you allow it. Android's permission screen made TikTok think you were leaving the room, so TikTok shrank the LIVE into its own picture-in-picture window and the recording stopped a few seconds in.
 * On some phones the screen blinked each time a video slid under the bar with `See-through bottom bar` on. The new `Stop the blink under the bar` switch under it has TikTok draw the video inside its own window instead of on a separate layer, which those phones were dropping for a frame. It starts off and takes a TikTok restart (#232).
@@ -1059,11 +1059,11 @@
 * With `AMOLED dark theme` on, the X that closes the comments no longer sits on a gray circle. The circle takes the AMOLED color now, along with other buttons and rows on TikTok's sheets drawn in that same gray. Turning off `AMOLED dark mode` brings the gray back (#371).
 * With `Dark LIVE panels in dark mode` on, the names in a LIVE's moderator settings and its muted and blocked lists read white on the dark sheet. They came out dark gray before. The "Support this LIVE" bubble over the gift button keeps its dark text on white too, where it had turned white on white (#362).
 * `Remove creation tools` keeps the camera's face model and the effect editor library now, so face effects, Retouch and All effects work with it in. It still takes out the two big effects engine libraries TikTok doesn't load for any of that, about 45 MB, on the APK and on the bundle alike (#285).
-* The Suggested accounts heading in the Inbox lines its title and info icon up with `Clear all` again. Adrmodtt's taller Clear all button had pushed them up above it (#358).
+* The Suggested accounts heading in the Inbox lines its title and info icon up with `Clear all` again. Hushfeed's taller Clear all button had pushed them up above it (#358).
 * With `Compact comment header` on, the translate and close buttons no longer sit on top of the first comment. TikTok 47.7.2 moved them out of the header into their own row, so they stayed behind when the header went away. They're hidden along with the rest of the header now (#358).
 * Profiles with their own stickers show the Stickers tab again on TikTok 47.7.3, and tapping it opens their sticker sets and video stickers instead of a "Something went wrong" page (#214).
 * With `Dark LIVE panels in dark mode` on, Video quality under a LIVE's Share menu is dark all the way through. Its sheet went dark before, but the list of qualities sat on a white card with dark text, and its close X was nearly black on black (#168).
-* The install steps now say to patch TikTok with Adrmodtt's patches alone, since another source picked beside it can add to the memory patching needs. They also say what fit in tests with the 1 GB a 32-bit Manager can give the patcher. Simple mode's patches did, and so did every patch at once except with `AMOLED dark theme` and `Region spoof` both on, so turn on only one of them there (#339, #252).
+* The install steps now say to patch TikTok with Hushfeed's patches alone, since another source picked beside it can add to the memory patching needs. They also say what fit in tests with the 1 GB a 32-bit Manager can give the patcher. Simple mode's patches did, and so did every patch at once except with `AMOLED dark theme` and `Region spoof` both on, so turn on only one of them there (#339, #252).
 * Patching with Simple mode's patches needs less memory. `Allow screenshots and Circle to Search` no longer rewrites the spots in TikTok that only keep the screen on or go full screen, which is about half the ones it touched. On 47.7.3 that's 1324 classes rebuilt instead of 1460, and patching now finishes with 832 MB where it used to need 896 MB (#339).
 * Patching with Simple mode's patches needs less memory again. `Turn off haptics` no longer rewrites the 443 spots where TikTok gives a view a long-press action. It quiets the long-press buzz from TikTok's screens instead, while your finger is down, and text fields keep their selection buzz. On 47.7.3 that's 1057 classes rebuilt instead of 1324, and patching finishes with 768 MB (#339).
 * With a color picked in `AMOLED dark theme`, a LIVE room's comment bar, its emoji picker and the boxes behind the picker's send and delete buttons take that color under `Dark LIVE panels in dark mode`. They used to stay TikTok's own dark gray, so a tinted theme showed two shades there. With the default black they look the same as before (#329).
@@ -1074,22 +1074,22 @@
 * Blocking a LIVE host with `Block this creator` and swiping to the next room before the block went through no longer closes the room you moved to.
 * TalkBack reads the sort button on a profile, Liked or sound grid as a button and says the order it's on, like "Sort this grid: Original order". It only said "Sort this grid" before. The count that shows while a sorted grid loads reads as "30 videos" now, where it was a bare number.
 * On a phone set to Arabic or another right-to-left language, the button rows in What's new, the sticker sheet and the Feature Gate Lab run right to left now. The gaps inside the search box, a recent search, the status card and the notices are mirrored to match. In the Lab, a gate's title no longer runs into its value and `Apply overrides` keeps some space from its switch, whichever way the screen reads.
-* On a right-to-left phone, a setting's description now sits under its name on the icon's side, and a section's heading starts on that side too. Adrmodtt's text is English, so those lines used to start at the far left, across the row from the name.
+* On a right-to-left phone, a setting's description now sits under its name on the icon's side, and a section's heading starts on that side too. Hushfeed's text is English, so those lines used to start at the far left, across the row from the name.
 * `Hide the LIVE button` now shows the restart button when you flip it, like the search and side menu switches. Turned off, the LIVE button stayed missing with nothing telling you it needed a restart.
 * If you left a video cleared with `Keep Clear display across videos` on, the first video after you reopen TikTok clears too, instead of keeping its buttons. Its tabs and buttons also stay hidden while TikTok gets ready to clear it, so they don't flash up first.
-* With `Hide CAPTCHA popups` on, tapping hearts in a LIVE no longer hides TikTok's check. It shows, the same as it does for a save or a gift, because a hidden check left the hearts on screen while TikTok counted none of them. When TikTok turns your taps down, Adrmodtt says so once, the way it does for a video like (#380).
+* With `Hide CAPTCHA popups` on, tapping hearts in a LIVE no longer hides TikTok's check. It shows, the same as it does for a save or a gift, because a hidden check left the hearts on screen while TikTok counted none of them. When TikTok turns your taps down, Hushfeed says so once, the way it does for a video like (#380).
 * The sort button and the jump buttons on profile, Liked and sound grids sit on a darker backdrop, so their words read over a white or busy thumbnail (#378).
-* The hold speed bubble follows your phone's font size now, in both the pill and the round dial. With large text on, the speed used to stay small while everything else in Adrmodtt grew. The whole bubble grows with it, so the padlock and the dots keep their room.
+* The hold speed bubble follows your phone's font size now, in both the pill and the round dial. With large text on, the speed used to stay small while everything else in Hushfeed grew. The whole bubble grows with it, so the padlock and the dots keep their room.
 * With `Open TikTok on` set to Inbox, Profile or another tab, TalkBack can't land on the For You feed hidden under the start screen while TikTok opens.
 * Restoring a settings backup, resetting settings or undoing either one now updates the feed's text size and color, the commenter names, a searched Liked or Favorites grid, the buttons on the video, feed mute, the comment search box and kept captions right away, the same as flipping those switches by hand. A grid you'd searched stayed narrowed after a restore turned `Search Liked and Favorites grids` off. If one of those can't redraw, the rest still do.
-* A switch your patch options turned on now works from the first launch, including the privacy and speed switches TikTok reads before Adrmodtt's settings load. Those early reads treated them as off until you'd flipped them yourself.
+* A switch your patch options turned on now works from the first launch, including the privacy and speed switches TikTok reads before Hushfeed's settings load. Those early reads treated them as off until you'd flipped them yourself.
 * `Included diagnostics` shows the choice a restored backup brought back. A saved choice it doesn't know now includes everything, where it used to export an empty log.
-* When `Turn back on` can't save, it says "Couldn't save the change. Try again." instead of acting like Adrmodtt came back on.
+* When `Turn back on` can't save, it says "Couldn't save the change. Try again." instead of acting like Hushfeed came back on.
 * Shared diagnostics leave out email addresses, phone numbers, account names and your proxy's address. Phone numbers written with spaces, dashes or brackets go too, and so does a nickname of several words or the name in front of your proxy's or router's address. A name with a smiley, an apostrophe or a comma in it is left out whole, and so is one written after a folder path. A time zone like +1000 next to a log's timestamp stays, since it isn't a phone number. A value that starts on the next line of a logged message goes too, along with any password or token written inside it, and a stack trace under an empty field stays readable. Details logged after a video's id, like its place in the feed, stay readable too. Text inside logged JSON, even JSON quoted inside other JSON, is now read like any other text, so a name or number tucked in there goes the same way. Version numbers like 4.12.0.1 and stack trace lines from Scala code stay readable.
 * Opening a video from a sorted or searched Liked grid, or from your sorted private videos, now swipes in the grid's order, and a search plays its matches first. Those two grids have a tap handler of their own, so their video page kept TikTok's order while your posts followed the sort (#180).
 * On TikTok 47.7.3 the Favorites tab gets its sort button, position rail and Search button. TikTok tucks that grid inside an extra container there, so none of them showed up, and they now sit just under the Posts and Collections row (#180).
 * A background job that fails, like the media cache's start-up cleanup, now shows up in the diagnostics log. Before, nothing recorded it.
-* On the light theme, the shine that runs across the Adrmodtt settings title no longer washes the letters out. It's softer there now, so the title stays readable while it passes.
+* On the light theme, the shine that runs across the Hushfeed settings title no longer washes the letters out. It's softer there now, so the title stays readable while it passes.
 * TalkBack doesn't stop on the screen that holds the feed as a whole anymore. It used to read everything on it a second time and offer to activate it, which did nothing. The title, the countdown and both buttons are still read one by one.
 * Tab on a keyboard or d-pad can't wander into the feed behind the daily hold anymore. It used to move from the hold into the video and the like and comment buttons underneath. Now it goes between the hold's buttons and the tabs along the bottom, which TalkBack can reach again too.
 * With the feed lock on, coming back to TikTok no longer puts the "Tap to start the feed" layer on top of the lock screen. It took the first tap there, which could start a video behind the lock.
@@ -1097,18 +1097,18 @@
 
 ## 0.81.0 (2026-11-05)
 
-* Adrmodtt now supports TikTok 47.7.2, and only that one. 47.6.3 isn't supported anymore. Grab the 47.7.2 bundle or APK from APKMirror and patch it with the same signing key, so your login and settings carry over.
+* Hushfeed now supports TikTok 47.7.2, and only that one. 47.6.3 isn't supported anymore. Grab the 47.7.2 bundle or APK from APKMirror and patch it with the same signing key, so your login and settings carry over.
 * On the 47.7.2 bundle (the `.apkm`), `Remove creation tools` leaves TikTok's files alone. That bundle doesn't ship the effects libraries it takes out, and emptying the face model by itself would break face effects again. `Block P2P video relay` has nothing to remove there either, since the bundle leaves the relay out. Both still work as before on the APK.
 * With `Save photo posts as a video` on, a photo story saves as one MP4 with its sound, running about as long as it does in TikTok. Before, its save kept the photos and left the sound out (#327).
-* `Keep the next videos in full screen` fixes full screen stopping dead on most pages. TikTok opens it with only the video you were on, so there was nothing to swipe to and it couldn't move on by itself. With the switch on, the videos after it come along. It starts off, and it lives in Adrmodtt settings > Playback (#286).
-* `Keep my own watch history` lists the videos you watch on this phone with who posted them and their captions, in Adrmodtt settings > Feed filter. `My watch history` searches the list and a tap opens the video again. It starts off and stays on your phone (#172).
-* `Long press on For You opens my watch history` makes that long press show your watch history over the feed instead of opening Adrmodtt settings. The list has an `Open Adrmodtt settings` button, and TalkBack's action on For You still opens the settings. It starts off, and it sits under `Keep my own watch history` (#172).
+* `Keep the next videos in full screen` fixes full screen stopping dead on most pages. TikTok opens it with only the video you were on, so there was nothing to swipe to and it couldn't move on by itself. With the switch on, the videos after it come along. It starts off, and it lives in Hushfeed settings > Playback (#286).
+* `Keep my own watch history` lists the videos you watch on this phone with who posted them and their captions, in Hushfeed settings > Feed filter. `My watch history` searches the list and a tap opens the video again. It starts off and stays on your phone (#172).
+* `Long press on For You opens my watch history` makes that long press show your watch history over the feed instead of opening Hushfeed settings. The list has an `Open Hushfeed settings` button, and TalkBack's action on For You still opens the settings. It starts off, and it sits under `Keep my own watch history` (#172).
 * A new `Time zone` row under Region lets you type a zone like Europe/Belgrade to use in place of the country's. Daylight saving follows by itself, and leaving it empty keeps the country's zone (#198).
-* Ghost mode has a switch for each thing it holds back now. `Hide story views`, `Hide profile visits` and `Hide typing` sit under it in Adrmodtt settings > Privacy, so you can let one of them through and keep the rest hidden. They all start on, which keeps Ghost mode working the way it did.
-* `Hide read receipts` keeps the "seen" mark off the chats you open, so the other person doesn't see that you've read their message. It starts off, and it lives in Adrmodtt settings > Inbox. Thanks to @maayan080 (#295).
+* Ghost mode has a switch for each thing it holds back now. `Hide story views`, `Hide profile visits` and `Hide typing` sit under it in Hushfeed settings > Privacy, so you can let one of them through and keep the rest hidden. They all start on, which keeps Ghost mode working the way it did.
+* `Hide read receipts` keeps the "seen" mark off the chats you open, so the other person doesn't see that you've read their message. It starts off, and it lives in Hushfeed settings > Inbox. Thanks to @maayan080 (#295).
 * The settings screen and What's new now come in Vietnamese. Thanks to @hautv404 (#298, #306).
-* `Show inbox filters` in Adrmodtt settings > Inbox puts TikTok's Main, Requests, Unread and Starred tabs above your chats on any account. TikTok used to show them to creator accounts only (#331).
-* `Rebuild message search` in Adrmodtt settings > Inbox clears TikTok's message search and indexes every message saved on your phone again, so older messages show up in results. It keeps going even after you close search (#331).
+* `Show inbox filters` in Hushfeed settings > Inbox puts TikTok's Main, Requests, Unread and Starred tabs above your chats on any account. TikTok used to show them to creator accounts only (#331).
+* `Rebuild message search` in Hushfeed settings > Inbox clears TikTok's message search and indexes every message saved on your phone again, so older messages show up in results. It keeps going even after you close search (#331).
 * The LIVE record button hides along with everything else when you turn on TikTok's LIVE Clear screen, and it comes back when you turn it off. A recording that's running keeps going. Thanks to @Hiiva (#297).
 * A LIVE recording keeps going while the same LIVE plays in Android's picture-in-picture window, and when you come back to it. Closing the window, leaving or moving to another LIVE stops and saves the file. A recording of the screen still stops when you leave. Thanks to @Hiiva (#324, #337).
 * `Copy bio and IDs` has a `Copy name` button now, so a profile's share sheet copies the display name as well as the username. Buttons that don't fit move down to a second line instead of running off the sheet (#303).
@@ -1118,37 +1118,37 @@
 * With `Slide to change the hold speed` on, the bubble's padlock shows whether the video is locked, and letting go on a new speed while it's locked locks that speed.
 * `Hide speed messages` leaves out TikTok's message when you pick a speed from the menu, or lock or unlock one with a hold. It starts off, and it's under Playback.
 * `Hide the All button on Following` takes the All button off the end of the story row on Following, and `Hide the Create circle in story rows` takes the Create circle off that row and the Inbox's. The stories stay, and both start off under Feed screen.
-* `Hide like counts on comments` takes the number off the heart on each comment, and `Hide the thumbs down on comments` takes the thumbs down off. The heart still works. Both start off, and they're in Adrmodtt settings > Comments.
+* `Hide like counts on comments` takes the number off the heart on each comment, and `Hide the thumbs down on comments` takes the thumbs down off. The heart still works. Both start off, and they're in Hushfeed settings > Comments.
 * `Video text color` and `Backdrop behind video text` under Feed screen color the description, the creator's name and the post date on videos, and can put a see-through band behind them.
 * `Hide the repost chip` under Feed screen takes out the small bar above the progress bar that says someone you follow reposted the video, or asks you to repost it.
-* Adrmodtt settings wear TikTok's colors. Its red marks switches and buttons, its cyan marks headings and icons, and every color was checked so text stays easy to read in the dark and the light look. Switches are rounded squares now instead of pills, with the knob sitting inside the track so it stands out from the card in both looks.
-* The main settings page opens on Adrmodtt's icon, name and version, centered above the rows. The bar at the top names the page only once that header scrolls away, and it says Search settings while you're typing a search.
+* Hushfeed settings wear TikTok's colors. Its red marks switches and buttons, its cyan marks headings and icons, and every color was checked so text stays easy to read in the dark and the light look. Switches are rounded squares now instead of pills, with the knob sitting inside the track so it stands out from the card in both looks.
+* The main settings page opens on Hushfeed's icon, name and version, centered above the rows. The bar at the top names the page only once that header scrolls away, and it says Search settings while you're typing a search.
 * The main settings page lists its categories as full-width rows. Open one and its settings sit on a single rounded card, split up by small capital headings. Each row starts with an icon, and an arrow at the end marks the rows that open something. Long names wrap onto another line instead of getting cut off or split in the middle of a word, even with large text.
 * Settings dialogs match the settings page now. The panel has rounded corners and a thin outline, and a long title wraps instead of getting cut off. Choices are rounded rows, and the one you picked is tinted. Buttons are outlined and big enough to hit easily. Text boxes get a rounded frame that turns red while you type, and the dialog makes room for the keyboard instead of sliding under it. On the dark theme, the tick in a checked box is easier to see.
 * A row under the search switches the main settings page between categories and one long list with every category open, and it keeps your choice for next time. The restart button looks like a button now, with an arrow and an outline, and it lines up with the search and the cards under it.
 * When your daily budget runs out, the title on the screen that holds the feed moves through the same cyan and red as the settings and the App lock screen.
 * `Long-press Inbox for read receipts` makes a long press on the Inbox tab turn `Hide read receipts` on or off, and a short message says which. A tap on Inbox still opens it. It starts off, and it sits under Feed tab navigation (#333).
 * `Compact long-press menu everywhere` keeps TikTok's small share sheet on a long press, For You included, for people who like it better than the full menu. It beats `Full long-press menu on a creator's videos` and `Full long-press menu in search results` if you turn them all on, and it starts off. It needs `Long press` on TikTok default (#334).
-* `Hide mini dramas`, `Hide Series` and `Hide inserted cards` now also keep the full-screen "Trending free dramas on PineDrama" card from showing up between drama episodes. TikTok asks its server for that card as it plays a series, and Adrmodtt makes it skip the ask, so nothing comes back to hide (#286).
+* `Hide mini dramas`, `Hide Series` and `Hide inserted cards` now also keep the full-screen "Trending free dramas on PineDrama" card from showing up between drama episodes. TikTok asks its server for that card as it plays a series, and Hushfeed makes it skip the ask, so nothing comes back to hide (#286).
 * `Hide TikTok Shop` also takes away the "Find" bar some videos show along the bottom, the shopping search for something in the video. Thanks to @OldManJenkins12 (#271).
-* `Hide streak pop-ups` stops the streak alert that slides in over TikTok and the streak message it drops into a chat. `Hide message streaks` still handles the button. It starts off, and it's in Adrmodtt settings > Inbox (#331).
-* `Search instead of Home` turns the Home tab into a search button. Its icon and name say Search and a tap opens TikTok's search. TikTok then opens on Inbox, or on Profile when Inbox is hidden, so the feed doesn't start playing the moment you open the app. It starts off, and it's in Adrmodtt settings > Feed tabs (#338).
+* `Hide streak pop-ups` stops the streak alert that slides in over TikTok and the streak message it drops into a chat. `Hide message streaks` still handles the button. It starts off, and it's in Hushfeed settings > Inbox (#331).
+* `Search instead of Home` turns the Home tab into a search button. Its icon and name say Search and a tap opens TikTok's search. TikTok then opens on Inbox, or on Profile when Inbox is hidden, so the feed doesn't start playing the moment you open the app. It starts off, and it's in Hushfeed settings > Feed tabs (#338).
 * `Show only the search bar on Discover` keeps the search box on the Discover tab and takes away the hashtags, banners and tabs under it (#338).
 * `Open TikTok on` has a Discover choice for phones whose bottom bar has a Discover tab. On a bar without one, TikTok opens where it normally would (#338).
 * `Sort loaded videos on sound pages` sorts the videos a sound's page has loaded, with the same orders as profile grids. Open a video from there and swiping up follows that order too. It starts off, and other kinds of pages keep TikTok's order (#180).
 * `Hold speed bubble style` picks how the speed shows while you slide during a hold: the pill you know, or a small round dial with a ring that fills as the speed goes up. The dial comes from OmerKurdi79's fork (#248).
 * `Hold speed slide direction` lets the hold speed slide go up and down. Slide up for faster and down for slower, and a slide to the side locks the speed, so a hold near the edge of the screen still reaches every speed. It starts on Sideways and sits under Playback. The idea comes from OmerKurdi79's dev2 build (#248).
 * `Block author button` works inside LIVE rooms too. The button sits under the record button and the Auto tap button, and when the room or the Discover LIVE panel puts something in their spot, all three move down together and never cover each other. A tap blocks the host and closes the room, and the screen you land on offers Unblock for a couple of seconds, like it does in the feed. It hides along with the rest when LIVE Clear screen is on, while you record the room's screen so it isn't in the video, and while the LIVE plays in the picture-in-picture window (#138).
-* `Auto tap in LIVE rooms` adds an Auto tap button to LIVE rooms. Tap it and it taps the stream at a steady pace until you tap it again, leave or swipe to another room, leave TikTok or lock the screen. `Auto tap speed` picks 2, 4, 6 or 8 taps a second. The button sits right under the record button, keeps tapping but stays out of sight while you record the room's screen, and it starts off. It's in Adrmodtt settings > Playback (#335).
-* `Offer Audio only in LIVE quality` adds Audio only to a LIVE room's Video quality list when the room sends its sound on its own. Pick it and the room keeps playing the sound without downloading the picture, so you can record a LIVE without paying for the video twice. Record still saves the full video from the stream. With `LIVE recording source` set to the screen, Record asks you to pick a video quality first, since the screen would only show a still picture. It only lasts for that room, and the next LIVE opens at the last picture quality you picked. It starts off, and it lives in Adrmodtt settings > Playback. Thanks to @Ahmed-Razo0r (#265).
-* The new `Account cleanup` patch adds `Remove all reposts`, `Remove all likes` and `Clear Favorites` to Adrmodtt settings > Privacy. Each one counts down so you can cancel, then takes things off your account one at a time with a short pause between them, and shows how many it removed. `Clear Favorites` also clears the saved videos TikTok shows as unavailable because they were deleted (#332).
-* Adrmodtt builds on Morphe patcher 2.2.0 now, so it needs Morphe Manager 2.4.0 or newer, or morphe-desktop 2.0.0 on a computer. Older Managers refuse the bundle.
+* `Auto tap in LIVE rooms` adds an Auto tap button to LIVE rooms. Tap it and it taps the stream at a steady pace until you tap it again, leave or swipe to another room, leave TikTok or lock the screen. `Auto tap speed` picks 2, 4, 6 or 8 taps a second. The button sits right under the record button, keeps tapping but stays out of sight while you record the room's screen, and it starts off. It's in Hushfeed settings > Playback (#335).
+* `Offer Audio only in LIVE quality` adds Audio only to a LIVE room's Video quality list when the room sends its sound on its own. Pick it and the room keeps playing the sound without downloading the picture, so you can record a LIVE without paying for the video twice. Record still saves the full video from the stream. With `LIVE recording source` set to the screen, Record asks you to pick a video quality first, since the screen would only show a still picture. It only lasts for that room, and the next LIVE opens at the last picture quality you picked. It starts off, and it lives in Hushfeed settings > Playback. Thanks to @Ahmed-Razo0r (#265).
+* The new `Account cleanup` patch adds `Remove all reposts`, `Remove all likes` and `Clear Favorites` to Hushfeed settings > Privacy. Each one counts down so you can cancel, then takes things off your account one at a time with a short pause between them, and shows how many it removed. `Clear Favorites` also clears the saved videos TikTok shows as unavailable because they were deleted (#332).
+* Hushfeed builds on Morphe patcher 2.2.0 now, so it needs Morphe Manager 2.4.0 or newer, or morphe-desktop 2.0.0 on a computer. Older Managers refuse the bundle.
 * Turning off `Long-press Profile for Watch history` gives the Profile tab its account switcher back. On some phones holding Profile did nothing at all once the switch was off (#341).
 * Screen recordings of a LIVE no longer stop short with "Recording stopped early". When the picture barely moved, a small frame looked damaged to the step that checks the recording before saving it, so the saved video ended at that frame, often a few seconds in (#37).
 * The sound in a screen recording of a LIVE no longer cuts out early or drifts away from the picture when the phone is busy. Android throws away sound an app doesn't pick up within about a second, and the recorder ran at background priority, so a busy phone kept it waiting longer than that. Now the sound is picked up on its own thread as it arrives, and the recorder runs at normal priority while it records, which also keeps the picture from skipping (#37).
-* For You no longer freezes after a swipe with the first video's sound still playing and the next video stuck on its cover. On some starts TikTok never told the For You page it was on screen, so its videos never started. Now Adrmodtt notices a For You feed that's in front but was never shown and shows it to TikTok, the way a tap on Home would. It doesn't depend on `Feed tab navigation`, and a feed that plays normally is left alone.
-* `Hide message streaks` takes the streak button off chats, the share panel, Friends and stories, and the streak reminder off your chat list. Before, it hid nothing, since TikTok no longer asks the spot Adrmodtt was answering.
-* Saves work again after one that was cut off while Adrmodtt was writing its first record of files still to be published. That half-written record used to count as damaged, and every save after it failed. Now it's thrown away, since nothing was published under it, and the next save goes through.
+* For You no longer freezes after a swipe with the first video's sound still playing and the next video stuck on its cover. On some starts TikTok never told the For You page it was on screen, so its videos never started. Now Hushfeed notices a For You feed that's in front but was never shown and shows it to TikTok, the way a tap on Home would. It doesn't depend on `Feed tab navigation`, and a feed that plays normally is left alone.
+* `Hide message streaks` takes the streak button off chats, the share panel, Friends and stories, and the streak reminder off your chat list. Before, it hid nothing, since TikTok no longer asks the spot Hushfeed was answering.
+* Saves work again after one that was cut off while Hushfeed was writing its first record of files still to be published. That half-written record used to count as damaged, and every save after it failed. Now it's thrown away, since nothing was published under it, and the next save goes through.
 * A save that runs TikTok out of memory while it copies the file ends as a failed save. Before, the error got past the save and took TikTok down with it.
 * With `Send TikTok through a proxy` set up with a password, the relay that signs in for TikTok turns down a site name with a line break or a space in it instead of passing it to the proxy, and it sends an IPv6 address the way a proxy expects it, in square brackets (#304).
 * When Feature Gate Lab can't read TikTok's values, the message on screen no longer carries the error's technical text. That goes to the log, and the screen keeps to what to do next.
@@ -1174,12 +1174,12 @@
 * `Network proxy` no longer says a working proxy is down because one website behind it failed. It asks the proxy first, and gives a slow proxy a second try. A wrong password gets its own message.
 * `Speed menu choices` and the offline video limit no longer ask you to restart TikTok twice in a row when the settings are in another language.
 * `Network proxy` with a user name and password keeps working when Android won't give TikTok another thread. The connection that didn't get one is dropped and TikTok tries it again. Before, that could close TikTok outright.
-* A Adrmodtt dialog that's still open when TikTok closes the screen under it closes along with that screen now. Before, it hung on to the screen after it was gone.
+* A Hushfeed dialog that's still open when TikTok closes the screen under it closes along with that screen now. Before, it hung on to the screen after it was gone.
 * The hold that covers the feed scrolls when it doesn't fit, like at Android's largest text and display sizes or in split screen, so you can always get to the buttons at the bottom. They used to get squeezed off the bottom with no way to reach them, and now the text fades at an edge when there's more past it.
-* Your recent settings searches stay put while Adrmodtt is paused. The list used to come up empty, and the next search you sent wiped out the ones before it.
-* Comments in your own language get Adrmodtt's comment controls again. Since TikTok 47.5.3 only the comments TikTok offered to translate got them, so on most rows `Thumbs down blocks the commenter` left TikTok's thumbs down alone. Now every row's thumbs down blocks, and `Hide like counts on comments` and `Hide the thumbs down on comments` reach every row, replies included.
-* The README's install steps point at the TikTok build Adrmodtt patches now. After v0.80.0 went out they still sent you to 47.5.3, which v0.80.0 doesn't patch.
-* The README's install steps say what to do where Morphe Manager runs as a 32-bit app. There it gives the patcher only 1 GB, which Adrmodtt fits in by itself but not with patches from several other sources beside it (#339). The README's patch count also includes `Account cleanup` now.
+* Your recent settings searches stay put while Hushfeed is paused. The list used to come up empty, and the next search you sent wiped out the ones before it.
+* Comments in your own language get Hushfeed's comment controls again. Since TikTok 47.5.3 only the comments TikTok offered to translate got them, so on most rows `Thumbs down blocks the commenter` left TikTok's thumbs down alone. Now every row's thumbs down blocks, and `Hide like counts on comments` and `Hide the thumbs down on comments` reach every row, replies included.
+* The README's install steps point at the TikTok build Hushfeed patches now. After v0.80.0 went out they still sent you to 47.5.3, which v0.80.0 doesn't patch.
+* The README's install steps say what to do where Morphe Manager runs as a 32-bit app. There it gives the patcher only 1 GB, which Hushfeed fits in by itself but not with patches from several other sources beside it (#339). The README's patch count also includes `Account cleanup` now.
 * `Keep the screen's refresh rate` says up front that TikTok doesn't ask for a rate on every phone. Where it doesn't, the switch has nothing to stop.
 * `Keep a streak going` finds a friend you enter by the name your Inbox shows for them, emoji and all, like "Lina 🌸". Until now a name like that was only looked for among group chats, so a one to one streak needed the @username. A group with the same name still wins, and two friends who share a name are left alone (#289).
 * `See-through bottom bar` shows the video behind the tabs again. TikTok 47.6.3 started nudging the video up a little, and since the picture grew from its middle, its bottom edge stopped short and a black strip sat under the tabs on every video.
@@ -1189,7 +1189,7 @@
 * Editing the release scripts no longer makes the saved patch audit results look out of date. They run after the APK is built, so they don't count as audit inputs anymore.
 * Running a release again after it stopped partway through its first step finishes that step now. It used to find the half-made edits, decide the release was already prepared and skip the commit. A walk that stops early can't be read through the walk before it anymore, and a failed repo description update stops the run instead of passing without a word.
 * What's new keeps a release in English when its translated notes were drafted against a different list than the English one, so no language shows its own, shorter set of changes.
-* When a fingerprint stops matching on a new TikTok build, `NearestMethodsReport` lists the three methods closest to it on each supported build, with the parts each one misses. Name the fingerprint in `ADRMODTT_NEAREST`. Pointing `ADRMODTT_NEAREST_FROM` at an older APK it still matches also scores each method by how much it looks like the one the fingerprint took there.
+* When a fingerprint stops matching on a new TikTok build, `NearestMethodsReport` lists the three methods closest to it on each supported build, with the parts each one misses. Name the fingerprint in `HUSHFEED_NEAREST`. Pointing `HUSHFEED_NEAREST_FROM` at an older APK it still matches also scores each method by how much it looks like the one the fingerprint took there.
 * Nine more TikTok lookups find their method faster while patching: the follow feed, the sticker rows, the photo slide fit and the profile menu. Each one now names a call, a field it reads, a type check or a cast that the patcher keeps an index of. Every one of them used to take 140 to 630 ms on 47.6.3, and now none is slow enough to show up in `--validate`.
 * Patching 47.6.3 spends about a second less looking for methods. The read receipts and clear display lookups now name a field they read or write. `Use system font` and `AMOLED dark theme` find the web page callbacks in one pass instead of two, and the tab badge dot is looked up inside its count's class rather than across the whole app.
 * Four more lookups find their method faster while patching 47.6.3: the hold gesture's touch listener, the DM sticker preview, the feed's long-press listeners and the Inbox pull refresh. Together they took 550 to 960 ms a run, and none of them is slow enough to show up in `--validate` now. The pull refresh is looked up only in the class that holds the manual refresh.
@@ -1200,23 +1200,23 @@
 * Four audit checks hold up better after the 47.6.3 run. The filtered count pill check waits until something has actually been filtered, and a quiet session comes out inconclusive instead of failing. Checks that open a video from a profile tap the grid's cover, since the first match was a wrapper that opened nothing. The Settings section check scrolls with slow drags, and a diagnostic report that's still arriving gets up to a minute.
 * The audit's `Automatic video advance` check swipes to a plain video of 3 to 40 seconds before it starts watching. It used to watch whatever came up after the restart, and a photo post, an ad or a video longer than its 45 second window left it inconclusive.
 * The audit's comment keyword filter check waits for a video with more than 100 comments. The 47.6.3 rerun picked one whose only comment was a GIF, so no word on the list had anything to match and the check failed without ever testing the filter.
-* An audit check can now name the patch options it needs. The Accent color check asks for a build patched with Blue and runs only on one, with its results in their own file, since on the default color the patch changes nothing a screenshot can judge. A default build lists it as not judged instead of leaving it in review. Custom launcher icon and Change app name got option checks too, and those read the patched APK without a phone. With the Black on white style the icon's background has to come out white and its note black, and with the name Hush the app and its launcher entry can't still say Adrmodtt.
+* An audit check can now name the patch options it needs. The Accent color check asks for a build patched with Blue and runs only on one, with its results in their own file, since on the default color the patch changes nothing a screenshot can judge. A default build lists it as not judged instead of leaving it in review. Custom launcher icon and Change app name got option checks too, and those read the patched APK without a phone. With the Black on white style the icon's background has to come out white and its note black, and with the name Hush the app and its launcher entry can't still say Hushfeed.
 * The patch audit has saved results for TikTok 47.6.3 now, from a full run on a Galaxy S22. 366 of its 381 checks pass and none fail. The other 15 wait on a case the run couldn't set up, like a floating promotion TikTok never served or a video with over 10,000 comments. A second build, patched with the Blue accent, the Black on white icon and the name Hush, passed all three of its option checks.
-* Changelog entries and release notes don't open with a "TikTok:" label anymore. Adrmodtt only patches TikTok, so the label repeated itself on every line, and Morphe Manager 2.3.0 shows a one-app source's whole list without it. The release scripts stopped adding it, and What's new reads the same as before.
+* Changelog entries and release notes don't open with a "TikTok:" label anymore. Hushfeed only patches TikTok, so the label repeated itself on every line, and Morphe Manager 2.3.0 shows a one-app source's whole list without it. The release scripts stopped adding it, and What's new reads the same as before.
 
 ## 0.80.0 (2026-11-01)
 
-* PineDrama moved to its own patch set, HushPine. Adrmodtt patches TikTok only from here on.
+* PineDrama moved to its own patch set, HushPine. Hushfeed patches TikTok only from here on.
 * TikTok 47.6.3 is the only supported build now. Get it from APKMirror and keep the same signing key so your login and settings carry over.
 * Hide the Clear display controls has a new switch that keeps the progress bar on screen, so you can still see and drag it (#237).
 * Double tap can like or unlike now. A double tap on a video you already liked takes the like back off (#248).
 * Slide left or right while you hold a video to step through your speed menu choices. It's off by default (#248).
 * Liked grids get their own sort, and the sort button on a Liked grid changes only that order (#180).
-* Every Adrmodtt title now shows TikTok's cyan and red in a slow moving gradient.
+* Every Hushfeed title now shows TikTok's cyan and red in a slow moving gradient.
 * The Calm feed preset is gone. Its filters are all still in Feed filter, and whatever it turned on stays on.
 * Double tap and Long press can open TikTok's search page, even with the feed search button hidden (#251).
 * A new switch folds the comment search box into a magnifier button at the top left (#254).
-* A new switch takes the Adrmodtt row out of TikTok's Settings and privacy. Press and hold For You to open the settings after that (#264).
+* A new switch takes the Hushfeed row out of TikTok's Settings and privacy. Press and hold For You to open the settings after that (#264).
 * An @username typed into someone's bio is a link now. Tap it and that profile opens (#247).
 * The main feed's bottom bar can be a floating glass pill, with a lens that slides across the tabs and new settings for blur, opacity, height and corners (#259).
 * Patches with settings have Morphe options that set their starting values, so a build can come with your switches already on. Thanks to @XEGARE (#256).
@@ -1226,14 +1226,14 @@
 * Settings search knows everyday names like autoplay, PiP and AI, and finds a choice row by any of its options.
 * Lock the feed at set times locks the feed by itself during the hours you pick, and the lock panel says when it opens again.
 * Save only on Wi-Fi keeps saves off mobile data. A save waits for Wi-Fi for up to 30 minutes, and you can cancel it from Downloads.
-* A new switch turns off Adrmodtt's Save media box for chat stickers (#274).
+* A new switch turns off Hushfeed's Save media box for chat stickers (#274).
 * Let other apps play until a video starts keeps another app's music going when you open TikTok or your messages, until a video plays (#283).
 * Keep unsent messages leaves a message someone unsends to you in the chat, with an optional mark. Thanks to @maayan080 (#291).
 * A new switch hides the Service+ row under LIVE previews, and the row no longer carries over from the LIVE before (#94).
 * With Latest first on Following on, Following loads 30 posts at a time, so fewer newer posts turn up after you've scrolled past (#226).
 * In a LIVE room, a long press on the profile card's bio, name or username copies it, and a copy mark copies the handle (#268).
 * Hide TikTok Shop also takes the shop buttons out from under captions (#271).
-* Custom launcher icon can give TikTok's notifications a sharp Adrmodtt H in the status bar (#114).
+* Custom launcher icon can give TikTok's notifications a sharp Hushfeed H in the status bar (#114).
 * Sound format has an MP3 choice, so saved sounds play anywhere, on every Android version (#273).
 * A new switch also hides the Back arrow beside the hidden search bar on opened videos (#251).
 * With Block author button on, LIVEs in For You get the block button too (#138).
@@ -1245,8 +1245,8 @@
 * Show when an account was made adds a Joined date under the @username on other people's profiles.
 * What's new comes in Simplified Chinese now.
 * The Feature Gate Lab has a restart button now, and TikTok opens back on the Lab afterwards.
-* Adrmodtt builds on Morphe patcher 2.1.0 now, so it needs Morphe Manager 2.3.0 or newer, or morphe-desktop 1.20.0 on a computer.
-* The patch bundle carries Morphe's bundle signature, so Manager can check that a later download really came from Adrmodtt.
+* Hushfeed builds on Morphe patcher 2.1.0 now, so it needs Morphe Manager 2.3.0 or newer, or morphe-desktop 1.20.0 on a computer.
+* The patch bundle carries Morphe's bundle signature, so Manager can check that a later download really came from Hushfeed.
 * A settings search result far down a page now opens right at its row.
 * With See-through bottom bar on, the Swipe up to skip line on suggested account cards sits above the tabs again (#261).
 * The floating tab pill is a little taller, so the Home icon and its name stay inside the highlight, and the progress line no longer rides on it (#259).
@@ -1271,7 +1271,7 @@
 * Hold a settings search switch to reveal and highlight its control in the main list (#248).
 * Startup checks record which player drew the first frame (#150).
 * Exporting a recovered recording is faster for large files.
-* Recovery Retry keeps the recording's original stop reason, and recovery dialogs follow Adrmodtt's theme.
+* Recovery Retry keeps the recording's original stop reason, and recovery dialogs follow Hushfeed's theme.
 * Screen recordings check storage as they run and keep recovery files until the saved copy is verified.
 * The first frames of a screen recording each keep their own timestamp while the sound starts.
 * Screen recordings keep their first video frames while the sound is starting up.
@@ -1294,7 +1294,7 @@
 * Recording a LIVE's screen no longer films the Record button, and the notification has a Stop button (#265).
 * Sign in without a passkey says what to do when TikTok's 2-step check asks only for a passkey (#102).
 * Remove creation tools now works on APKMirror's split bundle too, because TikTok 47.6.3's bundle carries the editor files again. The Create tab stops working, so leave it out if you make videos (#285).
-* When TikTok refuses a like, Adrmodtt shows the reason the first time each session (#269).
+* When TikTok refuses a like, Hushfeed shows the reason the first time each session (#269).
 * Videos you liked or saved stay on your Liked and Favorites grids, even with an ad mark (#269).
 * The Chinese message for a refused follow uses the right word now.
 * The floating tab pill blurs LIVE previews behind it too (#259).
@@ -1315,7 +1315,7 @@
 
 ## 0.79.0 (2026-10-24)
 
-* On PineDrama, Adrmodtt's settings now say to restart PineDrama instead of TikTok (#156).
+* On PineDrama, Hushfeed's settings now say to restart PineDrama instead of TikTok (#156).
 
 * A new Hide spam comments switch hides bot comments that push links, contacts or free followers. Your own comments and the creator's stay (#187).
 
@@ -1365,7 +1365,7 @@
 
 * The build moves to Gradle 9.8.2.
 
-* The README lists the parts of Adrmodtt's settings an add-on bundle can rely on.
+* The README lists the parts of Hushfeed's settings an add-on bundle can rely on.
 
 * What's new keeps only the newest releases and Full changelog has the rest, which makes the extension smaller.
 
@@ -1405,7 +1405,7 @@
 
 ## 0.78.0 (2026-10-22)
 
-* Adrmodtt moves to TikTok 47.5.3, and 47.4.3 is dropped. Patch the 47.5.3 APK with the same signing key and your login and settings stay. PineDrama stays on 47.4.3.
+* Hushfeed moves to TikTok 47.5.3, and 47.4.3 is dropped. Patch the 47.5.3 APK with the same signing key and your login and settings stay. PineDrama stays on 47.4.3.
 
 * Remove unused language packs now works on PineDrama 47.4.3 too.
 
@@ -1435,7 +1435,7 @@
 
 * With Log diagnostics on, each LIVE comment line names its room with a short code instead of the room id (#110).
 
-* Adrmodtt now needs Morphe Manager 2.0.0 or newer, or morphe-desktop 1.19.0 on a computer. Patching takes about half as long.
+* Hushfeed now needs Morphe Manager 2.0.0 or newer, or morphe-desktop 1.19.0 on a computer. Patching takes about half as long.
 
 * A new Hide Balance in the profile menu switch takes Balance out of the menu your profile's top right button opens (#194).
 
@@ -1457,7 +1457,7 @@
 
 * A new Long-press Profile for Watch history switch opens Watch history when you hold the Profile tab (#199).
 
-* In Simplified Chinese, Profile in Adrmodtt's settings now reads 个人主页 instead of "company profile".
+* In Simplified Chinese, Profile in Hushfeed's settings now reads 个人主页 instead of "company profile".
 
 * A new LIVE recording quality choice records LIVEs at the room's quality, the highest or the lowest (#203).
 
@@ -1507,7 +1507,7 @@
 
 * Use system font and Use an imported font now reach Activity center, Watch history and TikTok's other web pages (#7).
 
-* Adrmodtt's downloads work again behind a proxy app running in fake-IP mode, the way Clash, mihomo, sing-box and Xray often run (#145).
+* Hushfeed's downloads work again behind a proxy app running in fake-IP mode, the way Clash, mihomo, sing-box and Xray often run (#145).
 
 * Holding a verified account's profile picture saves it again.
 
@@ -1523,11 +1523,11 @@
 
 * Account facts shows an account's language again on TikTok 47.4.3, read from the account's own videos.
 
-* Copy the full link for short links stops waiting once you share to another app, so Android no longer says Adrmodtt pasted from your clipboard.
+* Copy the full link for short links stops waiting once you share to another app, so Android no longer says Hushfeed pasted from your clipboard.
 
 * With Show the time zone on, a language that has no short name for your zone writes it as GMT-4 instead of GMT-04:00, so the creator's name fits again.
 
-* Adrmodtt settings search results show a setting's new value when you change it from a result and come back.
+* Hushfeed settings search results show a setting's new value when you change it from a result and come back.
 
 * The Likes field in Own profile counts is translated now.
 
@@ -1545,7 +1545,7 @@
 
 ## 0.76.0 (2026-10-18)
 
-* Adrmodtt now supports TikTok 47.4.3, and only that one. Patch the 47.4.3 APK from APKMirror. PineDrama stays on 47.1.4.
+* Hushfeed now supports TikTok 47.4.3, and only that one. Patch the 47.4.3 APK from APKMirror. PineDrama stays on 47.1.4.
 
 * Show only mutual friends on the Friends tab goes by who reposted a video again, and the feed filters reach the Reposts list on the Friends tab too.
 
@@ -1573,17 +1573,17 @@
 
 * New device identity on the Privacy page wipes TikTok's data at the next restart so its servers hand out a new device ID. You'll be signed out, and PineDrama has it too.
 
-* Stopping a backup or export while the file app had it no longer counts as a Adrmodtt error, in PineDrama either.
+* Stopping a backup or export while the file app had it no longer counts as a Hushfeed error, in PineDrama either.
 
 * Feature Gate Lab's Import loaded values takes a real export again, and an unpacked .gz file too.
 
-* When Feature Gate Lab turns something down and says why, that's no longer logged as a Adrmodtt error.
+* When Feature Gate Lab turns something down and says why, that's no longer logged as a Hushfeed error.
 
 * Remove unused language packs skips a language TikTok doesn't have instead of stopping the whole patch run (#196).
 
 * Report a problem leaves the What went wrong box empty and shows the prompts as a hint (#197, #201).
 
-* Photo posts Adrmodtt saves now count for Check for already-saved videos and get the mark from Mark saved videos (#197).
+* Photo posts Hushfeed saves now count for Check for already-saved videos and get the mark from Mark saved videos (#197).
 
 * Photo posts picked on a profile grid are saved as one video when Save photo posts as a video is on (#197).
 
@@ -1649,13 +1649,13 @@
 
 * A recorded screen layout now lists a popup's views even when the screen behind it is busy (#162).
 
-* Adrmodtt settings can now follow TikTok in Simplified Chinese.
+* Hushfeed settings can now follow TikTok in Simplified Chinese.
 
 * Allow screenshots and Circle to Search now also covers popups TikTok opens outside its main window.
 
 * From the next release on, Morphe Manager shows the newest release's whole change list.
 
-* TikTok 47.1.4 with Adrmodtt passed Android 17's strict 16 KB page checks.
+* TikTok 47.1.4 with Hushfeed passed Android 17's strict 16 KB page checks.
 
 * The Profile tab opens again on phones where it crashed or came up blank since 0.72.0 (#165, #140).
 
@@ -1690,7 +1690,7 @@
 
 * New Show translation options in Language settings switch under Comments: TikTok's own Language page shows its translation rows again on accounts that only got App language there (#143).
 
-* Adrmodtt also patches PineDrama 47.1.4, TikTok's drama app. 90 of the patches work there, and Morphe Manager only offers those (#156).
+* Hushfeed also patches PineDrama 47.1.4, TikTok's drama app. 90 of the patches work there, and Morphe Manager only offers those (#156).
 
 * The LIVE Record button moves down out of the way when TikTok's Discover panel opens over the room, and goes back when it closes (#37).
 
@@ -1766,7 +1766,7 @@
 
 * Feature Gate Lab has a new preset from Japan's builds, LIVE chat auto-translate. It turns on the Translate comments option under Share in a LIVE room. It needs the Lab's overrides switch and a TikTok restart, and Undo puts back the value you had (#98).
 
-* Turn on Pick videos to save from profile grids in Adrmodtt settings > Downloads and every video in a profile, Liked or Favorites grid gets a circle. Pick up to 50, tap Save, and they're saved one after another with a count and Cancel (#27).
+* Turn on Pick videos to save from profile grids in Hushfeed settings > Downloads and every video in a profile, Liked or Favorites grid gets a circle. Pick up to 50, tap Save, and they're saved one after another with a count and Cancel (#27).
 
 * Pick videos to save from profile grids has a Pick all button. It picks up to 50 of the posts a list has loaded, skipping videos already saved when Check for already-saved videos is on, so a whole list saves in runs that pick up where the last one stopped (#27).
 
@@ -1778,7 +1778,7 @@
 
 * Added an Android 17 emulator setup note for SDK tools that misread minor API versions.
 
-* Every settings page now sits on the main settings page under a short heading, one tap away. Pause Adrmodtt and the full status are near the end, under Adrmodtt.
+* Every settings page now sits on the main settings page under a short heading, one tap away. Pause Hushfeed and the full status are near the end, under Hushfeed.
 
 * A new switch under Popups, Hide Check your sources warnings, takes away the Check your sources banner across the top of some videos and the prompt TikTok shows when you share one.
 
@@ -1786,15 +1786,15 @@
 
 * Quick setups sits under the search field. Quiet, Privacy and Back to defaults each take one tap, say how many settings changed and offer Undo.
 
-* The main settings page ends with Report a problem, which opens a GitHub report with your versions and switches filled in, and Support Adrmodtt, which opens Ko-fi.
+* The main settings page ends with Report a problem, which opens a GitHub report with your versions and switches filled in, and Support Hushfeed, which opens Ko-fi.
 
-* Restarting TikTok from the Restart row or the banner brings you back to the Adrmodtt settings page you were on.
+* Restarting TikTok from the Restart row or the banner brings you back to the Hushfeed settings page you were on.
 
-* Adrmodtt settings has a new look, with a grouped home page and pink icons. Rounded panels and pill switches carry through to Feature Gate Lab and the creator editor. Large text and light mode stay readable.
+* Hushfeed settings has a new look, with a grouped home page and pink icons. Rounded panels and pill switches carry through to Feature Gate Lab and the creator editor. Large text and light mode stay readable.
 
 * Restored the profile-menu coverage check, the high-register hook fixture and the signing test project. The signing fixture also accepts D8 options in any order.
 
-* Press and hold For You at the top of the feed to open Adrmodtt settings. A quick tap on it still works as before, and the shortcut keeps working while Adrmodtt is paused.
+* Press and hold For You at the top of the feed to open Hushfeed settings. A quick tap on it still works as before, and the shortcut keeps working while Hushfeed is paused.
 
 * Downloads has a new switch under Video download quality, Ask for the quality on each save. With it on, Download lists the qualities the video comes in, with the size TikTok gives for each, and saves the one you pick. Automatic, TikTok's own file, is always first. The quality you set stays as it is for the next save.
 
@@ -1816,9 +1816,9 @@
 
 * AMOLED dark theme now also turns black the panel that opens when you press and hold a feed video, and Inbox's Activity and New followers pages. They had kept TikTok's dark gray. The cards inside the panel stay gray so they still stand out.
 
-* Network proxy now says which connections skip it. Adrmodtt's saves and the short-link lookup behind Copy link connect directly, after their own address checks, and the exported diagnostic report lists every route under Network routes.
+* Network proxy now says which connections skip it. Hushfeed's saves and the short-link lookup behind Copy link connect directly, after their own address checks, and the exported diagnostic report lists every route under Network routes.
 
-* On Android 6 through 8.1, screen readers now announce the page titles, section titles and recovery screen titles in Adrmodtt settings as headings, the same as on newer Android.
+* On Android 6 through 8.1, screen readers now announce the page titles, section titles and recovery screen titles in Hushfeed settings as headings, the same as on newer Android.
 
 * Release publishing works under Windows PowerShell 5.1 as well as PowerShell 7. The duplicate-tag check now reads each release on a page under 5.1, where it used to take the whole page for one release, and the publication and script checks pass in both shells.
 
@@ -1832,13 +1832,13 @@
 
 * Release publishing now uploads and downloads assets through the exact release it checked instead of looking the release up by tag again, and stops when two releases share a tag. Rebuilding a tag that's already published is refused, and the index step compares the receipt with the hosted copy's checksum before copying it in.
 
-* New Show commenter handle and region patch: comments can show each commenter's @username instead of their display name, and the country their account is set to after the comment's time. Each has its own switch in Adrmodtt settings > Comments, and both start off. Ported from na-x-ril's onlynazril patches.
+* New Show commenter handle and region patch: comments can show each commenter's @username instead of their display name, and the country their account is set to after the comment's time. Each has its own switch in Hushfeed settings > Comments, and both start off. Ported from na-x-ril's onlynazril patches.
 
 * Use system font can also show TikTok's text in a .ttf or .otf file you import. Turn on Use an imported font in App, pick the file and restart TikTok. If the file is removed or can't be read, the text goes back to what Use system font shows. Ported from na-x-ril's onlynazril patches.
 
 * New Profile background patch: a switch under Profile in App opens TikTok's own profile background editor in Edit profile and shows the backgrounds other profiles have set. TikTok's servers may still refuse to save one for an account TikTok hasn't offered it to. It starts off. Ported from na-x-ril's onlynazril patches.
 
-* Hide CAPTCHA popups is a switch again, in Adrmodtt settings > Feed screen, and starts off. It skips the puzzle TikTok raises while you're just browsing. A puzzle right after you like, follow, comment or repost still shows, and so do sign-in, SMS and two-step checks. With Hide the risk control CAPTCHA patched in, that check's browsing puzzles are skipped too. The rule comes from na-x-ril's onlynazril patches.
+* Hide CAPTCHA popups is a switch again, in Hushfeed settings > Feed screen, and starts off. It skips the puzzle TikTok raises while you're just browsing. A puzzle right after you like, follow, comment or repost still shows, and so do sign-in, SMS and two-step checks. With Hide the risk control CAPTCHA patched in, that check's browsing puzzles are skipped too. The rule comes from na-x-ril's onlynazril patches.
 
 * With Block contact list access on, a contacts read that asks for every column now gets back an empty list that still has the contacts columns, so a TikTok screen that looks up a contact card's name doesn't trip over a missing column.
 
@@ -1926,7 +1926,7 @@
 
 * The patch checker now checks its keep folder before emptying it, and refuses a folder it didn't create.
 
-* With TalkBack on, For You lists an Open Adrmodtt settings action, so the press-and-hold shortcut works with a screen reader too.
+* With TalkBack on, For You lists an Open Hushfeed settings action, so the press-and-hold shortcut works with a screen reader too.
 
 * If saving a newly imported font fails or TikTok closes partway, the font you had stays instead of disappearing.
 
@@ -2112,7 +2112,7 @@
 
 * Allow screenshots now covers Circle to Search, floating popups and Compose screens.
 
-* Capture the feed records filter verdicts and hiding rules in a local Download/Adrmodtt text file, starting and stopping on tap. Each capture uses fresh video and creator codes, without captions, names, handles or URLs. Read it before sharing.
+* Capture the feed records filter verdicts and hiding rules in a local Download/Hushfeed text file, starting and stopping on tap. Each capture uses fresh video and creator codes, without captions, names, handles or URLs. Read it before sharing.
 
 * Hide the Clear display controls now explains how to pinch to exit (#84).
 
@@ -2304,7 +2304,7 @@
 
 * Settings search now ranks title matches first and recognizes diagnostic logging terms in each settings language.
 
-* HEIF-only photos now have a second JPEG conversion route. If neither decoder works, Adrmodtt keeps the original file.
+* HEIF-only photos now have a second JPEG conversion route. If neither decoder works, Hushfeed keeps the original file.
 
 * What's new now translates 0.68.0 and 0.67.1 into all eight settings languages, with an English notice for older releases (#91).
 
@@ -2346,7 +2346,7 @@
 
 * Diagnostic and Lab report saves now use dedicated workers, and repeated taps report the save already running.
 
-* Adrmodtt now requires Morphe Manager 1.34.0 or newer with patcher 1.15.1. Release checks use CLI 1.18.1.
+* Hushfeed now requires Morphe Manager 1.34.0 or newer with patcher 1.15.1. Release checks use CLI 1.18.1.
 
 * Builds consistently use Guava 33.7.2 outside the affected security advisory, with verified checksums. Guava isn't shipped in the app or bundle. The source-import check now reads the patch files it checks.
 
@@ -2370,7 +2370,7 @@
 
 * Hide and block-sound buttons now work independently of the block button, require Feed filter and start off (#95).
 
-* Pause keeps an enabled Home long-press settings shortcut so guests can resume Adrmodtt. Disabled shortcuts stay off, ordinary taps work as before and TikTok's own long-press action remains (#89).
+* Pause keeps an enabled Home long-press settings shortcut so guests can resume Hushfeed. Disabled shortcuts stay off, ordinary taps work as before and TikTok's own long-press action remains (#89).
 
 * Android 6 now uses shipped language plural forms, with correct English fallback for missing quantities.
 
@@ -2390,7 +2390,7 @@
 
 * Hide search rewards now removes floating coins and banners. Restart after changing it (#21).
 
-* Adrmodtt settings now include Azerbaijani and follow TikTok's language (#77).
+* Hushfeed settings now include Azerbaijani and follow TikTok's language (#77).
 
 * Resource optimizers now accept reviewed single-ABI APKs while still rejecting changed files and incomplete library sets (#43).
 
@@ -2436,13 +2436,13 @@
 
 * Hide profile shortcuts lets you choose server-provided names after opening your profile. Nothing starts hidden, and changes need a restart (#49).
 
-* Adrmodtt view tools now work in a renamed Clone app copy. Signing in may still be refused, leaving the copy usable only logged out (#59).
+* Hushfeed view tools now work in a renamed Clone app copy. Signing in may still be refused, leaving the copy usable only logged out (#59).
 
 * Remove unused language packs now keeps every language by default. To restore a lost language, repatch with it listed or the patch off (#67).
 
 * Feed tabs now calls Explore Explore or Community so accounts using either label can find it (#62).
 
-* Adrmodtt now requires Morphe Manager 1.33.0 or newer with patcher 1.15.0, which finishes patching within a 768 MB memory limit.
+* Hushfeed now requires Morphe Manager 1.33.0 or newer with patcher 1.15.0, which finishes patching within a 768 MB memory limit.
 
 ## 0.66.0 (2026-10-01)
 
@@ -2456,7 +2456,7 @@
 
 * Portuguese zero counts and Russian counts such as 21 now display their actual number with the right plural form.
 
-* Diagnostics now reports feed-mute settings, muted players and audio-focus refusals, including whether Adrmodtt is paused (#58).
+* Diagnostics now reports feed-mute settings, muted players and audio-focus refusals, including whether Hushfeed is paused (#58).
 
 * Removed the ineffective friend-send confirmation. Tapping a friend still selects them, and TikTok's Send button sends the message (#58).
 
@@ -2516,7 +2516,7 @@
 
 * Commenter blocks now stay with the account that made them, and taps during Undo can't send duplicate unblocks.
 
-* Adrmodtt now requires Manager 1.32.0 or newer with patcher 1.14.1, preserving untouched resource values and translated quote marks.
+* Hushfeed now requires Manager 1.32.0 or newer with patcher 1.14.1, preserving untouched resource values and translated quote marks.
 
 * Feed tab navigation now offers a Home long-press settings shortcut while ordinary Home taps stay unchanged (#45).
 
@@ -2542,7 +2542,7 @@
 
 * Hide TikTok Shop now also hides LIVEs selling products, without requiring every LIVE to be hidden (#46).
 
-* Pause Adrmodtt search results now open its settings row instead of crashing TikTok.
+* Pause Hushfeed search results now open its settings row instead of crashing TikTok.
 
 * Settings search now finds dependent rows even while they're disabled and explains which switch enables them.
 
@@ -2648,7 +2648,7 @@
 
 * Lab caller observations now record no-default reads correctly after reads that specify a default.
 
-* LIVE button diagnostics now explains whether Adrmodtt, TikTok's tabs or removed tabs decided its visibility (#28).
+* LIVE button diagnostics now explains whether Hushfeed, TikTok's tabs or removed tabs decided its visibility (#28).
 
 * Stay on the video in full screen removes the next-video countdown and automatic advance, while swiping still works.
 
@@ -2680,7 +2680,7 @@
 
 * Every patch now supports TikTok 47.1.3 alongside 47.0.3, including reviewed universal and split APK resources (#33).
 
-* Lab exports now use UTC filenames like other Adrmodtt exports.
+* Lab exports now use UTC filenames like other Hushfeed exports.
 
 * Restored count ranges now accept spaces around their numbers.
 

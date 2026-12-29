@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.interaction;
 
@@ -78,7 +78,7 @@ public final class CopyIds {
     /** A profile's button that saves its picture, cover, details and posts in one folder (#549). */
     static final String SAVE_WHOLE_PROFILE = "Save whole profile";
     /** Marks the button row this class adds, so a reattached panel reuses it. */
-    static final String ROW_TAG = "adrmodtt_copy_ids";
+    static final String ROW_TAG = "hushfeed_copy_ids";
 
     /** The signature each bio view was last bound with. Main thread only. */
     private static final Map<View, String> BIOS = new WeakHashMap<>();

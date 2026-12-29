@@ -141,7 +141,7 @@ public class SearchInsteadOfHomeTest {
         assertNull("one tap opened two pages", nextStarted());
     }
 
-    @Test public void holdingHomeStillOpensAdrmodttSettingsAndNotSearch() {
+    @Test public void holdingHomeStillOpensHushfeedSettingsAndNotSearch() {
         installAndResume();
 
         long down = SystemClock.uptimeMillis();

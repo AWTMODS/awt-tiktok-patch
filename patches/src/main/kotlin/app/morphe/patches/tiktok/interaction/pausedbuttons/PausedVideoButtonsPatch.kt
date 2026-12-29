@@ -60,7 +60,7 @@ val pausedVideoButtonsPatch = bytecodePatch(
     description = "Adds Find song and Translate buttons on either side of the play icon while a video " +
         "is paused. Find song names the song with Shazam. Translate opens the picture in Google " +
         "Translate or Google Lens, and the screen where you crop a picture gets a Translate button " +
-        "too. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+        "too. Starts off. Turn it on in AWTMODS settings > Feed screen.",
 ) {
     category("Interface")
     // Block author keeps track of the video on screen, which Find song asks for.

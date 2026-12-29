@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -131,7 +131,7 @@ val doubleTapPatch = bytecodePatch(
         "the sound or the frame on screen, name the song with Shazam, speed the video up, jump back or " +
         "forward, or set a sleep timer instead of liking it, so you don't like videos by accident. " +
         "Each corner of the video can get its own action too. In TikTok Lite, a double tap can do nothing " +
-        "instead of liking. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+        "instead of liking. Starts off. Pick an action in AWTMODS settings > Feed screen.",
 ) {
     category("Interaction")
     compatibleWith(*AppCompatibilities.tiktokAndLite())

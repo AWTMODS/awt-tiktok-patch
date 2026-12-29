@@ -560,7 +560,7 @@ final class TikTokAnswers implements LogBufferManager.ReportSection {
     }
 
     private static String hushfeedState() {
-        return HushfeedPause.isPaused() ? "with Hushfeed paused" : "with Hushfeed on";
+        return HushfeedPause.isPaused() ? "with AWTMODS paused" : "with AWTMODS on";
     }
 
     private static String clock(long ms) {

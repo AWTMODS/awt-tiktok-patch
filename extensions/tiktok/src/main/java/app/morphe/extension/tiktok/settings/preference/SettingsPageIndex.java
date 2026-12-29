@@ -201,7 +201,7 @@ final class SettingsPageIndex {
         // categories walked above, so each is indexed by hand. Their category line names where
         // a reader finds them, the home heading or the page; it said "Settings" for all of
         // them, which is no page.
-        String homeTitle = "Hushfeed";
+        String homeTitle = "AWTMODS";
         String about = L10n.t(context, Hub.ABOUT.title);
         // Without an explicit entry, the Lab's title and summary returned zero results on a
         // patched phone even though the row was visible.
@@ -220,7 +220,7 @@ final class SettingsPageIndex {
         results.add(new SearchResult(
                 Section.DIAGNOSTICS,
                 BaseSettings.PAUSED.key,
-                L10n.t(context, "Pause Hushfeed"),
+                L10n.t(context, "Pause AWTMODS"),
                 L10n.t(context, PauseAndDiagnosticsPage.PAUSE_SUMMARY),
                 L10n.t(context, Section.DIAGNOSTICS.title)
         ));
@@ -228,7 +228,7 @@ final class SettingsPageIndex {
         results.add(new SearchResult(
                 null,
                 MorpheTikTokAboutPreference.KEY,
-                "Hushfeed",
+                "AWTMODS",
                 MorpheTikTokAboutPreference.currentSummary(context).toString(),
                 about
         ));
@@ -249,7 +249,7 @@ final class SettingsPageIndex {
                     null,
                     ReleaseNotes.KEY,
                     L10n.t(context, "What's new"),
-                    L10n.f(context, "Changes in Hushfeed %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
+                    L10n.f(context, "Changes in AWTMODS %1$s", ReleaseNotes.rowVersion(context, releaseVersion)),
                     about,
                     "release notes changelog"
             ));

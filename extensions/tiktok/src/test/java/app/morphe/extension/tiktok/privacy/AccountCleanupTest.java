@@ -450,7 +450,7 @@ public class AccountCleanupTest {
 
         AccountCleanup.start(activity, Kind.REPOSTS);
         // A tap on the banner's body takes it down.
-        assertTrue(content.findViewWithTag("adrmodtt_settings_action_banner").performClick());
+        assertTrue(content.findViewWithTag("hushfeed_settings_action_banner").performClick());
         countDown();
         assertEquals(List.of(), account.requests);
         assertFalse(AccountCleanup.running());

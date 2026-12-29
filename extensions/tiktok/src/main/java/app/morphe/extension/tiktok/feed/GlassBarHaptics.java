@@ -151,7 +151,7 @@ final class GlassBarHaptics {
 
     private static synchronized Handler handler() {
         if (handler == null) {
-            HandlerThread thread = new HandlerThread("adrmodtt-glass-haptics");
+            HandlerThread thread = new HandlerThread("hushfeed-glass-haptics");
             thread.start();
             handler = new Handler(thread.getLooper());
         }

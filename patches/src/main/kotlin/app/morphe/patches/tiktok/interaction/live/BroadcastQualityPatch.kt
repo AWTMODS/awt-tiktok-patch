@@ -229,7 +229,7 @@ val broadcastQualityPatch = bytecodePatch(
     name = "Keep your LIVE's quality up",
     description = "Keeps a LIVE you broadcast from your phone at the quality it started with. TikTok makes the " +
         "picture smaller or rougher when your upload slows down or your phone works too hard. Needs a fast, " +
-        "steady upload. Starts off. Turn it on in Hushfeed settings > App.",
+        "steady upload. Starts off. Turn it on in AWTMODS settings > App.",
 ) {
     category("Interface")
     dependsOn(settingsPatch, sharedExtensionPatch)

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.inbox
 
@@ -71,7 +71,7 @@ internal fun notifyThroughFilter(instruction: Instruction): String {
     }
 }
 
-/** Every TikTok method that posts a notification. Adrmodtt's own code is left out, the filter included. */
+/** Every TikTok method that posts a notification. Hushfeed's own code is left out, the filter included. */
 internal fun notifyingMethods(classes: Iterable<ClassDef>): List<Pair<ClassDef, Method>> =
     classes.filterNot { it.type.startsWith("Lapp/morphe/") }.flatMap { classDef ->
         classDef.methods.filter { method -> method.implementation?.instructions?.any(::isNotifyCall) == true }
@@ -123,7 +123,7 @@ val suggestedVideoPushBlockPatch = bytecodePatch(
     name = "Block suggested video notifications",
     description = "Stops TikTok's \"Videos you might like\" notifications about popular videos " +
         "it picked for you. Messages, comments, likes and posts from people you follow still come " +
-        "through. On by default. Turn it off in Adrmodtt settings > Inbox.",
+        "through. On by default. Turn it off in AWTMODS settings > Inbox.",
     default = true,
 ) {
     category("Inbox")

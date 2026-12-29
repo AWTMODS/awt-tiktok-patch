@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feed;
 
@@ -33,7 +33,7 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * to the spot the last jump left from, and swaps with where you are so it can be undone.
  */
 public final class GridPosition {
-    static final String RAIL_TAG = "adrmodtt_grid_position";
+    static final String RAIL_TAG = "hushfeed_grid_position";
     /** About three screens of a three-column grid. A shorter one has nothing to jump over. */
     static final int MIN_ITEMS = 30;
     static final int IDLE_MS = 2500;

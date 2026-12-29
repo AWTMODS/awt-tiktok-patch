@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.privacy;
 
@@ -30,7 +30,7 @@ import app.morphe.extension.tiktok.settings.Settings;
  * Android 11, {@link StoreInstallSource}. What TikTok's native code reads for itself, from the
  * APK on disk, is out of reach here.
  *
- * <p>Before Adrmodtt has a context the setting can't be read, and every answer here is the
+ * <p>Before Hushfeed has a context the setting can't be read, and every answer here is the
  * real one.
  */
 @SuppressWarnings("unused")

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -136,7 +136,7 @@ private val MOVES = setOf(Opcode.MOVE, Opcode.MOVE_FROM16, Opcode.MOVE_16)
 val hideCommentEggsPatch = bytecodePatch(
     name = "Hide comment popup ads",
     description = "Stops the brand animation that pops up over the comments when someone " +
-        "types a word or emoji an advertiser paid for. Starts off. Turn it on in Adrmodtt " +
+        "types a word or emoji an advertiser paid for. Starts off. Turn it on in AWTMODS " +
         "settings > Comments.",
 ) {
     category("Comments")

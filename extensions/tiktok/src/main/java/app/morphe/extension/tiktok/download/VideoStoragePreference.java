@@ -57,8 +57,8 @@ public final class VideoStoragePreference extends Preference {
         boolean enabled = vault ? store.locked() : !store.destination().isEmpty();
         setTitle(vault ? L10n.t(context, "Locked vault") : L10n.t(context, "Upload to WebDAV"));
         setSummary((enabled ? L10n.t(context, "On") : L10n.t(context, "Off")) + "\n" + (vault
-                ? L10n.t(context, "Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.")
-                : L10n.t(context, "Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.")));
+                ? L10n.t(context, "Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.")
+                : L10n.t(context, "Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.")));
     }
 
     private static EditText credentialInput(LinearLayout page, String hint, int type) {

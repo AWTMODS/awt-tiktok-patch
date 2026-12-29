@@ -34,7 +34,7 @@ Puts a save button in the sheet a story's Share button opens. It saves the story
 Save a story from its share sheet	Сохранять историю из меню «Поделиться»
 Save cover	Сохранить обложку
 Save cover button in the share sheet	Кнопка «Сохранить обложку» в меню «Поделиться»
-Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Hushfeed.	На сохранённых видео внизу слева видны @имя пользователя и первая строка описания. Для этого телефон заново кодирует всё видео, поэтому сохранение занимает больше времени. Действует для сохранений через Hushfeed.
+Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by AWTMODS.	На сохранённых видео внизу слева видны @имя пользователя и первая строка описания. Для этого телефон заново кодирует всё видео, поэтому сохранение занимает больше времени. Действует для сохранений через AWTMODS.
 Sound format	Формат звука
 Speed up this video, double tap again to undo	Ускорить это видео, двойное нажатие ещё раз отменяет
 Only a watermarked copy existed. Saved to %1$s	Была только копия с водяным знаком. Сохранено: %1$s
@@ -53,7 +53,7 @@ Writing the caption on the video: %1$s	Описание пишется на ви
 Your TikTok account changed. Choose the file again for this account.	Аккаунт TikTok изменился. Выберите файл заново для этого аккаунта.
 Reading watch history	Чтение истории просмотров
 Importing watch history	Импорт истории просмотров
-Reopen Hushfeed settings, then choose the file	Снова откройте настройки Hushfeed и выберите файл
+Reopen AWTMODS settings, then choose the file	Снова откройте настройки AWTMODS и выберите файл
 Couldn't start the import. Try again in a moment.	Не удалось начать импорт. Попробуйте ещё раз через некоторое время.
 Your seen history changed before the import finished. Choose the file again.	История просмотров изменилась до завершения импорта. Выберите файл заново.
 Couldn't import watch history. Your saved history is unchanged.	Не удалось импортировать историю просмотров. Сохранённая история не изменилась.
@@ -142,7 +142,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.|many	Выкл. %1$d пе�
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.|few	%1$s видео были записаны до того, как у каждого аккаунта появился свой список. Они ничего не скрывают, пока вы их сюда не добавите.
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.|many	%1$s видео было записано до того, как у каждого аккаунта появился свой список. Они ничего не скрывают, пока вы их сюда не добавите.
 %1$s was rejected. %2$s	%1$s отклонено. %2$s
-%1$s · Hushfeed's list only	%1$s · только список Hushfeed
+%1$s · AWTMODS's list only	%1$s · только список AWTMODS
 %1$s · current value only	%1$s · только текущее значение
 %1$s · declared by TikTok	%1$s · объявлено TikTok
 %1$s · declared by TikTok, with a current value	%1$s · объявлено TikTok, с текущим значением
@@ -250,7 +250,7 @@ Stickers can't be saved to the folder in that file, so your sticker folder was k
 Stop TikTok's speed tests	Остановить тесты скорости TikTok
 Skipped a creator pattern that could stall: %1$s	Пропущен шаблон автора, который мог зависнуть: %1$s
 That creator pattern could stall the feed, so it wasn't added: %1$s	Этот шаблон автора мог замедлить ленту, поэтому он не был добавлен: %1$s
-This key isn't in Hushfeed's list, so its type can't be checked. Reset the override.	Этого ключа нет в списке Hushfeed, поэтому его тип нельзя проверить. Сбросьте переопределение.
+This key isn't in AWTMODS's list, so its type can't be checked. Reset the override.	Этого ключа нет в списке AWTMODS, поэтому его тип нельзя проверить. Сбросьте переопределение.
 This key touches account safety. Forcing it can change login, region, payment or security checks.	Этот ключ связан с безопасностью аккаунта. Принудительное значение может изменить проверки входа, региона, оплаты или безопасности.
 Activity	Активность
 Activity center (PIA)	Центр активности (PIA)
@@ -382,7 +382,7 @@ Clear all Lab data (overrides, switch, recordings)	Очистить все да�
 Clear all suggested accounts	Очистить все предложенные аккаунты
 Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.	Удаляет последние события, сохранённые отчёты о сбоях, записанную раскладку экрана и результаты Hook status выше.
 Record a screen's layout	Записать раскладку экрана
-Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.	Нажмите, затем перейдите к экрану с тем, что нужно скрыть. Через %1$d секунд Hushfeed запишет, как устроен этот экран, без какого-либо его текста, для диагностического отчёта.
+Tap, then go to the screen with what you want hidden. After %1$d seconds AWTMODS records how that screen is built, without any of its text, for the diagnostic report.	Нажмите, затем перейдите к экрану с тем, что нужно скрыть. Через %1$d секунд AWTMODS запишет, как устроен этот экран, без какого-либо его текста, для диагностического отчёта.
 Waiting to record. Go to the screen you want recorded.	Ожидание записи. Перейдите к экрану, который нужно записать.
 A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.	Раскладка экрана записана. Экспортируйте диагностический отчёт, чтобы отправить её, или нажмите, чтобы записать другую.
 Go to the screen. Recording in %1$d seconds.	Перейдите на экран. Запись через %1$d сек.
@@ -502,7 +502,7 @@ Diagnostic report copied to the clipboard	Диагностический отч�
 Diagnostics	Диагностика
 Disable	Отключить
 Stop analytics and tracking	Останавливать аналитику и трекинг
-Long-press Home for Hushfeed settings	Долгое нажатие на Главная открывает настройки Hushfeed
+Long-press Home for AWTMODS settings	Долгое нажатие на Главная открывает настройки AWTMODS
 Press and hold the Home tab to open these settings. A tap on Home works as before.	Нажмите и удерживайте вкладку Главная, чтобы открыть эти настройки. Обычное нажатие на Главная работает как раньше.
 Search instead of Home	Поиск вместо Главной
 The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.	Вкладка Главная превращается в кнопку поиска. Её значок и название показывают Поиск, а нажатие открывает поиск TikTok вместо «Рекомендаций». TikTok открывается на Входящих или, если Входящие скрыты, на Профиле, поэтому лента не играет при запуске.
@@ -532,7 +532,7 @@ Drag to move, release to place	Перетащите, чтобы сдвинуть
 Drama and Series	Драма и сериалы
 Shows TikTok's text in your phone's font instead of TikTok Sans. Icons and gift animations keep their own fonts. Restart TikTok to see the change.	Показывает текст TikTok шрифтом вашего телефона вместо TikTok Sans. Значки и анимации подарков сохраняют свои шрифты. Перезапустите TikTok, чтобы увидеть изменение.
 Hide the notification saying somebody new followed you before it reaches the drawer. Every other notification is left alone, and the follower still appears in the Inbox.	Скрывать уведомление о новом подписчике до того, как оно попадёт в шторку. Остальные уведомления не затрагиваются, а подписчик по-прежнему появляется во Входящих.
-Each area shows how many of the things Hushfeed looks for were found in this TikTok and how many are missing.	Для каждой области показано, сколько из того, что ищет Hushfeed, найдено в этом TikTok и сколько отсутствует.
+Each area shows how many of the things AWTMODS looks for were found in this TikTok and how many are missing.	Для каждой области показано, сколько из того, что ищет AWTMODS, найдено в этом TikTok и сколько отсутствует.
 Empty	Пусто
 Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.	Очищать меню, которое открывается при долгом нажатии на значок TikTok на главном экране. Выключение этой настройки просит TikTok создать их заново. Нажатие на значок по-прежнему открывает приложение, а закреплённый вами вручную ярлык остаётся на месте.
 Enable	Включить
@@ -775,9 +775,9 @@ Hold the feed after the budget	Останавливать ленту после 
 Home	Главная
 Hook status	Статус перехвата
 How far each edge press moves the video.	На сколько каждое нажатие у края сдвигает видео.
-Hushfeed can't read the creator pattern %1$s	Hushfeed не может прочитать шаблон автора %1$s
+AWTMODS can't read the creator pattern %1$s	AWTMODS не может прочитать шаблон автора %1$s
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	Сбой? Выключите «Скрывать окна CAPTCHA».
-Hushfeed is active	Hushfeed активен
+AWTMODS is active	AWTMODS активен
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.	Показывает варианты «Дуэт» и Stitch, даже если автор их отключил. TikTok всё равно может не принять результат.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.	Показывает «Добавить в историю» в меню «Поделиться» и у историй, даже если автор отключил повторное использование контента. TikTok всё равно может отказать в публикации.
 Import finished	Импорт завершён
@@ -966,8 +966,8 @@ Open website links from profiles, stories, chats and videos in your system brows
 Open the feed anyway	Всё равно открыть ленту
 Open the feed anyway, %1$d left today	Всё равно открыть ленту, сегодня ещё %1$d
 Open the feed anyway, the last time today	Всё равно открыть ленту, сегодня в последний раз
-Open the feed once so Hushfeed can see which bottom tabs TikTok loaded.	Откройте ленту один раз, чтобы Hushfeed увидел, какие нижние вкладки загрузил TikTok.
-Open the feed once so Hushfeed can see which tabs TikTok loaded.	Откройте ленту один раз, чтобы Hushfeed увидел, какие вкладки загрузил TikTok.
+Open the feed once so AWTMODS can see which bottom tabs TikTok loaded.	Откройте ленту один раз, чтобы AWTMODS увидел, какие нижние вкладки загрузил TikTok.
+Open the feed once so AWTMODS can see which tabs TikTok loaded.	Откройте ленту один раз, чтобы AWTMODS увидел, какие вкладки загрузил TikTok.
 Open the profile again and try once more	Откройте профиль ещё раз и повторите попытку
 Open the story again and try once more	Откройте историю ещё раз и повторите попытку
 Open TikTok on	Открыть TikTok на
@@ -1112,7 +1112,7 @@ Saved photos, covers, story photos and stickers that don't move are the exact fi
 Save field values	Сохранить значения полей
 Save full report	Сохранить полный отчёт
 Save media	Сохранение медиафайлов
-Saves your Hushfeed settings and Feature Gate Lab rules to a file.	Сохраняет настройки Hushfeed и правила Feature Gate Lab в файл.
+Saves your AWTMODS settings and Feature Gate Lab rules to a file.	Сохраняет настройки AWTMODS и правила Feature Gate Lab в файл.
 Save subtitles beside videos	Сохранять субтитры рядом с видео
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	Сохраняет на этом телефоне последний отчёт о сбое TikTok, чтобы его можно было включить в диагностический отчёт.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	Просит TikTok очистить кэш, когда его память приближается к порогу, после которого Android закрывает главный экран и лента начинается заново.
@@ -1313,7 +1313,7 @@ Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	�
 Tap to start the feed	Нажмите, чтобы запустить ленту
 Technical details	Технические сведения
 Technical details, %1$s	Технические сведения, %1$s
-That backup was written by a newer Hushfeed than this one. Nothing was altered.	Эта резервная копия создана более новой версией Hushfeed, чем эта. Ничего не изменено.
+That backup was written by a newer AWTMODS than this one. Nothing was altered.	Эта резервная копия создана более новой версией AWTMODS, чем эта. Ничего не изменено.
 That creator is already in the list	Этот автор уже есть в списке
 Skipped a creator pattern that's too long: %1$s	Пропущен слишком длинный шаблон автора: %1$s
 That creator pattern is too long, so it wasn't added: %1$s	Этот шаблон автора слишком длинный, поэтому он не добавлен: %1$s
@@ -1329,20 +1329,20 @@ That is %1$d videos today	Это %1$d видео сегодня
 That is %1$d videos today|one	Это %1$d видео сегодня
 That is %1$d videos today|few	Это %1$d видео сегодня
 That is %1$d videos today|many	Это %1$d видео сегодня
-That isn't a Hushfeed settings backup. Nothing was altered.	Это не резервная копия настроек Hushfeed. Ничего не изменено.
+That isn't a AWTMODS settings backup. Nothing was altered.	Это не резервная копия настроек AWTMODS. Ничего не изменено.
 That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.	Это не имя приложения. Попробуйте что-то вроде com.example.downloader или оставьте поле пустым, чтобы сохранение продолжало идти в TikTok.
 That is one minute today	Это одна минута сегодня
 That is one video today	Это одно видео сегодня
 That list has too many entries. Keep it to %1$s or fewer.	В этом списке слишком много записей. Ограничьте его %1$s или меньше.
 That list is too large. Keep it to %1$s KB or less.	Этот список слишком большой. Ограничьте его %1$s КБ или меньше.
 That preset isn't recognized. Choose another.	Эта предустановка не распознана. Выберите другую.
-That settings backup contains a feed rule list larger than Hushfeed accepts. Nothing was altered.	Эта резервная копия настроек содержит список правил ленты, превышающий размер, который принимает Hushfeed. Ничего не изменено.
-That settings backup holds a value Hushfeed can't read. Nothing was altered.	Эта резервная копия настроек содержит значение, которое Hushfeed не может прочитать. Ничего не изменено.
+That settings backup contains a feed rule list larger than AWTMODS accepts. Nothing was altered.	Эта резервная копия настроек содержит список правил ленты, превышающий размер, который принимает AWTMODS. Ничего не изменено.
+That settings backup holds a value AWTMODS can't read. Nothing was altered.	Эта резервная копия настроек содержит значение, которое AWTMODS не может прочитать. Ничего не изменено.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.	Эта резервная копия настроек содержит больше правил Feature Gate Lab, чем принимает Lab. Ничего не изменено.
 That settings backup is damaged or only partly downloaded. Nothing was altered.	Эта резервная копия настроек повреждена или загружена только частично. Ничего не изменено.
 That settings backup is incomplete, so it may have been cut short. Nothing was altered.	Эта резервная копия настроек неполная и могла быть обрезана. Ничего не изменено.
 That settings change didn't go through. Nothing was altered.	Это изменение настроек не прошло. Ничего не изменено.
-That sticker is in a format Hushfeed can't read	Hushfeed не читает формат этого стикера
+That sticker is in a format AWTMODS can't read	AWTMODS не читает формат этого стикера
 The Lab can't check this. TikTok gets it exactly as typed.	Lab не может это проверить. TikTok получает именно то, что вы ввели.
 The Lab couldn't open. Go back and open it again.	Lab не открылся. Вернитесь и откройте снова.
 %2$s rules, but the limit is %1$s. Nothing changed.	Правил было бы %2$s, лимит %1$s. Ничего не изменено.
@@ -1425,7 +1425,7 @@ Turns off at %1$s	Выключится в %1$s
 That loosens the budget. It waits until %1$s.	Это ослабляет лимит. Вступит в силу не раньше %1$s.
 That loosens the lock. It waits until %1$s.	Это ослабляет блокировку. Вступит в силу не раньше %1$s.
 Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.	Сегодняшний день не может начаться заново, пока включено «Ждать день перед тем, как ослабить лимит». День начнётся заново в %1$s.
-Wait a day to loosen the budget is on, so Hushfeed stays on	«Ждать день перед тем, как ослабить лимит» включено, поэтому Hushfeed остаётся включённым
+Wait a day to loosen the budget is on, so AWTMODS stays on	«Ждать день перед тем, как ослабить лимит» включено, поэтому AWTMODS остаётся включённым
 Today has moved on, so there's nothing to put back	Сегодняшний день уже сменился, поэтому возвращать нечего
 Today is back where it was	Сегодняшний день возвращён в прежнее состояние
 Today started over. Tap again to put the counts back.	Сегодняшний день начался заново. Нажмите ещё раз, чтобы вернуть счётчики.
@@ -1512,7 +1512,7 @@ WebP, exactly as TikTok sent it	WebP, точно как прислал TikTok
 What TikTok gets	Что получает TikTok
 When TikTok requests this key, return the selected value below	Когда TikTok запрашивает этот ключ, возвращать выбранное ниже значение
 When a video ends in full screen, stay on it instead of moving to the next one. Swiping still moves on.	Когда видео заканчивается в полноэкранном режиме, оставаться на нём вместо перехода к следующему. Свайп по-прежнему переключает видео.
-While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.	Пока включено диагностическое логирование, сообщение называет часть Hushfeed, в которой произошёл сбой. При выключенном логировании сбои остаются только в отчёте.
+While diagnostic logging is on, a message names the part of AWTMODS that failed. Off keeps failures in the report only.	Пока включено диагностическое логирование, сообщение называет часть AWTMODS, в которой произошёл сбой. При выключенном логировании сбои остаются только в отчёте.
 Window width needed to enable the layout. Restart TikTok to apply this.	Ширина окна, при которой включается макет. Перезапустите TikTok, чтобы это применить.
 Words, countries and languages	Слова, страны и языки
 Write the video's sound beside it, in the format picked under Sound format. Android 10 and later file audio separately, so it lands in Music under the same folder name as your videos.	Сохранять звук видео рядом с ним в формате, выбранном в «Формат звука». На Android 10 и новее аудио хранится отдельно и попадает в Music, в папку с тем же именем, что и ваши видео.
@@ -1524,10 +1524,10 @@ Your filters hid everything TikTok sent, %1$d times in a row. Most were %2$s.	В
 Your operator's name, like T-Mobile.	Название вашего оператора, например T-Mobile.
 Your operator's numeric code, like 310260.	Числовой код вашего оператора, например 310260.
 Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.	Ноль означает, что выход из блокировки всегда доступен. Любое другое число показывает, сколько раз в день он работает. Когда они закончатся, блокировка остаётся до начала нового дня. Игнорируется, пока лимит заблокирован, так как при этом выхода нет.
-Zero means no limit. Counts the videos Hushfeed advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Ноль означает отсутствие лимита. Считает видео, которые Hushfeed пролистал за вас, а не те, что вы пролистали сами, и начинает заново, когда лента перестраивается или вы меняете это число.
+Zero means no limit. Counts the videos AWTMODS advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Ноль означает отсутствие лимита. Считает видео, которые AWTMODS пролистал за вас, а не те, что вы пролистали сами, и начинает заново, когда лента перестраивается или вы меняете это число.
 Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.	Ноль показывает уведомление и не трогает ленту. Любое другое значение закрывает ленту на столько минут после достижения лимита. Сообщения, профили и поиск продолжают работать, и ничего в ленте не теряется.
 Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.	Ноль отключает это. Короткое напоминание появляется после стольких минут просмотра и затем повторяется через столько же. Время в сообщениях, профиле или поиске не учитывается, и ничего не показывается, пока лента на паузе.
-Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Hushfeed moved past for you.	Ноль отключает это. Считает каждое видео, показанное в ленте, и сообщает, когда вы достигнете лимита. Отдельно от лимита сеанса автопереключения в разделе «Воспроизведение», который считает только видео, пропущенные самим Hushfeed.
+Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos AWTMODS moved past for you.	Ноль отключает это. Считает каждое видео, показанное в ленте, и сообщает, когда вы достигнете лимита. Отдельно от лимита сеанса автопереключения в разделе «Воспроизведение», который считает только видео, пропущенные самим AWTMODS.
 Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.	Ноль отключает это. Считать минуты, которые плеер работает в ленте. Время в сообщениях, профиле или поиске не учитывается.
 collapsed	свёрнуто
 expanded	развёрнуто
@@ -1547,7 +1547,7 @@ Hide feed videos with place badges, even when they aren't paid ads. To keep the 
 Location-tagged videos	Видео с метками геолокации
 Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space.	Сердечко легче нажимать, потому что для него используется пустое место вокруг. Значок и отступы выглядят так же, а «Ответить» и другие кнопки сохраняют свою область.
 Hides the comment count, the sort, translate and close buttons and the suggestions above them. Use Back or swipe down to close comments.	Скрывает число комментариев, кнопки сортировки, перевода и закрытия и подсказки над ними. Чтобы закрыть комментарии, нажмите «Назад» или проведите вниз.
-Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Hushfeed's comment-search box.	Скрывать баннер TikTok «Поиск: ...» над счётчиком комментариев. Это не скрывает комментарии и поле поиска по комментариям Hushfeed.
+Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or AWTMODS's comment-search box.	Скрывать баннер TikTok «Поиск: ...» над счётчиком комментариев. Это не скрывает комментарии и поле поиска по комментариям AWTMODS.
 Hide the Report button on videos	Скрывать кнопку «Пожаловаться» на видео
 Hide the flag button TikTok puts above the creator's picture in some regions. You can still report a video from the share menu.	Скрывать кнопку-флажок, которую TikTok показывает над фото автора в некоторых регионах. Пожаловаться на видео по-прежнему можно через меню «Поделиться».
 Hide search rewards	Скрывать поисковые награды
@@ -1609,15 +1609,15 @@ this creator	этот автор
 TikTok refused the follow with code %1$s	TikTok отклонил подписку с кодом %1$s
 Follow refused, code %1$s. Maybe a hidden CAPTCHA.	Отказ в подписке, код %1$s. Возможно, скрытая CAPTCHA.
 Follow refused (%1$s). Maybe a hidden CAPTCHA.	Подписка отклонена (%1$s). Возможно, скрытая CAPTCHA.
-Hushfeed is paused	Hushfeed на паузе
-Hushfeed's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Переключатели Hushfeed приостановлены. Ваши настройки сохранены. Изменения, сделанные при патчинге, например название или значок приложения, остаются.
-TikTok closed three times within a minute of starting, so Hushfeed paused itself. Your settings stay as they are.	TikTok закрылся три раза в течение минуты после запуска, поэтому Hushfeed поставил себя на паузу. Ваши настройки остаются как есть.
-A file named hushfeed-safe-mode in TikTok's folder under Android/data paused Hushfeed. Your settings stay as they are.	Файл с именем hushfeed-safe-mode в папке TikTok в Android/data поставил Hushfeed на паузу. Ваши настройки остаются как есть.
-Turn Hushfeed back on	Снова включить Hushfeed
-Pause Hushfeed	Поставить Hushfeed на паузу
+AWTMODS is paused	AWTMODS на паузе
+AWTMODS's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Переключатели AWTMODS приостановлены. Ваши настройки сохранены. Изменения, сделанные при патчинге, например название или значок приложения, остаются.
+TikTok closed three times within a minute of starting, so AWTMODS paused itself. Your settings stay as they are.	TikTok закрылся три раза в течение минуты после запуска, поэтому AWTMODS поставил себя на паузу. Ваши настройки остаются как есть.
+A file named hushfeed-safe-mode in TikTok's folder under Android/data paused AWTMODS. Your settings stay as they are.	Файл с именем hushfeed-safe-mode в папке TikTok в Android/data поставил AWTMODS на паузу. Ваши настройки остаются как есть.
+Turn AWTMODS back on	Снова включить AWTMODS
+Pause AWTMODS	Поставить AWTMODS на паузу
 Settings theme	Тема настроек
-Hushfeed language	Язык Hushfeed
-For Hushfeed's settings and messages. TikTok keeps its own language.	Для настроек и сообщений Hushfeed. TikTok остаётся на своём языке.
+AWTMODS language	Язык AWTMODS
+For AWTMODS's settings and messages. TikTok keeps its own language.	Для настроек и сообщений AWTMODS. TikTok остаётся на своём языке.
 # context: the rows below are each language's own name in the Hushfeed language list, kept as they are in every table
 English	English
 العربية	العربية
@@ -1635,10 +1635,10 @@ Tiếng Việt	Tiếng Việt
 Match TikTok	Как в TikTok
 Always dark	Всегда тёмная
 Always light	Всегда светлая
-Colors these settings and Hushfeed's own pop-ups.	Задаёт цвета этих настроек и собственных окон Hushfeed.
-Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Приостановить переключатели Hushfeed после перезапуска TikTok. Ваши настройки сохранятся. Изменения, сделанные при патчинге, например название или значок приложения, останутся.
-Hushfeed turns back on when TikTok restarts.	Hushfeed снова включится при перезапуске TikTok.
-The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Hushfeed back on.	Не удалось удалить файл hushfeed-safe-mode. Удалите его из папки TikTok в Android/data, чтобы снова включить Hushfeed.
+Colors these settings and AWTMODS's own pop-ups.	Задаёт цвета этих настроек и собственных окон AWTMODS.
+Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Приостановить переключатели AWTMODS после перезапуска TikTok. Ваши настройки сохранятся. Изменения, сделанные при патчинге, например название или значок приложения, останутся.
+AWTMODS turns back on when TikTok restarts.	AWTMODS снова включится при перезапуске TikTok.
+The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on.	Не удалось удалить файл hushfeed-safe-mode. Удалите его из папки TikTok в Android/data, чтобы снова включить AWTMODS.
 Hide TikTok Shop in search	Скрывать TikTok Shop в поиске
 Hide the Products block and product cards in search results.	Скрывать блок «Товары» и карточки товаров в результатах поиска.
 Hide TikTok's Auto scroll button	Скрывать кнопку автопрокрутки TikTok
@@ -1742,7 +1742,7 @@ Allow storage for TikTok to save the clip	Дайте TikTok доступ к па
 This original sound isn't on YouTube Music	Этого оригинального звука нет в YouTube Music
 Not a handle or id, so ignored: %1$s	Не имя аккаунта и не id, поэтому проигнорировано: %1$s
 What's new	Что нового
-Changes in Hushfeed %1$s	Изменения в Hushfeed %1$s
+Changes in AWTMODS %1$s	Изменения в AWTMODS %1$s
 Reviewed presets	Проверенные предустановки
 Show See translation	Показывать «Посмотреть перевод»
 Reviewed for TikTok %1$s	Проверено для TikTok %1$s
@@ -1757,12 +1757,12 @@ Preset doesn't match the gates. Nothing changed.	Предустановка не
 About overrides	О переопределениях
 Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.	Составьте имя из {creator}, {date} и {video_id}. Начните с {creator}/, чтобы класть каждого автора в отдельную папку. Расширение файла добавляется само.
 Save details beside the video	Сохранять детали рядом с видео
-Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Hushfeed.	Сохраняет описание, автора, ссылку и дату публикации в текстовом файле рядом с видео или в одном файле для оригинальных фото фотопоста. На Android 10 и новее они попадают в Download или Documents под тем же именем папки. Действует для сохранений, сделанных Hushfeed.
+Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by AWTMODS.	Сохраняет описание, автора, ссылку и дату публикации в текстовом файле рядом с видео или в одном файле для оригинальных фото фотопоста. На Android 10 и новее они попадают в Download или Documents под тем же именем папки. Действует для сохранений, сделанных AWTMODS.
 Couldn't write the details file. Save the post again.	Файл данных не записан. Сохраните публикацию снова.
 Check for already-saved videos	Проверять уже сохранённые видео
 Forget saved videos	Забыть сохранённые видео
 Undo forgetting saved videos	Отменить забывание сохранённых видео
-Forget which videos Hushfeed saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Забыть, какие видео Hushfeed сохранил здесь, чтобы проверка уже сохранённых началась заново. Сохранённые файлы и ваши настройки остаются. Отключение проверки не стирает эту запись.
+Forget which videos AWTMODS saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Забыть, какие видео AWTMODS сохранил здесь, чтобы проверка уже сохранённых началась заново. Сохранённые файлы и ваши настройки остаются. Отключение проверки не стирает эту запись.
 Forgetting saved videos	Забывание сохранённых видео
 Putting the saved videos back	Сохранённые видео возвращаются
 Forgotten. Tap to put them back.	Забыто. Нажмите, чтобы вернуть их.
@@ -1798,10 +1798,10 @@ Saving video: %1$s	Видео сохраняется: %1$s
 Saving %1$s of %2$s: %3$s	Сохраняется %1$s из %2$s: %3$s
 Couldn't save the change. Try again.	Изменение не сохранено. Повторите.
 Off. TikTok can report views and typing.	Выкл. TikTok может сообщать о просмотрах и наборе текста.
-Hushfeed is paused. Ghost mode isn't active.	Hushfeed на паузе. Режим призрака не активен.
+AWTMODS is paused. Ghost mode isn't active.	AWTMODS на паузе. Режим призрака не активен.
 Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.	Обнаружена проблема. Просмотры историй всё ещё могут отправляться. Проверьте диагностику режима призрака. Предупреждение остаётся до перезапуска TikTok.
-Hushfeed blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Hushfeed заблокировал здесь отчёты TikTok. Он ещё не подтвердил, что вас нет в списках зрителей.
-On. Hushfeed hasn't seen TikTok send any reports since it started.	Включено. С момента запуска TikTok Hushfeed не заметил ни одной отправки отчётов.
+AWTMODS blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	AWTMODS заблокировал здесь отчёты TikTok. Он ещё не подтвердил, что вас нет в списках зрителей.
+On. AWTMODS hasn't seen TikTok send any reports since it started.	Включено. С момента запуска TikTok AWTMODS не заметил ни одной отправки отчётов.
 Ghost mode diagnostics	Диагностика режима призрака
 The partial file couldn't be removed. Delete it from the folder you chose.	Не удалось удалить неполный файл. Удалите его из выбранной папки.
 The backup didn't start and its partial file couldn't be removed. Delete it from the folder you chose.	Резервное копирование не началось, и не удалось удалить его неполный файл. Удалите его из выбранной папки.
@@ -1817,7 +1817,7 @@ The video you're watching keeps playing after you leave TikTok Lite or turn the 
 Playing in the background	Воспроизводится в фоне
 Replay in the background	Повтор в фоне
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	Когда видео заканчивается, пока TikTok играет в фоне, оно начинается заново, а не ждёт, пока вы нажмёте «Воспроизвести» в уведомлении. Звонок или звук другого приложения всё так же ставят его на паузу.
-Keep playing in the background is on in Hushfeed's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	«Продолжать воспроизведение в фоне» включено в настройках воспроизведения Hushfeed, поэтому TikTok получает значение 2 для этого ключа, и переопределение здесь не действует, пока тот переключатель не выключен.
+Keep playing in the background is on in AWTMODS's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	«Продолжать воспроизведение в фоне» включено в настройках воспроизведения AWTMODS, поэтому TikTok получает значение 2 для этого ключа, и переопределение здесь не действует, пока тот переключатель не выключен.
 2, from Keep playing in the background	2, от «Продолжать воспроизведение в фоне»
 Let the last video finish	Давать последнему видео доиграть
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Когда лимит исчерпан, видео на экране доигрывается до конца, и только потом начинается блокировка, а листать к другому видео за это время нельзя. Если лента уже потускнела, блокировка начинается сразу. Нужна блокировка. Ждёт не дольше %1$d мин.
@@ -1883,7 +1883,7 @@ Hide the Clear display controls leaves the progress bar in sight, so you can sti
 While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.	В чистом виде также скрывать полосу прогресса, кнопку закрытия и кнопки паузы и скорости внизу. По нижнему краю по-прежнему можно провести пальцем, чтобы перемотать видео. Чтобы выйти из чистого вида, нажмите на видео и удерживайте, затем выберите «Восстановить экран» или сведите пальцы на экране.
 Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.	Убирать строку для ввода комментария под видео, открытыми из профиля, по хештегу, со страницы звука или из поиска, чтобы видео занимало экран до самого низа. Кнопка комментариев справа по-прежнему открывает комментарии.
 Build details	Сведения о сборке
-Copy or save which patches and options this Hushfeed was built with.	Скопируйте или сохраните сведения о том, с какими патчами и параметрами собран этот Hushfeed.
+Copy or save which patches and options this AWTMODS was built with.	Скопируйте или сохраните сведения о том, с какими патчами и параметрами собран этот AWTMODS.
 Copy build details	Копировать сведения о сборке
 Save build details	Сохранить сведения о сборке
 Build details copied to the clipboard	Сведения о сборке скопированы в буфер обмена
@@ -2073,7 +2073,7 @@ Match region fields in requests	Подменять поля региона в з
 Keep the For You feed on your real SIM	Оставить «Рекомендации» на настоящей SIM
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	С подменённой SIM TikTok может снова и снова показывать уже просмотренные видео. Включите это, чтобы такого не было. Поиск стикеров и остальной TikTok по-прежнему видят SIM, указанную выше, а «Рекомендации» запрашивают видео со страной и оператором SIM вашего телефона. Ваш IP-адрес и история аккаунта по-прежнему учитываются.
 Use the preset for TikTok's servers	Использовать предустановку для серверов TikTok
-TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	Серверы TikTok выбирают, TikTok какой страны вам показывать, по SIM, о которой им сообщают. Hushfeed сообщает им вашу настоящую SIM, чтобы картинки загружались там, где вы находитесь, кроме стран, где TikTok заблокирован или ограничен. Включите это, если регион не меняется или не получается публиковать видео. Без VPN картинки тогда могут не загружаться.
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. AWTMODS tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	Серверы TikTok выбирают, TikTok какой страны вам показывать, по SIM, о которой им сообщают. AWTMODS сообщает им вашу настоящую SIM, чтобы картинки загружались там, где вы находитесь, кроме стран, где TikTok заблокирован или ограничен. Включите это, если регион не меняется или не получается публиковать видео. Без VPN картинки тогда могут не загружаться.
 Show exact LIVE viewer counts	Показывать точное число зрителей LIVE
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	В комнате LIVE число зрителей показано округлённо, например 1,2K. Этот переключатель показывает точное число.
 Offer LIVE quality in more rooms	Выбор качества LIVE в большем числе комнат
@@ -2118,7 +2118,7 @@ Logging until %1$s. Tap to stop now.	Запись до %1$s. Нажмите, ч�
 Logging diagnostics until %1$s	Диагностика записывается до %1$s
 Timed logging stopped	Запись по таймеру остановлена
 Preview with a made-up post:	Предпросмотр на выдуманной публикации:
-Hushfeed's downloader: %1$s	Загрузчик Hushfeed: %1$s
+AWTMODS's downloader: %1$s	Загрузчик AWTMODS: %1$s
 TikTok's downloader: %1$s	Загрузчик TikTok: %1$s
 Sound: %1$s	Звук: %1$s
 Details: %1$s	Подробности: %1$s
@@ -2126,15 +2126,15 @@ Subtitles: %1$s	Субтитры: %1$s
 Stickers: %1$s	Стикеры: %1$s
 Live photo clips: %1$s	Клипы живых фото: %1$s
 TikTok's own name	Собственное имя TikTok
-Not a part Hushfeed fills in, so it's kept as typed: %1$s	Это не часть, которую подставляет Hushfeed, поэтому она остаётся как введена: %1$s
-Hushfeed's downloader doesn't fill this in, so it's kept as typed: %1$s	Загрузчик Hushfeed это не подставляет, поэтому оно остаётся как введено: %1$s
+Not a part AWTMODS fills in, so it's kept as typed: %1$s	Это не часть, которую подставляет AWTMODS, поэтому она остаётся как введена: %1$s
+AWTMODS's downloader doesn't fill this in, so it's kept as typed: %1$s	Загрузчик AWTMODS это не подставляет, поэтому оно остаётся как введено: %1$s
 If that name is taken, Android adds a number to the new file.	Если такое имя уже занято, Android добавит к новому файлу номер.
-If that name is taken, Hushfeed adds a number to the new file.	Если такое имя уже занято, Hushfeed добавит к новому файлу номер.
+If that name is taken, AWTMODS adds a number to the new file.	Если такое имя уже занято, AWTMODS добавит к новому файлу номер.
 Don't start the first video	Не запускать первое видео
 When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.	Когда вы открываете TikTok с иконки, первое видео в ленте ждёт одного касания, прежде чем начать. Ссылка, уведомление или ярлык открываются как обычно.
 Network proxy	Сетевой прокси
 Send TikTok through a proxy	Пускать TikTok через прокси
-Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Hushfeed also connect directly, after their own address checks. Other apps aren't affected.	Направляет ленту, поиск, комментарии и остальной трафик TikTok через прокси ниже. Видео и эфиры LIVE по-прежнему подключаются напрямую. Сохранения и раскрытие коротких ссылок в Hushfeed тоже подключаются напрямую, после собственных проверок адреса. Другие приложения не затрагиваются.
+Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from AWTMODS also connect directly, after their own address checks. Other apps aren't affected.	Направляет ленту, поиск, комментарии и остальной трафик TikTok через прокси ниже. Видео и эфиры LIVE по-прежнему подключаются напрямую. Сохранения и раскрытие коротких ссылок в AWTMODS тоже подключаются напрямую, после собственных проверок адреса. Другие приложения не затрагиваются.
 Proxy type	Тип прокси
 HTTP	HTTP
 SOCKS5	SOCKS5
@@ -2172,8 +2172,8 @@ Save seen history to a file	Сохранить просмотренные вид
 Restore seen history from a file	Восстановить просмотренные видео из файла
 Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	Сохранить в JSON-файл видео, просмотренные аккаунтом @%1$s, и время просмотра. Любой, кто откроет файл, увидит эту историю просмотров.
 Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Сохранить в JSON-файл видео, просмотренные в этом аккаунте, и время просмотра. Любой, кто откроет файл, увидит эту историю просмотров.
-Add a seen-history file saved by Hushfeed to the videos @%1$s has seen. A video in both keeps the newer date.	Добавить файл истории, сохранённый Hushfeed, к видео, просмотренным аккаунтом @%1$s. Если видео есть в обоих, остаётся более поздняя дата.
-Add a seen-history file saved by Hushfeed to this account's seen videos. A video in both keeps the newer date.	Добавить файл истории, сохранённый Hushfeed, к просмотренным видео этого аккаунта. Если видео есть в обоих, остаётся более поздняя дата.
+Add a seen-history file saved by AWTMODS to the videos @%1$s has seen. A video in both keeps the newer date.	Добавить файл истории, сохранённый AWTMODS, к видео, просмотренным аккаунтом @%1$s. Если видео есть в обоих, остаётся более поздняя дата.
+Add a seen-history file saved by AWTMODS to this account's seen videos. A video in both keeps the newer date.	Добавить файл истории, сохранённый AWTMODS, к просмотренным видео этого аккаунта. Если видео есть в обоих, остаётся более поздняя дата.
 Sign in to TikTok before saving or restoring seen history.	Войдите в TikTok, прежде чем сохранять или восстанавливать просмотренные видео.
 Saving seen history	Сохранение просмотренных видео
 Reading the seen-history file	Чтение файла истории
@@ -2197,10 +2197,10 @@ Added %1$s seen videos.	Добавлено %1$s просмотренных ви�
 %1$s older seen video was dropped to keep the newest %2$s.	%1$s более старое просмотренное видео удалено, чтобы оставить %2$s последних.
 %1$s older seen videos were dropped to keep the newest %2$s.	%1$s более старых просмотренных видео удалено, чтобы оставить %2$s последних.
 Couldn't restore seen history. Your saved history is unchanged.	Не удалось восстановить просмотренные видео. Сохранённая история не изменилась.
-That file is larger than %1$s MB. Choose a seen-history file saved by Hushfeed.	Файл больше %1$s МБ. Выберите файл истории, сохранённый Hushfeed.
+That file is larger than %1$s MB. Choose a seen-history file saved by AWTMODS.	Файл больше %1$s МБ. Выберите файл истории, сохранённый AWTMODS.
 That file lists more than %1$s videos. Nothing was restored.	В файле больше %1$s видео. Ничего не восстановлено.
-That isn't a seen-history file saved by Hushfeed. For TikTok's own data export, use Import watch history.	Это не файл истории, сохранённый Hushfeed. Для собственного экспорта данных TikTok используйте «Импортировать историю просмотров».
-That file was saved by a newer Hushfeed. Update Hushfeed, then try again.	Файл сохранён более новой версией Hushfeed. Обновите Hushfeed и попробуйте ещё раз.
+That isn't a seen-history file saved by AWTMODS. For TikTok's own data export, use Import watch history.	Это не файл истории, сохранённый AWTMODS. Для собственного экспорта данных TikTok используйте «Импортировать историю просмотров».
+That file was saved by a newer AWTMODS. Update AWTMODS, then try again.	Файл сохранён более новой версией AWTMODS. Обновите AWTMODS и попробуйте ещё раз.
 That seen-history file is damaged or was edited. Nothing was restored.	Файл истории повреждён или был изменён. Ничего не восстановлено.
 Saved %1$s seen videos to the file|one	В файл сохранено %1$s просмотренное видео
 Saved %1$s seen videos to the file|few	В файл сохранено %1$s просмотренных видео
@@ -2259,7 +2259,7 @@ Turns off TikTok's notification service, so nothing it sends reaches your notifi
 Save details as JSON	Сохранять сведения в JSON
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.	Сохраняет файл с подробностями в формате JSON вместо обычного текста. Удобно, если файл будет читать другая программа.
 Tag saved videos with their details	Записывать сведения в теги сохранённых видео
-Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Hushfeed.	Записывает описание, автора, дату публикации и ссылку внутрь самого видеофайла, где их могут прочитать медиаплееры. Действует для сохранений, сделанных Hushfeed.
+Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by AWTMODS.	Записывает описание, автора, дату публикации и ссылку внутрь самого видеофайла, где их могут прочитать медиаплееры. Действует для сохранений, сделанных AWTMODS.
 Save the video's cover	Сохранять обложку видео
 Save the cover as well	Сохранять обложку тоже
 Save the video's cover picture at the largest size TikTok has, each time you tap Download. It goes to your photo folder, named after the video.	Сохранять обложку видео в самом большом размере, какой есть у TikTok, каждый раз, когда вы нажимаете «Скачать». Она попадает в папку с фото и называется как видео.
@@ -2303,10 +2303,10 @@ Liked videos	Понравившиеся видео
 Public	Открыты
 Copy	Копировать
 Copy the full link for short links	Копировать полную ссылку вместо короткой
-When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Hushfeed opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Когда «Копировать ссылку» даёт короткую ссылку vt.tiktok.com или vm.tiktok.com, Hushfeed один раз открывает её в фоне, находит полную ссылку на видео и копирует её. TikTok видит это открытие, и оно идёт напрямую, даже если включён прокси. Ссылки, которые вы отправляете в другое приложение, уходят как есть.
+When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, AWTMODS opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Когда «Копировать ссылку» даёт короткую ссылку vt.tiktok.com или vm.tiktok.com, AWTMODS один раз открывает её в фоне, находит полную ссылку на видео и копирует её. TikTok видит это открытие, и оно идёт напрямую, даже если включён прокси. Ссылки, которые вы отправляете в другое приложение, уходят как есть.
 Full link copied	Полная ссылка скопирована
 Mark saved videos	Отмечать сохранённые видео
-Puts a ✓ by videos and photo posts you saved with Hushfeed, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Ставит ✓ у видео и фотопостов, сохранённых через Hushfeed, в сетках профилей и рядом со временем в ленте. Работает только при включённом параметре «Проверять уже сохранённые видео».
+Puts a ✓ by videos and photo posts you saved with AWTMODS, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Ставит ✓ у видео и фотопостов, сохранённых через AWTMODS, в сетках профилей и рядом со временем в ленте. Работает только при включённом параметре «Проверять уже сохранённые видео».
 Also replaces the saved region and country code TikTok sends with every request. Signing in and TikTok Rewards still send your real region. Your IP address and your account's own rules still apply.	Также подменяет сохранённый регион и код страны, которые TikTok отправляет с каждым запросом. При входе и в TikTok Rewards по-прежнему отправляется ваш настоящий регион. IP-адрес и собственные правила вашего аккаунта продолжают действовать.
 Turn off double tap to react	Отключить двойное касание для реакции
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.	Двойное касание сообщения больше не ставит на него сердечко. Одиночное касание и долгое нажатие работают как раньше.
@@ -2350,7 +2350,7 @@ Hide the Thoughts bubble TikTok shows above a profile picture, and the prompt to
 Turn on Thoughts	Включить Thoughts
 Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts TikTok hasn't turned them on for. TikTok's servers may still refuse to post one. Restart TikTok to apply this.	Показывать Thoughts в профилях и во Входящих, а также предложение поделиться им, для аккаунтов, где TikTok их не включил. Серверы TikTok всё равно могут не принять публикацию. Перезапустите TikTok, чтобы это применить.
 
-About Hushfeed	О Hushfeed
+About AWTMODS	О AWTMODS
 Version, changes and licenses	Версия, изменения и лицензии
 Paused	На паузе
 Budgets and reminders	Лимиты и напоминания
@@ -2467,15 +2467,15 @@ Saving and sharing	Сохранение и отправка
 # context: a heading on the settings home page, over Privacy, App, Region, Backup and restore and Feature Gate Lab
 Privacy and app	Конфиденциальность и приложение
 # context: a heading on the settings home page, over Hushfeed's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
-Hushfeed	Hushfeed
-Open Hushfeed settings	Открыть настройки Hushfeed
+AWTMODS	AWTMODS
+Open AWTMODS settings	Открыть настройки AWTMODS
 Several photos in one comment	Несколько фото в одном комментарии
 Scrolling comments on videos	Бегущие комментарии поверх видео
 See-through bottom bar	Прозрачная нижняя панель
 Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.	В основной ленте видео доходит до нижнего края экрана, а вкладки показываются поверх него без панели под ними.
 LIVE chat auto-translate	Автоперевод чата LIVE
 
-The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Кнопке «Перевести комментарии» в LIVE-комнате нужна ещё и японская SIM. Включите «Переопределять данные SIM» в настройках Hushfeed > Регион, выберите в «Предустановка страны SIM» вариант Japan, NTT DOCOMO (44010) и перезапустите TikTok.
+The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Кнопке «Перевести комментарии» в LIVE-комнате нужна ещё и японская SIM. Включите «Переопределять данные SIM» в настройках AWTMODS > Регион, выберите в «Предустановка страны SIM» вариант Japan, NTT DOCOMO (44010) и перезапустите TikTok.
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	На широких видео, где TikTok это разрешает, под видео появляется кнопка для однострочных комментариев, а в полноэкранном режиме панель для них. Остальные видео не меняются.
 
 Pick posts to save from grids and playlists	Выбор публикаций для сохранения из сеток и плейлистов
@@ -2681,8 +2681,8 @@ Open setting location	Перейти к настройке
 Expanded	Развернуто
 Collapsed	Свернуто
 This setting isn't available. Search for another setting.	Эта настройка недоступна. Найдите другую настройку.
-Hide the Hushfeed row	Скрыть строку Hushfeed
-Take Hushfeed out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Hushfeed settings is on. If neither press can open them, the row stays.	Убирает Hushfeed из раздела «Настройки и конфиденциальность» TikTok. Чтобы открыть эти настройки, удерживайте «Рекомендации» вверху ленты или «Главная», если включено «Долгое нажатие на Главная открывает настройки Hushfeed». Если ни то, ни другое не может их открыть, строка остаётся.
+Hide the AWTMODS row	Скрыть строку AWTMODS
+Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for AWTMODS settings is on. If neither press can open them, the row stays.	Убирает AWTMODS из раздела «Настройки и конфиденциальность» TikTok. Чтобы открыть эти настройки, удерживайте «Рекомендации» вверху ленты или «Главная», если включено «Долгое нажатие на Главная открывает настройки AWTMODS». Если ни то, ни другое не может их открыть, строка остаётся.
 # context: Title of the checklist that hides rows from TikTok's own Settings and privacy page
 Hide Settings and privacy rows	Скрыть строки в «Настройках и конфиденциальности»
 # context: Note under that title. A section's title is the small heading over a group of rows on that page
@@ -2832,7 +2832,7 @@ Copy name	Копировать имя
 Background play in the long-press menu	Фоновое воспроизведение в меню долгого нажатия
 Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.	Добавляет в меню долгого нажатия собственный пункт TikTok для фонового воспроизведения: вы выбираете его для одного видео, а остальные останавливаются как обычно. Не действует, пока включено «Продолжать воспроизведение в фоне». Перезапустите TikTok, чтобы применить.
 1, from Background play in the long-press menu	1, от «Фоновое воспроизведение в меню долгого нажатия»
-Background play in the long-press menu is on in Hushfeed's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	«Фоновое воспроизведение в меню долгого нажатия» включено в настройках воспроизведения Hushfeed, поэтому TikTok получает значение 1 для этого ключа, и переопределение здесь не действует, пока тот переключатель не выключен.
+Background play in the long-press menu is on in AWTMODS's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	«Фоновое воспроизведение в меню долгого нажатия» включено в настройках воспроизведения AWTMODS, поэтому TikTok получает значение 1 для этого ключа, и переопределение здесь не действует, пока тот переключатель не выключен.
 Keep LIVEs from these creators	Оставить LIVE этих авторов
 With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.	Когда включено «Скрывать видео LIVE», LIVE этих авторов остаются, если TikTok их присылает. Разделяйте имена пользователей или ID запятыми.
 Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.	Необязательно. Оставьте пустым для прокси без пароля. TikTok входит через небольшой ретранслятор на этом телефоне, к которому другие приложения здесь могут подключиться, пока TikTok открыт.
@@ -2899,7 +2899,7 @@ Watch history cleared	История просмотров очищена
 Couldn't open that video. Try again.	Не удалось открыть это видео. Попробуйте ещё раз.
 Keep the next videos in full screen	Следующие видео в полноэкранном режиме
 Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.	На большинстве страниц полноэкранный режим открывает только ваше видео, и листать некуда. С этим переключателем следующие видео идут вместе с ним.
-Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Hushfeed's settings stay.	Выключено, пока вы не нажмёте. Один раз, при следующем запуске, стирает данные TikTok и даёт ему новый Android ID и рекламный ID, так что он видит незнакомый телефон. Вы выйдете из аккаунта и потеряете черновики. Настройки Hushfeed останутся.
+Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. AWTMODS's settings stay.	Выключено, пока вы не нажмёте. Один раз, при следующем запуске, стирает данные TikTok и даёт ему новый Android ID и рекламный ID, так что он видит незнакомый телефон. Вы выйдете из аккаунта и потеряете черновики. Настройки AWTMODS останутся.
 In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.	Используется: TikTok видит созданную здесь личность, и она не меняется при каждом запуске. Нажмите, чтобы создать другую, это снова сотрёт данные TikTok.
 Couldn't finish wiping TikTok's data. Tap to try again.	Не удалось до конца стереть данные TikTok. Нажмите, чтобы повторить.
 Use this phone's own IDs	Использовать ID этого телефона
@@ -2931,7 +2931,7 @@ Your other feed tabs	Другие вкладки ленты
 Hidden feed tabs in the Home menu	Скрытые вкладки ленты в меню «Главная»
 Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.	Вкладки ленты, выключенные выше, остаются в меню «Главная» без названия над лентой. До них также можно дойти свайпом между лентами. Перезапустите TikTok, чтобы это применить.
 Show read receipts	Показывать отметки о прочтении
-Hushfeed settings	Настройки Hushfeed
+AWTMODS settings	Настройки AWTMODS
 Compact long-press menu everywhere	Компактное меню долгого нажатия везде
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	Долгое нажатие на видео открывает маленькое меню «Поделиться» TikTok и в «Рекомендациях», такое же, как у видео автора. Оно главнее двух переключателей полного меню выше. Нужно, чтобы «Долгое нажатие» было по умолчанию TikTok.
 Hide streak pop-ups	Скрыть всплывающие окна серий
@@ -3064,7 +3064,7 @@ The On this day memory at the front of the stories tray goes, and the stories af
 Hide profile pictures in comments	Скрывать фото профиля в комментариях
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.	Скрывает фото рядом с каждым комментарием и ответом. Имя и текст комментария сдвигаются на его место.
 # context: a one-time toast over a TikTok puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
-Hide CAPTCHA popups in Hushfeed skips these	Такое скрывает «Скрывать окна CAPTCHA»
+Hide CAPTCHA popups in AWTMODS skips these	Такое скрывает «Скрывать окна CAPTCHA»
 # context: Region page row title; a list of countries the LIVE feed asks TikTok for rooms from
 LIVE feed countries	Страны для ленты LIVE
 # context: Region page row summary for LIVE feed countries; 'rooms' are LIVE rooms, 'switches above' are the SIM and region switches on the same page
@@ -3111,11 +3111,11 @@ Turns on the dark theme TikTok Lite carries but never lets you pick. Restart Tik
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Заливает тёмную тему цветом, выбранным при патчинге, чисто чёрным, если не выбран другой. Выключите, чтобы вернуть собственные тёмно-серые цвета TikTok. Светлая тема не меняется. Перезапустите TikTok, чтобы увидеть изменения.
 # context: Switch in Hushfeed settings > App, under the startup message rows (#377)
-Check for Hushfeed updates	Проверять обновления Hushfeed
+Check for AWTMODS updates	Проверять обновления AWTMODS
 # context: Summary under the Check for Hushfeed updates switch
-Once a day when TikTok opens, ask GitHub if a newer Hushfeed is out and show a card when it is. The request carries your Hushfeed version and nothing else.	Раз в день при открытии TikTok спрашивает GitHub, вышел ли более новый Hushfeed, и если да, показывает карточку. В запросе есть только ваша версия Hushfeed.
+Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a card when it is. The request carries your AWTMODS version and nothing else.	Раз в день при открытии TikTok спрашивает GitHub, вышел ли более новый AWTMODS, и если да, показывает карточку. В запросе есть только ваша версия AWTMODS.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
-Hushfeed %1$s is out	Вышел Hushfeed %1$s
+AWTMODS %1$s is out	Вышел AWTMODS %1$s
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
 You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.	У вас %1$s. Обновите патчи в Morphe Manager, затем пропатчьте TikTok заново.
 # context: Button on that card that opens Morphe Manager
@@ -3427,8 +3427,8 @@ Draws the creator's name, the date, the caption and the music line over the vide
 LIVE buttons in the long-press menu	Кнопки LIVE в меню долгого нажатия
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Убирает кнопки Запись и Автонажатие и глаз Режима призрака с видео и помещает их в меню, которое открывается при долгом нажатии на середину LIVE.
 # context: Playback > LIVE controls: a switch that adds a row to TikTok's own panel from a full-screen LIVE's share button; the row opens Hushfeed's menu for the LIVE (#554)
-Hushfeed menu in a LIVE's share panel	Меню Hushfeed в панели «Поделиться» LIVE
-Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	Добавляет строку «Меню Hushfeed» в панель, которую открывает кнопка «Поделиться» в LIVE. Она показывает меню маленького окна поверх комнаты, чтобы менять качество, записывать или делиться, не выходя из полноэкранного режима.
+AWTMODS menu in a LIVE's share panel	Меню AWTMODS в панели «Поделиться» LIVE
+Adds a AWTMODS menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	Добавляет строку «Меню AWTMODS» в панель, которую открывает кнопка «Поделиться» в LIVE. Она показывает меню маленького окна поверх комнаты, чтобы менять качество, записывать или делиться, не выходя из полноэкранного режима.
 Auto tap started	Автонажатие запущено
 Hide stories from accounts you don't follow	Скрывать истории аккаунтов, на которые вы не подписаны
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	Истории аккаунтов, на которые вы не подписаны, исчезают из панели историй. Истории аккаунтов, на которые вы подписаны, остаются.
@@ -3550,7 +3550,7 @@ Adds a button to the Favorites grid's top corner that starts your saved videos a
 Newest saves	Последние в избранном
 # context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
 Pick a built-in font	Выбрать встроенный шрифт
-Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	Выберите один из %1$s шрифтов, которые входят в Hushfeed. Каждый показан в своём стиле.
+Pick one of %1$s fonts that come with AWTMODS. Each is shown in its own style.	Выберите один из %1$s шрифтов, которые входят в AWTMODS. Каждый показан в своём стиле.
 Built-in fonts	Встроенные шрифты
 Delete	Удалить
 Delete your picked posts	Удалять выбранные свои публикации
@@ -3562,7 +3562,7 @@ After a LIVE you open from the row at the top of Following, swiping takes you th
 Remember saved videos	Запоминать сохранённые видео
 Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	Сохраняет на этом телефоне обложку, автора, подпись и дату публикации каждого видео в «Избранном», когда сетка его загружает. Если позже видео удалят или сделают приватным, на его плитке вместо серого квадрата будут сохранённая обложка и автор, а нажатие покажет остальное. Видео, которые пропали раньше, восстановить нельзя.
 Unavailable saved videos	Недоступные сохранённые видео
-See the saved videos that went away after Hushfeed remembered them	Сохранённые видео, которые пропали после того, как Hushfeed их запомнил
+See the saved videos that went away after AWTMODS remembered them	Сохранённые видео, которые пропали после того, как AWTMODS их запомнил
 Saved videos that go away show up here	Здесь появятся сохранённые видео, которые пропадут
 Unavailable saved videos cleared	Недоступные видео очищены
 Unavailable saved video	Недоступное сохранённое видео
@@ -3602,7 +3602,7 @@ Pick what to leave off the Account facts sheet. The rest stays on it.	Выбер
 # context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
 Profile picture links	Ссылки на фото профиля
 # context: Message on the Account facts sheet when the reader hid every line (#549)
-Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	Все строки скрыты. Снимите несколько отметок в «Скрывать строки в сведениях об аккаунте» в настройках Hushfeed.
+Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.	Все строки скрыты. Снимите несколько отметок в «Скрывать строки в сведениях об аккаунте» в настройках AWTMODS.
 # context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
 Show the value before copying	Показывать значение перед копированием
 # context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
@@ -3665,9 +3665,9 @@ After the view count	После числа просмотров
 Above the view count	Над числом просмотров
 Above the view count takes the video length along with the date.	«Над числом просмотров» переносит вместе с датой и длительность видео.
 Show notices at the top	Показывать уведомления сверху
-Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Показывает уведомления Hushfeed, например о завершённом сохранении или «Отменить» после блокировки, сразу под строкой состояния, а не над панелью вкладок. Смахните уведомление влево или вправо, чтобы закрыть его.
+Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Показывает уведомления AWTMODS, например о завершённом сохранении или «Отменить» после блокировки, сразу под строкой состояния, а не над панелью вкладок. Смахните уведомление влево или вправо, чтобы закрыть его.
 Blur behind notices	Размывать фон уведомлений
-Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Размывает видео за уведомлениями Hushfeed, чтобы они выглядели как матовое стекло. Нужен Android 12 или новее. Вне видео они сохраняют обычный тёмный вид.
+Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Размывает видео за уведомлениями AWTMODS, чтобы они выглядели как матовое стекло. Нужен Android 12 или новее. Вне видео они сохраняют обычный тёмный вид.
 # context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
 Glass sheets and menus	Стеклянные панели и меню
 # context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
@@ -3799,7 +3799,7 @@ Same as Download	Как «Скачать»
 # context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
 Your other app	Ваше другое приложение
 # context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
-Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Ваше другое приложение задаётся в «Отправлять ссылки в другое приложение». С Hushfeed удержание сохраняет здесь, даже если оно задано. С «Ваше другое приложение» только удержание отправляет туда ссылку, а всё остальное сохраняется здесь.
+Your other app is the one set in Send links to another app. With AWTMODS, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Ваше другое приложение задаётся в «Отправлять ссылки в другое приложение». С AWTMODS удержание сохраняет здесь, даже если оно задано. С «Ваше другое приложение» только удержание отправляет туда ссылку, а всё остальное сохраняется здесь.
 # context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
 Save sound	Сохранить звук
 # context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
@@ -3926,15 +3926,15 @@ No LIVE found to share. Reopen the LIVE.	Нет LIVE, чтобы поделит�
 # context: Settings > Playback, LIVE rows: a choice under Share in a LIVE's small window, picking what the button in a LIVE's small picture-in-picture window opens
 The small window's button opens	Кнопка в маленьком окне открывает
 # context: A choice of the row above, and the name of the button in a LIVE's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu	Меню Hushfeed
+AWTMODS menu	Меню AWTMODS
 # context: what a screen reader says for the menu button in a LIVE's small window while Hushfeed records that LIVE (#413)
-Hushfeed menu, recording	Меню Hushfeed, идёт запись
+AWTMODS menu, recording	Меню AWTMODS, идёт запись
 # context: The other choice of that row: Android's own share menu
 Your phone's share sheet	Меню «Поделиться» телефона
 # context: Summary of the switch Share in a LIVE's small window. Ghost mode is the switch of that name in Hushfeed settings
-Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	Добавляет в маленькое окно LIVE кнопку, которая открывает меню Hushfeed или меню «Поделиться» телефона, пока LIVE продолжает идти в окне. В TikTok ничего не уходит, поэтому работает и с включённым режимом призрака.
+Adds a button to a LIVE's small window that opens AWTMODS's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	Добавляет в маленькое окно LIVE кнопку, которая открывает меню AWTMODS или меню «Поделиться» телефона, пока LIVE продолжает идти в окне. В TikTok ничего не уходит, поэтому работает и с включённым режимом призрака.
 # context: Note under the choice row. Record is the button name (same as the existing Record string)
-Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Меню Hushfeed меняет качество трансляции, записывает, копирует имя пользователя ведущего, делится LIVE и задаёт качество записи. На Android 14 и новее в меню «Поделиться» тоже есть «Запись».
+AWTMODS's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Меню AWTMODS меняет качество трансляции, записывает, копирует имя пользователя ведущего, делится LIVE и задаёт качество записи. На Android 14 и новее в меню «Поделиться» тоже есть «Запись».
 # context: Heading in the menu a LIVE's small window opens, over the qualities the LIVE's stream comes in
 Stream quality	Качество трансляции
 # context: Heading in that menu over the qualities a LIVE recording can be saved at
@@ -3950,7 +3950,7 @@ No LIVE found. Reopen the LIVE.	LIVE не найден. Откройте LIVE з
 # context: A row in the menu a video's small picture-in-picture window opens: saves the video playing there, the way Hushfeed's download button does
 Save video	Сохранить видео
 # context: Settings > Playback, a switch under Keep watching in a small window: puts a button in a video's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu in the small window	Меню Hushfeed в маленьком окне
+AWTMODS menu in the small window	Меню AWTMODS в маленьком окне
 # context: The last choice of Accent color and Lynx text color: opens an editor where any color can be typed or picked with sliders
 Custom	Свой
 # context: Settings > App, a picker under Appearance: the color of the red words on pages TikTok draws with its Lynx engine, like the search suggestions. Lynx is a name, keep it
@@ -4044,7 +4044,7 @@ The LIVE stayed at %1$s	LIVE остался на %1$s
 # context: A row under Stream quality in the menu a LIVE's small window opens, marked while TikTok picks the stream's quality on its own. TikTok's own quality picker calls it Auto
 Auto	Авто
 # context: Summary of the switch Hushfeed menu in the small window. Previous and Next are the small window's previous and next video buttons; Save video, Copy username and Share are the menu's rows
-Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Добавляет в маленькое окно видео кнопку, которая открывает меню Hushfeed с пунктами «Сохранить видео», «Копировать имя пользователя» и «Поделиться». «Предыдущее видео» переходит в меню, а при самом маленьком окне и «Следующее видео». Видео продолжает воспроизводиться в окне.
+Puts a button in a video's small window that opens AWTMODS's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Добавляет в маленькое окно видео кнопку, которая открывает меню AWTMODS с пунктами «Сохранить видео», «Копировать имя пользователя» и «Поделиться». «Предыдущее видео» переходит в меню, а при самом маленьком окне и «Следующее видео». Видео продолжает воспроизводиться в окне.
 # context: Shown over a LIVE's small window after its next or previous arrow moved to another LIVE whose video hasn't started yet; it goes once the video shows
 # context: Settings > App, a picker under Appearance: the color of the heart on a liked video, changed here without patching again
 Like color	Цвет лайка
@@ -4085,7 +4085,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using Hushfeed means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	О вашем аккаунте TikTok
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	Правила TikTok не разрешают изменённые версии его приложения, такие как эта, но пока никто не сообщал о блокировке аккаунта из-за Hushfeed. Переключатели с красным ! меняют то, что приложение сообщает ByteDance, компании, которой принадлежит TikTok, поэтому она видит, когда они включены. Если не хотите рисковать, не включайте их.
+TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using AWTMODS. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	Правила TikTok не разрешают изменённые версии его приложения, такие как эта, но пока никто не сообщал о блокировке аккаунта из-за AWTMODS. Переключатели с красным ! меняют то, что приложение сообщает ByteDance, компании, которой принадлежит TikTok, поэтому она видит, когда они включены. Если не хотите рисковать, не включайте их.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok это видит.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -4101,7 +4101,7 @@ Theme, animated text and language	Тема, анимированный текс�
 # context: Settings main page, a category tile holding Pause Hushfeed, logging and the hook status
 Pause and diagnostics	Пауза и диагностика
 # context: Summary under the Pause and diagnostics tile
-Pause Hushfeed, logging, hook status and reports	Пауза Hushfeed, логирование, статус перехвата и отчёты
+Pause AWTMODS, logging, hook status and reports	Пауза AWTMODS, логирование, статус перехвата и отчёты
 # context: Settings main page row that puts the category tiles back after Show all settings as a list
 Show categories as a grid	Показать категории сеткой
 # context: Green button shown while a change waits for TikTok to restart. Tapping it restarts TikTok
@@ -4121,7 +4121,7 @@ If your account gets suspended	Если ваш аккаунт заблокиру
 # context: Title of the row of steps under If your account gets suspended
 What to do	Что делать
 # context: The steps under What to do. Appeal is the button on TikTok's ban notice; Settings and privacy and Report a problem are TikTok's own menu and row
-Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.	Откройте уведомление о блокировке в TikTok и нажмите «Обжаловать». Если его нет, откройте «Настройки и конфиденциальность», затем «Сообщить о проблеме» и попросите пересмотреть решение. Пока ждёте, поставьте Hushfeed на паузу.
+Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait.	Откройте уведомление о блокировке в TikTok и нажмите «Обжаловать». Если его нет, откройте «Настройки и конфиденциальность», затем «Сообщить о проблеме» и попросите пересмотреть решение. Пока ждёте, поставьте AWTMODS на паузу.
 # context: Link row under What to do, opens TikTok's help article on support.tiktok.com
 TikTok's help page for banned accounts	Справка TikTok о заблокированных аккаунтах
 # context: Settings, About: the summary of the row that shows the risk notice (About your TikTok account) again, in a dialog, after Got it took it off the top of Hushfeed settings
@@ -4193,7 +4193,7 @@ Each chat gets a random time of its own in the window, so the messages don't all
 A different message for each chat	Своё сообщение для каждого чата
 Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.	Раз в день выбирает для каждого чата сообщение из строк в «Сообщение». Пишите каждое сообщение с новой строки.
 Add built-in messages	Добавить встроенные сообщения
-Adds a few short emoji messages that come with Hushfeed to the ones it picks from.	Добавляет к вариантам для выбора несколько коротких сообщений с эмодзи, которые идут с Hushfeed.
+Adds a few short emoji messages that come with AWTMODS to the ones it picks from.	Добавляет к вариантам для выбора несколько коротких сообщений с эмодзи, которые идут с AWTMODS.
 Missed messages	Пропущенные сообщения
 Each try that didn't go through, newest first, with the chat and why.	Каждая неудачная попытка, сначала новые, с чатом и причиной.
 Nothing was missed	Ничего не пропущено
@@ -4219,7 +4219,7 @@ Hide prompts to post a story or add close friends after the last story. Restart 
 # context: Feed screen page, Gestures section: one switch that shows a short are-you-sure sheet before Not interested, an unfollow or a block goes through (#639). Not interested follows the existing 'Not interested in this video' wording; Block follows 'Block this creator'
 Ask before Not interested, Unfollow and Block	Спрашивать перед «Не интересно», отпиской и блокировкой
 # context: Feed screen page: note under 'Ask before Not interested, Unfollow and Block' (#639). Cancel is the sheet's existing 'Cancel' button; Following is TikTok's own label on the follow button for an account you follow
-A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	Небольшое окно спрашивает, уверены ли вы, прежде чем «Не интересно», отписка или блокировка будут выполнены. «Отмена» ничего не отправляет. Это касается кнопок «Не интересно» и «Заблокировать» в Hushfeed, пункта «Не интересно» в меню «Поделиться» и долгого нажатия TikTok, а также кнопки «Вы подписаны», которую TikTok показывает для аккаунтов, на которые вы подписаны.
+A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers AWTMODS's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	Небольшое окно спрашивает, уверены ли вы, прежде чем «Не интересно», отписка или блокировка будут выполнены. «Отмена» ничего не отправляет. Это касается кнопок «Не интересно» и «Заблокировать» в AWTMODS, пункта «Не интересно» в меню «Поделиться» и долгого нажатия TikTok, а также кнопки «Вы подписаны», которую TikTok показывает для аккаунтов, на которые вы подписаны.
 # context: Ask before sheet title, asked before Not interested is sent for the video on screen (#639). Same wording as 'Not interested in this video', as a question
 Not interested in this video?	Не интересно это видео?
 # context: Ask before sheet title, asked before Hushfeed blocks a creator (#639). Same wording as 'Block this creator', as a question
@@ -4402,8 +4402,8 @@ Creator	Автор
 # context: a built-in preset's name: countries, dates, exact numbers and detailed saves
 Research	Исследование
 That file is too large to be a preset	Файл слишком большой для предустановки
-That file isn't a Hushfeed preset	Этот файл не предустановка Hushfeed
-That preset is from a newer Hushfeed. Update Hushfeed, then import it again.	Эта предустановка из более новой версии Hushfeed. Обновите Hushfeed и импортируйте её снова.
+That file isn't a AWTMODS preset	Этот файл не предустановка AWTMODS
+That preset is from a newer AWTMODS. Update AWTMODS, then import it again.	Эта предустановка из более новой версии AWTMODS. Обновите AWTMODS и импортируйте её снова.
 Nothing in that preset can be changed here	Ничего из этой предустановки здесь изменить нельзя
 # context: Feed filter > Limits row: hide posts from accounts younger than this many days
 Minimum account age	Минимальный возраст аккаунта
@@ -4464,7 +4464,7 @@ Repost from a comment's menu	Репост из меню комментария
 Press and hold a comment to find TikTok's Repost in its menu, on accounts TikTok doesn't offer it to. TikTok can still turn a repost down.	Нажмите и удерживайте комментарий, чтобы найти в меню «Репост» TikTok, даже в аккаунтах, где TikTok его не предлагает. TikTok всё равно может отклонить репост.
 # context: Profile page rows and the Follow history dialog (#689). Name Export followers and following, Unfollow accounts that don't follow you back and Update now by the titles this table gives them; the last four are short notices
 Keep a follow history	Вести историю подписок
-Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	Каждый раз, когда Hushfeed читает весь список ваших подписчиков или подписок, он отмечает, кто появился и кто ушёл, с датой. Списки читают «Экспорт подписчиков и подписок», «Отписаться от тех, кто не подписан на вас» и «Обновить сейчас» в разделе «История подписок». Всё остаётся на этом телефоне.
+Each time AWTMODS reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	Каждый раз, когда AWTMODS читает весь список ваших подписчиков или подписок, он отмечает, кто появился и кто ушёл, с датой. Списки читают «Экспорт подписчиков и подписок», «Отписаться от тех, кто не подписан на вас» и «Обновить сейчас» в разделе «История подписок». Всё остаётся на этом телефоне.
 Follow history	История подписок
 Who followed you or stopped since the history started, with dates, and who followed you back. It can be saved as a CSV from here.	Кто подписался на вас или отписался с начала истории, с датами, и кто подписался в ответ. Отсюда её можно сохранить как CSV.
 Update now	Обновить сейчас
@@ -4688,11 +4688,11 @@ WebDAV folder (HTTPS)	Папка WebDAV (HTTPS)
 Password	Пароль
 Couldn't set up WebDAV. Check the folder and credentials.	Не удалось настроить WebDAV. Проверьте папку и данные для входа.
 Saved locally. WebDAV failed.	Сохранено. Ошибка WebDAV.
-Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.	Загружайте в папку HTTPS новые видео, которые Hushfeed сохраняет в галерее. При временной ошибке приложение повторит попытку дважды.
+Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.	Загружайте в папку HTTPS новые видео, которые AWTMODS сохраняет в галерее. При временной ошибке приложение повторит попытку дважды.
 Locked vault	Закрытый сейф
 Saved to the locked vault	Сохранено в закрытом сейфе
 Copy a video to your gallery	Скопировать видео в галерею
-Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Шифруйте видео Hushfeed здесь вместо сохранения в галерее или на WebDAV. Записи LIVE остаются в галерее. Экспортируйте видео перед удалением приложения.
+Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Шифруйте видео AWTMODS здесь вместо сохранения в галерее или на WebDAV. Записи LIVE остаются в галерее. Экспортируйте видео перед удалением приложения.
 Archive new posts	Архивировать новые публикации
 Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.	Добавляет «Наблюдать за автором» в меню «Поделиться» профиля. «Сохранить новые публикации» в том же меню сохраняет новые общедоступные публикации автора, за которым вы наблюдаете, если их можно скачать. Ничего не проверяется, пока вы не нажмёте. Вы ни на кого не подписываетесь.
 Watch creator	Наблюдать за автором
@@ -4895,7 +4895,7 @@ Stop highlighting %1$s	Больше не выделять %1$s
 # context: Toast when Only comments by @name found no open comment list to narrow
 Couldn't filter these comments. Open them again.	Фильтр не сработал. Откройте комментарии снова.
 # context: Comments settings, under Hold a comment to share. That menu is the one a long press on a comment opens
-Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows Hushfeed adds stay there.	При удержании комментария всегда открывается полное меню TikTok, чтобы его можно было отправить в чат. Пункты, которые добавляет Hushfeed, остаются в нём.
+Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows AWTMODS adds stay there.	При удержании комментария всегда открывается полное меню TikTok, чтобы его можно было отправить в чат. Пункты, которые добавляет AWTMODS, остаются в нём.
 # context: Inbox settings, the heading over two rows about people who blocked your account
 Blocks	Блокировки
 # context: Inbox settings, a switch. A short message pops up when another account blocks or unblocks yours
@@ -5044,9 +5044,9 @@ Small (0.85x)	Мелкие (0,85x)
 Hide your own videos in For You	Скрывать свои видео в Рекомендациях
 Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.	Ваши публикации, которые TikTok подкладывает в Рекомендации, туда не попадают. В профиле, Подписках и публикациях, открытых по ссылке или из уведомления, они остаются.
 You're offline. It'll send once you're online.	Нет сети. Уйдёт, когда появится связь.
-Hushfeed is paused: TikTok kept closing at start	Hushfeed на паузе: TikTok закрывался при запуске
-Hushfeed is paused by the hushfeed-safe-mode file	Файл hushfeed-safe-mode поставил Hushfeed на паузу
-Turn it back on in Hushfeed settings	Снова включите его в настройках Hushfeed
+AWTMODS is paused: TikTok kept closing at start	AWTMODS на паузе: TikTok закрывался при запуске
+AWTMODS is paused by the hushfeed-safe-mode file	Файл hushfeed-safe-mode поставил AWTMODS на паузу
+Turn it back on in AWTMODS settings	Снова включите его в настройках AWTMODS
 Proxy not in use: its host is empty	Прокси не используется: хост не указан
 Proxy not in use: its port is empty	Прокси не используется: порт не указан
 Proxy not in use: its host isn't valid	Прокси не используется: неверный хост
@@ -5175,7 +5175,7 @@ Exported %1$s and %2$s	Экспортировано: %1$s и %2$s
 %1$d results so far, and more not counted|many	Результатов пока: %1$d, остальные не учтены
 Pick from your message contacts. Chats with a streak come first, then recent ones.	Выберите получателей из контактов переписки. Сначала идут чаты с серией, потом недавние.
 # context: the one sentence on the account card at the top of Hushfeed's main settings page
-Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.	Пока никто не сообщал о блокировке из-за Hushfeed, но TikTok видит переключатели с красным !, поэтому для надёжности не включайте их.
+Nobody has reported a ban from AWTMODS, but TikTok can see the switches with a red !, so leave those off to be safe.	Пока никто не сообщал о блокировке из-за AWTMODS, но TikTok видит переключатели с красным !, поэтому для надёжности не включайте их.
 Smooth progress bar	Плавная полоса прогресса
 Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.	Полоса прогресса плавно движется во время воспроизведения, а не перескакивает маленькими шагами. Это собственная плавная анимация TikTok, которой у большинства аккаунтов нет.
 Plain names in comments	Обычные имена в комментариях

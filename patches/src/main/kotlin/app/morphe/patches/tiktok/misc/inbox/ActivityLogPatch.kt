@@ -59,7 +59,7 @@ val activityStatusLogPatch = bytecodePatch(
     name = "Activity status log",
     description = "Keeps a log of when TikTok showed people in your inbox as active, on this phone " +
         "only, so you can look back at it. TikTok only shows this for people who share their " +
-        "activity status with you. Starts off. Turn it on in Hushfeed settings > Inbox.",
+        "activity status with you. Starts off. Turn it on in AWTMODS settings > Inbox.",
     default = true,
 ) {
     category("Inbox")

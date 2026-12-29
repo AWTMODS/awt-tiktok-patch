@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.download;
 
@@ -318,7 +318,7 @@ public final class LiveRecorder {
             }
             started = true;
             pumping = true;
-            thread = new Thread(this::run, "adrmodtt-live-record");
+            thread = new Thread(this::run, "hushfeed-live-record");
             thread.setPriority(Thread.NORM_PRIORITY - 1);
             thread.start();
         }

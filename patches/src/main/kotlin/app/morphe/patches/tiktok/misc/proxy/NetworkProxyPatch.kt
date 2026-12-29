@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.proxy
 
@@ -212,10 +212,10 @@ internal fun proxyInstallIndex(method: Method): Int {
 val networkProxyPatch = bytecodePatch(
     name = "Network proxy",
     description = "Sends TikTok's feed, search and comments through a proxy server you set " +
-        "up. Videos and LIVEs still load directly, and so do Adrmodtt's own saves and short-link " +
+        "up. Videos and LIVEs still load directly, and so do AWTMODS's own saves and short-link " +
         "lookups. HTTP and SOCKS5 both work, with or without a password. Other apps aren't " +
         "affected. You can also turn off QUIC without a proxy. Both switches start off. " +
-        "Choose them in Hushfeed settings > Region, then restart TikTok.",
+        "Choose them in AWTMODS settings > Region, then restart TikTok.",
 ) {
     category("Settings")
     dependsOn(settingsPatch, sharedExtensionPatch)

@@ -170,10 +170,10 @@ object BundleSource {
             && start.rawFingerprint.matches(Regex("[0-9A-Fa-f]{64}"))
             && start.rawFingerprint == end.rawFingerprint
         return mapOf(
-            "Adrmodtt-Source-Commit" to start.commit,
-            "Adrmodtt-Source-Clean" to clean.toString(),
-            "Adrmodtt-Source-Start" to start.fingerprint,
-            "Adrmodtt-Source-End" to end.fingerprint
+            "Hushfeed-Source-Commit" to start.commit,
+            "Hushfeed-Source-Clean" to clean.toString(),
+            "Hushfeed-Source-Start" to start.fingerprint,
+            "Hushfeed-Source-End" to end.fingerprint
         )
     }
 }
@@ -207,7 +207,7 @@ object BundleRelease {
      * MorpheSig1, the bundle signature morphe-patcher 2.1 checks and Morphe Manager 2.3 pins per
      * source: Ed25519 over "MorpheSig1" and the SHA-256 of the archive with an empty comment, stored
      * in the zip comment as "MorpheSig1 <public key> <signature>" (PatchBundleSignature.sign writes
-     * the same bytes). ADRMODTT_BUNDLE_SIGNING_KEY is the Base64 raw private key. Without it the
+     * the same bytes). HUSHFEED_BUNDLE_SIGNING_KEY is the Base64 raw private key. Without it the
      * bundle stays unsigned, which a release run refuses. Ed25519 is deterministic, so the same
      * bundle always gets the same signature.
      */
@@ -239,7 +239,7 @@ object BundleRelease {
             update(message)
             verify(signature)
         }
-        if (!matches) throw GradleException("ADRMODTT_BUNDLE_SIGNING_KEY is not the key morphe-signing.pub publishes")
+        if (!matches) throw GradleException("HUSHFEED_BUNDLE_SIGNING_KEY is not the key morphe-signing.pub publishes")
         val comment = "MorpheSig1 $publicKey ${Base64.getEncoder().encodeToString(signature)}".toByteArray(Charsets.US_ASCII)
         unsigned[end + 20] = (comment.size and 0xFF).toByte()
         unsigned[end + 21] = (comment.size shr 8).toByte()
@@ -312,12 +312,12 @@ group = "app.morphe"
 
 patches {
     about {
-        name = "Hushfeed"
-        description = "Hushfeed patches for TikTok 48.4.2 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
-        source = "https://github.com/SysAdminDoc/hushfeed"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/adrmodtt/issues"
-        website = "https://github.com/SysAdminDoc/adrmodtt"
+        name = "AWT TikTok Patch"
+        description = "AWTMODS patches for TikTok 48.4.2 and TikTok Lite 47.8.2"
+        source = "https://github.com/AWTMODS/awt-tiktok-patch"
+        author = "AWTMODS"
+        contact = "https://github.com/AWTMODS/awt-tiktok-patch/issues"
+        website = "https://github.com/AWTMODS/awt-tiktok-patch"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }
@@ -845,7 +845,7 @@ val nativeTest = tasks.register("nativeTest") {
 }
 // The fixture tests skip when this is unset and read the folder when it is set. Blank counts as
 // unset, as Fixtures.kt reads it; File("") would be the whole project.
-val fixtureDirectory = providers.environmentVariable("ADRMODTT_FIXTURE_DIR")
+val fixtureDirectory = providers.environmentVariable("HUSHFEED_FIXTURE_DIR")
 // Gradle's file-hash cache can reuse a digest after an external file is replaced with the same
 // size and timestamp, so the fixture bytes are read independently. Once per build: both
 // partitions that open the APKs declare the same digests.
@@ -892,8 +892,8 @@ tasks.withType<Test>().matching { it.name == "test" || it.name.startsWith("nativ
         .withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.property("fixtureBytes", provider { fixtureDigests })
     // NearestMethodsReport ranks methods for the fingerprint these name, so a new name runs it again.
-    inputs.property("nearestMethods", providers.environmentVariable("ADRMODTT_NEAREST").orElse(""))
-    inputs.property("nearestMethodsFrom", providers.environmentVariable("ADRMODTT_NEAREST_FROM").orElse(""))
+    inputs.property("nearestMethods", providers.environmentVariable("HUSHFEED_NEAREST").orElse(""))
+    inputs.property("nearestMethodsFrom", providers.environmentVariable("HUSHFEED_NEAREST_FROM").orElse(""))
 }
 
 tasks {
@@ -958,18 +958,18 @@ tasks {
         // it (or from a morphe-signing.key file), and pinBundleTimestamp throws that signature
         // away, so the bundle would be signed twice. With neither set the plugin warns that the
         // libs bundle is unsigned, which is true and harmless: the release bundle is signed below.
-        val signingKey = providers.environmentVariable("ADRMODTT_BUNDLE_SIGNING_KEY")
+        val signingKey = providers.environmentVariable("HUSHFEED_BUNDLE_SIGNING_KEY")
         val publicKeyFile = rootProject.layout.projectDirectory.file("morphe-signing.pub")
         val pluginKeyFile = rootProject.layout.projectDirectory.file("morphe-signing.key")
         // Before the plugin's own action, which would sign with another Hush repo's key left in
         // the shell by its scripts, or fail on it.
         doFirst {
             if (!System.getenv("MORPHE_SIGNING_KEY").isNullOrBlank()) throw GradleException(
-                "MORPHE_SIGNING_KEY is set, probably left by another Hush repo's script. adrmodtt signs " +
-                    "with ADRMODTT_BUNDLE_SIGNING_KEY: clear it with Remove-Item env:MORPHE_SIGNING_KEY")
+                "MORPHE_SIGNING_KEY is set, probably left by another Hush repo's script. hushfeed signs " +
+                    "with HUSHFEED_BUNDLE_SIGNING_KEY: clear it with Remove-Item env:MORPHE_SIGNING_KEY")
             if (pluginKeyFile.asFile.exists()) throw GradleException(
-                "morphe-signing.key would have the patches plugin sign build/libs. adrmodtt signs with " +
-                    "ADRMODTT_BUNDLE_SIGNING_KEY: move the file out of the repo")
+                "morphe-signing.key would have the patches plugin sign build/libs. hushfeed signs with " +
+                    "HUSHFEED_BUNDLE_SIGNING_KEY: move the file out of the repo")
         }
         // Whether the bundle is signed changes the output, but the key itself is never an input.
         inputs.property("bundleSigned", signingKey.map { it.isNotBlank() }.orElse(false))
@@ -1020,7 +1020,7 @@ tasks {
         dependsOn("generatePatchesList")
     }
     // Rebuilds the Feature Gate Lab's offline catalogs from every declared TikTok build:
-    // ./gradlew :patches:generateGateCatalog reads their APKs from ADRMODTT_FIXTURE_DIR, and
+    // ./gradlew :patches:generateGateCatalog reads their APKs from HUSHFEED_FIXTURE_DIR, and
     // -Papk=<a.apk>;<b.apk> names them instead. The generator is a test-source tool because the
     // test classpath is the one that carries dexlib2 and apksig.
     register<JavaExec>("generateGateCatalog") {

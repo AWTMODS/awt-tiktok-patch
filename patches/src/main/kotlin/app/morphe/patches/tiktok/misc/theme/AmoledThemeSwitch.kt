@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.theme
 
@@ -218,7 +218,7 @@ internal fun dialogSites(): List<DialogSite> {
 }
 
 /**
- * The hooks that put TikTok's own dark grays back while AMOLED dark mode is off in Adrmodtt
+ * The hooks that put TikTok's own dark grays back while AMOLED dark mode is off in Hushfeed
  * settings (#372). The resource side keeps TikTok's value of every surface it repaints beside it,
  * under a theme attribute of its own, and adds styles that point each surface back at that value.
  * The extension applies those styles to a theme right after TikTok builds it, and does nothing

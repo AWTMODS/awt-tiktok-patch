@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.remoteconfig
 
@@ -111,7 +111,7 @@ val freezeRemoteConfigPatch = bytecodePatch(
     name = "Freeze TikTok's experiments",
     description = "Lets you keep the settings TikTok's servers sent it so far. TikTok tests new " +
         "layouts and features on people by sending new ones all the time, and with this on it " +
-        "ignores them. Starts off. Turn it on in Adrmodtt settings > App.",
+        "ignores them. Starts off. Turn it on in AWTMODS settings > App.",
 ) {
     category("Settings")
     dependsOn(sharedExtensionPatch, settingsPatch)

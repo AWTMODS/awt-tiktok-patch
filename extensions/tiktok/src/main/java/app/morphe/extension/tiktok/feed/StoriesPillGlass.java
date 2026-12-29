@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.feed;
 
@@ -26,7 +26,7 @@ import java.util.WeakHashMap;
  * <p>TikTok paints the pill (the overlay pass's Following story target, a FrameLayout) with one
  * GradientDrawable, 15% black with a hairline (Login2, 47.9.2). The pass hands each pill it finds
  * to {@link #apply}, which swaps that background for {@link Glass} and puts TikTok's own back once
- * the switch is off or Adrmodtt is paused. A background TikTok set since is never overwritten.
+ * the switch is off or Hushfeed is paused. A background TikTok set since is never overwritten.
  */
 final class StoriesPillGlass {
     /** Pills this class gave glass, with the background each had. Package-private for tests. */
@@ -35,7 +35,7 @@ final class StoriesPillGlass {
     private StoriesPillGlass() {
     }
 
-    /** True while the switch is on and Adrmodtt isn't paused. */
+    /** True while the switch is on and Hushfeed isn't paused. */
     static boolean wanted() {
         return Settings.GLASS_STORIES_PILL.get();
     }

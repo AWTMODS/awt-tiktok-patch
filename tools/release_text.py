@@ -1,4 +1,4 @@
-"""Release text for Adrmodtt: the CHANGELOG cut, GitHub notes, the guide and the index.
+"""Release text for Hushfeed: the CHANGELOG cut, GitHub notes, the guide and the index.
 
   py -3.13 tools/release_text.py cut --version 0.70.0 [--date 2026-10-09]
   py -3.13 tools/release_text.py github-notes --version 0.70.0 --intro FILE --out FILE
@@ -51,7 +51,7 @@ APKMIRROR_NAME = re.compile(r"_(?P<version>\d+\.\d+\.\d+)-(?P<code>\d+)_minAPI(?
                             r"\((?P<abis>[^)]+)\)\((?P<dpi>[^)]+)\)_apkmirror\.com\.apk$")
 # The README lines that tell someone which TikTok build to patch: the badge, the Important box,
 # install step 1 and the two paragraphs on fetching the APK.
-INSTALL_CLAIMS = ('<img alt="TikTok ', "> Adrmodtt targets the global TikTok package", "1. Get the TikTok ",
+INSTALL_CLAIMS = ('<img alt="TikTok ', "> Hushfeed targets the global TikTok package", "1. Get the TikTok ",
                   "Google Play only ever serves", "APKMirror also offers some TikTok releases")
 
 
@@ -191,10 +191,10 @@ def github_notes(args) -> None:
         parts.append(NOTE_GROUPS.get(name, name) + "\n\n" + "\n".join(items))
         count += len(items)
     _, targets = catalog()
-    parts.append("The [changelog](https://github.com/SysAdminDoc/adrmodtt/blob/main/CHANGELOG.md) has every earlier "
+    parts.append("The [changelog](https://github.com/SysAdminDoc/hushfeed/blob/main/CHANGELOG.md) has every earlier "
                  "release too.")
     parts.append("How to update\n\n"
-                 f"1. Update Morphe Manager to {manager_floor()} or newer, then refresh the Adrmodtt source.\n"
+                 f"1. Update Morphe Manager to {manager_floor()} or newer, then refresh the Hushfeed source.\n"
                  f"2. Patch TikTok {spoken(targets)} from APKMirror. Keep the manager's existing signing key so your "
                  "login and settings carry over.")
     parts.append("The `.mpp` download is a patch bundle, not a TikTok APK. "
@@ -493,7 +493,7 @@ def index(args) -> None:
         + bundle_summary + "\n\n"
         + f"All {on_tiktok} patches applied to {apks}."
         + (f" {args.device_line.strip()}" if args.device_line else "") + "\n\n"
-        + f"Needs Morphe Manager {manager} or newer. Refresh the Adrmodtt source to update. The .mpp is a patch "
+        + f"Needs Morphe Manager {manager} or newer. Refresh the Hushfeed source to update. The .mpp is a patch "
         + "bundle, not a TikTok APK. Keep the manager's existing signing key when updating."
         + "\n\n" + groups
     )
@@ -502,7 +502,7 @@ def index(args) -> None:
     bundle.update({
         "created_at": args.created,
         "description": description,
-        "download_url": f"https://github.com/SysAdminDoc/adrmodtt/releases/download/v{args.version}/patches-{args.version}.mpp",
+        "download_url": f"https://github.com/SysAdminDoc/hushfeed/releases/download/v{args.version}/patches-{args.version}.mpp",
         "version": args.version,
     })
     # Manager pins the first key a source signs with and checks every bundle against it.

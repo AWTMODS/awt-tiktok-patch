@@ -201,7 +201,7 @@ public class OfflineWatchedDeleteTest {
         Settings.DELETE_WATCHED_OFFLINE_VIDEOS.save(true);
         PausedProcess.set(true);
         offMainThread(OfflineWatchedDelete::onBootCleanup);
-        assertTrue("a paused Adrmodtt still deleted", host.deleted.isEmpty());
+        assertTrue("a paused Hushfeed still deleted", host.deleted.isEmpty());
     }
 
     @Test

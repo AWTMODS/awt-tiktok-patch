@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.settings.preference;
 
@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config;
 @Config(sdk = 28)
 @SuppressWarnings("deprecation")
 public class SettingsFooterRowsTest {
-    private static final String ISSUE_FORM = "https://github.com/SysAdminDoc/AdrModTT/issues/new?template=bug_report.yml&";
+    private static final String ISSUE_FORM = "https://github.com/SysAdminDoc/HushFeed/issues/new?template=bug_report.yml&";
 
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
 

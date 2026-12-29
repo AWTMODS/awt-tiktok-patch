@@ -144,7 +144,7 @@ final class GlassLens {
         }
         try {
             if (shader == null) shader = new RuntimeShader(SHADER);
-            if (node == null) node = new RenderNode("adrmodtt-glass-lens");
+            if (node == null) node = new RenderNode("hushfeed-glass-lens");
             shader.setFloatUniform("box", box.left, box.top, box.right, box.bottom);
             shader.setFloatUniform("radius", Math.max(0f, radius));
             float press = Math.max(0f, Math.min(1f, held));

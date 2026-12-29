@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.privacy;
 
@@ -195,7 +195,7 @@ public final class AccountCleanup {
             executor.execute(work);
             return;
         }
-        Thread thread = new Thread(work, "Hushfeed account cleanup");
+        Thread thread = new Thread(work, "AWTMODS account cleanup");
         thread.setDaemon(true);
         thread.start();
     }

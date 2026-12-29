@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.navigation;
 
@@ -63,7 +63,7 @@ public class BottomTabIconsTest {
         assertEquals(BottomTabIcons.KEEP, BottomTabIcons.version());
     }
 
-    @Test public void pausedAdrmodttLeavesItToTikTok() {
+    @Test public void pausedHushfeedLeavesItToTikTok() {
         Settings.BOTTOM_TAB_ICON_STYLE.save(BottomTabIcons.NEW_STYLE_1);
         setPaused(true);
         assertEquals(BottomTabIcons.KEEP, BottomTabIcons.version());

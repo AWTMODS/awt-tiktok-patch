@@ -195,7 +195,7 @@ public class SettingsActivityRecreationTest {
             assertSame("the main page coming back covered the live Undo action", banner,
                     settingsSurface.getChildAt(settingsSurface.getChildCount() - 1));
 
-            TextView undo = banner.findViewWithTag("adrmodtt_settings_action_button");
+            TextView undo = banner.findViewWithTag("hushfeed_settings_action_button");
             assertNotNull(undo);
             assertTrue(undo.performClick());
             assertNull(banner.getParent());
@@ -321,7 +321,7 @@ public class SettingsActivityRecreationTest {
         // The header is not selectable, so selection skips it outside touch mode.
         list.smoothScrollToPositionFromTop(0, 0, 0);
         settle((SettingsActivity) page.getActivity());
-        ViewGroup toolbar = page.getView().findViewWithTag("adrmodtt_toolbar");
+        ViewGroup toolbar = page.getView().findViewWithTag("hushfeed_toolbar");
         assertNotNull("the page has no toolbar", toolbar);
         return toolbar.getChildAt(0);
     }

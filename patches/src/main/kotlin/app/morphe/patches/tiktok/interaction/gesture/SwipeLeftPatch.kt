@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.gesture
 
@@ -136,7 +136,7 @@ val swipeLeftPatch = bytecodePatch(
     name = "Swipe-left controls",
     description = "Lets a left swipe on a video open its comments, open the popup that saves it " +
         "to one of your collections, or do nothing, instead of opening the creator's profile. " +
-        "Starts off. Pick an action in Hushfeed settings > Feed screen.",
+        "Starts off. Pick an action in AWTMODS settings > Feed screen.",
 ) {
     category("Interaction")
     compatibleWith(*AppCompatibilities.tiktok())

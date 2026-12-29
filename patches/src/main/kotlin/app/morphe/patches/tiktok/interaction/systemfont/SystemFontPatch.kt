@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.systemfont
 
@@ -85,8 +85,8 @@ private object WebViewPageCallbackFingerprint : Fingerprint(
 val systemFontPatch = bytecodePatch(
     name = "Use system font",
     description = "Shows TikTok's text in your phone's own font, in one of 26 fonts that come " +
-        "with Hushfeed or in a .ttf or .otf font file you import, instead of TikTok's, and can " +
-        "use your phone's emoji too. Starts off. Turn it on in Hushfeed settings > App, then " +
+        "with AWTMODS or in a .ttf or .otf font file you import, instead of TikTok's, and can " +
+        "use your phone's emoji too. Starts off. Turn it on in AWTMODS settings > App, then " +
         "restart TikTok.",
 ) {
     category("Interface")

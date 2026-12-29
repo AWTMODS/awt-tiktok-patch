@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -90,7 +90,7 @@ val inboxFilterPatch = bytecodePatch(
         "Unread and Starred tabs on any account, a way to rebuild message search, room to pin " +
         "more than 5 chats, local unread counts, separate cards for shared posts, the time under each chat message and a way to keep your place in a " +
         "chat you scrolled up in. Starts off. " +
-        "Turn it on in Hushfeed settings > Inbox.",
+        "Turn it on in AWTMODS settings > Inbox.",
 ) {
     category("Inbox")
     // Say when someone blocks you reads the answers that patch hands over.

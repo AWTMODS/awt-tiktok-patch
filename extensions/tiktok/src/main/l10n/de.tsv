@@ -31,7 +31,7 @@ Puts a save button in the sheet a story's Share button opens. It saves the story
 Save a story from its share sheet	Story über das Teilen-Menü speichern
 Save cover	Titelbild speichern
 Save cover button in the share sheet	„Titelbild speichern“ im Teilen-Menü
-Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Hushfeed.	Gespeicherte Videos zeigen unten links den @Benutzernamen und die erste Zeile der Beschreibung. Dafür kodiert das Handy das ganze Video neu, das Speichern dauert also länger. Gilt für Speicherungen durch Hushfeed.
+Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by AWTMODS.	Gespeicherte Videos zeigen unten links den @Benutzernamen und die erste Zeile der Beschreibung. Dafür kodiert das Handy das ganze Video neu, das Speichern dauert also länger. Gilt für Speicherungen durch AWTMODS.
 Sound format	Tonformat
 Speed up this video, double tap again to undo	Dieses Video beschleunigen, erneut doppeltippen zum Zurücksetzen
 Only a watermarked copy existed. Saved to %1$s	Nur Kopie mit Wasserzeichen. Gespeichert unter %1$s
@@ -50,7 +50,7 @@ Writing the caption on the video: %1$s	Beschreibung wird ins Video geschrieben: 
 Your TikTok account changed. Choose the file again for this account.	Dein TikTok-Konto hat sich geändert. Wähle die Datei für dieses Konto erneut.
 Reading watch history	Wiedergabeverlauf wird gelesen
 Importing watch history	Wiedergabeverlauf wird importiert
-Reopen Hushfeed settings, then choose the file	Öffne die Hushfeed-Einstellungen erneut und wähle dann die Datei
+Reopen AWTMODS settings, then choose the file	Öffne die Hushfeed-Einstellungen erneut und wähle dann die Datei
 Couldn't start the import. Try again in a moment.	Der Import konnte nicht gestartet werden. Versuche es gleich noch einmal.
 Your seen history changed before the import finished. Choose the file again.	Dein Verlauf hat sich vor Abschluss des Imports geändert. Wähle die Datei erneut.
 Couldn't import watch history. Your saved history is unchanged.	Der Wiedergabeverlauf konnte nicht importiert werden. Dein gespeicherter Verlauf ist unverändert.
@@ -106,7 +106,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	%1$d Überschreibungen au
 %1$s videos left	Noch %1$s Videos
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.	%1$s Videos wurden aufgezeichnet, bevor jedes Konto eine eigene Liste hatte. Sie blenden nichts aus, bis du sie hier hinzufügst.
 %1$s was rejected. %2$s	%1$s wurde abgelehnt. %2$s
-%1$s · Hushfeed's list only	%1$s · nur in der Liste von Hushfeed
+%1$s · AWTMODS's list only	%1$s · nur in der Liste von AWTMODS
 %1$s · current value only	%1$s · nur aktueller Wert
 %1$s · declared by TikTok	%1$s · von TikTok deklariert
 %1$s · declared by TikTok, with a current value	%1$s · von TikTok deklariert, mit aktuellem Wert
@@ -208,7 +208,7 @@ Stickers can't be saved to the folder in that file, so your sticker folder was k
 Stop TikTok's speed tests	TikToks Geschwindigkeitstests stoppen
 Skipped a creator pattern that could stall: %1$s	Creator-Muster übersprungen, könnte hängen: %1$s
 That creator pattern could stall the feed, so it wasn't added: %1$s	Dieses Kreator-Muster könnte den Feed aufhalten und wurde nicht hinzugefügt: %1$s
-This key isn't in Hushfeed's list, so its type can't be checked. Reset the override.	Dieser Schlüssel steht nicht in der Liste von Hushfeed, deshalb lässt sich sein Typ nicht prüfen. Setze die Überschreibung zurück.
+This key isn't in AWTMODS's list, so its type can't be checked. Reset the override.	Dieser Schlüssel steht nicht in der Liste von AWTMODS, deshalb lässt sich sein Typ nicht prüfen. Setze die Überschreibung zurück.
 This key touches account safety. Forcing it can change login, region, payment or security checks.	Dieser Schlüssel betrifft den Kontoschutz. Ihn zu erzwingen kann Anmelde-, Regions-, Zahlungs- oder Sicherheitsprüfungen verändern.
 Activity	Aktivität
 Activity center (PIA)	Activity Center (PIA)
@@ -337,7 +337,7 @@ Clear all Lab data (overrides, switch, recordings)	Alle Labordaten löschen (Üb
 Clear all suggested accounts	Alle vorgeschlagenen Konten löschen
 Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.	Löscht die letzten Ereignisse, gespeicherte Absturzberichte, ein aufgezeichnetes Bildschirmlayout und die Hook-Status-Ergebnisse oben.
 Record a screen's layout	Layout eines Bildschirms aufzeichnen
-Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.	Tippe hier und geh dann zu dem Bildschirm mit dem, was ausgeblendet werden soll. Nach %1$d Sekunden zeichnet Hushfeed auf, wie dieser Bildschirm aufgebaut ist, ohne seinen Text, für den Diagnosebericht.
+Tap, then go to the screen with what you want hidden. After %1$d seconds AWTMODS records how that screen is built, without any of its text, for the diagnostic report.	Tippe hier und geh dann zu dem Bildschirm mit dem, was ausgeblendet werden soll. Nach %1$d Sekunden zeichnet AWTMODS auf, wie dieser Bildschirm aufgebaut ist, ohne seinen Text, für den Diagnosebericht.
 Waiting to record. Go to the screen you want recorded.	Warte auf die Aufzeichnung. Geh zu dem Bildschirm, der aufgezeichnet werden soll.
 A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.	Ein Bildschirmlayout ist aufgezeichnet. Exportiere den Diagnosebericht, um es zu senden, oder tippe, um ein anderes aufzuzeichnen.
 Go to the screen. Recording in %1$d seconds.	Geh zum Bildschirm. Aufnahme in %1$d Sekunden.
@@ -457,7 +457,7 @@ Diagnostic report copied to the clipboard	Diagnosebericht in die Zwischenablage 
 Diagnostics	Diagnose
 Disable	Ausschalten
 Stop analytics and tracking	Analyse und Tracking stoppen
-Long-press Home for Hushfeed settings	Startseite lange drücken für Hushfeed-Einstellungen
+Long-press Home for AWTMODS settings	Startseite lange drücken für Hushfeed-Einstellungen
 Press and hold the Home tab to open these settings. A tap on Home works as before.	Halte den Tab Startseite gedrückt, um diese Einstellungen zu öffnen. Ein Tippen auf Startseite funktioniert wie bisher.
 Search instead of Home	Suche statt Startseite
 The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.	Der Tab Startseite wird zu einer Suchtaste. Symbol und Name zeigen Suche, und ein Tippen öffnet die TikTok-Suche statt „Für dich“. TikTok startet im Posteingang oder, wenn der Posteingang ausgeblendet ist, im Profil, damit beim Öffnen kein Feed läuft.
@@ -487,7 +487,7 @@ Drag to move, release to place	Zum Verschieben ziehen, zum Ablegen loslassen
 Drama and Series	Drama und Serien
 Shows TikTok's text in your phone's font instead of TikTok Sans. Icons and gift animations keep their own fonts. Restart TikTok to see the change.	Zeigt TikToks Text in der Schrift deines Telefons statt in TikTok Sans. Symbole und Geschenk-Animationen behalten ihre eigenen Schriften. Starte TikTok neu, um die Änderung zu sehen.
 Hide the notification saying somebody new followed you before it reaches the drawer. Every other notification is left alone, and the follower still appears in the Inbox.	Die Benachrichtigung, dass dir jemand Neues folgt, ausblenden, bevor sie in der Leiste landet. Alle anderen Benachrichtigungen bleiben unberührt, und der Follower erscheint weiterhin im Posteingang.
-Each area shows how many of the things Hushfeed looks for were found in this TikTok and how many are missing.	Jeder Bereich zeigt, wie viele der Dinge, nach denen Hushfeed sucht, in diesem TikTok gefunden wurden und wie viele fehlen.
+Each area shows how many of the things AWTMODS looks for were found in this TikTok and how many are missing.	Jeder Bereich zeigt, wie viele der Dinge, nach denen AWTMODS sucht, in diesem TikTok gefunden wurden und wie viele fehlen.
 Empty	Leer
 Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.	Das Menü leeren, das sich beim langen Drücken des TikTok-Symbols auf dem Startbildschirm öffnet. Wird dies ausgeschaltet, wird TikTok gebeten, sie wieder aufzubauen. Ein Tippen auf das Symbol öffnet die App weiterhin, und eine selbst angeheftete Verknüpfung bleibt dort, wo sie abgelegt wurde.
 Enable	Einschalten
@@ -718,9 +718,9 @@ Hold the feed after the budget	Feed nach dem Budget anhalten
 Home	Startseite
 Hook status	Funktionsprüfung
 How far each edge press moves the video.	Wie weit ein Druck am Rand das Video bewegt.
-Hushfeed can't read the creator pattern %1$s	Hushfeed kann Creator-Muster %1$s nicht lesen
+AWTMODS can't read the creator pattern %1$s	AWTMODS kann Creator-Muster %1$s nicht lesen
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	CAPTCHA weg. Probleme? Aus: „CAPTCHA-Popups ausblenden“.
-Hushfeed is active	Hushfeed ist aktiv
+AWTMODS is active	AWTMODS ist aktiv
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.	Zeigt die Optionen Duett und Stitch auch dann, wenn der Creator sie ausgeschaltet hat. TikTok kann das Ergebnis trotzdem ablehnen.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.	Zeigt Zur Story hinzufügen im Teilen-Menü und bei Storys, auch wenn der Creator die Wiederverwendung ausgeschaltet hat. TikTok kann das Posten trotzdem ablehnen.
 Import finished	Import abgeschlossen
@@ -906,8 +906,8 @@ Open website links from profiles, stories, chats and videos in your system brows
 Open the feed anyway	Feed trotzdem öffnen
 Open the feed anyway, %1$d left today	Feed trotzdem öffnen, heute noch %1$d Mal
 Open the feed anyway, the last time today	Feed trotzdem öffnen, heute zum letzten Mal
-Open the feed once so Hushfeed can see which bottom tabs TikTok loaded.	Öffne die TikTok-Startseite, damit geladene untere Tabs erkannt werden.
-Open the feed once so Hushfeed can see which tabs TikTok loaded.	Öffne den TikTok-Startfeed, damit geladene Tabs erkannt werden.
+Open the feed once so AWTMODS can see which bottom tabs TikTok loaded.	Öffne die TikTok-Startseite, damit geladene untere Tabs erkannt werden.
+Open the feed once so AWTMODS can see which tabs TikTok loaded.	Öffne den TikTok-Startfeed, damit geladene Tabs erkannt werden.
 Open the profile again and try once more	Öffne das Profil erneut und versuche es noch einmal
 Open the story again and try once more	Öffne die Story erneut und versuche es noch einmal
 Open TikTok on	TikTok öffnen mit
@@ -1043,7 +1043,7 @@ Saved photos, covers, story photos and stickers that don't move are the exact fi
 Save field values	Feldwerte speichern
 Save full report	Vollständigen Bericht speichern
 Save media	Medien speichern
-Saves your Hushfeed settings and Feature Gate Lab rules to a file.	Speichert deine Hushfeed-Einstellungen und Feature-Gate-Lab-Regeln in einer Datei.
+Saves your AWTMODS settings and Feature Gate Lab rules to a file.	Speichert deine Hushfeed-Einstellungen und Feature-Gate-Lab-Regeln in einer Datei.
 Save subtitles beside videos	Untertitel neben Videos speichern
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	Speichert TikToks letzten Absturzbericht auf diesem Telefon, damit er in den Diagnosebericht aufgenommen werden kann.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	Bittet TikTok, seine Caches zu leeren, wenn sein Speicher die Grenze erreicht, an der Android den Hauptbildschirm schließt und der Feed von vorn beginnt.
@@ -1238,7 +1238,7 @@ Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	T
 Tap to start the feed	Zum Starten des Feeds tippen
 Technical details	Technische Details
 Technical details, %1$s	Technische Details, %1$s
-That backup was written by a newer Hushfeed than this one. Nothing was altered.	Diese Sicherung stammt aus einem neueren Hushfeed als diesem. Es wurde nichts geändert.
+That backup was written by a newer AWTMODS than this one. Nothing was altered.	Diese Sicherung stammt aus einem neueren AWTMODS als diesem. Es wurde nichts geändert.
 That creator is already in the list	Dieser Creator ist bereits in der Liste
 Skipped a creator pattern that's too long: %1$s	Creator-Muster zu lang, übersprungen: %1$s
 That creator pattern is too long, so it wasn't added: %1$s	Dieses Kreator-Muster ist zu lang und wurde nicht hinzugefügt: %1$s
@@ -1248,20 +1248,20 @@ That file is too large to be a settings backup. Nothing was altered.	Diese Datei
 That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.	Im Zielpfad steht ein unzulässiger Ordnername.
 That is %1$d minutes today	Das sind %1$d Minuten heute
 That is %1$d videos today	Das sind %1$d Videos heute
-That isn't a Hushfeed settings backup. Nothing was altered.	Das ist keine Hushfeed-Einstellungssicherung. Es wurde nichts geändert.
+That isn't a AWTMODS settings backup. Nothing was altered.	Das ist keine Hushfeed-Einstellungssicherung. Es wurde nichts geändert.
 That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.	Das ist kein App-Name. Versuche etwas wie com.example.downloader, oder lass das Feld leer, damit weiter in TikTok gespeichert wird.
 That is one minute today	Das ist eine Minute heute
 That is one video today	Das ist ein Video heute
 That list has too many entries. Keep it to %1$s or fewer.	Diese Liste enthält zu viele Einträge. Begrenze sie auf höchstens %1$s.
 That list is too large. Keep it to %1$s KB or less.	Diese Liste ist zu groß. Begrenze sie auf höchstens %1$s KB.
 That preset isn't recognized. Choose another.	Ungültige SIM-Vorlage.
-That settings backup contains a feed rule list larger than Hushfeed accepts. Nothing was altered.	Diese Einstellungssicherung enthält eine Feed-Regelliste, die größer ist, als Hushfeed zulässt. Es wurde nichts geändert.
-That settings backup holds a value Hushfeed can't read. Nothing was altered.	Diese Einstellungssicherung enthält einen Wert, den Hushfeed nicht lesen kann. Es wurde nichts geändert.
+That settings backup contains a feed rule list larger than AWTMODS accepts. Nothing was altered.	Diese Einstellungssicherung enthält eine Feed-Regelliste, die größer ist, als AWTMODS zulässt. Es wurde nichts geändert.
+That settings backup holds a value AWTMODS can't read. Nothing was altered.	Diese Einstellungssicherung enthält einen Wert, den AWTMODS nicht lesen kann. Es wurde nichts geändert.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.	Diese Einstellungssicherung enthält mehr Feature-Gate-Lab-Regeln, als das Lab annimmt. Es wurde nichts geändert.
 That settings backup is damaged or only partly downloaded. Nothing was altered.	Diese Einstellungssicherung ist beschädigt oder nur teilweise heruntergeladen. Es wurde nichts geändert.
 That settings backup is incomplete, so it may have been cut short. Nothing was altered.	Diese Einstellungssicherung ist unvollständig und wurde womöglich abgeschnitten. Es wurde nichts geändert.
 That settings change didn't go through. Nothing was altered.	Diese Änderung hat nicht geklappt. Es wurde nichts geändert.
-That sticker is in a format Hushfeed can't read	Hushfeed kann das Format dieses Stickers nicht lesen
+That sticker is in a format AWTMODS can't read	AWTMODS kann das Format dieses Stickers nicht lesen
 The Lab can't check this. TikTok gets it exactly as typed.	Das Lab kann das nicht prüfen. TikTok bekommt es genau so, wie du es tippst.
 The Lab couldn't open. Go back and open it again.	Lab nicht geöffnet. Geh zurück und öffne es neu.
 %2$s rules, but the limit is %1$s. Nothing changed.	%2$s Regeln, aber das Limit ist %1$s. Nichts geändert.
@@ -1344,7 +1344,7 @@ Turns off at %1$s	Schaltet sich um %1$s aus
 That loosens the budget. It waits until %1$s.	Das lockert das Budget. Es wartet bis %1$s.
 That loosens the lock. It waits until %1$s.	Das lockert die Sperre. Es wartet bis %1$s.
 Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.	Heute kann nicht neu beginnen, solange Lockerungen des Budgets einen Tag warten lassen an ist. Der Tag beginnt um %1$s neu.
-Wait a day to loosen the budget is on, so Hushfeed stays on	Lockerungen des Budgets einen Tag warten lassen ist an, daher bleibt Hushfeed an
+Wait a day to loosen the budget is on, so AWTMODS stays on	Lockerungen des Budgets einen Tag warten lassen ist an, daher bleibt AWTMODS an
 Today has moved on, so there's nothing to put back	Der Tag ist weitergezogen, es gibt nichts zurückzuholen
 Today is back where it was	Der heutige Tag ist wieder wie zuvor
 Today started over. Tap again to put the counts back.	Heute wurde neu gestartet. Zum Zurücksetzen der Zähler erneut tippen.
@@ -1419,7 +1419,7 @@ WebP, exactly as TikTok sent it	WebP, genau so wie TikTok es geschickt hat
 What TikTok gets	Was TikTok erhält
 When TikTok requests this key, return the selected value below	Wenn TikTok diesen Schlüssel abfragt, den unten gewählten Wert zurückgeben
 When a video ends in full screen, stay on it instead of moving to the next one. Swiping still moves on.	Wenn ein Video im Vollbild endet, bleibt es stehen, statt zum nächsten zu wechseln. Wischen führt weiterhin weiter.
-While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.	Solange die Diagnoseprotokollierung läuft, nennt eine Meldung den Teil von Hushfeed, der fehlgeschlagen ist. Aus behält Fehler nur im Bericht.
+While diagnostic logging is on, a message names the part of AWTMODS that failed. Off keeps failures in the report only.	Solange die Diagnoseprotokollierung läuft, nennt eine Meldung den Teil von AWTMODS, der fehlgeschlagen ist. Aus behält Fehler nur im Bericht.
 Window width needed to enable the layout. Restart TikTok to apply this.	Fensterbreite, ab der das Layout gilt. TikTok neu starten, damit das gilt.
 Words, countries and languages	Wörter, Länder und Sprachen
 Write the video's sound beside it, in the format picked under Sound format. Android 10 and later file audio separately, so it lands in Music under the same folder name as your videos.	Den Ton des Videos daneben speichern, im Format, das unter Tonformat gewählt ist. Ab Android 10 wird Audio getrennt abgelegt, also landet die Datei unter Music im Ordner mit dem Namen deines Videoordners.
@@ -1431,10 +1431,10 @@ Your filters hid everything TikTok sent, %1$d times in a row. Most were %2$s.	De
 Your operator's name, like T-Mobile.	Der Name deines Anbieters, etwa T-Mobile.
 Your operator's numeric code, like 310260.	Der Zahlencode deines Anbieters, etwa 310260.
 Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.	Null heißt, der Ausweg aus der Sperre ist immer da. Jede andere Zahl ist, wie oft er pro Tag funktioniert. Sind sie aufgebraucht, bleibt die Sperre, bis der Tag neu beginnt. Wird ignoriert, solange das Budget gesperrt ist, denn dann entfällt der Ausweg.
-Zero means no limit. Counts the videos Hushfeed advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Null bedeutet kein Limit. Zählt die Videos, die Hushfeed für dich weitergeschaltet hat, nicht die, die du selbst weggewischt hast, und beginnt neu, wenn der Feed neu aufgebaut wird oder du diese Zahl änderst.
+Zero means no limit. Counts the videos AWTMODS advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Null bedeutet kein Limit. Zählt die Videos, die AWTMODS für dich weitergeschaltet hat, nicht die, die du selbst weggewischt hast, und beginnt neu, wenn der Feed neu aufgebaut wird oder du diese Zahl änderst.
 Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.	Null zeigt den Hinweis und lässt den Feed in Ruhe. Alles andere legt sich für so viele Minuten über den Feed, sobald ein Limit erreicht ist. Nachrichten, Profile und Suche funktionieren weiter, und nichts im Feed geht verloren.
 Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.	Null schaltet das aus. Eine kurze Erinnerung nach so vielen Minuten Zuschauen und danach jeweils wieder. Zeit in Nachrichten, auf einem Profil oder in der Suche zählt nicht, und während der Feed pausiert ist, wird nichts angezeigt.
-Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Hushfeed moved past for you.	Null schaltet das aus. Zählt jedes Video, das im Feed erscheint, und sagt dir Bescheid, wenn du das Limit erreichst. Getrennt vom Sitzungslimit für automatisches Weiterschalten unter Wiedergabe, das nur Videos zählt, die Hushfeed für dich übersprungen hat.
+Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos AWTMODS moved past for you.	Null schaltet das aus. Zählt jedes Video, das im Feed erscheint, und sagt dir Bescheid, wenn du das Limit erreichst. Getrennt vom Sitzungslimit für automatisches Weiterschalten unter Wiedergabe, das nur Videos zählt, die AWTMODS für dich übersprungen hat.
 Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.	Null schaltet das aus. Zählt die Minuten, die der Player im Feed läuft. Zeit in Nachrichten, auf einem Profil oder in der Suche zählt nicht.
 collapsed	Eingeklappt
 expanded	Ausgeklappt
@@ -1454,7 +1454,7 @@ Hide feed videos with place badges, even when they aren't paid ads. To keep the 
 Location-tagged videos	Videos mit Ortsangaben
 Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space.	Macht das Herz leichter antippbar, indem der freie Platz drumherum genutzt wird. Symbol und Abstände sehen gleich aus, und Antworten und andere Schaltflächen behalten ihren eigenen Platz.
 Hides the comment count, the sort, translate and close buttons and the suggestions above them. Use Back or swipe down to close comments.	Blendet die Kommentarzahl, die Sortier-, Übersetzen- und Schließen-Schaltflächen und die Vorschläge darüber aus. Zum Schließen der Kommentare Zurück nutzen oder nach unten wischen.
-Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Hushfeed's comment-search box.	Blende TikToks Banner „Suchen: ...“ über der Kommentaranzahl aus. Die Kommentare und das Hushfeed-Suchfeld für Kommentare bleiben sichtbar.
+Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or AWTMODS's comment-search box.	Blende TikToks Banner „Suchen: ...“ über der Kommentaranzahl aus. Die Kommentare und das Hushfeed-Suchfeld für Kommentare bleiben sichtbar.
 Hide the Report button on videos	Melden-Schaltfläche auf Videos ausblenden
 Hide the flag button TikTok puts above the creator's picture in some regions. You can still report a video from the share menu.	Blendet die Flaggen-Schaltfläche aus, die TikTok in manchen Regionen über dem Bild des Creators zeigt. Melden kannst du ein Video weiterhin über das Teilen-Menü.
 Hide search rewards	Such-Prämien ausblenden
@@ -1492,15 +1492,15 @@ this creator	dieser Creator
 TikTok refused the follow with code %1$s	TikTok hat das Folgen mit Code %1$s abgelehnt
 Follow refused, code %1$s. Maybe a hidden CAPTCHA.	Folgen abgelehnt (%1$s). Evtl. CAPTCHA ausgeblendet.
 Follow refused (%1$s). Maybe a hidden CAPTCHA.	Folgen abgelehnt (%1$s). Evtl. CAPTCHA ausgeblendet.
-Hushfeed is paused	Hushfeed ist pausiert
-Hushfeed's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Hushfeeds Schalter sind pausiert. Deine Einstellungen bleiben gespeichert. Was du beim Patchen geändert hast, etwa Name oder Symbol der App, bleibt.
-TikTok closed three times within a minute of starting, so Hushfeed paused itself. Your settings stay as they are.	TikTok wurde dreimal innerhalb einer Minute nach dem Start beendet, deshalb hat sich Hushfeed selbst pausiert. Deine Einstellungen bleiben, wie sie sind.
-A file named hushfeed-safe-mode in TikTok's folder under Android/data paused Hushfeed. Your settings stay as they are.	Eine Datei namens hushfeed-safe-mode im TikTok-Ordner unter Android/data hat Hushfeed pausiert. Deine Einstellungen bleiben, wie sie sind.
-Turn Hushfeed back on	Hushfeed wieder einschalten
-Pause Hushfeed	Hushfeed pausieren
+AWTMODS is paused	AWTMODS ist pausiert
+AWTMODS's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Hushfeeds Schalter sind pausiert. Deine Einstellungen bleiben gespeichert. Was du beim Patchen geändert hast, etwa Name oder Symbol der App, bleibt.
+TikTok closed three times within a minute of starting, so AWTMODS paused itself. Your settings stay as they are.	TikTok wurde dreimal innerhalb einer Minute nach dem Start beendet, deshalb hat sich AWTMODS selbst pausiert. Deine Einstellungen bleiben, wie sie sind.
+A file named hushfeed-safe-mode in TikTok's folder under Android/data paused AWTMODS. Your settings stay as they are.	Eine Datei namens hushfeed-safe-mode im TikTok-Ordner unter Android/data hat AWTMODS pausiert. Deine Einstellungen bleiben, wie sie sind.
+Turn AWTMODS back on	AWTMODS wieder einschalten
+Pause AWTMODS	AWTMODS pausieren
 Settings theme	Design der Einstellungen
-Hushfeed language	Hushfeed-Sprache
-For Hushfeed's settings and messages. TikTok keeps its own language.	Für die Einstellungen und Meldungen von Hushfeed. TikTok behält seine eigene Sprache.
+AWTMODS language	Hushfeed-Sprache
+For AWTMODS's settings and messages. TikTok keeps its own language.	Für die Einstellungen und Meldungen von AWTMODS. TikTok behält seine eigene Sprache.
 # context: the rows below are each language's own name in the Hushfeed language list, kept as they are in every table
 English	English
 العربية	العربية
@@ -1518,10 +1518,10 @@ Tiếng Việt	Tiếng Việt
 Match TikTok	Wie TikTok
 Always dark	Immer dunkel
 Always light	Immer hell
-Colors these settings and Hushfeed's own pop-ups.	Färbt diese Einstellungen und Hushfeeds eigene Pop-ups.
-Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Pausiere Hushfeeds Schalter nach dem Neustart von TikTok. Deine Einstellungen bleiben gespeichert. Was du beim Patchen geändert hast, etwa Name oder Symbol der App, bleibt.
-Hushfeed turns back on when TikTok restarts.	Hushfeed ist wieder aktiv, sobald TikTok neu startet.
-The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Hushfeed back on.	Die Datei hushfeed-safe-mode konnte nicht entfernt werden. Lösche sie im TikTok-Ordner unter Android/data, um Hushfeed wieder einzuschalten.
+Colors these settings and AWTMODS's own pop-ups.	Färbt diese Einstellungen und Hushfeeds eigene Pop-ups.
+Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Pausiere Hushfeeds Schalter nach dem Neustart von TikTok. Deine Einstellungen bleiben gespeichert. Was du beim Patchen geändert hast, etwa Name oder Symbol der App, bleibt.
+AWTMODS turns back on when TikTok restarts.	AWTMODS ist wieder aktiv, sobald TikTok neu startet.
+The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on.	Die Datei hushfeed-safe-mode konnte nicht entfernt werden. Lösche sie im TikTok-Ordner unter Android/data, um AWTMODS wieder einzuschalten.
 Hide TikTok Shop in search	TikTok Shop in der Suche ausblenden
 Hide the Products block and product cards in search results.	Den Produkte-Block und Produktkarten in den Suchergebnissen ausblenden.
 Hide TikTok's Auto scroll button	TikToks Auto-Scroll-Schaltfläche ausblenden
@@ -1606,8 +1606,8 @@ YouTube Music didn't open. Open it yourself to search.	YouTube Music öffnet nic
 Allow storage for TikTok to save the clip	Erlaube TikTok Speicher für den Clip
 This original sound isn't on YouTube Music	Dieser Originalsound ist nicht auf YouTube Music
 Not a handle or id, so ignored: %1$s	Kein Konto-Name und keine ID, daher ignoriert: %1$s
-What's new	Neu in Hushfeed
-Changes in Hushfeed %1$s	Änderungen in Hushfeed %1$s
+What's new	Neu in AWTMODS
+Changes in AWTMODS %1$s	Änderungen in AWTMODS %1$s
 Reviewed presets	Geprüfte Vorlagen
 Show See translation	Übersetzung anzeigen einblenden
 Reviewed for TikTok %1$s	Geprüft für TikTok %1$s
@@ -1622,12 +1622,12 @@ Preset doesn't match the gates. Nothing changed.	Vorlage passt nicht zu den Gate
 About overrides	Über Überschreibungen
 Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.	Baue den Namen aus {creator}, {date} und {video_id}. Beginne mit {creator}/, um jeden Creator in einen eigenen Ordner zu legen. Die Dateiendung wird automatisch angehängt.
 Save details beside the video	Details neben dem Video speichern
-Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Hushfeed.	Speichert Beschreibung, Creator, Link und Veröffentlichungsdatum in einer Textdatei neben dem Video, bei einem Fotobeitrag in einer Datei für die Originalfotos. Ab Android 10 landen sie in Download oder Documents unter demselben Ordnernamen. Gilt für Speicherungen durch Hushfeed.
+Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by AWTMODS.	Speichert Beschreibung, Creator, Link und Veröffentlichungsdatum in einer Textdatei neben dem Video, bei einem Fotobeitrag in einer Datei für die Originalfotos. Ab Android 10 landen sie in Download oder Documents unter demselben Ordnernamen. Gilt für Speicherungen durch AWTMODS.
 Couldn't write the details file. Save the post again.	Detaildatei fehlt. Speichere den Beitrag erneut.
 Check for already-saved videos	Bereits gespeicherte Videos prüfen
 Forget saved videos	Gespeicherte Videos vergessen
 Undo forgetting saved videos	Vergessen der gespeicherten Videos rückgängig machen
-Forget which videos Hushfeed saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Vergisst, welche Videos Hushfeed hier gespeichert hat, damit die Prüfung auf bereits gespeicherte Videos neu beginnt. Die gespeicherten Dateien und deine Einstellungen bleiben. Die Prüfung auszuschalten löscht diese Liste nicht.
+Forget which videos AWTMODS saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Vergisst, welche Videos AWTMODS hier gespeichert hat, damit die Prüfung auf bereits gespeicherte Videos neu beginnt. Die gespeicherten Dateien und deine Einstellungen bleiben. Die Prüfung auszuschalten löscht diese Liste nicht.
 Forgetting saved videos	Gespeicherte Videos werden vergessen
 Putting the saved videos back	Gespeicherte Videos werden zurückgeholt
 Forgotten. Tap to put them back.	Vergessen. Tippe, um sie zurückzuholen.
@@ -1663,10 +1663,10 @@ Saving video: %1$s	Video wird gespeichert: %1$s
 Saving %1$s of %2$s: %3$s	%1$s von %2$s wird gespeichert: %3$s
 Couldn't save the change. Try again.	Änderung nicht gespeichert. Versuch es erneut.
 Off. TikTok can report views and typing.	Aus. TikTok kann Aufrufe und Tippaktivität melden.
-Hushfeed is paused. Ghost mode isn't active.	Hushfeed ist pausiert. Der Geistermodus ist nicht aktiv.
+AWTMODS is paused. Ghost mode isn't active.	AWTMODS ist pausiert. Der Geistermodus ist nicht aktiv.
 Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.	Problem erkannt. Story-Aufrufe werden möglicherweise weiterhin gemeldet. Öffne die Diagnose des Geistermodus. Die Warnung bleibt bis zum Neustart von TikTok.
-Hushfeed blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Hushfeed hat hier TikToks Meldungen blockiert. Es hat noch nicht bestätigt, dass du auf Zuschauerlisten nicht auftauchst.
-On. Hushfeed hasn't seen TikTok send any reports since it started.	An. Hushfeed hat seit dem Start von TikTok keine Meldungen von TikTok gesehen.
+AWTMODS blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	AWTMODS hat hier TikToks Meldungen blockiert. Es hat noch nicht bestätigt, dass du auf Zuschauerlisten nicht auftauchst.
+On. AWTMODS hasn't seen TikTok send any reports since it started.	An. AWTMODS hat seit dem Start von TikTok keine Meldungen von TikTok gesehen.
 Ghost mode diagnostics	Diagnose des Geistermodus
 The partial file couldn't be removed. Delete it from the folder you chose.	Die unvollständige Datei konnte nicht entfernt werden. Lösche sie aus dem gewählten Ordner.
 The backup didn't start and its partial file couldn't be removed. Delete it from the folder you chose.	Die Sicherung wurde nicht gestartet und ihre unvollständige Datei konnte nicht entfernt werden. Lösche sie aus dem gewählten Ordner.
@@ -1682,7 +1682,7 @@ The video you're watching keeps playing after you leave TikTok Lite or turn the 
 Playing in the background	Läuft im Hintergrund
 Replay in the background	Im Hintergrund wiederholen
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	Wenn ein Video endet, während TikTok im Hintergrund spielt, startet es von vorn, statt darauf zu warten, dass du in der Benachrichtigung auf Abspielen tippst. Ein Anruf oder der Ton einer anderen App pausiert es weiterhin.
-Keep playing in the background is on in Hushfeed's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Im Hintergrund weiterspielen ist in Hushfeeds Wiedergabe-Einstellungen an, daher bekommt TikTok für diesen Schlüssel 2, und eine Überschreibung hier wirkt erst, wenn dieser Schalter aus ist.
+Keep playing in the background is on in AWTMODS's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Im Hintergrund weiterspielen ist in Hushfeeds Wiedergabe-Einstellungen an, daher bekommt TikTok für diesen Schlüssel 2, und eine Überschreibung hier wirkt erst, wenn dieser Schalter aus ist.
 2, from Keep playing in the background	2, von Im Hintergrund weiterspielen
 Let the last video finish	Letztes Video zu Ende laufen lassen
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Wenn das Budget aufgebraucht ist, läuft das Video auf dem Bildschirm zu Ende, bevor die Sperre beginnt, und du kannst währenddessen nicht zu einem anderen Video wischen. Hat die Abblendung den Feed schon abgedunkelt, beginnt die Sperre sofort. Braucht eine Sperre. Es wartet höchstens %1$d Minuten.
@@ -1748,7 +1748,7 @@ Hide the Clear display controls leaves the progress bar in sight, so you can sti
 While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.	Bei freier Ansicht auch den Fortschrittsbalken, die Schließen-Schaltfläche und die Pause- und Tempo-Schaltflächen unten ausblenden. Du kannst trotzdem am unteren Rand entlang ziehen, um im Video zu spulen. Um die freie Ansicht zu verlassen, halte das Video gedrückt und tippe auf Anzeige wiederherstellen. Du kannst auch zwei Finger auf dem Bildschirm zusammenziehen.
 Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.	Blende die Kommentarleiste unter Videos aus, die du über ein Profil, einen Hashtag, einen Sound oder die Suche öffnest, damit das Video den Bildschirm bis ganz unten füllt. Die Kommentar-Schaltfläche rechts öffnet die Kommentare weiterhin.
 Build details	Build-Informationen
-Copy or save which patches and options this Hushfeed was built with.	Kopiere oder speichere, mit welchen Patches und Optionen dieses Hushfeed gebaut wurde.
+Copy or save which patches and options this AWTMODS was built with.	Kopiere oder speichere, mit welchen Patches und Optionen dieses AWTMODS gebaut wurde.
 Copy build details	Build-Informationen kopieren
 Save build details	Build-Informationen speichern
 Build details copied to the clipboard	Build-Informationen in die Zwischenablage kopiert
@@ -1935,7 +1935,7 @@ Match region fields in requests	Regionsfelder in Anfragen angleichen
 Keep the For You feed on your real SIM	„Für dich“ bei der echten SIM lassen
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	Mit geänderter SIM kann TikTok dir immer wieder Videos zeigen, die du schon gesehen hast. Schalte das ein, um es zu stoppen. Stickersuche und der Rest von TikTok sehen weiter die SIM oben, während „Für dich“ Videos mit dem SIM-Land und Anbieter deines Handys anfragt. Deine IP-Adresse und dein Kontoverlauf zählen weiterhin.
 Use the preset for TikTok's servers	Vorgabe auch für TikToks Server verwenden
-TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	TikToks Server entscheiden anhand der SIM, die ihnen gemeldet wird, welches Landes-TikTok du bekommst. Hushfeed meldet ihnen deine echte SIM, damit Bilder dort laden, wo du bist, außer in Ländern, in denen TikTok gesperrt oder eingeschränkt ist. Schalte das ein, wenn sich deine Region nicht ändert oder du nichts posten kannst. Ohne VPN laden Bilder dann eventuell nicht.
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. AWTMODS tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	TikToks Server entscheiden anhand der SIM, die ihnen gemeldet wird, welches Landes-TikTok du bekommst. AWTMODS meldet ihnen deine echte SIM, damit Bilder dort laden, wo du bist, außer in Ländern, in denen TikTok gesperrt oder eingeschränkt ist. Schalte das ein, wenn sich deine Region nicht ändert oder du nichts posten kannst. Ohne VPN laden Bilder dann eventuell nicht.
 Show exact LIVE viewer counts	Genaue LIVE-Zuschauerzahl anzeigen
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	Ein LIVE-Raum zeigt die Zuschauerzahl als gerundete Zahl wie 1,2K. Damit siehst du stattdessen die genaue Zahl.
 Offer LIVE quality in more rooms	LIVE-Qualität in mehr Räumen anbieten
@@ -1980,7 +1980,7 @@ Logging until %1$s. Tap to stop now.	Protokolliert bis %1$s. Tippe, um jetzt auf
 Logging diagnostics until %1$s	Diagnose wird bis %1$s protokolliert
 Timed logging stopped	Zeitlich begrenztes Protokoll beendet
 Preview with a made-up post:	Vorschau mit einem erfundenen Beitrag:
-Hushfeed's downloader: %1$s	Hushfeeds Downloader: %1$s
+AWTMODS's downloader: %1$s	Hushfeeds Downloader: %1$s
 TikTok's downloader: %1$s	TikToks Downloader: %1$s
 Sound: %1$s	Ton: %1$s
 Details: %1$s	Details: %1$s
@@ -1988,15 +1988,15 @@ Subtitles: %1$s	Untertitel: %1$s
 Stickers: %1$s	Sticker: %1$s
 Live photo clips: %1$s	Clips von Live-Fotos: %1$s
 TikTok's own name	TikToks eigener Name
-Not a part Hushfeed fills in, so it's kept as typed: %1$s	Kein Teil, den Hushfeed ausfüllt, daher bleibt es wie eingegeben: %1$s
-Hushfeed's downloader doesn't fill this in, so it's kept as typed: %1$s	Hushfeeds Downloader füllt das nicht aus, daher bleibt es wie eingegeben: %1$s
+Not a part AWTMODS fills in, so it's kept as typed: %1$s	Kein Teil, den AWTMODS ausfüllt, daher bleibt es wie eingegeben: %1$s
+AWTMODS's downloader doesn't fill this in, so it's kept as typed: %1$s	Hushfeeds Downloader füllt das nicht aus, daher bleibt es wie eingegeben: %1$s
 If that name is taken, Android adds a number to the new file.	Ist der Name schon vergeben, hängt Android an die neue Datei eine Zahl an.
-If that name is taken, Hushfeed adds a number to the new file.	Ist der Name schon vergeben, hängt Hushfeed an die neue Datei eine Zahl an.
+If that name is taken, AWTMODS adds a number to the new file.	Ist der Name schon vergeben, hängt AWTMODS an die neue Datei eine Zahl an.
 Don't start the first video	Erstes Video nicht starten
 When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.	Wenn du TikTok über das Symbol öffnest, wartet das erste Video im Feed auf ein Tippen, bevor es abspielt. Ein Link, eine Benachrichtigung oder eine Verknüpfung öffnet sich wie gewohnt.
 Network proxy	Netzwerk-Proxy
 Send TikTok through a proxy	TikTok über einen Proxy leiten
-Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Hushfeed also connect directly, after their own address checks. Other apps aren't affected.	Leitet TikToks Feed, Suche, Kommentare und anderen App-Datenverkehr über den Proxy unten. Videos und LIVE-Streams verbinden sich weiterhin direkt. Speichern und Kurzlink-Abfragen von Hushfeed verbinden sich ebenfalls direkt, nach ihren eigenen Adressprüfungen. Andere Apps sind nicht betroffen.
+Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from AWTMODS also connect directly, after their own address checks. Other apps aren't affected.	Leitet TikToks Feed, Suche, Kommentare und anderen App-Datenverkehr über den Proxy unten. Videos und LIVE-Streams verbinden sich weiterhin direkt. Speichern und Kurzlink-Abfragen von AWTMODS verbinden sich ebenfalls direkt, nach ihren eigenen Adressprüfungen. Andere Apps sind nicht betroffen.
 Proxy type	Proxy-Typ
 HTTP	HTTP
 SOCKS5	SOCKS5
@@ -2034,8 +2034,8 @@ Save seen history to a file	Gesehene Videos in einer Datei sichern
 Restore seen history from a file	Gesehene Videos aus einer Datei wiederherstellen
 Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	Die Videos, die @%1$s gesehen hat, samt Zeitpunkt in einer JSON-Datei sichern. Wer die Datei öffnet, sieht diesen Wiedergabeverlauf.
 Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Die gesehenen Videos dieses Kontos samt Zeitpunkt in einer JSON-Datei sichern. Wer die Datei öffnet, sieht diesen Wiedergabeverlauf.
-Add a seen-history file saved by Hushfeed to the videos @%1$s has seen. A video in both keeps the newer date.	Eine von Hushfeed gesicherte Verlaufsdatei zu den Videos hinzufügen, die @%1$s gesehen hat. Ein Video, das in beiden steht, behält das neuere Datum.
-Add a seen-history file saved by Hushfeed to this account's seen videos. A video in both keeps the newer date.	Eine von Hushfeed gesicherte Verlaufsdatei zu den gesehenen Videos dieses Kontos hinzufügen. Ein Video, das in beiden steht, behält das neuere Datum.
+Add a seen-history file saved by AWTMODS to the videos @%1$s has seen. A video in both keeps the newer date.	Eine von AWTMODS gesicherte Verlaufsdatei zu den Videos hinzufügen, die @%1$s gesehen hat. Ein Video, das in beiden steht, behält das neuere Datum.
+Add a seen-history file saved by AWTMODS to this account's seen videos. A video in both keeps the newer date.	Eine von AWTMODS gesicherte Verlaufsdatei zu den gesehenen Videos dieses Kontos hinzufügen. Ein Video, das in beiden steht, behält das neuere Datum.
 Sign in to TikTok before saving or restoring seen history.	Melde dich bei TikTok an, bevor du gesehene Videos sicherst oder wiederherstellst.
 Saving seen history	Gesehene Videos werden gesichert
 Reading the seen-history file	Verlaufsdatei wird gelesen
@@ -2059,10 +2059,10 @@ Added %1$s seen videos.	%1$s gesehene Videos hinzugefügt.
 %1$s older seen video was dropped to keep the newest %2$s.	%1$s älteres gesehenes Video wurde entfernt, damit die neuesten %2$s bleiben.
 %1$s older seen videos were dropped to keep the newest %2$s.	%1$s ältere gesehene Videos wurden entfernt, damit die neuesten %2$s bleiben.
 Couldn't restore seen history. Your saved history is unchanged.	Gesehene Videos konnten nicht wiederhergestellt werden. Dein gespeicherter Verlauf ist unverändert.
-That file is larger than %1$s MB. Choose a seen-history file saved by Hushfeed.	Die Datei ist größer als %1$s MB. Wähle eine von Hushfeed gesicherte Verlaufsdatei.
+That file is larger than %1$s MB. Choose a seen-history file saved by AWTMODS.	Die Datei ist größer als %1$s MB. Wähle eine von AWTMODS gesicherte Verlaufsdatei.
 That file lists more than %1$s videos. Nothing was restored.	Die Datei enthält mehr als %1$s Videos. Es wurde nichts wiederhergestellt.
-That isn't a seen-history file saved by Hushfeed. For TikTok's own data export, use Import watch history.	Das ist keine von Hushfeed gesicherte Verlaufsdatei. Für TikToks eigenen Datenexport nimm Wiedergabeverlauf importieren.
-That file was saved by a newer Hushfeed. Update Hushfeed, then try again.	Die Datei stammt von einer neueren Hushfeed-Version. Aktualisiere Hushfeed und versuch es dann noch einmal.
+That isn't a seen-history file saved by AWTMODS. For TikTok's own data export, use Import watch history.	Das ist keine von AWTMODS gesicherte Verlaufsdatei. Für TikToks eigenen Datenexport nimm Wiedergabeverlauf importieren.
+That file was saved by a newer AWTMODS. Update AWTMODS, then try again.	Die Datei stammt von einer neueren Hushfeed-Version. Aktualisiere AWTMODS und versuch es dann noch einmal.
 That seen-history file is damaged or was edited. Nothing was restored.	Die Verlaufsdatei ist beschädigt oder wurde bearbeitet. Es wurde nichts wiederhergestellt.
 Turn off haptics	Haptisches Feedback ausschalten
 Stop the short vibrations TikTok plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	Stoppt die kurzen Vibrationen, die TikTok bei seinen eigenen Tippern und Gesten abspielt. Deine Tastatur und die eigene Haptik deines Handys bleiben, wie sie sind.
@@ -2097,7 +2097,7 @@ Turns off TikTok's notification service, so nothing it sends reaches your notifi
 Save details as JSON	Details als JSON speichern
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.	Speichert die Detaildatei im JSON-Format statt als einfachen Text. Praktisch, wenn ein anderes Programm sie liest.
 Tag saved videos with their details	Gespeicherte Videos mit ihren Details versehen
-Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Hushfeed.	Legt Beschreibung, Creator, Veröffentlichungsdatum und Link in der Videodatei selbst ab, wo Mediaplayer sie lesen können. Gilt für Speicherungen durch Hushfeed.
+Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by AWTMODS.	Legt Beschreibung, Creator, Veröffentlichungsdatum und Link in der Videodatei selbst ab, wo Mediaplayer sie lesen können. Gilt für Speicherungen durch AWTMODS.
 Save the video's cover	Titelbild des Videos speichern
 Save the cover as well	Titelbild ebenfalls speichern
 Save the video's cover picture at the largest size TikTok has, each time you tap Download. It goes to your photo folder, named after the video.	Speichere bei jedem Tippen auf Herunterladen das Titelbild des Videos in der größten Auflösung, die TikTok hat. Es landet in deinem Fotoordner und trägt den Namen des Videos.
@@ -2138,10 +2138,10 @@ Liked videos	Gelikte Videos
 Public	Öffentlich
 Copy	Kopieren
 Copy the full link for short links	Bei Kurzlinks den vollständigen Link kopieren
-When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Hushfeed opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Wenn „Link kopieren“ einen kurzen Link wie vt.tiktok.com oder vm.tiktok.com liefert, öffnet Hushfeed ihn einmal im Hintergrund, findet den vollständigen Videolink und kopiert stattdessen den. TikTok sieht diesen Aufruf, und er läuft auch bei aktivem Proxy direkt. Links, die du an eine andere App sendest, gehen unverändert raus.
+When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, AWTMODS opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Wenn „Link kopieren“ einen kurzen Link wie vt.tiktok.com oder vm.tiktok.com liefert, öffnet AWTMODS ihn einmal im Hintergrund, findet den vollständigen Videolink und kopiert stattdessen den. TikTok sieht diesen Aufruf, und er läuft auch bei aktivem Proxy direkt. Links, die du an eine andere App sendest, gehen unverändert raus.
 Full link copied	Vollständiger Link kopiert
 Mark saved videos	Gespeicherte Videos markieren
-Puts a ✓ by videos and photo posts you saved with Hushfeed, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Setzt ein ✓ an Videos und Fotobeiträgen, die du mit Hushfeed gespeichert hast, in Profilrastern und neben der Uhrzeit im Feed. Funktioniert nur, solange „Bereits gespeicherte Videos prüfen“ an ist.
+Puts a ✓ by videos and photo posts you saved with AWTMODS, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Setzt ein ✓ an Videos und Fotobeiträgen, die du mit AWTMODS gespeichert hast, in Profilrastern und neben der Uhrzeit im Feed. Funktioniert nur, solange „Bereits gespeicherte Videos prüfen“ an ist.
 Also replaces the saved region and country code TikTok sends with every request. Signing in and TikTok Rewards still send your real region. Your IP address and your account's own rules still apply.	Ersetzt auch die gespeicherte Region und den Ländercode, die TikTok mit jeder Anfrage sendet. Beim Anmelden und bei TikTok Rewards wird weiterhin deine echte Region gesendet. Deine IP-Adresse und die eigenen Regeln deines Kontos gelten weiterhin.
 Turn off double tap to react	Doppeltippen zum Reagieren ausschalten
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.	Doppeltippen auf eine Nachricht fügt ihr kein Herz mehr hinzu. Einfaches Tippen und langes Drücken funktionieren wie bisher.
@@ -2182,7 +2182,7 @@ Hide the Thoughts bubble TikTok shows above a profile picture, and the prompt to
 Turn on Thoughts	Thoughts einschalten
 Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts TikTok hasn't turned them on for. TikTok's servers may still refuse to post one. Restart TikTok to apply this.	Thoughts auf Profilen und im Posteingang zeigen, dazu die Aufforderung, einen zu teilen, für Konten, bei denen TikTok sie nicht eingeschaltet hat. Die Server von TikTok können das Posten trotzdem ablehnen. TikTok neu starten, damit das gilt.
 
-About Hushfeed	Über Hushfeed
+About AWTMODS	Über AWTMODS
 Version, changes and licenses	Version, Änderungen und Lizenzen
 Paused	Pausiert
 Budgets and reminders	Budgets und Erinnerungen
@@ -2299,15 +2299,15 @@ Saving and sharing	Speichern und Teilen
 # context: a heading on the settings home page, over Privacy, App, Region, Backup and restore and Feature Gate Lab
 Privacy and app	Datenschutz und App
 # context: a heading on the settings home page, over Hushfeed's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
-Hushfeed	Hushfeed
-Open Hushfeed settings	Hushfeed-Einstellungen öffnen
+AWTMODS	AWTMODS
+Open AWTMODS settings	Hushfeed-Einstellungen öffnen
 Several photos in one comment	Mehrere Fotos in einem Kommentar
 Scrolling comments on videos	Laufende Kommentare über Videos
 See-through bottom bar	Durchsichtige untere Leiste
 Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.	Das Video reicht im Haupt-Feed bis zum unteren Bildschirmrand, und die Tabs liegen ohne Leiste dahinter darüber.
 LIVE chat auto-translate	Automatische Übersetzung im LIVE-Chat
 
-The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Die Schaltfläche „Kommentare übersetzen“ in einem LIVE-Raum braucht zusätzlich eine japanische SIM. Schalte in den Hushfeed-Einstellungen > Region „SIM-Angaben überschreiben“ ein, stelle die SIM-Ländervorgabe auf Japan, NTT DOCOMO (44010) und starte TikTok neu.
+The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Die Schaltfläche „Kommentare übersetzen“ in einem LIVE-Raum braucht zusätzlich eine japanische SIM. Schalte in den Hushfeed-Einstellungen > Region „SIM-Angaben überschreiben“ ein, stelle die SIM-Ländervorgabe auf Japan, NTT DOCOMO (44010) und starte TikTok neu.
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	Breite Videos, bei denen TikTok es erlaubt, bekommen unter dem Video einen Knopf für Einzeiler-Kommentare und im Vollbild eine Leiste dafür. Andere Videos bleiben unverändert.
 
 Pick posts to save from grids and playlists	Beiträge aus Rastern und Playlists zum Speichern auswählen
@@ -2504,8 +2504,8 @@ Open setting location	Zur Einstellung springen
 Expanded	Ausgeklappt
 Collapsed	Eingeklappt
 This setting isn't available. Search for another setting.	Diese Einstellung ist nicht verfügbar. Suche nach einer anderen Einstellung.
-Hide the Hushfeed row	Hushfeed-Zeile ausblenden
-Take Hushfeed out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Hushfeed settings is on. If neither press can open them, the row stays.	Nimmt Hushfeed aus TikToks Einstellungen und Datenschutz. Um diese Einstellungen zu öffnen, halte Für dich oben im Feed gedrückt, oder Startseite, wenn Startseite lange drücken für Hushfeed-Einstellungen an ist. Kann keins von beiden sie öffnen, bleibt die Zeile.
+Hide the AWTMODS row	Hushfeed-Zeile ausblenden
+Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for AWTMODS settings is on. If neither press can open them, the row stays.	Nimmt AWTMODS aus TikToks Einstellungen und Datenschutz. Um diese Einstellungen zu öffnen, halte Für dich oben im Feed gedrückt, oder Startseite, wenn Startseite lange drücken für Hushfeed-Einstellungen an ist. Kann keins von beiden sie öffnen, bleibt die Zeile.
 # context: Title of the checklist that hides rows from TikTok's own Settings and privacy page
 Hide Settings and privacy rows	Zeilen in Einstellungen und Datenschutz ausblenden
 # context: Note under that title. A section's title is the small heading over a group of rows on that page
@@ -2649,7 +2649,7 @@ Copy name	Namen kopieren
 Background play in the long-press menu	Hintergrundwiedergabe im Langdruck-Menü
 Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.	Fügt dem Langdruck-Menü TikToks eigene Zeile für die Hintergrundwiedergabe hinzu. So wählst du sie für ein einzelnes Video, und andere Videos stoppen wie gewohnt. Hat keine Wirkung, solange Im Hintergrund weiterspielen an ist. Starte TikTok neu, um das anzuwenden.
 1, from Background play in the long-press menu	1, von Hintergrundwiedergabe im Langdruck-Menü
-Background play in the long-press menu is on in Hushfeed's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Hintergrundwiedergabe im Langdruck-Menü ist in Hushfeeds Wiedergabe-Einstellungen an, daher bekommt TikTok für diesen Schlüssel 1, und eine Überschreibung hier wirkt erst, wenn dieser Schalter aus ist.
+Background play in the long-press menu is on in AWTMODS's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Hintergrundwiedergabe im Langdruck-Menü ist in Hushfeeds Wiedergabe-Einstellungen an, daher bekommt TikTok für diesen Schlüssel 1, und eine Überschreibung hier wirkt erst, wenn dieser Schalter aus ist.
 Keep LIVEs from these creators	LIVEs dieser Creator behalten
 With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.	Wenn LIVE-Videos ausblenden an ist, bleiben die LIVEs dieser Creator, sobald TikTok sie sendet. Trenne Handles oder Nutzer-IDs mit Kommas.
 Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.	Optional. Bei einem Proxy ohne Passwort leer lassen. TikTok meldet sich über ein kleines Relay auf diesem Telefon an, das andere Apps hier erreichen können, solange TikTok offen ist.
@@ -2716,7 +2716,7 @@ Watch history cleared	Wiedergabeverlauf gelöscht
 Couldn't open that video. Try again.	Video konnte nicht geöffnet werden. Versuch es erneut.
 Keep the next videos in full screen	Nächste Videos im Vollbild behalten
 Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.	Auf den meisten Seiten öffnet das Vollbild nur dein Video, es gibt also nichts zum Weiterwischen. Damit kommen die Videos danach mit.
-Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Hushfeed's settings stay.	Aus, bis du darauf tippst. Löscht TikToks Daten einmal beim nächsten Start und gibt ihm eine neue Android-ID und Werbe-ID, sodass es ein Telefon sieht, das es nicht kennt. Du wirst abgemeldet und verlierst deine Entwürfe. Die Hushfeed-Einstellungen bleiben.
+Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. AWTMODS's settings stay.	Aus, bis du darauf tippst. Löscht TikToks Daten einmal beim nächsten Start und gibt ihm eine neue Android-ID und Werbe-ID, sodass es ein Telefon sieht, das es nicht kennt. Du wirst abgemeldet und verlierst deine Entwürfe. Die Hushfeed-Einstellungen bleiben.
 In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.	In Gebrauch: TikTok sieht die Identität, die du hier erstellt hast, und sie bleibt bei jedem Start gleich. Tippe für eine neue, das löscht TikToks Daten erneut.
 Couldn't finish wiping TikTok's data. Tap to try again.	TikToks Daten konnten nicht vollständig gelöscht werden. Tippe, um es erneut zu versuchen.
 Use this phone's own IDs	Eigene IDs dieses Telefons verwenden
@@ -2748,7 +2748,7 @@ Your other feed tabs	Deine anderen Feed-Tabs
 Hidden feed tabs in the Home menu	Ausgeblendete Feed-Tabs im Menü von Startseite
 Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.	Feed-Tabs, die du oben ausgeschaltet hast, bleiben im Menü von Startseite, ohne Namen über dem Feed. Auch durch Wischen zwischen den Feeds erreichst du sie. Starte TikTok neu, damit das gilt.
 Show read receipts	Lesebestätigungen anzeigen
-Hushfeed settings	Hushfeed-Einstellungen
+AWTMODS settings	Hushfeed-Einstellungen
 Compact long-press menu everywhere	Kompaktes Menü beim langen Drücken überall
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	Ein langes Drücken auf ein Video öffnet auch auf „Für dich“ das kleine Teilen-Menü von TikTok, dasselbe wie bei den Videos eines Creators. Es hat Vorrang vor den beiden Schaltern für das volle Menü oben. Dafür muss „Langes Drücken“ auf TikTok-Standard stehen.
 Hide streak pop-ups	Streak-Pop-ups ausblenden
@@ -2881,7 +2881,7 @@ The On this day memory at the front of the stories tray goes, and the stories af
 Hide profile pictures in comments	Profilbilder bei Kommentaren ausblenden
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.	Blendet das Bild neben jedem Kommentar und jeder Antwort aus. Name und Kommentar rücken an seine Stelle.
 # context: a one-time toast over a TikTok puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
-Hide CAPTCHA popups in Hushfeed skips these	„CAPTCHA-Popups ausblenden“ überspringt so etwas
+Hide CAPTCHA popups in AWTMODS skips these	„CAPTCHA-Popups ausblenden“ überspringt so etwas
 # context: Region page row title; a list of countries the LIVE feed asks TikTok for rooms from
 LIVE feed countries	Länder für den LIVE-Feed
 # context: Region page row summary for LIVE feed countries; 'rooms' are LIVE rooms, 'switches above' are the SIM and region switches on the same page
@@ -2928,11 +2928,11 @@ Turns on the dark theme TikTok Lite carries but never lets you pick. Restart Tik
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Füllt den Dunkelmodus mit der beim Patchen gewählten Farbe, reines Schwarz, sofern keine andere gewählt wurde. Schalte es aus, um TikToks eigene dunkle Grautöne zu bekommen. Der helle Modus ändert sich nicht. Starte TikTok neu, um die Änderung zu sehen.
 # context: Switch in Hushfeed settings > App, under the startup message rows (#377)
-Check for Hushfeed updates	Nach Hushfeed-Updates suchen
+Check for AWTMODS updates	Nach Hushfeed-Updates suchen
 # context: Summary under the Check for Hushfeed updates switch
-Once a day when TikTok opens, ask GitHub if a newer Hushfeed is out and show a card when it is. The request carries your Hushfeed version and nothing else.	Fragt einmal am Tag beim Öffnen von TikTok bei GitHub nach, ob ein neueres Hushfeed erschienen ist, und zeigt dann eine Karte. Die Anfrage enthält nur deine Hushfeed-Version.
+Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a card when it is. The request carries your AWTMODS version and nothing else.	Fragt einmal am Tag beim Öffnen von TikTok bei GitHub nach, ob ein neueres AWTMODS erschienen ist, und zeigt dann eine Karte. Die Anfrage enthält nur deine Hushfeed-Version.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
-Hushfeed %1$s is out	Hushfeed %1$s ist da
+AWTMODS %1$s is out	AWTMODS %1$s ist da
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
 You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.	Du hast %1$s. Aktualisiere die Patches im Morphe Manager und patche TikTok dann neu.
 # context: Button on that card that opens Morphe Manager
@@ -3229,8 +3229,8 @@ Draws the creator's name, the date, the caption and the music line over the vide
 LIVE buttons in the long-press menu	LIVE-Schaltflächen im Langdruck-Menü
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Entfernt die Schaltflächen Aufnehmen und Auto-Tippen und das Auge des Geistermodus vom Video und legt sie in das Menü, das sich öffnet, wenn du die Mitte eines LIVE gedrückt hältst.
 # context: Playback > LIVE controls: a switch that adds a row to TikTok's own panel from a full-screen LIVE's share button; the row opens Hushfeed's menu for the LIVE (#554)
-Hushfeed menu in a LIVE's share panel	Hushfeed-Menü im Teilen-Feld eines LIVE
-Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	Fügt dem Feld, das die Teilen-Taste eines LIVE öffnet, eine Zeile „Hushfeed-Menü“ hinzu. Sie zeigt das Menü des kleinen Fensters über dem Raum, sodass du die Qualität ändern, aufnehmen oder teilen kannst, ohne den Vollbildmodus zu verlassen.
+AWTMODS menu in a LIVE's share panel	Hushfeed-Menü im Teilen-Feld eines LIVE
+Adds a AWTMODS menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	Fügt dem Feld, das die Teilen-Taste eines LIVE öffnet, eine Zeile „Hushfeed-Menü“ hinzu. Sie zeigt das Menü des kleinen Fensters über dem Raum, sodass du die Qualität ändern, aufnehmen oder teilen kannst, ohne den Vollbildmodus zu verlassen.
 Auto tap started	Auto-Tippen gestartet
 Hide stories from accounts you don't follow	Storys von Konten ausblenden, denen du nicht folgst
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	Storys von Konten, denen du nicht folgst, verschwinden aus der Story-Leiste. Storys von Konten, denen du folgst, bleiben.
@@ -3352,7 +3352,7 @@ Adds a button to the Favorites grid's top corner that starts your saved videos a
 Newest saves	Neueste Favoriten
 # context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
 Pick a built-in font	Mitgelieferte Schrift wählen
-Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	Wähle eine von %1$s Schriften, die bei Hushfeed dabei sind. Jede wird in ihrem eigenen Stil gezeigt.
+Pick one of %1$s fonts that come with AWTMODS. Each is shown in its own style.	Wähle eine von %1$s Schriften, die bei AWTMODS dabei sind. Jede wird in ihrem eigenen Stil gezeigt.
 Built-in fonts	Mitgelieferte Schriften
 Delete	Löschen
 Delete your picked posts	Deine ausgewählten Beiträge löschen
@@ -3364,7 +3364,7 @@ After a LIVE you open from the row at the top of Following, swiping takes you th
 Remember saved videos	Gespeicherte Videos merken
 Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	Behält Titelbild, Ersteller, Beschreibung und Veröffentlichungsdatum jedes Videos in deinen Favoriten auf diesem Handy, sobald das Raster es lädt. Wird eines später gelöscht oder auf privat gestellt, zeigt seine Kachel statt eines grauen Felds das behaltene Titelbild und den Ersteller, und ein Tippen zeigt den Rest. Videos, die schon vorher verschwunden waren, lassen sich nicht zurückholen.
 Unavailable saved videos	Nicht verfügbare gespeicherte Videos
-See the saved videos that went away after Hushfeed remembered them	Zeigt die gespeicherten Videos, die verschwunden sind, nachdem Hushfeed sie sich gemerkt hat
+See the saved videos that went away after AWTMODS remembered them	Zeigt die gespeicherten Videos, die verschwunden sind, nachdem AWTMODS sie sich gemerkt hat
 Saved videos that go away show up here	Gespeicherte Videos, die verschwinden, erscheinen hier
 Unavailable saved videos cleared	Nicht verfügbare Videos geleert
 Unavailable saved video	Nicht verfügbares gespeichertes Video
@@ -3404,7 +3404,7 @@ Pick what to leave off the Account facts sheet. The rest stays on it.	Wähle, wa
 # context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
 Profile picture links	Profilbild-Links
 # context: Message on the Account facts sheet when the reader hid every line (#549)
-Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	Alle Zeilen sind ausgeblendet. Entferne in den Hushfeed-Einstellungen unter „Zeilen in Kontofakten ausblenden“ ein paar Häkchen.
+Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.	Alle Zeilen sind ausgeblendet. Entferne in den Hushfeed-Einstellungen unter „Zeilen in Kontofakten ausblenden“ ein paar Häkchen.
 # context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
 Show the value before copying	Wert vor dem Kopieren zeigen
 # context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
@@ -3467,9 +3467,9 @@ After the view count	Nach der Aufrufzahl
 Above the view count	Über der Aufrufzahl
 Above the view count takes the video length along with the date.	Über der Aufrufzahl nimmt die Videolänge mit dem Datum mit.
 Show notices at the top	Hinweise oben anzeigen
-Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Zeigt Hushfeeds Hinweise, etwa ein fertiges Speichern oder „Rückgängig“ nach einer Blockierung, direkt unter der Statusleiste statt über der Tab-Leiste. Wische einen Hinweis nach links oder rechts, um ihn zu schließen.
+Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Zeigt Hushfeeds Hinweise, etwa ein fertiges Speichern oder „Rückgängig“ nach einer Blockierung, direkt unter der Statusleiste statt über der Tab-Leiste. Wische einen Hinweis nach links oder rechts, um ihn zu schließen.
 Blur behind notices	Hinter Hinweisen unscharf machen
-Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Macht das Video hinter Hushfeeds Hinweisen unscharf, sodass sie wie Milchglas aussehen. Braucht Android 12 oder neuer. Ohne Video dahinter behalten sie den schlichten dunklen Look.
+Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Macht das Video hinter Hushfeeds Hinweisen unscharf, sodass sie wie Milchglas aussehen. Braucht Android 12 oder neuer. Ohne Video dahinter behalten sie den schlichten dunklen Look.
 # context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
 Glass sheets and menus	Glas-Panels und -Menüs
 # context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
@@ -3595,7 +3595,7 @@ Same as Download	Wie Herunterladen
 # context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
 Your other app	Deine andere App
 # context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
-Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Deine andere App ist die unter „Links an eine andere App senden“ eingetragene. Mit Hushfeed speichert das Gedrückthalten hier, auch wenn dort eine eingetragen ist. Mit „Deine andere App“ schickt nur das Gedrückthalten den Link dorthin, und alles andere wird weiter hier gespeichert.
+Your other app is the one set in Send links to another app. With AWTMODS, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Deine andere App ist die unter „Links an eine andere App senden“ eingetragene. Mit AWTMODS speichert das Gedrückthalten hier, auch wenn dort eine eingetragen ist. Mit „Deine andere App“ schickt nur das Gedrückthalten den Link dorthin, und alles andere wird weiter hier gespeichert.
 # context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
 Save sound	Ton speichern
 # context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
@@ -3722,15 +3722,15 @@ No LIVE found to share. Reopen the LIVE.	Kein LIVE zum Teilen gefunden. LIVE neu
 # context: Settings > Playback, LIVE rows: a choice under Share in a LIVE's small window, picking what the button in a LIVE's small picture-in-picture window opens
 The small window's button opens	Die Taste im kleinen Fenster öffnet
 # context: A choice of the row above, and the name of the button in a LIVE's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu	Hushfeed-Menü
+AWTMODS menu	Hushfeed-Menü
 # context: what a screen reader says for the menu button in a LIVE's small window while Hushfeed records that LIVE (#413)
-Hushfeed menu, recording	Hushfeed-Menü, Aufnahme läuft
+AWTMODS menu, recording	Hushfeed-Menü, Aufnahme läuft
 # context: The other choice of that row: Android's own share menu
 Your phone's share sheet	Das Teilen-Menü deines Handys
 # context: Summary of the switch Share in a LIVE's small window. Ghost mode is the switch of that name in Hushfeed settings
-Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	Fügt dem kleinen Fenster eines LIVE eine Taste hinzu, die das Hushfeed-Menü oder das Teilen-Menü deines Handys öffnet, während das LIVE im Fenster weiterläuft. An TikTok geht nichts, daher funktioniert es auch mit eingeschaltetem Geistermodus.
+Adds a button to a LIVE's small window that opens AWTMODS's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	Fügt dem kleinen Fenster eines LIVE eine Taste hinzu, die das Hushfeed-Menü oder das Teilen-Menü deines Handys öffnet, während das LIVE im Fenster weiterläuft. An TikTok geht nichts, daher funktioniert es auch mit eingeschaltetem Geistermodus.
 # context: Note under the choice row. Record is the button name (same as the existing Record string)
-Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Das Hushfeed-Menü wechselt die Stream-Qualität, nimmt auf, kopiert den Nutzernamen des Hosts, teilt das LIVE und legt die Aufnahmequalität fest. Das Teilen-Menü hat ab Android 14 auch „Aufnehmen“.
+AWTMODS's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Das Hushfeed-Menü wechselt die Stream-Qualität, nimmt auf, kopiert den Nutzernamen des Hosts, teilt das LIVE und legt die Aufnahmequalität fest. Das Teilen-Menü hat ab Android 14 auch „Aufnehmen“.
 # context: Heading in the menu a LIVE's small window opens, over the qualities the LIVE's stream comes in
 Stream quality	Stream-Qualität
 # context: Heading in that menu over the qualities a LIVE recording can be saved at
@@ -3746,7 +3746,7 @@ No LIVE found. Reopen the LIVE.	Kein LIVE gefunden. LIVE neu öffnen.
 # context: A row in the menu a video's small picture-in-picture window opens: saves the video playing there, the way Hushfeed's download button does
 Save video	Video speichern
 # context: Settings > Playback, a switch under Keep watching in a small window: puts a button in a video's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu in the small window	Hushfeed-Menü im kleinen Fenster
+AWTMODS menu in the small window	Hushfeed-Menü im kleinen Fenster
 # context: The last choice of Accent color and Lynx text color: opens an editor where any color can be typed or picked with sliders
 Custom	Eigene
 # context: Settings > App, a picker under Appearance: the color of the red words on pages TikTok draws with its Lynx engine, like the search suggestions. Lynx is a name, keep it
@@ -3834,7 +3834,7 @@ The LIVE stayed at %1$s	Das LIVE bleibt bei %1$s
 # context: A row under Stream quality in the menu a LIVE's small window opens, marked while TikTok picks the stream's quality on its own. TikTok's own quality picker calls it Auto
 Auto	Automatisch
 # context: Summary of the switch Hushfeed menu in the small window. Previous and Next are the small window's previous and next video buttons; Save video, Copy username and Share are the menu's rows
-Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Setzt in das kleine Fenster eines Videos eine Taste, die das Hushfeed-Menü mit „Video speichern“, „Nutzernamen kopieren“ und „Teilen“ öffnet. „Vorheriges Video“ wandert ins Menü, bei kleinster Fenstergröße auch „Nächstes Video“. Das Video läuft im Fenster weiter.
+Puts a button in a video's small window that opens AWTMODS's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Setzt in das kleine Fenster eines Videos eine Taste, die das Hushfeed-Menü mit „Video speichern“, „Nutzernamen kopieren“ und „Teilen“ öffnet. „Vorheriges Video“ wandert ins Menü, bei kleinster Fenstergröße auch „Nächstes Video“. Das Video läuft im Fenster weiter.
 # context: Shown over a LIVE's small window after its next or previous arrow moved to another LIVE whose video hasn't started yet; it goes once the video shows
 # context: Settings > App, a picker under Appearance: the color of the heart on a liked video, changed here without patching again
 Like color	Like-Farbe
@@ -3875,7 +3875,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using Hushfeed means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	Über dein TikTok-Konto
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	TikToks Nutzungsbedingungen erlauben keine veränderten Versionen seiner App wie diese, aber bisher hat niemand gemeldet, dass ein Konto wegen Hushfeed gesperrt wurde. Schalter mit einem roten ! ändern, was die App ByteDance, dem Unternehmen hinter TikTok, mitteilt, sodass es sieht, wenn sie an sind. Lass sie aus, wenn du auf Nummer sicher gehen willst.
+TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using AWTMODS. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	TikToks Nutzungsbedingungen erlauben keine veränderten Versionen seiner App wie diese, aber bisher hat niemand gemeldet, dass ein Konto wegen AWTMODS gesperrt wurde. Schalter mit einem roten ! ändern, was die App ByteDance, dem Unternehmen hinter TikTok, mitteilt, sodass es sieht, wenn sie an sind. Lass sie aus, wenn du auf Nummer sicher gehen willst.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok kann das sehen.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -3891,7 +3891,7 @@ Theme, animated text and language	Design, animierter Text und Sprache
 # context: Settings main page, a category tile holding Pause Hushfeed, logging and the hook status
 Pause and diagnostics	Pause und Diagnose
 # context: Summary under the Pause and diagnostics tile
-Pause Hushfeed, logging, hook status and reports	Hushfeed pausieren, Protokolle, Hook-Status und Berichte
+Pause AWTMODS, logging, hook status and reports	AWTMODS pausieren, Protokolle, Hook-Status und Berichte
 # context: Settings main page row that puts the category tiles back after Show all settings as a list
 Show categories as a grid	Kategorien als Raster zeigen
 # context: Green button shown while a change waits for TikTok to restart. Tapping it restarts TikTok
@@ -3911,7 +3911,7 @@ If your account gets suspended	Wenn dein Konto gesperrt wird
 # context: Title of the row of steps under If your account gets suspended
 What to do	Was zu tun ist
 # context: The steps under What to do. Appeal is the button on TikTok's ban notice; Settings and privacy and Report a problem are TikTok's own menu and row
-Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.	Öffne den Sperrhinweis in TikTok und tippe auf Einspruch einlegen. Ist er weg, geh zu Einstellungen und Datenschutz, dann Ein Problem melden, und bitte um eine Überprüfung. Pausiere Hushfeed, solange du wartest.
+Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait.	Öffne den Sperrhinweis in TikTok und tippe auf Einspruch einlegen. Ist er weg, geh zu Einstellungen und Datenschutz, dann Ein Problem melden, und bitte um eine Überprüfung. Pausiere AWTMODS, solange du wartest.
 # context: Link row under What to do, opens TikTok's help article on support.tiktok.com
 TikTok's help page for banned accounts	TikToks Hilfeseite für gesperrte Konten
 # context: Settings, About: the summary of the row that shows the risk notice (About your TikTok account) again, in a dialog, after Got it took it off the top of Hushfeed settings
@@ -3983,7 +3983,7 @@ Each chat gets a random time of its own in the window, so the messages don't all
 A different message for each chat	Eine andere Nachricht für jeden Chat
 Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.	Wählt für jeden Chat einmal am Tag eine Nachricht aus den Zeilen in „Nachricht“. Schreib jede Nachricht in eine eigene Zeile.
 Add built-in messages	Mitgelieferte Nachrichten hinzufügen
-Adds a few short emoji messages that come with Hushfeed to the ones it picks from.	Fügt ein paar kurze Emoji-Nachrichten, die bei Hushfeed dabei sind, zu denen hinzu, aus denen gewählt wird.
+Adds a few short emoji messages that come with AWTMODS to the ones it picks from.	Fügt ein paar kurze Emoji-Nachrichten, die bei AWTMODS dabei sind, zu denen hinzu, aus denen gewählt wird.
 Missed messages	Verpasste Nachrichten
 Each try that didn't go through, newest first, with the chat and why.	Jeder Versuch, der nicht geklappt hat, der neueste zuerst, mit Chat und Grund.
 Nothing was missed	Nichts wurde verpasst
@@ -4009,7 +4009,7 @@ Hide prompts to post a story or add close friends after the last story. Restart 
 # context: Feed screen page, Gestures section: one switch that shows a short are-you-sure sheet before Not interested, an unfollow or a block goes through (#639). Not interested follows the existing 'Not interested in this video' wording; Block follows 'Block this creator'
 Ask before Not interested, Unfollow and Block	Vor „Kein Interesse“, Entfolgen und Blockieren nachfragen
 # context: Feed screen page: note under 'Ask before Not interested, Unfollow and Block' (#639). Cancel is the sheet's existing 'Cancel' button; Following is TikTok's own label on the follow button for an account you follow
-A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	Ein kurzes Fenster fragt, ob du sicher bist, bevor „Kein Interesse“, Entfolgen oder Blockieren ausgeführt wird. „Abbrechen“ sendet nichts. Das gilt für die Hushfeed-Tasten „Kein Interesse“ und „Blockieren“, für „Kein Interesse“ im Teilen- und Lange-drücken-Menü von TikTok und für die Schaltfläche „Folge ich“, die TikTok bei Konten zeigt, denen du folgst.
+A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers AWTMODS's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	Ein kurzes Fenster fragt, ob du sicher bist, bevor „Kein Interesse“, Entfolgen oder Blockieren ausgeführt wird. „Abbrechen“ sendet nichts. Das gilt für die Hushfeed-Tasten „Kein Interesse“ und „Blockieren“, für „Kein Interesse“ im Teilen- und Lange-drücken-Menü von TikTok und für die Schaltfläche „Folge ich“, die TikTok bei Konten zeigt, denen du folgst.
 # context: Ask before sheet title, asked before Not interested is sent for the video on screen (#639). Same wording as 'Not interested in this video', as a question
 Not interested in this video?	Kein Interesse an diesem Video?
 # context: Ask before sheet title, asked before Hushfeed blocks a creator (#639). Same wording as 'Block this creator', as a question
@@ -4192,8 +4192,8 @@ Creator	Creator
 # context: a built-in preset's name: countries, dates, exact numbers and detailed saves
 Research	Recherche
 That file is too large to be a preset	Die Datei ist zu groß für eine Vorlage
-That file isn't a Hushfeed preset	Die Datei ist keine Hushfeed-Vorlage
-That preset is from a newer Hushfeed. Update Hushfeed, then import it again.	Die Vorlage stammt aus einem neueren Hushfeed. Aktualisiere Hushfeed und importiere sie dann noch mal.
+That file isn't a AWTMODS preset	Die Datei ist keine Hushfeed-Vorlage
+That preset is from a newer AWTMODS. Update AWTMODS, then import it again.	Die Vorlage stammt aus einem neueren AWTMODS. Aktualisiere AWTMODS und importiere sie dann noch mal.
 Nothing in that preset can be changed here	Nichts aus dieser Vorlage lässt sich hier ändern
 # context: Feed filter > Limits row: hide posts from accounts younger than this many days
 Minimum account age	Mindestalter des Kontos
@@ -4254,7 +4254,7 @@ Repost from a comment's menu	Reposten aus dem Kommentarmenü
 Press and hold a comment to find TikTok's Repost in its menu, on accounts TikTok doesn't offer it to. TikTok can still turn a repost down.	Halte einen Kommentar gedrückt, um TikToks „Reposten“ im Menü zu finden, auch bei Konten, denen TikTok es nicht anbietet. TikTok kann einen Repost trotzdem ablehnen.
 # context: Profile page rows and the Follow history dialog (#689). Name Export followers and following, Unfollow accounts that don't follow you back and Update now by the titles this table gives them; the last four are short notices
 Keep a follow history	Follow-Verlauf führen
-Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	Jedes Mal, wenn Hushfeed deine ganze Follower- oder Gefolgt-Liste liest, notiert es mit Datum, wer neu ist und wer weg ist. Gelesen werden sie von „Follower und gefolgte Konten exportieren“, „Konten entfolgen, die dir nicht zurückfolgen“ und „Jetzt aktualisieren“ unter „Follow-Verlauf“. Alles bleibt auf diesem Handy.
+Each time AWTMODS reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	Jedes Mal, wenn AWTMODS deine ganze Follower- oder Gefolgt-Liste liest, notiert es mit Datum, wer neu ist und wer weg ist. Gelesen werden sie von „Follower und gefolgte Konten exportieren“, „Konten entfolgen, die dir nicht zurückfolgen“ und „Jetzt aktualisieren“ unter „Follow-Verlauf“. Alles bleibt auf diesem Handy.
 Follow history	Follow-Verlauf
 Who followed you or stopped since the history started, with dates, and who followed you back. It can be saved as a CSV from here.	Wer dir seit Beginn des Verlaufs folgt oder nicht mehr folgt, mit Datum, und wer dir zurückgefolgt ist. Von hier aus lässt er sich als CSV speichern.
 Update now	Jetzt aktualisieren
@@ -4478,11 +4478,11 @@ WebDAV folder (HTTPS)	WebDAV-Ordner (HTTPS)
 Password	Passwort
 Couldn't set up WebDAV. Check the folder and credentials.	WebDAV ließ sich nicht einrichten. Prüfe den Ordner und die Anmeldedaten.
 Saved locally. WebDAV failed.	Lokal gespeichert. WebDAV-Fehler.
-Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.	Lade neue Videos, die Hushfeed in der Galerie speichert, in einen HTTPS-Ordner hoch. Bei vorübergehenden Fehlern folgen zwei weitere Versuche.
+Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.	Lade neue Videos, die AWTMODS in der Galerie speichert, in einen HTTPS-Ordner hoch. Bei vorübergehenden Fehlern folgen zwei weitere Versuche.
 Locked vault	Gesperrter Tresor
 Saved to the locked vault	Im gesperrten Tresor gespeichert
 Copy a video to your gallery	Ein Video in deine Galerie kopieren
-Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Verschlüssele Hushfeed-Videos hier statt sie in der Galerie oder auf WebDAV zu speichern. LIVE-Aufnahmen bleiben in der Galerie. Exportiere deine Videos vor der Deinstallation.
+Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Verschlüssele Hushfeed-Videos hier statt sie in der Galerie oder auf WebDAV zu speichern. LIVE-Aufnahmen bleiben in der Galerie. Exportiere deine Videos vor der Deinstallation.
 Archive new posts	Neue Beiträge archivieren
 Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.	Fügt „Creator beobachten“ zum Teilen-Menü eines Profils hinzu. „Neue Beiträge speichern“ im selben Menü speichert die neuen öffentlichen Beiträge eines beobachteten Creators, die Downloads erlauben. Bis du darauf tippst, wird nichts geprüft. Du folgst damit niemandem.
 Watch creator	Creator beobachten
@@ -4685,7 +4685,7 @@ Stop highlighting %1$s	%1$s nicht mehr hervorheben
 # context: Toast when Only comments by @name found no open comment list to narrow
 Couldn't filter these comments. Open them again.	Kommentare nicht gefiltert. Öffne sie noch einmal.
 # context: Comments settings, under Hold a comment to share. That menu is the one a long press on a comment opens
-Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows Hushfeed adds stay there.	Öffnet beim Gedrückthalten eines Kommentars immer TikToks vollständiges Menü, damit du ihn in einen Chat senden kannst. Die Einträge von Hushfeed bleiben darin.
+Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows AWTMODS adds stay there.	Öffnet beim Gedrückthalten eines Kommentars immer TikToks vollständiges Menü, damit du ihn in einen Chat senden kannst. Die Einträge von AWTMODS bleiben darin.
 # context: Inbox settings, the heading over two rows about people who blocked your account
 Blocks	Blockierungen
 # context: Inbox settings, a switch. A short message pops up when another account blocks or unblocks yours
@@ -4834,9 +4834,9 @@ Small (0.85x)	Klein (0,85x)
 Hide your own videos in For You	Eigene Videos in „Für dich“ ausblenden
 Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.	Deine eigenen Beiträge, die TikTok in „Für dich“ schiebt, bleiben draußen. Dein Profil, Gefolgt und Beiträge, die du über einen Link oder eine Benachrichtigung öffnest, behalten sie.
 You're offline. It'll send once you're online.	Offline. Wird gesendet, sobald du online bist.
-Hushfeed is paused: TikTok kept closing at start	Hushfeed pausiert: TikTok schloss sich beim Start
-Hushfeed is paused by the hushfeed-safe-mode file	Die Datei hushfeed-safe-mode pausiert Hushfeed
-Turn it back on in Hushfeed settings	In den Hushfeed-Einstellungen wieder einschalten
+AWTMODS is paused: TikTok kept closing at start	AWTMODS pausiert: TikTok schloss sich beim Start
+AWTMODS is paused by the hushfeed-safe-mode file	Die Datei hushfeed-safe-mode pausiert AWTMODS
+Turn it back on in AWTMODS settings	In den Hushfeed-Einstellungen wieder einschalten
 Proxy not in use: its host is empty	Proxy nicht aktiv: Host ist leer
 Proxy not in use: its port is empty	Proxy nicht aktiv: Port ist leer
 Proxy not in use: its host isn't valid	Proxy nicht aktiv: Host ist ungültig
@@ -4917,7 +4917,7 @@ Exported %1$s and %2$s	%1$s und %2$s exportiert
 1 result so far, and more not counted	1 Ergebnis bisher, weitere nicht gezählt
 Pick from your message contacts. Chats with a streak come first, then recent ones.	Wähle aus deinen Nachrichtenkontakten. Chats mit einer Serie stehen oben, danach die letzten.
 # context: the one sentence on the account card at the top of Hushfeed's main settings page
-Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.	Bisher hat niemand eine Sperre wegen Hushfeed gemeldet, aber TikTok sieht die Schalter mit einem roten !, also lass sie sicherheitshalber aus.
+Nobody has reported a ban from AWTMODS, but TikTok can see the switches with a red !, so leave those off to be safe.	Bisher hat niemand eine Sperre wegen AWTMODS gemeldet, aber TikTok sieht die Schalter mit einem roten !, also lass sie sicherheitshalber aus.
 Smooth progress bar	Flüssiger Fortschrittsbalken
 Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.	Der Fortschrittsbalken gleitet beim Abspielen mit, statt in kleinen Sprüngen weiterzurücken. Das ist TikToks eigenes Gleiten, das die meisten Konten nicht bekommen.
 Plain names in comments	Schlichte Namen in Kommentaren

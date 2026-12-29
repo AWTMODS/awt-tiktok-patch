@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.hdupload
 
@@ -84,7 +84,7 @@ val alwaysUploadHdPatch = bytecodePatch(
     description = "Posts every video you upload in HD, as if you'd turned on TikTok's own HD " +
         "upload setting each time. Videos TikTok doesn't count as high quality post as usual. " +
         "You can also keep the original frame rate up to 120 fps on supported phones. " +
-        "Both switches start off in Hushfeed settings > App.",
+        "Both switches start off in AWTMODS settings > App.",
 ) {
     category("Interaction")
     dependsOn(settingsPatch, sharedExtensionPatch)

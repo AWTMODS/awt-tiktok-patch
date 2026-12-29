@@ -48,7 +48,7 @@ private const val JAVA_ARRAY_LIST = "Ljava/util/ArrayList;"
 private const val VIEW_CLICK_LISTENER = "Landroid/view/View\$OnClickListener;"
 private const val LITE_PROFILE_MENU = "TikTok Lite's profile menu"
 
-/** The title of TikTok's own AWTMODS row in Settings and privacy, which Lite's row shows too. */
+/** The title of TikTok's own Hushfeed row in Settings and privacy, which Lite's row shows too. */
 internal const val HUSHFEED_ROW_TITLE = "AWTMODS"
 
 internal object OwnSettingsActivityFingerprint : Fingerprint(
@@ -105,7 +105,7 @@ internal fun hostSettingsInOwnActivity() {
     // The icon's menu still opens the page in a Lite build whose profile menu can't be found.
     val menu = LiteProfileMenuFingerprint.methodOrNull
     if (menu == null) {
-        println("[Settings] Left out the Hushfeed row in $LITE_PROFILE_MENU: the menu wasn't found. The app icon's menu still opens the page.")
+        println("[Settings] Left out the AWTMODS row in $LITE_PROFILE_MENU: the menu wasn't found. The app icon's menu still opens the page.")
     } else {
         menu.addLiteMenuRow(planLiteMenuRow(menu) { type -> classDefByOrNull(type) })
     }

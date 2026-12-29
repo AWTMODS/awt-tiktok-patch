@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -217,7 +217,7 @@ val videoFitPatch = bytecodePatch(
         "one does a little of each and one keeps the middle at its own shape and stretches only " +
         "the top and bottom. Two more are for landscape and square videos on OLED screens: one " +
         "shifts each video a little and one puts a blurred still of it in the black space. " +
-        "Starts off. Turn it on in Hushfeed settings > Playback.",
+        "Starts off. Turn it on in AWTMODS settings > Playback.",
 ) {
     category("Playback")
     dependsOn(settingsPatch, sharedExtensionPatch, photoSlideFitPatch)

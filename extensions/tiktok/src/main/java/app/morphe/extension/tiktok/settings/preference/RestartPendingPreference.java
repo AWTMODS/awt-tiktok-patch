@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -44,8 +44,8 @@ import app.morphe.extension.tiktok.settings.SettingsReturn;
  */
 @SuppressWarnings("deprecation")
 public final class RestartPendingPreference extends Preference {
-    public static final String KEY = "adrmodtt_restart_pending";
-    public static final String ROW_TAG = "adrmodtt_restart_pending_row";
+    public static final String KEY = "hushfeed_restart_pending";
+    public static final String ROW_TAG = "hushfeed_restart_pending_row";
 
     /** What the press does with the context it is given. */
     public interface Restarter {

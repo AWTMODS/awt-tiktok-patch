@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  * Follows hxreborn/hxreborn-tiktok-patches (GPL-3.0).
@@ -41,7 +41,7 @@ val hideSuggestedAccountsPatch = bytecodePatch(
     name = "Hide suggested accounts",
     description = "Hides TikTok's People you may like suggestions in the Inbox, on profiles, " +
         "on the Friends tab and in the feed, and the Trending creators grid on an empty Following " +
-        "tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in Hushfeed " +
+        "tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in AWTMODS " +
         "settings > Inbox.",
 ) {
     category("Inbox")

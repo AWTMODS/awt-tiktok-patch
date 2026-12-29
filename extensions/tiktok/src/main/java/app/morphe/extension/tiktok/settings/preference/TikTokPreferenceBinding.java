@@ -377,12 +377,12 @@ abstract class TikTokPreferenceBinding extends AbstractPreferenceFragment {
         refreshStatusCard();
         if (turnedOn) {
             SettingsActionBanner.showRestart(context,
-                    L10n.t(context, "Hushfeed turns back on when TikTok restarts."));
+                    L10n.t(context, "AWTMODS turns back on when TikTok restarts."));
         } else if (notSaved) {
             SettingsActionBanner.showNotice(context, L10n.t(context, "Couldn't save the change. Try again."));
         } else {
             SettingsActionBanner.showNotice(context, L10n.t(context,
-                    "The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Hushfeed back on."));
+                    "The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on."));
         }
     }
 

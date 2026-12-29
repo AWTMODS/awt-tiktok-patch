@@ -47,7 +47,7 @@ public final class PauseNotice {
             MAIN.post(() -> show(app, reason));
             return true;
         } catch (RuntimeException failure) {
-            Logger.printException(() -> "Could not say Hushfeed is paused", failure);
+            Logger.printException(() -> "Could not say AWTMODS is paused", failure);
             return false;
         }
     }
@@ -59,13 +59,13 @@ public final class PauseNotice {
 
     static void show(Context context, HushfeedPause.Reason reason) {
         if (reason == HushfeedPause.Reason.CRASH_LOOP) {
-            Utils.showToastLong(L10n.t(context, "Hushfeed is paused: TikTok kept closing at start"));
+            Utils.showToastLong(L10n.t(context, "AWTMODS is paused: TikTok kept closing at start"));
         } else if (reason == HushfeedPause.Reason.MARKER_FILE) {
-            Utils.showToastLong(L10n.t(context, "Hushfeed is paused by the hushfeed-safe-mode file"));
+            Utils.showToastLong(L10n.t(context, "AWTMODS is paused by the hushfeed-safe-mode file"));
         } else {
             return;
         }
-        Utils.showToastLong(L10n.t(context, "Turn it back on in Hushfeed settings"));
+        Utils.showToastLong(L10n.t(context, "Turn it back on in AWTMODS settings"));
     }
 
     static void resetForTests() {

@@ -31,7 +31,7 @@ Puts a save button in the sheet a story's Share button opens. It saves the story
 Save a story from its share sheet	Hekayəni paylaşma vərəqindən saxlayın
 Save cover	Örtüyü saxla
 Save cover button in the share sheet	Paylaşma vərəqində Örtüyü saxla düyməsi
-Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Hushfeed.	Saxlanan videolarda sol alt küncdə @istifadəçi adı və açıqlamanın ilk sətri görünür. Bunun üçün telefon bütün videonu yenidən kodlayır, ona görə saxlamaq daha uzun çəkir. Hushfeed-in etdiyi saxlamalara aiddir.
+Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by AWTMODS.	Saxlanan videolarda sol alt küncdə @istifadəçi adı və açıqlamanın ilk sətri görünür. Bunun üçün telefon bütün videonu yenidən kodlayır, ona görə saxlamaq daha uzun çəkir. Hushfeed-in etdiyi saxlamalara aiddir.
 Sound format	Səs formatı
 Speed up this video, double tap again to undo	Bu videonu sürətləndir, geri qaytarmaq üçün yenə iki dəfə toxun
 Only a watermarked copy existed. Saved to %1$s	Yalnız su nişanlı nüsxə vardı. Saxlandı: %1$s
@@ -50,7 +50,7 @@ Writing the caption on the video: %1$s	Açıqlama videonun üzərinə yazılır:
 Your TikTok account changed. Choose the file again for this account.	TikTok hesabınız dəyişdi. Bu hesab üçün faylı yenidən seçin.
 Reading watch history	İzləmə tarixçəsi oxunur
 Importing watch history	İzləmə tarixçəsi idxal edilir
-Reopen Hushfeed settings, then choose the file	Hushfeed ayarlarını yenidən açın, sonra faylı seçin
+Reopen AWTMODS settings, then choose the file	AWTMODS ayarlarını yenidən açın, sonra faylı seçin
 Couldn't start the import. Try again in a moment.	İdxal başlaya bilmədi. Bir az sonra yenidən cəhd edin.
 Your seen history changed before the import finished. Choose the file again.	İdxal bitməzdən əvvəl baxılmış videoların tarixçəsi dəyişdi. Faylı yenidən seçin.
 Couldn't import watch history. Your saved history is unchanged.	İzləmə tarixçəsi idxal edilə bilmədi. Saxlanmış tarixçəniz dəyişməyib.
@@ -103,7 +103,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	%1$d əvəzləmə söndü
 %1$s videos left	%1$s video qalıb
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.	%1$s video hər hesab öz siyahısını saxlamazdan əvvəl qeyd edilib. Onları bura əlavə edənə qədər heç nəyi gizlətmirlər.
 %1$s was rejected. %2$s	%1$s rədd edildi. %2$s
-%1$s · Hushfeed's list only	%1$s · yalnız Hushfeed siyahısında
+%1$s · AWTMODS's list only	%1$s · yalnız AWTMODS siyahısında
 %1$s · current value only	%1$s · yalnız cari dəyər
 %1$s · declared by TikTok	%1$s · TikTok tərəfindən elan edilib
 %1$s · declared by TikTok, with a current value	%1$s · TikTok tərəfindən elan edilib, cari dəyəri ilə
@@ -205,7 +205,7 @@ Stickers can't be saved to the folder in that file, so your sticker folder was k
 Stop TikTok's speed tests	TikTok-un sürət testlərini dayandır
 Skipped a creator pattern that could stall: %1$s	Donma riski olan yaradıcı şablonu atlandı: %1$s
 That creator pattern could stall the feed, so it wasn't added: %1$s	Bu yaradıcı şablonu lentin donmasına səbəb ola bilər, ona görə əlavə edilmədi: %1$s
-This key isn't in Hushfeed's list, so its type can't be checked. Reset the override.	Bu açar Hushfeed siyahısında yoxdur, ona görə növü yoxlanıla bilmir. Əvəzləməni sıfırlayın.
+This key isn't in AWTMODS's list, so its type can't be checked. Reset the override.	Bu açar AWTMODS siyahısında yoxdur, ona görə növü yoxlanıla bilmir. Əvəzləməni sıfırlayın.
 This key touches account safety. Forcing it can change login, region, payment or security checks.	Bu açar hesab təhlükəsizliyinə toxunur. Onu məcbur etmək giriş, region, ödəniş və ya təhlükəsizlik yoxlamalarını dəyişə bilər.
 Activity	Fəaliyyət
 Activity center (PIA)	Fəaliyyət mərkəzi (PIA)
@@ -330,7 +330,7 @@ Clear all Lab data (overrides, switch, recordings)	Bütün Lab məlumatlarını 
 Clear all suggested accounts	Bütün təklif olunan hesabları təmizləyin
 Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.	Son hadisələri, saxlanmış çökmə hesabatlarını, qeydə alınmış ekran düzümünü və yuxarıdakı Hook status nəticələrini silir.
 Record a screen's layout	Ekranın düzümünü qeyd edin
-Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.	Toxunun, sonra gizlətmək istədiyiniz şeyin olduğu ekrana keçin. %1$d saniyədən sonra Hushfeed diaqnostik hesabat üçün həmin ekranın mətni olmadan necə qurulduğunu qeyd edir.
+Tap, then go to the screen with what you want hidden. After %1$d seconds AWTMODS records how that screen is built, without any of its text, for the diagnostic report.	Toxunun, sonra gizlətmək istədiyiniz şeyin olduğu ekrana keçin. %1$d saniyədən sonra AWTMODS diaqnostik hesabat üçün həmin ekranın mətni olmadan necə qurulduğunu qeyd edir.
 TikTok sometimes tests your phone's speed in a background process that can use a lot of memory. This stops that test from starting. One already running ends when TikTok restarts.	TikTok bəzən telefonunuzun sürətini çoxlu yaddaş istifadə edə bilən arxa plan prosesində sınayır. Bu, həmin testin başlamasının qarşısını alır. Artıq işləyən test TikTok yenidən başlayanda bitir.
 Waiting to record. Go to the screen you want recorded.	Qeyd üçün gözlənilir. Qeyd etmək istədiyiniz ekrana keçin.
 A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.	Ekranın düzümü qeyd edildi. Göndərmək üçün diaqnostik hesabatı ixrac edin və ya başqasını qeyd etmək üçün toxunun.
@@ -456,7 +456,7 @@ Diagnostic report copied to the clipboard	Diaqnostik hesabat mübadilə buferin�
 Diagnostics	Diaqnostika
 Disable	Söndürün
 Stop analytics and tracking	Analitikanı və izləməni dayandırın
-Long-press Home for Hushfeed settings	Hushfeed ayarları üçün Ana səhifəni uzun basın
+Long-press Home for AWTMODS settings	AWTMODS ayarları üçün Ana səhifəni uzun basın
 Press and hold the Home tab to open these settings. A tap on Home works as before.	Bu ayarları açmaq üçün Ana səhifə nişanını basıb saxlayın. Ana səhifəyə toxunmaq əvvəlki kimi işləyir.
 Search instead of Home	Ana səhifə əvəzinə Axtarış
 The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.	Ana səhifə nişanı axtarış düyməsinə çevrilir. Onun ikonu və adı Axtarış olur, toxunuş isə For You əvəzinə TikTok axtarışını açır. TikTok Gələnlər qutusunda, Gələnlər qutusu gizlidirsə Profildə açılır, beləliklə açanda lent oynamır.
@@ -485,7 +485,7 @@ Drag to move, release to place	Daşımaq üçün sürüşdürün, yerləşdirmə
 Drama and Series	Dram və Seriallar
 Shows TikTok's text in your phone's font instead of TikTok Sans. Icons and gift animations keep their own fonts. Restart TikTok to see the change.	TikTok-un mətnini TikTok Sans əvəzinə telefonunuzun şriftində göstərir. İkonlar və hədiyyə animasiyaları öz şriftlərini saxlayır. Dəyişikliyi görmək üçün TikTok-u yenidən başladın.
 Hide the notification saying somebody new followed you before it reaches the drawer. Every other notification is left alone, and the follower still appears in the Inbox.	Yeni kiminsə sizi izlədiyini bildirən bildirişi şəkildə çatmazdan əvvəl gizlədin. Digər bütün bildirişlərə toxunulmur və izləyici yenə də Gələnlərdə görünür.
-Each area shows how many of the things Hushfeed looks for were found in this TikTok and how many are missing.	Hər sahə Hushfeed-in axtardığı şeylərdən neçəsinin bu TikTok-da tapıldığını və neçəsinin çatışmadığını göstərir.
+Each area shows how many of the things AWTMODS looks for were found in this TikTok and how many are missing.	Hər sahə Hushfeed-in axtardığı şeylərdən neçəsinin bu TikTok-da tapıldığını və neçəsinin çatışmadığını göstərir.
 Easier comment likes	Şərh bəyənmələri daha asan
 Empty	Boş
 Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.	Ana ekranda TikTok ikonunu basıb saxlayanda açılan menyunu boşaldın. Bunu söndürmək TikTok-dan onları yenidən yaratmasını istəyir. İkona toxunmaq tətbiqi yenə də açır, özünüz sancdığınız qısayol isə qoyduğunuz yerdə qalır.
@@ -597,7 +597,7 @@ Hide Series	Seriyaları gizlədin
 Hide TikTok Shop	TikTok Shop-u gizlədin
 Hide TikTok Shop posts from the feed, and the shop buttons under captions.	TikTok Shop paylaşımlarını lentdən, mağaza düymələrini isə başlıqların altından gizlədin.
 Shop order updates and coupon messages no longer take up rows in the Inbox. Your orders are unchanged.	Shop sifariş yenilikləri və kupon mesajları artıq Gələnlərdə yer tutmur. Sifarişləriniz dəyişmir.
-Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Hushfeed's comment-search box.	Şərh sayının üstündəki TikTok-un "Axtar: ..." bannerini gizlədin. Bu, şərhləri və ya Hushfeed-in şərh axtarış qutusunu gizlətmir.
+Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or AWTMODS's comment-search box.	Şərh sayının üstündəki TikTok-un "Axtar: ..." bannerini gizlədin. Bu, şərhləri və ya Hushfeed-in şərh axtarış qutusunu gizlətmir.
 Hide the quick emoji row and automatic sticker suggestions that appear while you type. The emoji and sticker buttons still work.	Yazarkən görünən sürətli emoji sətrini və avtomatik stiker təkliflərini gizlədin. Emoji və stiker düymələri yenə də işləyir.
 Hide activity	Fəaliyyəti gizlədin
 Hide activity status	Fəaliyyət statusunu gizlədin
@@ -736,9 +736,9 @@ Hold the feed after the budget	Büdcədən sonra lenti saxlayın
 Home	Ana səhifə
 Hook status	Qoşulma statusu
 How far each edge press moves the video.	Hər kənar basışının videonu nə qədər irəli çəkdiyi.
-Hushfeed can't read the creator pattern %1$s	Hushfeed %1$s yaradıcı şablonunu oxuya bilmir
+AWTMODS can't read the creator pattern %1$s	AWTMODS %1$s yaradıcı şablonunu oxuya bilmir
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	İlişsə, söndürün: CAPTCHA pəncərələrini gizlədin.
-Hushfeed is active	Hushfeed aktivdir
+AWTMODS is active	AWTMODS aktivdir
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.	Yaradıcı onları söndürsə belə Duet və Stitch seçimlərini göstərir. TikTok nəticəni yenə də qəbul etməyə bilər.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.	Yaradıcı məzmundan təkrar istifadəni söndürsə belə paylaşım menyusunda və hekayələrdə Hekayəyə əlavə et seçimini göstərir. TikTok yerləşdirməni yenə də rədd edə bilər.
 Import finished	İdxal tamamlandı
@@ -926,8 +926,8 @@ Open website links from profiles, stories, chats and videos in your system brows
 Open the feed anyway	Lenti yenə də açın
 Open the feed anyway, %1$d left today	Lenti yenə də açın, bu gün %1$d qalıb
 Open the feed anyway, the last time today	Lenti yenə də açın, bu gün sonuncu dəfə
-Open the feed once so Hushfeed can see which bottom tabs TikTok loaded.	Hushfeed-in TikTok-un hansı alt nişanları yüklədiyini görməsi üçün lenti bir dəfə açın.
-Open the feed once so Hushfeed can see which tabs TikTok loaded.	Hushfeed-in TikTok-un hansı nişanları yüklədiyini görməsi üçün lenti bir dəfə açın.
+Open the feed once so AWTMODS can see which bottom tabs TikTok loaded.	Hushfeed-in TikTok-un hansı alt nişanları yüklədiyini görməsi üçün lenti bir dəfə açın.
+Open the feed once so AWTMODS can see which tabs TikTok loaded.	Hushfeed-in TikTok-un hansı nişanları yüklədiyini görməsi üçün lenti bir dəfə açın.
 Open the profile again and try once more	Profili yenidən açın və bir dəfə də cəhd edin
 Open the story again and try once more	Hekayəni yenidən açın və bir dəfə də cəhd edin
 Open TikTok on	TikTok-u burada açın
@@ -1063,7 +1063,7 @@ Saved photos, covers, story photos and stickers that don't move are the exact fi
 Save field values	Sahə dəyərlərini saxlayın
 Save full report	Tam hesabatı saxlayın
 Save media	Medianı saxlayın
-Saves your Hushfeed settings and Feature Gate Lab rules to a file.	Hushfeed ayarlarınızı və Feature Gate Lab qaydalarınızı fayla saxlayır.
+Saves your AWTMODS settings and Feature Gate Lab rules to a file.	AWTMODS ayarlarınızı və Feature Gate Lab qaydalarınızı fayla saxlayır.
 Save subtitles beside videos	Altyazıları videoların yanında saxlayın
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	TikTok-un ən son çökmə hesabatını bu telefonda saxlayır ki, diaqnostik hesabata daxil edilə bilsin.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	TikTok-un yaddaşı Android-in əsas ekranı bağladığı və lentin yenidən başladığı həddə yaxınlaşanda TikTok-dan keşini təmizləməyi xahiş edir.
@@ -1259,7 +1259,7 @@ Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	B
 Tap to start the feed	Lenti başlatmaq üçün toxunun
 Technical details	Texniki təfərrüatlar
 Technical details, %1$s	Texniki təfərrüatlar, %1$s
-That backup was written by a newer Hushfeed than this one. Nothing was altered.	Həmin ehtiyat nüsxə bu versiyadan daha yeni Hushfeed tərəfindən yazılıb. Heç nə dəyişdirilmədi.
+That backup was written by a newer AWTMODS than this one. Nothing was altered.	Həmin ehtiyat nüsxə bu versiyadan daha yeni AWTMODS tərəfindən yazılıb. Heç nə dəyişdirilmədi.
 That creator is already in the list	Həmin yaradıcı artıq siyahıdadır
 Skipped a creator pattern that's too long: %1$s	Çox uzun yaradıcı şablonu atlandı: %1$s
 That creator pattern is too long, so it wasn't added: %1$s	Bu yaradıcı şablonu çox uzundur, ona görə əlavə edilmədi: %1$s
@@ -1269,20 +1269,20 @@ That file is too large to be a settings backup. Nothing was altered.	Həmin fayl
 That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.	Həmin qovluq adında Android-in icazə vermədiyi simvol var. Hərflər, rəqəmlər, boşluqlar və ya tire istifadə edin.
 That is %1$d minutes today	Bu, bu gün %1$d dəqiqədir
 That is %1$d videos today	Bu, bu gün %1$d videodur
-That isn't a Hushfeed settings backup. Nothing was altered.	Bu, Hushfeed ayarlarının ehtiyat nüsxəsi deyil. Heç nə dəyişdirilmədi.
+That isn't a AWTMODS settings backup. Nothing was altered.	Bu, AWTMODS ayarlarının ehtiyat nüsxəsi deyil. Heç nə dəyişdirilmədi.
 That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.	Bu tətbiq adı deyil. com.example.downloader kimi bir şey yoxlayın və ya TikTok-da saxlamağa davam etmək üçün qutunu boş buraxın.
 That is one minute today	Bu, bu gün bir dəqiqədir
 That is one video today	Bu, bu gün bir videodur
 That list has too many entries. Keep it to %1$s or fewer.	Həmin siyahıda çox giriş var. Onu %1$s və ya daha az saxlayın.
 That list is too large. Keep it to %1$s KB or less.	Həmin siyahı çox böyükdür. Onu %1$s KB və ya daha az saxlayın.
 That preset isn't recognized. Choose another.	Həmin hazır ayar tanınmır. Başqasını seçin.
-That settings backup contains a feed rule list larger than Hushfeed accepts. Nothing was altered.	Həmin ehtiyat nüsxədə Hushfeed-in qəbul etdiyindən böyük lent qaydası siyahısı var. Heç nə dəyişdirilmədi.
-That settings backup holds a value Hushfeed can't read. Nothing was altered.	Həmin ehtiyat nüsxədə Hushfeed-in oxuya bilmədiyi dəyər var. Heç nə dəyişdirilmədi.
+That settings backup contains a feed rule list larger than AWTMODS accepts. Nothing was altered.	Həmin ehtiyat nüsxədə Hushfeed-in qəbul etdiyindən böyük lent qaydası siyahısı var. Heç nə dəyişdirilmədi.
+That settings backup holds a value AWTMODS can't read. Nothing was altered.	Həmin ehtiyat nüsxədə Hushfeed-in oxuya bilmədiyi dəyər var. Heç nə dəyişdirilmədi.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.	Həmin ehtiyat nüsxədə Lab-ın qəbul etdiyindən çox Feature Gate Lab qaydası var. Heç nə dəyişdirilmədi.
 That settings backup is damaged or only partly downloaded. Nothing was altered.	Həmin ehtiyat nüsxə zədələnib və ya yalnız qismən yüklənib. Heç nə dəyişdirilmədi.
 That settings backup is incomplete, so it may have been cut short. Nothing was altered.	Həmin ehtiyat nüsxə tam deyil, ona görə yarımçıq kəsilmiş ola bilər. Heç nə dəyişdirilmədi.
 That settings change didn't go through. Nothing was altered.	Həmin ayar dəyişikliyi alınmadı. Heç nə dəyişdirilmədi.
-That sticker is in a format Hushfeed can't read	Həmin stiker Hushfeed-in oxuya bilmədiyi formatdadır
+That sticker is in a format AWTMODS can't read	Həmin stiker Hushfeed-in oxuya bilmədiyi formatdadır
 The Lab can't check this. TikTok gets it exactly as typed.	Lab bunu yoxlaya bilmir. TikTok onu yazıldığı kimi alır.
 The Lab couldn't open. Go back and open it again.	Lab açıla bilmədi. Geri qayıdın və yenidən açın.
 %2$s rules, but the limit is %1$s. Nothing changed.	%2$s qayda olardı, limit isə %1$s. Heç nə dəyişmədi.
@@ -1365,7 +1365,7 @@ Turns off at %1$s	%1$s vaxtında qapalır
 That loosens the budget. It waits until %1$s.	Bu büdcəni yumşaldır. O, %1$s vaxtına qədər gözləyir.
 That loosens the lock. It waits until %1$s.	Bu kilidi yumşaldır. O, %1$s vaxtına qədər gözləyir.
 Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.	Büdcəni yumşaltmaq üçün bir gün gözləyin seçimi açıq olduqda bu gün yenidən başlaya bilməz. Gün %1$s vaxtında yenidən başlayır.
-Wait a day to loosen the budget is on, so Hushfeed stays on	Büdcəni yumşaltmaq üçün bir gün gözləyin seçimi açıqdır, ona görə Hushfeed aktiv qalır
+Wait a day to loosen the budget is on, so AWTMODS stays on	Büdcəni yumşaltmaq üçün bir gün gözləyin seçimi açıqdır, ona görə AWTMODS aktiv qalır
 Today has moved on, so there's nothing to put back	Bu gün irəlilədi, ona görə geri qaytarılacaq heç nə yoxdur
 Today is back where it was	Bu gün əvvəlki vəziyyətinə qayıtdı
 Today started over. Tap again to put the counts back.	Bu gün yenidən başladı. Sayları geri qaytarmaq üçün yenidən toxunun.
@@ -1439,7 +1439,7 @@ WebP, exactly as TikTok sent it	WebP, TikTok-un göndərdiyi kimi
 What TikTok gets	TikTok-un aldığı
 When TikTok requests this key, return the selected value below	TikTok bu açarı tələb edəndə aşağıdakı seçilmiş dəyəri qaytarın
 When a video ends in full screen, stay on it instead of moving to the next one. Swiping still moves on.	Video tam ekranda bitəndə növbətiyə keçmək əvəzinə onda qalın. Sürüşdürmək yenə də davam edir.
-While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.	Diaqnostik qeydiyyat açıq olduqda mesaj Hushfeed-in hansı hissəsinin uğursuz olduğunu bildirir. Qapalı olduqda uğursuzluqlar yalnız hesabatda qalır.
+While diagnostic logging is on, a message names the part of AWTMODS that failed. Off keeps failures in the report only.	Diaqnostik qeydiyyat açıq olduqda mesaj Hushfeed-in hansı hissəsinin uğursuz olduğunu bildirir. Qapalı olduqda uğursuzluqlar yalnız hesabatda qalır.
 Window width needed to enable the layout. Restart TikTok to apply this.	Düzülüşü aktiv etmək üçün lazım olan pəncərə eni. Tətbiq etmək üçün TikTok-u yenidən başladın.
 Words, countries and languages	Sözlər, ölkələr və dillər
 Write the video's sound beside it, in the format picked under Sound format. Android 10 and later file audio separately, so it lands in Music under the same folder name as your videos.	Videonun səsini onun yanında, Səs formatı altında seçilən formatda yazın. Android 10 və daha yeni versiyalar audionu ayrıca fayllayır, ona görə o, videolarınızla eyni qovluq adı altında Music qovluğuna düşür.
@@ -1451,10 +1451,10 @@ Your filters hid everything TikTok sent, %1$d times in a row. Most were %2$s.	Fi
 Your operator's name, like T-Mobile.	Operatorunuzun adı, məsələn T-Mobile.
 Your operator's numeric code, like 310260.	Operatorunuzun rəqəmli kodu, məsələn 310260.
 Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.	Sıfır deməkdir ki, bloklamadan çıxış yolu həmişə var. Başqa rəqəm onun gündə neçə dəfə işlədiyini göstərir. Onlar bitəndə blok gün yenidən başlayana qədər qalır. Büdcə kilidlənibsə nəzərə alınmır, çünki kilid çıxış yolunu götürür.
-Zero means no limit. Counts the videos Hushfeed advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Sıfır limit yoxdur deməkdir. Hushfeed-in sizin əvəzinizə keçdiyi videoları sayır, özünüzün sürüşdürdüklərinizi yox, lent yenidən qurulanda və ya bu ədədi dəyişəndə yenidən başlayır.
+Zero means no limit. Counts the videos AWTMODS advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Sıfır limit yoxdur deməkdir. Hushfeed-in sizin əvəzinizə keçdiyi videoları sayır, özünüzün sürüşdürdüklərinizi yox, lent yenidən qurulanda və ya bu ədədi dəyişəndə yenidən başlayır.
 Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.	Sıfır bildirişi göstərir və lentə toxunmur. Başqa dəyər büdcəyə çatıldıqda lenti bu qədər dəqiqəliyə örtür. Mesajlar, profillər və axtarış işləyir, lentdəki heç nə atılmır.
 Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.	Sıfır bunu söndürür. Bu qədər dəqiqə izləmədən sonra qısa xatırlatma və yenə eyni müddətdən sonra təkrar. Mesajlarda, profildə və ya axtarışda keçirilən vaxt sayılmır və lent fasilədə olanda heç nə göstərilmir.
-Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Hushfeed moved past for you.	Sıfır bunu söndürür. Lentdə çıxan hər videonu sayır və limitə çatanda sizə bildirir. Playback altındakı avtomatik keçid sessiya limitindən ayrıdır, o isə yalnız Hushfeed-in sizin üçün keçdiyi videoları sayır.
+Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos AWTMODS moved past for you.	Sıfır bunu söndürür. Lentdə çıxan hər videonu sayır və limitə çatanda sizə bildirir. Playback altındakı avtomatik keçid sessiya limitindən ayrıdır, o isə yalnız Hushfeed-in sizin üçün keçdiyi videoları sayır.
 Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.	Sıfır bunu söndürür. Pleyerin lentdə işlədiyi dəqiqələri sayın. Mesajlarda, profildə və ya axtarışda keçirilən vaxt sayılmır.
 collapsed	yığılıb
 expanded	açılıb
@@ -1489,15 +1489,15 @@ this creator	bu yaradıcı
 TikTok refused the follow with code %1$s	TikTok izləməni %1$s kodu ilə rədd etdi
 Follow refused, code %1$s. Maybe a hidden CAPTCHA.	İzləmə rədd edildi, kod %1$s. Bəlkə gizli CAPTCHA.
 Follow refused (%1$s). Maybe a hidden CAPTCHA.	İzləmə rədd edildi (%1$s). Gizli CAPTCHA ola bilər.
-Hushfeed is paused	Hushfeed durdurulub
-Hushfeed's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Hushfeed-in açarları dayandırılıb. Ayarlarınız saxlanılır. Yamaqlayanda edilən dəyişikliklər, məsələn tətbiqin adı və ya ikonu, qalır.
-TikTok closed three times within a minute of starting, so Hushfeed paused itself. Your settings stay as they are.	TikTok başladıqdan sonra bir dəqiqə ərzində üç dəfə bağlandı, ona görə Hushfeed özünü durdurdu. Ayarlarınız olduğu kimi qalır.
-A file named hushfeed-safe-mode in TikTok's folder under Android/data paused Hushfeed. Your settings stay as they are.	Android/data altında TikTok-un qovluğundakı hushfeed-safe-mode adlı fayl Hushfeed-i durdurdu. Ayarlarınız olduğu kimi qalır.
-Turn Hushfeed back on	Hushfeed-i yenidən yandırın
-Pause Hushfeed	Hushfeed-i durdurun
+AWTMODS is paused	AWTMODS durdurulub
+AWTMODS's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	Hushfeed-in açarları dayandırılıb. Ayarlarınız saxlanılır. Yamaqlayanda edilən dəyişikliklər, məsələn tətbiqin adı və ya ikonu, qalır.
+TikTok closed three times within a minute of starting, so AWTMODS paused itself. Your settings stay as they are.	TikTok başladıqdan sonra bir dəqiqə ərzində üç dəfə bağlandı, ona görə AWTMODS özünü durdurdu. Ayarlarınız olduğu kimi qalır.
+A file named hushfeed-safe-mode in TikTok's folder under Android/data paused AWTMODS. Your settings stay as they are.	Android/data altında TikTok-un qovluğundakı hushfeed-safe-mode adlı fayl Hushfeed-i durdurdu. Ayarlarınız olduğu kimi qalır.
+Turn AWTMODS back on	Hushfeed-i yenidən yandırın
+Pause AWTMODS	Hushfeed-i durdurun
 Settings theme	Ayarlar mövzusu
-Hushfeed language	Hushfeed dili
-For Hushfeed's settings and messages. TikTok keeps its own language.	Hushfeed ayarları və mesajları üçün. TikTok öz dilində qalır.
+AWTMODS language	AWTMODS dili
+For AWTMODS's settings and messages. TikTok keeps its own language.	AWTMODS ayarları və mesajları üçün. TikTok öz dilində qalır.
 # context: the rows below are each language's own name in the Hushfeed language list, kept as they are in every table
 English	English
 العربية	العربية
@@ -1515,10 +1515,10 @@ Tiếng Việt	Tiếng Việt
 Match TikTok	TikTok ilə eyni
 Always dark	Həmişə tünd
 Always light	Həmişə açıq
-Colors these settings and Hushfeed's own pop-ups.	Bu ayarları və Hushfeed-in öz pəncərələrini rəngləyir.
-Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	TikTok yenidən başladıqdan sonra Hushfeed-in açarlarını dayandırın. Ayarlarınız saxlanılır. Yamaqlayanda edilən dəyişikliklər, məsələn tətbiqin adı və ya ikonu, qalır.
-Hushfeed turns back on when TikTok restarts.	TikTok yenidən başlayanda Hushfeed yenidən yanır.
-The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Hushfeed back on.	hushfeed-safe-mode faylı silinə bilmədi. Hushfeed-i yenidən yandırmaq üçün onu Android/data altında TikTok-un qovluğundan silin.
+Colors these settings and AWTMODS's own pop-ups.	Bu ayarları və Hushfeed-in öz pəncərələrini rəngləyir.
+Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.	TikTok yenidən başladıqdan sonra Hushfeed-in açarlarını dayandırın. Ayarlarınız saxlanılır. Yamaqlayanda edilən dəyişikliklər, məsələn tətbiqin adı və ya ikonu, qalır.
+AWTMODS turns back on when TikTok restarts.	TikTok yenidən başlayanda AWTMODS yenidən yanır.
+The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on.	hushfeed-safe-mode faylı silinə bilmədi. Hushfeed-i yenidən yandırmaq üçün onu Android/data altında TikTok-un qovluğundan silin.
 Hide TikTok Shop in search	Axtarışda TikTok Shop-u gizlədin
 Hide the Products block and product cards in search results.	Axtarış nəticələrindəki Məhsullar blokunu və məhsul kartlarını gizlədin.
 Hide TikTok's Auto scroll button	TikTok-un Auto scroll düyməsini gizlədin
@@ -1604,7 +1604,7 @@ Allow storage for TikTok to save the clip	Klipi saxlamaq üçün TikTok-a yadda�
 This original sound isn't on YouTube Music	Bu orijinal səs YouTube Music-də yoxdur
 Not a handle or id, so ignored: %1$s	İstifadəçi adı və ya ID deyil, ona görə nəzərə alınmadı: %1$s
 What's new	Yeniliklər
-Changes in Hushfeed %1$s	Hushfeed %1$s versiyasındakı dəyişikliklər
+Changes in AWTMODS %1$s	AWTMODS %1$s versiyasındakı dəyişikliklər
 Reviewed presets	Yoxlanılmış hazır ayarlar
 Show See translation	Tərcüməyə bax düyməsini göstərin
 Reviewed for TikTok %1$s	TikTok %1$s üçün yoxlanılıb
@@ -1619,12 +1619,12 @@ Preset doesn't match the gates. Nothing changed.	Hazır ayar qapılara uyğun de
 About overrides	Əvəzləmələr haqqında
 Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.	Adı qurmaq üçün {creator}, {date} və {video_id} istifadə edin. Hər yaradıcını ayrıca qovluğa qoymaq üçün {creator}/ ilə başlayın. Fayl uzantısı sizin üçün əlavə olunur.
 Save details beside the video	Təfərrüatları videonun yanında saxlayın
-Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Hushfeed.	Başlığı, yaradıcını, linki və paylaşım tarixini videonun yanında mətn faylında, foto paylaşımının orijinal fotoları üçün isə bir faylda saxlayır. Android 10 və daha yenisində onlar Download və ya Documents içində eyni qovluq adı ilə qalır. Hushfeed-in etdiyi saxlamalara aiddir.
+Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by AWTMODS.	Başlığı, yaradıcını, linki və paylaşım tarixini videonun yanında mətn faylında, foto paylaşımının orijinal fotoları üçün isə bir faylda saxlayır. Android 10 və daha yenisində onlar Download və ya Documents içində eyni qovluq adı ilə qalır. Hushfeed-in etdiyi saxlamalara aiddir.
 Couldn't write the details file. Save the post again.	Təfərrüat faylı yazılmadı. Postu yenidən saxlayın.
 Check for already-saved videos	Artıq saxlanılmış videoları yoxlayın
 Forget saved videos	Saxlanılmış videoları unudun
 Undo forgetting saved videos	Saxlanılmış videoların unudulmasını geri qaytarın
-Forget which videos Hushfeed saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Hushfeed-in burada hansı videoları saxladığını unudun ki, artıq saxlanılıb yoxlaması yenidən başlasın. Saxlanılmış fayllar və ayarlarınız qalır. Yoxlamanı söndürmək bu qeydi silmir.
+Forget which videos AWTMODS saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Hushfeed-in burada hansı videoları saxladığını unudun ki, artıq saxlanılıb yoxlaması yenidən başlasın. Saxlanılmış fayllar və ayarlarınız qalır. Yoxlamanı söndürmək bu qeydi silmir.
 Forgetting saved videos	Saxlanılmış videolar unudulur
 Putting the saved videos back	Saxlanılmış videolar geri qaytarılır
 Forgotten. Tap to put them back.	Unudulub. Geri qaytarmaq üçün toxunun.
@@ -1660,10 +1660,10 @@ Saving video: %1$s	Video saxlanılır: %1$s
 Saving %1$s of %2$s: %3$s	%2$s saxlamadan %1$s saxlanılır: %3$s
 Couldn't save the change. Try again.	Dəyişikliyi saxlamaq alınmadı. Yenidən cəhd edin.
 Off. TikTok can report views and typing.	Qapalıdır. TikTok baxışları və yazmanı bildirə bilər.
-Hushfeed is paused. Ghost mode isn't active.	Hushfeed durdurulub. Xəyal rejimi aktiv deyil.
+AWTMODS is paused. Ghost mode isn't active.	AWTMODS durdurulub. Xəyal rejimi aktiv deyil.
 Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.	Problem aşkarlandı. Hekayə baxışları hələ də bildirilə bilər. Xəyal rejimi diaqnostikasını yoxlayın. Xəbərdarlıq TikTok yenidən başlayana qədər qalır.
-Hushfeed blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Hushfeed burada TikTok-un hesabatlarını blokladı. Baxanlar siyahılarında görünmədiyinizi hələ təsdiqləməyib.
-On. Hushfeed hasn't seen TikTok send any reports since it started.	Açıq. Hushfeed TikTok başlayandan bəri onun heç bir hesabat göndərdiyini görməyib.
+AWTMODS blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	AWTMODS burada TikTok-un hesabatlarını blokladı. Baxanlar siyahılarında görünmədiyinizi hələ təsdiqləməyib.
+On. AWTMODS hasn't seen TikTok send any reports since it started.	Açıq. AWTMODS TikTok başlayandan bəri onun heç bir hesabat göndərdiyini görməyib.
 Ghost mode diagnostics	Xəyal rejimi diaqnostikası
 The partial file couldn't be removed. Delete it from the folder you chose.	Yarımçıq fayl silinə bilmədi. Onu seçdiyiniz qovluqdan silin.
 The backup didn't start and its partial file couldn't be removed. Delete it from the folder you chose.	Ehtiyat nüsxə başlamadı və yarımçıq faylı silinə bilmədi. Onu seçdiyiniz qovluqdan silin.
@@ -1679,7 +1679,7 @@ The video you're watching keeps playing after you leave TikTok Lite or turn the 
 Playing in the background	Fonda oxudulur
 Replay in the background	Fonda təkrar oxut
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	TikTok fonda oxuyarkən video bitəndə, bildirişdə Oxut düyməsini basmağınızı gözləmədən yenidən başlayır. Zəng və ya başqa tətbiqin səsi onu yenə də dayandırır.
-Keep playing in the background is on in Hushfeed's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Fonda oxutmağa davam edin Hushfeed-in Oxutma ayarlarında açıqdır, ona görə TikTok bu açar üçün 2 alır və buradakı əvəzləmə həmin açar qapanana qədər təsirsizdir.
+Keep playing in the background is on in AWTMODS's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Fonda oxutmağa davam edin Hushfeed-in Oxutma ayarlarında açıqdır, ona görə TikTok bu açar üçün 2 alır və buradakı əvəzləmə həmin açar qapanana qədər təsirsizdir.
 2, from Keep playing in the background	2, Fonda oxutmağa davam edin seçimindən
 Let the last video finish	Sonuncu videonun bitməsinə icazə verin
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Büdcə bitəndə ekrandakı video blok başlamazdan əvvəl sonuna qədər oynayır və bu müddətdə başqa videoya sürüşdürə bilməzsiniz. Qaralma feedi artıq qaraldıbsa, blok dərhal başlayır. Blok tələb olunur. Ən çoxu %1$d dəqiqə gözləyir.
@@ -1745,7 +1745,7 @@ Hide the Clear display controls leaves the progress bar in sight, so you can sti
 While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.	Təmiz ekran açıq olanda aşağıdakı irəliləmə zolağını, bağlama düyməsini, fasilə və sürət düymələrini də gizlədin. Videoda irəli-geri keçmək üçün yenə də aşağı kənar boyunca sürüşdürə bilərsiniz. Təmiz ekrandan çıxmaq üçün videonu basıb saxlayın və Ekranı bərpa et düyməsinə toxunun. Ekranda çimdik jesti ilə də çıxmaq mümkündür.
 Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.	Video ekranı aşağıya qədər doldursun deyə, profildən, heşteqdən, səsdən və ya axtarışdan açdığınız videolardan Add comment panelini çıxarın. Sağdakı şərh düyməsi yenə də şərhləri açır.
 Build details	Build təfərrüatları
-Copy or save which patches and options this Hushfeed was built with.	Bu Hushfeed-in hansı yamaqlar və seçimlərlə qurulduğunu kopyalayın və ya saxlayın.
+Copy or save which patches and options this AWTMODS was built with.	Bu Hushfeed-in hansı yamaqlar və seçimlərlə qurulduğunu kopyalayın və ya saxlayın.
 Copy build details	Build təfərrüatlarını kopyalayın
 Save build details	Build təfərrüatlarını saxlayın
 Build details copied to the clipboard	Build təfərrüatları mübadilə buferinə kopyalandı
@@ -1932,7 +1932,7 @@ Match region fields in requests	Sorğulardakı region sahələrini uyğunlaşdı
 Keep the For You feed on your real SIM	Sənin üçün lentini əsl SIM-də saxla
 With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.	SIM dəyişdirildikdə TikTok artıq izlədiyiniz videoları təkrar-təkrar göstərə bilər. Bunu dayandırmaq üçün açın. Stiker axtarışı və TikTok-un qalanı yuxarıdakı SIM-i görməyə davam edir, Sənin üçün isə telefonunuzun öz SIM ölkəsi və operatoru ilə video istəyir. IP ünvanınız və hesab tarixçəniz yenə də nəzərə alınır.
 Use the preset for TikTok's servers	TikTok serverləri üçün hazır ayardan istifadə et
-TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	TikTok serverləri hansı ölkənin TikTok-unu alacağınızı onlara bildirilən SIM-ə görə seçir. Hushfeed, TikTok-un bloklandığı və ya məhdudlaşdırıldığı ölkələr istisna olmaqla, onlara əsl SIM-inizi bildirir ki, şəkillər olduğunuz yerdə yüklənsin. Regionunuz dəyişmirsə və ya paylaşım edə bilmirsinizsə, bunu açın. Onda VPN olmadan şəkillər yüklənməyə bilər.
+TikTok's servers pick which country's TikTok you get by the SIM they're told about. AWTMODS tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.	TikTok serverləri hansı ölkənin TikTok-unu alacağınızı onlara bildirilən SIM-ə görə seçir. AWTMODS, TikTok-un bloklandığı və ya məhdudlaşdırıldığı ölkələr istisna olmaqla, onlara əsl SIM-inizi bildirir ki, şəkillər olduğunuz yerdə yüklənsin. Regionunuz dəyişmirsə və ya paylaşım edə bilmirsinizsə, bunu açın. Onda VPN olmadan şəkillər yüklənməyə bilər.
 Show exact LIVE viewer counts	Dəqiq LIVE izləyici sayını göstər
 A LIVE room shows how many people are watching as a rounded number like 1.2K. This shows the exact count instead.	LIVE otağı kimin baxdığını 1.2K kimi yuvarlaqlaşdırılmış rəqəmlə göstərir. Bu, əvəzinə dəqiq sayı göstərir.
 Offer LIVE quality in more rooms	Daha çox LIVE otağında keyfiyyət seçimi təklif et
@@ -1977,7 +1977,7 @@ Logging until %1$s. Tap to stop now.	%1$s-dək qeyd edilir. İndi dayandırmaq �
 Logging diagnostics until %1$s	Diaqnostika %1$s-dək qeyd edilir
 Timed logging stopped	Vaxtlı qeyd dayandırıldı
 Preview with a made-up post:	Uydurma paylaşımla önizləmə:
-Hushfeed's downloader: %1$s	Hushfeed yükləyicisi: %1$s
+AWTMODS's downloader: %1$s	AWTMODS yükləyicisi: %1$s
 TikTok's downloader: %1$s	TikTok yükləyicisi: %1$s
 Sound: %1$s	Səs: %1$s
 Details: %1$s	Təfərrüatlar: %1$s
@@ -1985,15 +1985,15 @@ Subtitles: %1$s	Altyazılar: %1$s
 Stickers: %1$s	Stikerlər: %1$s
 Live photo clips: %1$s	Canlı foto klipləri: %1$s
 TikTok's own name	TikTok-un öz adı
-Not a part Hushfeed fills in, so it's kept as typed: %1$s	Hushfeed-in doldurduğu hissə deyil, ona görə yazdığınız kimi saxlanır: %1$s
-Hushfeed's downloader doesn't fill this in, so it's kept as typed: %1$s	Hushfeed-in yükləyicisi bunu doldurmur, ona görə yazdığınız kimi saxlanır: %1$s
+Not a part AWTMODS fills in, so it's kept as typed: %1$s	Hushfeed-in doldurduğu hissə deyil, ona görə yazdığınız kimi saxlanır: %1$s
+AWTMODS's downloader doesn't fill this in, so it's kept as typed: %1$s	Hushfeed-in yükləyicisi bunu doldurmur, ona görə yazdığınız kimi saxlanır: %1$s
 If that name is taken, Android adds a number to the new file.	Bu ad artıq varsa, Android yeni fayla nömrə əlavə edir.
-If that name is taken, Hushfeed adds a number to the new file.	Bu ad artıq varsa, Hushfeed yeni fayla nömrə əlavə edir.
+If that name is taken, AWTMODS adds a number to the new file.	Bu ad artıq varsa, AWTMODS yeni fayla nömrə əlavə edir.
 Don't start the first video	İlk videonu başlatmayın
 When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.	TikTok-u ikonundan açanda lentdəki ilk video oynamazdan əvvəl bir toxunuş gözləyir. Keçid, bildiriş və ya qısayol həmişəki kimi açılır.
 Network proxy	Şəbəkə proksisi
 Send TikTok through a proxy	TikTok-u proksi ilə göndərin
-Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Hushfeed also connect directly, after their own address checks. Other apps aren't affected.	TikTok-un lentini, axtarışını, şərhlərini və digər tətbiq trafikini aşağıdakı proksi vasitəsilə göndərir. Videolar və LIVE yayımlar yenə də birbaşa qoşulur. Hushfeed-in saxlamaları və qısa link yoxlamaları da öz ünvan yoxlamalarından sonra birbaşa qoşulur. Digər tətbiqlərə təsir etmir.
+Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from AWTMODS also connect directly, after their own address checks. Other apps aren't affected.	TikTok-un lentini, axtarışını, şərhlərini və digər tətbiq trafikini aşağıdakı proksi vasitəsilə göndərir. Videolar və LIVE yayımlar yenə də birbaşa qoşulur. Hushfeed-in saxlamaları və qısa link yoxlamaları da öz ünvan yoxlamalarından sonra birbaşa qoşulur. Digər tətbiqlərə təsir etmir.
 Proxy type	Proksi növü
 HTTP	HTTP
 SOCKS5	SOCKS5
@@ -2031,8 +2031,8 @@ Save seen history to a file	İzlənmiş videoları fayla saxla
 Restore seen history from a file	İzlənmiş videoları fayldan bərpa et
 Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	@%1$s hesabının izlədiyi videoları və nə vaxt izlənildiklərini JSON faylına saxlayın. Faylı açan hər kəs bu izləmə tarixçəsini görə bilər.
 Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Bu hesabın izlədiyi videoları və nə vaxt izlənildiklərini JSON faylına saxlayın. Faylı açan hər kəs bu izləmə tarixçəsini görə bilər.
-Add a seen-history file saved by Hushfeed to the videos @%1$s has seen. A video in both keeps the newer date.	Hushfeed-in saxladığı tarixçə faylını @%1$s hesabının izlədiyi videolara əlavə edin. Hər ikisində olan video daha yeni tarixi saxlayır.
-Add a seen-history file saved by Hushfeed to this account's seen videos. A video in both keeps the newer date.	Hushfeed-in saxladığı tarixçə faylını bu hesabın izlədiyi videolara əlavə edin. Hər ikisində olan video daha yeni tarixi saxlayır.
+Add a seen-history file saved by AWTMODS to the videos @%1$s has seen. A video in both keeps the newer date.	Hushfeed-in saxladığı tarixçə faylını @%1$s hesabının izlədiyi videolara əlavə edin. Hər ikisində olan video daha yeni tarixi saxlayır.
+Add a seen-history file saved by AWTMODS to this account's seen videos. A video in both keeps the newer date.	Hushfeed-in saxladığı tarixçə faylını bu hesabın izlədiyi videolara əlavə edin. Hər ikisində olan video daha yeni tarixi saxlayır.
 Sign in to TikTok before saving or restoring seen history.	İzlənmiş videoları saxlamazdan və ya bərpa etməzdən əvvəl TikTok-a daxil olun.
 Saving seen history	İzlənmiş videolar saxlanılır
 Reading the seen-history file	Tarixçə faylı oxunur
@@ -2056,10 +2056,10 @@ Added %1$s seen videos.	%1$s izlənmiş video əlavə edildi.
 %1$s older seen video was dropped to keep the newest %2$s.	Ən yeni %2$s video qalsın deyə %1$s köhnə izlənmiş video silindi.
 %1$s older seen videos were dropped to keep the newest %2$s.	Ən yeni %2$s video qalsın deyə %1$s köhnə izlənmiş video silindi.
 Couldn't restore seen history. Your saved history is unchanged.	İzlənmiş videolar bərpa edilə bilmədi. Saxlanmış tarixçəniz dəyişmədi.
-That file is larger than %1$s MB. Choose a seen-history file saved by Hushfeed.	Bu fayl %1$s MB-dan böyükdür. Hushfeed-in saxladığı tarixçə faylını seçin.
+That file is larger than %1$s MB. Choose a seen-history file saved by AWTMODS.	Bu fayl %1$s MB-dan böyükdür. Hushfeed-in saxladığı tarixçə faylını seçin.
 That file lists more than %1$s videos. Nothing was restored.	Bu faylda %1$s videodan çox var. Heç nə bərpa edilmədi.
-That isn't a seen-history file saved by Hushfeed. For TikTok's own data export, use Import watch history.	Bu, Hushfeed-in saxladığı tarixçə faylı deyil. TikTok-un öz məlumat ixracı üçün İzləmə tarixçəsini idxal et funksiyasından istifadə edin.
-That file was saved by a newer Hushfeed. Update Hushfeed, then try again.	Bu fayl Hushfeed-in daha yeni versiyası ilə saxlanılıb. Hushfeed-i yeniləyin, sonra yenidən cəhd edin.
+That isn't a seen-history file saved by AWTMODS. For TikTok's own data export, use Import watch history.	Bu, Hushfeed-in saxladığı tarixçə faylı deyil. TikTok-un öz məlumat ixracı üçün İzləmə tarixçəsini idxal et funksiyasından istifadə edin.
+That file was saved by a newer AWTMODS. Update AWTMODS, then try again.	Bu fayl Hushfeed-in daha yeni versiyası ilə saxlanılıb. Hushfeed-i yeniləyin, sonra yenidən cəhd edin.
 That seen-history file is damaged or was edited. Nothing was restored.	Bu tarixçə faylı zədələnib və ya redaktə olunub. Heç nə bərpa edilmədi.
 Turn off haptics	Haptik titrəməni söndürün
 Stop the short vibrations TikTok plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	TikTok-un öz toxunuşlarında və jestlərində çaldığı qısa titrəmələri dayandırın. Klaviaturanız və telefonunuzun öz haptikası olduğu kimi qalır.
@@ -2094,7 +2094,7 @@ Turns off TikTok's notification service, so nothing it sends reaches your notifi
 Save details as JSON	Təfərrüatları JSON kimi saxlayın
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.	Təfərrüat faylını adi mətn əvəzinə JSON formatında saxlayır. Başqa alət onu oxuyacaqsa faydalıdır.
 Tag saved videos with their details	Saxlanılan videolara təfərrüatlarını etiket kimi yazın
-Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Hushfeed.	Başlığı, yaradıcını, paylaşım tarixini və linki video faylının içində saxlayır, media pleyerlər onları oxuya bilir. Hushfeed-in etdiyi saxlamalara aiddir.
+Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by AWTMODS.	Başlığı, yaradıcını, paylaşım tarixini və linki video faylının içində saxlayır, media pleyerlər onları oxuya bilir. Hushfeed-in etdiyi saxlamalara aiddir.
 Save the video's cover	Videonun örtüyünü saxlayın
 Save the cover as well	Örtüyü də saxla
 Save the video's cover picture at the largest size TikTok has, each time you tap Download. It goes to your photo folder, named after the video.	Hər dəfə Endir düyməsinə toxunduqda videonun örtük şəklini TikTok-da olan ən böyük ölçüdə saxlayın. O, videonun adı ilə foto qovluğunuza düşür.
@@ -2135,10 +2135,10 @@ Liked videos	Bəyənilən videolar
 Public	Hamıya açıq
 Copy	Kopyala
 Copy the full link for short links	Qısa linklər üçün tam linki kopyalayın
-When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Hushfeed opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Link kopyala qısa vt.tiktok.com və ya vm.tiktok.com linki verəndə, Hushfeed onu arxa planda bir dəfə açıb tam video linkini tapır və onu kopyalayır. TikTok bu ziyarəti görür və proksi aktiv olsa belə birbaşa qoşulur. Başqa tətbiqə göndərdiyiniz linklər olduğu kimi gedir.
+When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, AWTMODS opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Link kopyala qısa vt.tiktok.com və ya vm.tiktok.com linki verəndə, AWTMODS onu arxa planda bir dəfə açıb tam video linkini tapır və onu kopyalayır. TikTok bu ziyarəti görür və proksi aktiv olsa belə birbaşa qoşulur. Başqa tətbiqə göndərdiyiniz linklər olduğu kimi gedir.
 Full link copied	Tam link kopyalandı
 Mark saved videos	Saxlanılmış videoları işarələyin
-Puts a ✓ by videos and photo posts you saved with Hushfeed, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Hushfeed ilə saxladığınız video və foto yazıların yanına profil şəbəkələrində və lentdə vaxtın yanında ✓ qoyur. Yalnız “Artıq saxlanılmış videoları yoxlayın” açıq olduqda işləyir.
+Puts a ✓ by videos and photo posts you saved with AWTMODS, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	AWTMODS ilə saxladığınız video və foto yazıların yanına profil şəbəkələrində və lentdə vaxtın yanında ✓ qoyur. Yalnız “Artıq saxlanılmış videoları yoxlayın” açıq olduqda işləyir.
 Also replaces the saved region and country code TikTok sends with every request. Signing in and TikTok Rewards still send your real region. Your IP address and your account's own rules still apply.	TikTok-un hər sorğu ilə göndərdiyi saxlanmış region və ölkə kodunu da əvəz edir. Daxil olmaq və TikTok Rewards yenə də əsl regionunuzu göndərir. IP ünvanınız və hesabınızın öz qaydaları hələ də tətbiq olunur.
 Turn off double tap to react	Reaksiya üçün iki dəfə toxunmanı söndür
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.	Mesaja iki dəfə toxunmaq artıq ona ürək əlavə etmir. Bir dəfə toxunma və uzun basma əvvəlki kimi işləyir.
@@ -2179,7 +2179,7 @@ Hide the Thoughts bubble TikTok shows above a profile picture, and the prompt to
 Turn on Thoughts	Thoughts-u aktivləşdirin
 Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts TikTok hasn't turned them on for. TikTok's servers may still refuse to post one. Restart TikTok to apply this.	TikTok-un Thoughts-u açmadığı hesablarda Thoughts-u profillərdə və Gələnlər bölməsində, həmçinin onu paylaşmaq təklifini göstərin. TikTok-un serverləri yenə də onu dərc etməyə icazə verməyə bilər. Tətbiq etmək üçün TikTok-u yenidən başladın.
 
-About Hushfeed	Hushfeed haqqında
+About AWTMODS	AWTMODS haqqında
 Version, changes and licenses	Versiya, dəyişikliklər və lisenziyalar
 Paused	Dayandırılıb
 Budgets and reminders	Limitlər və xatırlatmalar
@@ -2296,15 +2296,15 @@ Saving and sharing	Saxlama və paylaşma
 # context: a heading on the settings home page, over Privacy, App, Region, Backup and restore and Feature Gate Lab
 Privacy and app	Məxfilik və tətbiq
 # context: a heading on the settings home page, over Hushfeed's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
-Hushfeed	Hushfeed
-Open Hushfeed settings	Hushfeed ayarlarını açın
+AWTMODS	AWTMODS
+Open AWTMODS settings	AWTMODS ayarlarını açın
 Several photos in one comment	Bir şərhdə bir neçə foto
 Scrolling comments on videos	Videoların üzərində sürüşən şərhlər
 See-through bottom bar	Şəffaf alt panel
 Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.	Videonun əsas lentdə ekranın aşağısına qədər uzanmasına icazə verin və tabları arxasında panel olmadan onun üzərində göstərin.
 LIVE chat auto-translate	LIVE söhbətinin avtomatik tərcüməsi
 
-The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	LIVE otağındakı Translate comments düyməsi üçün Yapon SIM-i də lazımdır. Hushfeed ayarları > Region bölməsində SIM məlumatlarını əvəzləyin seçimini aktiv edin, SIM ölkəsi üçün hazır ayar olaraq Japan, NTT DOCOMO (44010) seçin, sonra TikTok-u yenidən başladın.
+The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	LIVE otağındakı Translate comments düyməsi üçün Yapon SIM-i də lazımdır. AWTMODS ayarları > Region bölməsində SIM məlumatlarını əvəzləyin seçimini aktiv edin, SIM ölkəsi üçün hazır ayar olaraq Japan, NTT DOCOMO (44010) seçin, sonra TikTok-u yenidən başladın.
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	TikTok-un icazə verdiyi geniş videolarda videonun altında birsətirlik şərh əlavə etmə düyməsi, tam ekranda isə onlar üçün panel görünür. Digər videolar dəyişmir.
 
 Pick posts to save from grids and playlists	Tor və pleylistlərdən yadda saxlamaq üçün paylaşımlar seçin
@@ -2501,8 +2501,8 @@ Open setting location	Parametrin yerini aç
 Expanded	Genişləndirilib
 Collapsed	Yığılıb
 This setting isn't available. Search for another setting.	Bu ayar əlçatan deyil. Başqa ayar axtarın.
-Hide the Hushfeed row	Hushfeed sətrini gizlət
-Take Hushfeed out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Hushfeed settings is on. If neither press can open them, the row stays.	Hushfeed-i TikTok-un Parametrlər və məxfilik siyahısından çıxarın. Bu ayarları açmaq üçün lentin yuxarısında Sənin üçün düyməsini basılı saxlayın, ya da Hushfeed ayarları üçün Ana səhifəni uzun basın açıqdırsa, Ana səhifəni. Heç biri onları aça bilmirsə, sətir qalır.
+Hide the AWTMODS row	AWTMODS sətrini gizlət
+Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for AWTMODS settings is on. If neither press can open them, the row stays.	Hushfeed-i TikTok-un Parametrlər və məxfilik siyahısından çıxarın. Bu ayarları açmaq üçün lentin yuxarısında Sənin üçün düyməsini basılı saxlayın, ya da AWTMODS ayarları üçün Ana səhifəni uzun basın açıqdırsa, Ana səhifəni. Heç biri onları aça bilmirsə, sətir qalır.
 # context: Title of the checklist that hides rows from TikTok's own Settings and privacy page
 Hide Settings and privacy rows	Parametrlər və məxfilik sətirlərini gizlət
 # context: Note under that title. A section's title is the small heading over a group of rows on that page
@@ -2646,7 +2646,7 @@ Copy name	Adı kopyala
 Background play in the long-press menu	Uzun basma menyusunda fon oxutması
 Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.	TikTok-un öz fon oxutma sətrini uzun basma menyusuna əlavə edir, onu bir video üçün seçirsiniz, digər videolar isə adi qaydada dayanır. Fonda oxutmağa davam edin açıq olanda təsiri yoxdur. Tətbiq etmək üçün TikTok-u yenidən başladın.
 1, from Background play in the long-press menu	1, Uzun basma menyusunda fon oxutması seçimindən
-Background play in the long-press menu is on in Hushfeed's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Uzun basma menyusunda fon oxutması Hushfeed-in Oxutma ayarlarında açıqdır, ona görə TikTok bu açar üçün 1 alır və buradakı əvəzləmə həmin açar qapanana qədər təsirsizdir.
+Background play in the long-press menu is on in AWTMODS's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Uzun basma menyusunda fon oxutması Hushfeed-in Oxutma ayarlarında açıqdır, ona görə TikTok bu açar üçün 1 alır və buradakı əvəzləmə həmin açar qapanana qədər təsirsizdir.
 Keep LIVEs from these creators	Bu yaradıcıların LIVE-larını saxla
 With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.	LIVE videoları gizlədin açıq olanda bu yaradıcıların LIVE-ları TikTok göndərəndə qalır. İstifadəçi adlarını və ya ID-ləri vergüllə ayırın.
 Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.	İstəyə bağlıdır. Parolsuz proksi üçün boş buraxın. TikTok bu telefondakı kiçik bir ötürücü vasitəsilə daxil olur, TikTok açıq olanda buradakı digər tətbiqlər də ona çata bilər.
@@ -2713,7 +2713,7 @@ Watch history cleared	Baxış tarixçəsi təmizləndi
 Couldn't open that video. Try again.	Bu video açılmadı. Yenidən cəhd edin.
 Keep the next videos in full screen	Növbəti videoları tam ekranda saxlayın
 Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.	Çox səhifədə tam ekran yalnız sizin videonuzla açılır, ona görə sürüşdürəcək heç nə olmur. Bu, ondan sonrakı videoları da gətirir.
-Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Hushfeed's settings stay.	Toxunana qədər söndürülüb. Növbəti başlanğıcda TikTok-un məlumatlarını bir dəfə silir və ona yeni Android ID və reklam ID-si verir ki, tanımadığı telefon görsün. Hesabdan çıxacaqsınız və qaralamalarınızı itirəcəksiniz. Hushfeed ayarları qalır.
+Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. AWTMODS's settings stay.	Toxunana qədər söndürülüb. Növbəti başlanğıcda TikTok-un məlumatlarını bir dəfə silir və ona yeni Android ID və reklam ID-si verir ki, tanımadığı telefon görsün. Hesabdan çıxacaqsınız və qaralamalarınızı itirəcəksiniz. AWTMODS ayarları qalır.
 In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.	İstifadədədir: TikTok burada yaratdığınız kimliyi görür və o, hər başlanğıcda eyni qalır. Başqasını yaratmaq üçün toxunun, bu, TikTok-un məlumatlarını yenidən silir.
 Couldn't finish wiping TikTok's data. Tap to try again.	TikTok-un məlumatlarını silmək başa çatmadı. Yenidən cəhd etmək üçün toxunun.
 Use this phone's own IDs	Bu telefonun öz ID-lərini istifadə et
@@ -2745,7 +2745,7 @@ Your other feed tabs	Digər lent nişanlarınız
 Hidden feed tabs in the Home menu	Gizlədilmiş lent nişanları Ana səhifə menyusunda
 Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.	Yuxarıda söndürdüyünüz lent nişanları lentin üstündə adı olmadan Ana səhifə menyusunda qalır. Lentlər arasında sürüşdürmə ilə də onlara çatmaq olur. Tətbiq etmək üçün TikTok-u yenidən başladın.
 Show read receipts	Oxundu bildirişlərini göstər
-Hushfeed settings	Hushfeed ayarları
+AWTMODS settings	AWTMODS ayarları
 Compact long-press menu everywhere	Hər yerdə yığcam uzun basma menyusu
 A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.	Videoya uzun basmaq For You-da da TikTok-un kiçik paylaşma panelini açır, yaradıcının videolarında olan eyni paneli. Yuxarıdakı iki tam menyu seçimindən üstündür. “Uzun basma” TikTok defoltunda olmalıdır.
 Hide streak pop-ups	Seriya bildirişlərini gizlət
@@ -2878,7 +2878,7 @@ The On this day memory at the front of the stories tray goes, and the stories af
 Hide profile pictures in comments	Şərhlərdə profil şəkillərini gizlədin
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.	Hər şərhin və cavabın yanındakı şəkli gizlədir. Ad və şərh onun yerini tutmaq üçün sürüşür.
 # context: a one-time toast over a TikTok puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
-Hide CAPTCHA popups in Hushfeed skips these	Bunu keçmək üçün: CAPTCHA pəncərələrini gizlədin
+Hide CAPTCHA popups in AWTMODS skips these	Bunu keçmək üçün: CAPTCHA pəncərələrini gizlədin
 # context: Region page row title; a list of countries the LIVE feed asks TikTok for rooms from
 LIVE feed countries	LIVE lenti üçün ölkələr
 # context: Region page row summary for LIVE feed countries; 'rooms' are LIVE rooms, 'switches above' are the SIM and region switches on the same page
@@ -2925,11 +2925,11 @@ Turns on the dark theme TikTok Lite carries but never lets you pick. Restart Tik
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Qaranlıq rejimi patç zamanı seçilmiş rənglə doldurur, başqa rəng seçilməyibsə tam qara. TikTok-un öz tünd boz rəngləri üçün söndürün. İşıqlı rejim dəyişmir. Dəyişikliyi görmək üçün TikTok-u yenidən başladın.
 # context: Switch in Hushfeed settings > App, under the startup message rows (#377)
-Check for Hushfeed updates	Hushfeed yeniləmələrini yoxla
+Check for AWTMODS updates	AWTMODS yeniləmələrini yoxla
 # context: Summary under the Check for Hushfeed updates switch
-Once a day when TikTok opens, ask GitHub if a newer Hushfeed is out and show a card when it is. The request carries your Hushfeed version and nothing else.	Gündə bir dəfə TikTok açılanda GitHub-dan daha yeni Hushfeed çıxıb-çıxmadığını soruşur və çıxıbsa kart göstərir. Sorğu yalnız Hushfeed versiyanızı daşıyır.
+Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a card when it is. The request carries your AWTMODS version and nothing else.	Gündə bir dəfə TikTok açılanda GitHub-dan daha yeni AWTMODS çıxıb-çıxmadığını soruşur və çıxıbsa kart göstərir. Sorğu yalnız AWTMODS versiyanızı daşıyır.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
-Hushfeed %1$s is out	Hushfeed %1$s çıxıb
+AWTMODS %1$s is out	AWTMODS %1$s çıxıb
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
 You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.	Sizdə %1$s var. Morphe Manager-də patçları yeniləyin, sonra TikTok-u yenidən patçlayın.
 # context: Button on that card that opens Morphe Manager
@@ -3226,8 +3226,8 @@ Draws the creator's name, the date, the caption and the music line over the vide
 LIVE buttons in the long-press menu	LIVE düymələri uzun basma menyusunda
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.	Yaz və Avto toxunma düymələrini və Xəyal rejiminin gözünü videodan götürür və LIVE-ın ortasına basıb saxlayanda açılan menyuya qoyur.
 # context: Playback > LIVE controls: a switch that adds a row to TikTok's own panel from a full-screen LIVE's share button; the row opens Hushfeed's menu for the LIVE (#554)
-Hushfeed menu in a LIVE's share panel	LIVE paylaşma panelində Hushfeed menyusu
-Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	LIVE-ın paylaşma düyməsinin açdığı panelə Hushfeed menyusu sətri əlavə edir. Kiçik pəncərənin menyusunu otağın üzərində göstərir, beləliklə tam ekrandan çıxmadan keyfiyyəti dəyişə, yaza və ya paylaşa bilərsiniz.
+AWTMODS menu in a LIVE's share panel	LIVE paylaşma panelində AWTMODS menyusu
+Adds a AWTMODS menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.	LIVE-ın paylaşma düyməsinin açdığı panelə AWTMODS menyusu sətri əlavə edir. Kiçik pəncərənin menyusunu otağın üzərində göstərir, beləliklə tam ekrandan çıxmadan keyfiyyəti dəyişə, yaza və ya paylaşa bilərsiniz.
 Auto tap started	Avto toxunma başladı
 Hide stories from accounts you don't follow	İzləmədiyiniz hesabların hekayələrini gizlədin
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.	İzləmədiyiniz hesabların hekayələri hekayə panelindən çıxır. İzlədiyiniz hesabların hekayələri qalır.
@@ -3349,7 +3349,7 @@ Adds a button to the Favorites grid's top corner that starts your saved videos a
 Newest saves	Ən yeni yadda saxlananlar
 # context: App > Use system font: fonts that come with Hushfeed (#487); a picked one becomes the imported font
 Pick a built-in font	Daxili şrift seçin
-Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.	Hushfeed ilə gələn %1$s şriftdən birini seçin. Hər biri öz üslubunda göstərilir.
+Pick one of %1$s fonts that come with AWTMODS. Each is shown in its own style.	AWTMODS ilə gələn %1$s şriftdən birini seçin. Hər biri öz üslubunda göstərilir.
 Built-in fonts	Daxili şriftlər
 Delete	Sil
 Delete your picked posts	Seçdiyiniz paylaşımlarınızı silin
@@ -3361,7 +3361,7 @@ After a LIVE you open from the row at the top of Following, swiping takes you th
 Remember saved videos	Saxlanılmış videoları xatırlayın
 Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.	Sevimlilərinizdəki hər videonun örtüyünü, yaradıcısını, başlığını və paylaşılma tarixini şəbəkə onu yüklədikcə bu telefonda saxlayır. Sonradan biri silinərsə və ya gizli edilərsə, onun xanası boz qutu əvəzinə saxlanılmış örtüyü və yaradıcını göstərir, toxunduqda isə qalanı görünür. Əvvəlcədən yoxa çıxmış videoları bərpa etmək mümkün deyil.
 Unavailable saved videos	Əlçatan olmayan saxlanılmış videolar
-See the saved videos that went away after Hushfeed remembered them	Hushfeed xatırladıqdan sonra yoxa çıxan saxlanılmış videolara baxın
+See the saved videos that went away after AWTMODS remembered them	AWTMODS xatırladıqdan sonra yoxa çıxan saxlanılmış videolara baxın
 Saved videos that go away show up here	Yoxa çıxan saxlanılmış videolar burada görünür
 Unavailable saved videos cleared	Əlçatan olmayan videolar təmizləndi
 Unavailable saved video	Əlçatan olmayan saxlanılmış video
@@ -3401,7 +3401,7 @@ Pick what to leave off the Account facts sheet. The rest stays on it.	Hesab fakt
 # context: Box in Hide lines in Account facts covering the three profile picture link lines (small, medium, large) (#549)
 Profile picture links	Profil şəkli linkləri
 # context: Message on the Account facts sheet when the reader hid every line (#549)
-Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.	Bütün sətirlər gizlədilib. Hushfeed ayarlarında Hesab faktlarında sətirləri gizlət bölməsində bəzi qutuların işarəsini götürün.
+Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.	Bütün sətirlər gizlədilib. AWTMODS ayarlarında Hesab faktlarında sətirləri gizlət bölməsində bəzi qutuların işarəsini götürün.
 # context: Switch in Hushfeed settings > App, under Copy bio and IDs: the share sheet's copy buttons open a small sheet first (#549)
 Show the value before copying	Kopyalamadan əvvəl dəyəri göstər
 # context: Summary of Show the value before copying; the four names are the share sheet buttons' own labels and Copy is the sheet's button (#549)
@@ -3464,9 +3464,9 @@ After the view count	Baxış sayından sonra
 Above the view count	Baxış sayının üstündə
 Above the view count takes the video length along with the date.	Baxış sayının üstündə seçimi videonun uzunluğunu da tarixlə birlikdə aparır.
 Show notices at the top	Bildirişləri yuxarıda göstər
-Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	Hushfeed bildirişlərini, məsələn, bitmiş yadda saxlamanı və ya bloklamadan sonrakı «Geri qaytarın» düyməsini, nişanlar panelinin üstündə deyil, status sətrinin düz altında göstərir. Bağlamaq üçün bildirişi sola və ya sağa sürüşdürün.
+Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.	AWTMODS bildirişlərini, məsələn, bitmiş yadda saxlamanı və ya bloklamadan sonrakı «Geri qaytarın» düyməsini, nişanlar panelinin üstündə deyil, status sətrinin düz altında göstərir. Bağlamaq üçün bildirişi sola və ya sağa sürüşdürün.
 Blur behind notices	Bildirişlərin arxasını bulanıqlaşdır
-Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	Hushfeed bildirişlərinin arxasındakı videonu bulanıqlaşdırır ki, buzlu şüşə kimi görünsünlər. Android 12 və yuxarı tələb olunur. Video olmayan yerdə adi tünd görünüşdə qalırlar.
+Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.	AWTMODS bildirişlərinin arxasındakı videonu bulanıqlaşdırır ki, buzlu şüşə kimi görünsünlər. Android 12 və yuxarı tələb olunur. Video olmayan yerdə adi tünd görünüşdə qalırlar.
 # context: Settings toggle title: draws TikTok's comment, share and long-press sheets, the profile's side menu and Hushfeed's dialogs as see-through frosted glass
 Glass sheets and menus	Şüşə panellər və menyular
 # context: Settings toggle summary for Glass sheets and menus; Glass opacity and Pill corners are the names of two rows just above it, LIVE stays as written
@@ -3592,7 +3592,7 @@ Same as Download	Endir kimi
 # context: Choice in the Hold saves with list. It's the app whose ID is typed in Send links to another app
 Your other app	Digər tətbiqiniz
 # context: Note under the Hold saves with choices. Hushfeed and Your other app are two of the choices, and Send links to another app is a row title on the Downloads page
-Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Digər tətbiqiniz Keçidləri başqa tətbiqə göndərin bölməsində təyin olunan tətbiqdir. Hushfeed seçiləndə, o təyin olunsa belə, basıb saxlama burada saxlayır. Digər tətbiqiniz seçiləndə keçidi ora yalnız basıb saxlama göndərir, qalan bütün saxlamalar burada qalır.
+Your other app is the one set in Send links to another app. With AWTMODS, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.	Digər tətbiqiniz Keçidləri başqa tətbiqə göndərin bölməsində təyin olunan tətbiqdir. AWTMODS seçiləndə, o təyin olunsa belə, basıb saxlama burada saxlayır. Digər tətbiqiniz seçiləndə keçidi ora yalnız basıb saxlama göndərir, qalan bütün saxlamalar burada qalır.
 # context: A video's share sheet. Save sound is a button Hushfeed adds after Save cover or Download, and it saves only the video's sound. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
 Save sound	Səsi saxla
 # context: Downloads settings row title. It turns on the Save sound button in a video's share sheet
@@ -3719,15 +3719,15 @@ No LIVE found to share. Reopen the LIVE.	Paylaşılacaq LIVE tapılmadı. LIVE-�
 # context: Settings > Playback, LIVE rows: a choice under Share in a LIVE's small window, picking what the button in a LIVE's small picture-in-picture window opens
 The small window's button opens	Kiçik pəncərənin düyməsi açır
 # context: A choice of the row above, and the name of the button in a LIVE's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu	Hushfeed menyusu
+AWTMODS menu	AWTMODS menyusu
 # context: what a screen reader says for the menu button in a LIVE's small window while Hushfeed records that LIVE (#413)
-Hushfeed menu, recording	Hushfeed menyusu, yazılır
+AWTMODS menu, recording	AWTMODS menyusu, yazılır
 # context: The other choice of that row: Android's own share menu
 Your phone's share sheet	Telefonunuzun paylaşma menyusu
 # context: Summary of the switch Share in a LIVE's small window. Ghost mode is the switch of that name in Hushfeed settings
-Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	LIVE-ın kiçik pəncərəsinə düymə əlavə edir. LIVE pəncərədə oynamağa davam edərkən o, Hushfeed menyusunu və ya telefonunuzun paylaşma menyusunu açır. TikTok-a heç nə getmir, ona görə Xəyal rejimi açıq olanda da işləyir.
+Adds a button to a LIVE's small window that opens AWTMODS's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.	LIVE-ın kiçik pəncərəsinə düymə əlavə edir. LIVE pəncərədə oynamağa davam edərkən o, AWTMODS menyusunu və ya telefonunuzun paylaşma menyusunu açır. TikTok-a heç nə getmir, ona görə Xəyal rejimi açıq olanda da işləyir.
 # context: Note under the choice row. Record is the button name (same as the existing Record string)
-Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	Hushfeed menyusu yayım keyfiyyətini dəyişir, yazır, yayımçının istifadəçi adını kopyalayır, LIVE-ı paylaşır və yazının keyfiyyətini seçir. Android 14 və daha yenisində paylaşma menyusunda Yaz da olur.
+AWTMODS's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.	AWTMODS menyusu yayım keyfiyyətini dəyişir, yazır, yayımçının istifadəçi adını kopyalayır, LIVE-ı paylaşır və yazının keyfiyyətini seçir. Android 14 və daha yenisində paylaşma menyusunda Yaz da olur.
 # context: Heading in the menu a LIVE's small window opens, over the qualities the LIVE's stream comes in
 Stream quality	Yayım keyfiyyəti
 # context: Heading in that menu over the qualities a LIVE recording can be saved at
@@ -3743,7 +3743,7 @@ No LIVE found. Reopen the LIVE.	LIVE tapılmadı. LIVE-ı yenidən açın.
 # context: A row in the menu a video's small picture-in-picture window opens: saves the video playing there, the way Hushfeed's download button does
 Save video	Videonu yadda saxla
 # context: Settings > Playback, a switch under Keep watching in a small window: puts a button in a video's small window that opens Hushfeed's own menu. Hushfeed is the app's name
-Hushfeed menu in the small window	Kiçik pəncərədə Hushfeed menyusu
+AWTMODS menu in the small window	Kiçik pəncərədə AWTMODS menyusu
 # context: The last choice of Accent color and Lynx text color: opens an editor where any color can be typed or picked with sliders
 Custom	Fərdi
 # context: Settings > App, a picker under Appearance: the color of the red words on pages TikTok draws with its Lynx engine, like the search suggestions. Lynx is a name, keep it
@@ -3831,7 +3831,7 @@ The LIVE stayed at %1$s	LIVE %1$s keyfiyyətində qaldı
 # context: A row under Stream quality in the menu a LIVE's small window opens, marked while TikTok picks the stream's quality on its own. TikTok's own quality picker calls it Auto
 Auto	Avtomatik
 # context: Summary of the switch Hushfeed menu in the small window. Previous and Next are the small window's previous and next video buttons; Save video, Copy username and Share are the menu's rows
-Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Videonun kiçik pəncərəsinə Videonu yadda saxla, İstifadəçi adını kopyala və Paylaşın ilə Hushfeed menyusunu açan düymə qoyur. Əvvəlki video menyuya keçir, pəncərə ən kiçik ölçüdə olanda Növbəti video da. Video pəncərədə oynamağa davam edir.
+Puts a button in a video's small window that opens AWTMODS's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.	Videonun kiçik pəncərəsinə Videonu yadda saxla, İstifadəçi adını kopyala və Paylaşın ilə AWTMODS menyusunu açan düymə qoyur. Əvvəlki video menyuya keçir, pəncərə ən kiçik ölçüdə olanda Növbəti video da. Video pəncərədə oynamağa davam edir.
 # context: Shown over a LIVE's small window after its next or previous arrow moved to another LIVE whose video hasn't started yet; it goes once the video shows
 # context: Settings > App, a picker under Appearance: the color of the heart on a liked video, changed here without patching again
 Like color	Bəyənmə rəngi
@@ -3872,7 +3872,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using Hushfeed means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	TikTok hesabınız haqqında
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	TikTok-un şərtləri tətbiqinin bu kimi dəyişdirilmiş versiyalarına icazə vermir, amma indiyədək heç kim Hushfeed istifadə etdiyinə görə hesabının bloklandığını bildirməyib. Qırmızı ! olan açarlar tətbiqin TikTok-un arxasında duran şirkət ByteDance-ə dediklərini dəyişir, ona görə də onlar açıq olanda şirkət bunu görə bilər. Ehtiyatlı olmaq istəyirsinizsə, onları söndürülmüş saxlayın.
+TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using AWTMODS. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	TikTok-un şərtləri tətbiqinin bu kimi dəyişdirilmiş versiyalarına icazə vermir, amma indiyədək heç kim AWTMODS istifadə etdiyinə görə hesabının bloklandığını bildirməyib. Qırmızı ! olan açarlar tətbiqin TikTok-un arxasında duran şirkət ByteDance-ə dediklərini dəyişir, ona görə də onlar açıq olanda şirkət bunu görə bilər. Ehtiyatlı olmaq istəyirsinizsə, onları söndürülmüş saxlayın.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok bunu görə bilər.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -3888,7 +3888,7 @@ Theme, animated text and language	Mövzu, animasiyalı mətn və dil
 # context: Settings main page, a category tile holding Pause Hushfeed, logging and the hook status
 Pause and diagnostics	Fasilə və diaqnostika
 # context: Summary under the Pause and diagnostics tile
-Pause Hushfeed, logging, hook status and reports	Hushfeed-i durdurun, qeydiyyat, qoşulma statusu və hesabatlar
+Pause AWTMODS, logging, hook status and reports	Hushfeed-i durdurun, qeydiyyat, qoşulma statusu və hesabatlar
 # context: Settings main page row that puts the category tiles back after Show all settings as a list
 Show categories as a grid	Kateqoriyaları şəbəkə şəklində göstərin
 # context: Green button shown while a change waits for TikTok to restart. Tapping it restarts TikTok
@@ -3908,7 +3908,7 @@ If your account gets suspended	Hesabınız dayandırılarsa
 # context: Title of the row of steps under If your account gets suspended
 What to do	Nə etməli
 # context: The steps under What to do. Appeal is the button on TikTok's ban notice; Settings and privacy and Report a problem are TikTok's own menu and row
-Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.	TikTok-da bloklama bildirişini açın və Appeal düyməsinə toxunun. Bildiriş yoxdursa, Settings and privacy, sonra Report a problem bölməsinə keçin və yoxlama istəyin. Gözləyərkən Hushfeed-i durdurun.
+Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait.	TikTok-da bloklama bildirişini açın və Appeal düyməsinə toxunun. Bildiriş yoxdursa, Settings and privacy, sonra Report a problem bölməsinə keçin və yoxlama istəyin. Gözləyərkən Hushfeed-i durdurun.
 # context: Link row under What to do, opens TikTok's help article on support.tiktok.com
 TikTok's help page for banned accounts	TikTok-un bloklanmış hesablar üçün kömək səhifəsi
 # context: Settings, About: the summary of the row that shows the risk notice (About your TikTok account) again, in a dialog, after Got it took it off the top of Hushfeed settings
@@ -3980,7 +3980,7 @@ Each chat gets a random time of its own in the window, so the messages don't all
 A different message for each chat	Hər söhbət üçün fərqli mesaj
 Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.	Hər söhbət üçün gündə bir mesajı Mesaj sətirlərindən seçir. Hər mesajı ayrıca sətirdə yazın.
 Add built-in messages	Daxili mesajları əlavə edin
-Adds a few short emoji messages that come with Hushfeed to the ones it picks from.	Hushfeed ilə gələn bir neçə qısa emoji mesajını seçim edilən mesajlara əlavə edir.
+Adds a few short emoji messages that come with AWTMODS to the ones it picks from.	AWTMODS ilə gələn bir neçə qısa emoji mesajını seçim edilən mesajlara əlavə edir.
 Missed messages	Buraxılmış mesajlar
 Each try that didn't go through, newest first, with the chat and why.	Alınmayan hər cəhd, ən yenisi birinci, söhbət və səbəblə.
 Nothing was missed	Heç nə buraxılmayıb
@@ -4006,7 +4006,7 @@ Hide prompts to post a story or add close friends after the last story. Restart 
 # context: Feed screen page, Gestures section: one switch that shows a short are-you-sure sheet before Not interested, an unfollow or a block goes through (#639). Not interested follows the existing 'Not interested in this video' wording; Block follows 'Block this creator'
 Ask before Not interested, Unfollow and Block	«Maraqlı deyil», izləmədən çıxma və bloklamadan əvvəl soruş
 # context: Feed screen page: note under 'Ask before Not interested, Unfollow and Block' (#639). Cancel is the sheet's existing 'Cancel' button; Following is TikTok's own label on the follow button for an account you follow
-A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	«Maraqlı deyil», izləmədən çıxma və ya bloklama baş verməzdən əvvəl qısa bir pəncərə əmin olub-olmadığınızı soruşur. «Ləğv et» heç nə göndərmir. Bu, Hushfeed-in «Maraqlı deyil» və «Blokla» düymələrini, TikTok-un paylaşma və uzun basma menyusundakı «Maraqlı deyil»i və TikTok-un izlədiyiniz hesablar üçün göstərdiyi «İzlənilir» düyməsini əhatə edir.
+A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers AWTMODS's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.	«Maraqlı deyil», izləmədən çıxma və ya bloklama baş verməzdən əvvəl qısa bir pəncərə əmin olub-olmadığınızı soruşur. «Ləğv et» heç nə göndərmir. Bu, Hushfeed-in «Maraqlı deyil» və «Blokla» düymələrini, TikTok-un paylaşma və uzun basma menyusundakı «Maraqlı deyil»i və TikTok-un izlədiyiniz hesablar üçün göstərdiyi «İzlənilir» düyməsini əhatə edir.
 # context: Ask before sheet title, asked before Not interested is sent for the video on screen (#639). Same wording as 'Not interested in this video', as a question
 Not interested in this video?	Bu video maraqlı deyil?
 # context: Ask before sheet title, asked before Hushfeed blocks a creator (#639). Same wording as 'Block this creator', as a question
@@ -4189,8 +4189,8 @@ Creator	Yaradıcı
 # context: a built-in preset's name: countries, dates, exact numbers and detailed saves
 Research	Araşdırma
 That file is too large to be a preset	Bu fayl hazır ayar üçün çox böyükdür
-That file isn't a Hushfeed preset	Bu fayl Hushfeed hazır ayarı deyil
-That preset is from a newer Hushfeed. Update Hushfeed, then import it again.	Bu hazır ayar daha yeni Hushfeed-dəndir. Hushfeed-i yeniləyin, sonra yenidən idxal edin.
+That file isn't a AWTMODS preset	Bu fayl AWTMODS hazır ayarı deyil
+That preset is from a newer AWTMODS. Update AWTMODS, then import it again.	Bu hazır ayar daha yeni Hushfeed-dəndir. Hushfeed-i yeniləyin, sonra yenidən idxal edin.
 Nothing in that preset can be changed here	Bu hazır ayarda burada dəyişə biləcək heç nə yoxdur
 # context: Feed filter > Limits row: hide posts from accounts younger than this many days
 Minimum account age	Minimum hesab yaşı
@@ -4251,7 +4251,7 @@ Repost from a comment's menu	Şərhin menyusundan Repost
 Press and hold a comment to find TikTok's Repost in its menu, on accounts TikTok doesn't offer it to. TikTok can still turn a repost down.	Şərhə basıb saxlayın və menyusunda TikTok-un Repost seçimini tapın, hətta TikTok-un onu təklif etmədiyi hesablarda da. TikTok yenə də repostu rədd edə bilər.
 # context: Profile page rows and the Follow history dialog (#689). Name Export followers and following, Unfollow accounts that don't follow you back and Update now by the titles this table gives them; the last four are short notices
 Keep a follow history	İzləmə tarixçəsini saxla
-Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	Hushfeed hər dəfə izləyicilər və ya izlədikləriniz siyahısını tam oxuyanda kimin yeni gəldiyini və kimin getdiyini tarixlə qeyd edir. Bunları İzləyiciləri və izlədiklərinizi ixrac edin, Sizi izləməyən hesabları izləmədən çıxar və İzləmə tarixçəsi altındakı İndi yenilə oxuyur. Hamısı bu telefonda qalır.
+Each time AWTMODS reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.	AWTMODS hər dəfə izləyicilər və ya izlədikləriniz siyahısını tam oxuyanda kimin yeni gəldiyini və kimin getdiyini tarixlə qeyd edir. Bunları İzləyiciləri və izlədiklərinizi ixrac edin, Sizi izləməyən hesabları izləmədən çıxar və İzləmə tarixçəsi altındakı İndi yenilə oxuyur. Hamısı bu telefonda qalır.
 Follow history	İzləmə tarixçəsi
 Who followed you or stopped since the history started, with dates, and who followed you back. It can be saved as a CSV from here.	Tarixçə başlayandan bəri kimin sizi izləməyə başladığı və ya dayandırdığı, tarixləri ilə, həm də kimin sizi geri izlədiyi. Buradan CSV kimi saxlamaq olar.
 Update now	İndi yenilə
@@ -4475,11 +4475,11 @@ WebDAV folder (HTTPS)	WebDAV qovluğu (HTTPS)
 Password	Parol
 Couldn't set up WebDAV. Check the folder and credentials.	WebDAV qurulmadı. Qovluğu və giriş məlumatlarını yoxla.
 Saved locally. WebDAV failed.	Saxlanıldı. WebDAV xətası.
-Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.	Hushfeed-in qalereyaya saxladığı yeni videoları HTTPS qovluğuna yüklə. Müvəqqəti xətada daha iki cəhd edilir.
+Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.	Hushfeed-in qalereyaya saxladığı yeni videoları HTTPS qovluğuna yüklə. Müvəqqəti xətada daha iki cəhd edilir.
 Locked vault	Kilidli seyf
 Saved to the locked vault	Kilidli seyfə saxlanıldı
 Copy a video to your gallery	Videonu qalereyaya köçür
-Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Hushfeed videolarını qalereya və ya WebDAV əvəzinə burada şifrələ. LIVE yazıları qalereyada qalır. Tətbiqi silməzdən əvvəl videoları ixrac et.
+Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	AWTMODS videolarını qalereya və ya WebDAV əvəzinə burada şifrələ. LIVE yazıları qalereyada qalır. Tətbiqi silməzdən əvvəl videoları ixrac et.
 Archive new posts	Yeni paylaşımları arxivlə
 Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.	Profilin paylaşma menyusuna «Müəllifi izlə» əlavə edir. Həmin menyudakı «Yeni paylaşımları saxla» izlədiyiniz müəllifin endirilməsinə icazə verilən yeni açıq paylaşımlarını saxlayır. Siz toxunmayana qədər heç nə yoxlanılmır. Bu, heç kimi izlədiklərinizə əlavə etmir.
 Watch creator	Müəllifi izlə
@@ -4682,7 +4682,7 @@ Stop highlighting %1$s	%1$s artıq vurğulanmasın
 # context: Toast when Only comments by @name found no open comment list to narrow
 Couldn't filter these comments. Open them again.	Bu şərhlər süzülmədi. Onları yenidən açın.
 # context: Comments settings, under Hold a comment to share. That menu is the one a long press on a comment opens
-Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows Hushfeed adds stay there.	Şərhi basıb saxlayanda həmişə TikTok-un tam menyusunu açır ki, onu söhbətə göndərə biləsiniz. Hushfeed-in əlavə etdiyi sətirlər orada qalır.
+Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows AWTMODS adds stay there.	Şərhi basıb saxlayanda həmişə TikTok-un tam menyusunu açır ki, onu söhbətə göndərə biləsiniz. Hushfeed-in əlavə etdiyi sətirlər orada qalır.
 # context: Inbox settings, the heading over two rows about people who blocked your account
 Blocks	Bloklamalar
 # context: Inbox settings, a switch. A short message pops up when another account blocks or unblocks yours
@@ -4831,9 +4831,9 @@ Small (0.85x)	Kiçik (0.85x)
 Hide your own videos in For You	Öz videolarınızı Sənin üçün bölməsində gizlədin
 Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.	TikTok-un Sənin üçün bölməsinə saldığı öz paylaşımlarınız oradan kənarda qalır. Profiliniz, İzlənilənlər və keçid ya bildirişdən açdığınız paylaşımlar onları saxlayır.
 You're offline. It'll send once you're online.	Oflaynsınız. Qoşulan kimi göndəriləcək.
-Hushfeed is paused: TikTok kept closing at start	Hushfeed durdurulub: TikTok açılışda bağlanırdı
-Hushfeed is paused by the hushfeed-safe-mode file	Hushfeed hushfeed-safe-mode faylı ilə durdurulub
-Turn it back on in Hushfeed settings	Hushfeed ayarlarında yenidən yandırın
+AWTMODS is paused: TikTok kept closing at start	AWTMODS durdurulub: TikTok açılışda bağlanırdı
+AWTMODS is paused by the hushfeed-safe-mode file	AWTMODS hushfeed-safe-mode faylı ilə durdurulub
+Turn it back on in AWTMODS settings	AWTMODS ayarlarında yenidən yandırın
 Proxy not in use: its host is empty	Proksi istifadə olunmur: hostu boşdur
 Proxy not in use: its port is empty	Proksi istifadə olunmur: portu boşdur
 Proxy not in use: its host isn't valid	Proksi istifadə olunmur: hostu yanlışdır
@@ -4914,7 +4914,7 @@ Exported %1$s and %2$s	%1$s və %2$s ixrac edildi
 1 result so far, and more not counted	Hələlik 1 nəticə, sayılmayanlar da var
 Pick from your message contacts. Chats with a streak come first, then recent ones.	Mesaj kontaktlarından seç. Seriyası olan söhbətlər əvvəl, sonra son söhbətlər göstərilir.
 # context: the one sentence on the account card at the top of Hushfeed's main settings page
-Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.	Hələ heç kim Hushfeed-ə görə bloklandığını bildirməyib, amma TikTok qırmızı ! olan açarları görə bilir, ona görə də ehtiyat üçün onları söndürülmüş saxlayın.
+Nobody has reported a ban from AWTMODS, but TikTok can see the switches with a red !, so leave those off to be safe.	Hələ heç kim Hushfeed-ə görə bloklandığını bildirməyib, amma TikTok qırmızı ! olan açarları görə bilir, ona görə də ehtiyat üçün onları söndürülmüş saxlayın.
 Smooth progress bar	Hamar irəliləyiş paneli
 Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.	Video oynadıqca irəliləyiş paneli kiçik sıçrayışlarla deyil, axıcı şəkildə irəliləsin. Bu, TikTok-un öz axıcılığıdır, əksər hesablarda isə yoxdur.
 Plain names in comments	Şərhlərdə adi adlar

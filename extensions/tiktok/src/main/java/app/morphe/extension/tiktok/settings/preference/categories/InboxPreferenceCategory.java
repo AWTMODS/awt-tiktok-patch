@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -713,7 +713,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         addPreference(new TogglePreference(
                 context,
                 "Add built-in messages",
-                "Adds a few short emoji messages that come with Hushfeed to the ones it picks from.",
+                "Adds a few short emoji messages that come with AWTMODS to the ones it picks from.",
                 Settings.AUTO_STREAK_BUILT_IN
         ));
         TogglePreference spark = new TogglePreference(

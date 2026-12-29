@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -66,7 +66,7 @@ internal fun MutableMethod.hookStartupDecode() {
 val playbackQualityPatch = bytecodePatch(
     name = "Playback quality",
     description = "Lets you choose the video quality, like highest, lowest or 720p, and set a " +
-        "lower quality for mobile data to use less data. Starts off. Pick a quality in Adrmodtt " +
+        "lower quality for mobile data to use less data. Starts off. Pick a quality in AWTMODS " +
         "settings > Playback.",
 ) {
     category("Playback")

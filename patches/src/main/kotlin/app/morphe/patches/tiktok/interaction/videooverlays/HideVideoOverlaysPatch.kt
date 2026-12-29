@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -68,7 +68,7 @@ val hideVideoOverlaysPatch = bytecodePatch(
         "buttons on the right, surveys and location labels, so you see more of the video. It can " +
         "also make the music disc spin again or keep it still. Each has its own switch. In TikTok " +
         "Lite, it can hide the buttons on the right, their counts, the caption and the search " +
-        "suggestion under a video. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+        "suggestion under a video. Starts off. Turn it on in AWTMODS settings > Feed screen.",
 ) {
     category("Feed")
     dependsOn(settingsPatch, sharedExtensionPatch, playerLayerPatch)

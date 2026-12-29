@@ -19,7 +19,7 @@ import app.morphe.extension.tiktok.wellbeing.SessionLockOverlay;
 /** Pause is always present. DebugPreferenceCategory adds optional rows when the page opens. */
 @SuppressWarnings("deprecation")
 final class PauseAndDiagnosticsPage {
-    static final String PAUSE_SUMMARY = "Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.";
+    static final String PAUSE_SUMMARY = "Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.";
 
     private PauseAndDiagnosticsPage() {}
 
@@ -80,7 +80,7 @@ final class PauseAndDiagnosticsPage {
      * budget would be gone without waiting for anything.
      */
     static TogglePreference pauseRow(Context context) {
-        TogglePreference pause = new TogglePreference(context, "Pause Hushfeed", PAUSE_SUMMARY,
+        TogglePreference pause = new TogglePreference(context, "Pause AWTMODS", PAUSE_SUMMARY,
                 BaseSettings.PAUSED);
         mark(pause, SettingsIcons.PAUSE);
         pause.setOnPreferenceChangeListener((preference, value) -> {
@@ -93,7 +93,7 @@ final class PauseAndDiagnosticsPage {
             }
             if (Settings.SESSION_BUDGET_WAIT_TO_LOOSEN.savedValue()) {
                 SettingsActionBanner.showNotice(context, L10n.t(context,
-                        "Wait a day to loosen the budget is on, so Hushfeed stays on"));
+                        "Wait a day to loosen the budget is on, so AWTMODS stays on"));
                 return false;
             }
             return true;

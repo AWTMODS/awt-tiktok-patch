@@ -570,7 +570,7 @@ public final class GlassSheets {
             return glass;
         } catch (RuntimeException failure) {
             HookStatus.threw(FAMILY, "own dialog", failure);
-            Logger.printException(() -> "Glass sheets: could not dress a Hushfeed dialog", failure);
+            Logger.printException(() -> "Glass sheets: could not dress a AWTMODS dialog", failure);
             return null;
         }
     }

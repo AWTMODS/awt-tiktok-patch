@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.seen;
 
@@ -24,11 +24,11 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Adrmodtt's own seen-history file: one account's seen videos and when each was last seen,
+ * Hushfeed's own seen-history file: one account's seen videos and when each was last seen,
  * written by Save seen history and read back by Restore seen history.
  *
  * <pre>
- * {"format":"adrmodtt-seen-history","schema":1,"exported_at":1759800000000,"videos":[
+ * {"format":"hushfeed-seen-history","schema":1,"exported_at":1759800000000,"videos":[
  * {"id":"7420104946231577888","seen":1759790000000},
  * {"id":"7420104946231577001","seen":1759780000000}
  * ]}
@@ -40,12 +40,12 @@ import java.util.regex.Pattern;
  * this leaves alone.
  *
  * <p>A file is read whole and checked before anything changes: its size, its nesting, its row
- * count, every id and every time. The header is read first, so a file from a newer Adrmodtt is
+ * count, every id and every time. The header is read first, so a file from a newer Hushfeed is
  * named as one even when its rows have a shape this version doesn't know. Rejections never carry
  * the file's values, so an id can't reach a log through one.
  */
 public final class SeenHistoryFile {
-    public static final String FORMAT = "adrmodtt-seen-history";
+    public static final String FORMAT = "hushfeed-seen-history";
     public static final int SCHEMA = 1;
     /** Schema 1 fits 100,000 videos even with 20-digit ids and 19-digit times. */
     public static final int MAX_BYTES = 8 * 1024 * 1024;

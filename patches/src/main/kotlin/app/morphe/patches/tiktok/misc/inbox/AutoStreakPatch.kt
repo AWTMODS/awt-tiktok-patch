@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.inbox
 
@@ -487,7 +487,7 @@ val autoStreakPatch = bytecodePatch(
     name = "Keep a streak going",
     description = "Sends a daily message you choose, or TikTok's own spark, to people you pick, at " +
         "a time you set, so your message streaks keep going on days you don't open TikTok. Starts " +
-        "off. Turn it on in Hushfeed settings > Inbox.",
+        "off. Turn it on in AWTMODS settings > Inbox.",
 ) {
     category("Inbox")
     dependsOn(settingsPatch, sharedExtensionPatch, autoStreakManifestPatch)

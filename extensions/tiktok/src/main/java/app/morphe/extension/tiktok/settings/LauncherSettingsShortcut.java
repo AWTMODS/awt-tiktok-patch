@@ -62,7 +62,7 @@ public final class LauncherSettingsShortcut {
             // Without the icon shortcut's CLEAR_TASK, which would close the app under the page.
             context.startActivity(settingsIntent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (RuntimeException failure) {
-            Logger.printException(() -> "Could not open Hushfeed settings from the profile menu", failure);
+            Logger.printException(() -> "Could not open AWTMODS settings from the profile menu", failure);
         }
     }
 
@@ -79,7 +79,7 @@ public final class LauncherSettingsShortcut {
             try {
                 publishNow(app);
             } catch (Throwable failure) {
-                Logger.printException(() -> "Could not add Open Hushfeed settings to the app icon", failure);
+                Logger.printException(() -> "Could not add Open AWTMODS settings to the app icon", failure);
             }
         });
     }
@@ -99,9 +99,9 @@ public final class LauncherSettingsShortcut {
         if (manager == null) return;
         Intent intent = settingsIntent(context)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        String label = L10n.t(context, "Open Hushfeed settings");
+        String label = L10n.t(context, "Open AWTMODS settings");
         ShortcutInfo.Builder shortcut = new ShortcutInfo.Builder(context, ID)
-                .setShortLabel("Hushfeed")
+                .setShortLabel("AWTMODS")
                 .setLongLabel(label)
                 // First: the launcher's menu shows four by rank, and Lite has four of its own.
                 .setRank(0)
@@ -111,6 +111,6 @@ public final class LauncherSettingsShortcut {
         List<ShortcutInfo> shortcuts = new ArrayList<>();
         shortcuts.add(shortcut.build());
         boolean added = manager.addDynamicShortcuts(shortcuts);
-        Logger.printDebug(() -> "Open Hushfeed settings on the app icon: " + (added ? "added" : "rate limited"));
+        Logger.printDebug(() -> "Open AWTMODS settings on the app icon: " + (added ? "added" : "rate limited"));
     }
 }

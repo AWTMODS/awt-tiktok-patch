@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
 
 /**
- * Hide the Adrmodtt row (#264): the patched Settings and privacy list asks this before adding it.
+ * Hide the Hushfeed row (#264): the patched Settings and privacy list asks this before adding it.
  * The row only goes while a long press still opens the settings (#244).
  */
 @RunWith(RobolectricTestRunner.class)
@@ -59,7 +59,7 @@ public class SettingsRowVisibilityTest {
         owner.pause().stop().destroy();
     }
 
-    /** TikTok's For You tab on screen, with Adrmodtt's long press on it. */
+    /** TikTok's For You tab on screen, with Hushfeed's long press on it. */
     private void forYouTab() {
         Activity activity = owner.get();
         tab = new LinearLayout(activity);

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.privacy
 
@@ -49,7 +49,7 @@ private val MIC_STOP = setOf(
 val cameraMicIndicatorPatch = bytecodePatch(
     name = "Camera and microphone indicator",
     description = "Shows a small mark in the top corner while TikTok is using the camera or " +
-        "microphone, so you always know when it is. Starts off. Turn it on in Adrmodtt settings > " +
+        "microphone, so you always know when it is. Starts off. Turn it on in AWTMODS settings > " +
         "Privacy.",
 ) {
     category("Privacy")

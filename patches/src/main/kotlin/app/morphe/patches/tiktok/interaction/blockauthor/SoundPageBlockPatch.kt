@@ -32,7 +32,7 @@ val soundPageBlockPatch = bytecodePatch(
     name = "Block sound on sound pages",
     description = "Adds a Block sound button under Save on a sound's page, the one the spinning " +
         "record on a video opens, so you can skip every video using that sound from the sound " +
-        "itself. Needs Feed filter. On by default. Turn it off in Hushfeed settings > Feed screen.",
+        "itself. Needs Feed filter. On by default. Turn it off in AWTMODS settings > Feed screen.",
 ) {
     category("Interaction")
     dependsOn(settingsPatch, sharedExtensionPatch)

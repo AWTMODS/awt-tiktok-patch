@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.camerabrightness
 
@@ -213,7 +213,7 @@ internal fun MutableMethod.keepFlashBrightness(patch: String) {
 val cameraBrightnessPatch = bytecodePatch(
     name = "Keep the screen's brightness in the camera",
     description = "Stops TikTok from turning your screen brighter while you film, edit or " +
-        "post a video. Starts off. Turn it on in Adrmodtt settings > App.",
+        "post a video. Starts off. Turn it on in AWTMODS settings > App.",
 ) {
     category("Interface")
     dependsOn(settingsPatch, sharedExtensionPatch)

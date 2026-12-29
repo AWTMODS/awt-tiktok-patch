@@ -228,7 +228,7 @@ val downloadsPatch = bytecodePatch(
     description = "Saves videos and photos without TikTok's watermark, even when the creator " +
         "turned downloads off. You can also choose the folders and file names. In TikTok Lite, " +
         "Lite's own save works on those videos too, and its copies come without the watermark. " +
-        "On by default. Turn it off in Hushfeed settings > Downloads.",
+        "On by default. Turn it off in AWTMODS settings > Downloads.",
     default = true,
 ) {
     category("Downloads")

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -268,7 +268,7 @@ internal fun MutableMethod.hookCardOpened(unit: String) {
 val hideReadReceiptsPatch = bytecodePatch(
     name = "Hide read receipts",
     description = "Stops TikTok telling people you've read their messages, or tells them only once you reply " +
-        "in that chat. Your own unread badges still clear as usual. Starts off. Turn it on in Hushfeed " +
+        "in that chat. Your own unread badges still clear as usual. Starts off. Turn it on in AWTMODS " +
         "settings > Inbox. TikTok can see this one.",
 ) {
     category("Inbox")

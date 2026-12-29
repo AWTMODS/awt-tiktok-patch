@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.comment
 
@@ -450,7 +450,7 @@ val commentSheetHeightPatch = bytecodePatch(
     name = "Open the comments at full height",
     description = "Opens the comment sheet at the full height of the screen instead of part " +
         "way up, or at a height you pick from 40 to 90 percent of it. Starts off. Turn it on in " +
-        "Hushfeed settings > Comments.",
+        "AWTMODS settings > Comments.",
 ) {
     category("Comments")
     dependsOn(settingsPatch, sharedExtensionPatch)

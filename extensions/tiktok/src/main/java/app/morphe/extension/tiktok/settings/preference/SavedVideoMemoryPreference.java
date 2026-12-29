@@ -88,7 +88,7 @@ public final class SavedVideoMemoryPreference extends Preference {
         super(context);
         setKey(KEY);
         setTitle(L10n.t(context, "Unavailable saved videos"));
-        setSummary(L10n.t(context, "See the saved videos that went away after Hushfeed remembered them"));
+        setSummary(L10n.t(context, "See the saved videos that went away after AWTMODS remembered them"));
         setOnPreferenceClickListener(preference -> {
             SavedVideoMemory.sweepCovers();
             VideoListDialog.show(context, KEY, GONE, false);

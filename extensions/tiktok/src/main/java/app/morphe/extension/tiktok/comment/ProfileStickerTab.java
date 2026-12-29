@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.comment;
 
@@ -52,7 +52,7 @@ public final class ProfileStickerTab {
         }
         if (owned != 0) return true;
         try {
-            if (user == null || AdrmodttPause.isPaused()) return false;
+            if (user == null || HushfeedPause.isPaused()) return false;
             Object tabs = Reflect.property(user, "getTabSetting", "tabSetting");
             Object stickers = tabs == null ? null : Reflect.readField(tabs, "stickerTab");
             return stickers != null && Boolean.TRUE.equals(Reflect.readField(stickers, "showStickerTab"));
@@ -68,7 +68,7 @@ public final class ProfileStickerTab {
      */
     public static boolean curatedPage(int curated, String uid) {
         if (curated == 0) return false;
-        if (uid == null || AdrmodttPause.isPaused()) return true;
+        if (uid == null || HushfeedPause.isPaused()) return true;
         Boolean owned = OWNED.get(uid);
         return owned == null || owned;
     }

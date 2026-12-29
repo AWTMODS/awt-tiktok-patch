@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.download;
 
@@ -667,7 +667,7 @@ final class ScreenSource implements LiveRecorder.Source {
             videoCodec.start();
             display =
                     projection.createVirtualDisplay(
-                            "adrmodtt-live",
+                            "hushfeed-live",
                             width,
                             height,
                             dpi,
@@ -1054,7 +1054,7 @@ final class ScreenSource implements LiveRecorder.Source {
             this.capture = capture;
             this.backlog = backlog;
             this.chunkBytes = chunkBytes;
-            thread = new Thread(this, "adrmodtt-live-sound");
+            thread = new Thread(this, "hushfeed-live-sound");
             thread.setDaemon(true);
         }
 

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.privacy
 
@@ -72,7 +72,7 @@ val searchHistoryPatch = bytecodePatch(
     name = "Stop saving search history",
     description = "Stops TikTok saving your new searches on your phone. Older searches stay " +
         "until you delete them, and TikTok's servers may keep their own record. Starts off. Turn " +
-        "it on in Adrmodtt settings > Privacy.",
+        "it on in AWTMODS settings > Privacy.",
 ) {
     category("Privacy")
     dependsOn(settingsPatch, sharedExtensionPatch)

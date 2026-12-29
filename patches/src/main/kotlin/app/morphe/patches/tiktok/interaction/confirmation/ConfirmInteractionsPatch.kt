@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -259,7 +259,7 @@ val confirmInteractionsPatch = bytecodePatch(
         "an unfollow or a block. It can also count the likes, follows and comments you send each " +
         "day, warn you about a burst in the last hour, keep a history of each day you can export, " +
         "and hold a like or follow that comes too soon after the last. Starts off. Turn it on in " +
-        "Hushfeed settings > Feed screen.",
+        "AWTMODS settings > Feed screen.",
 ) {
     category("Interaction")
     compatibleWith(*AppCompatibilities.tiktok())

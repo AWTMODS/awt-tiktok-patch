@@ -82,7 +82,7 @@ val enableCreatorPlaylistsPatch = bytecodePatch(
     name = "Enable creator playlists",
     description = "Lets you turn on TikTok's own playlists, so you can group your videos into " +
         "playlists on your profile, for accounts TikTok hasn't offered them to yet. TikTok's servers " +
-        "may still refuse to save one. Starts off. Turn it on in Hushfeed settings > App.",
+        "may still refuse to save one. Starts off. Turn it on in AWTMODS settings > App.",
     default = true,
 ) {
     category("Interaction")

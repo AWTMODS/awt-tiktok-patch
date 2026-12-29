@@ -85,7 +85,7 @@ source,target
 %1$s watched video added.,Đã thêm video đã xem %1$s.
 %1$s watched videos added.,Đã thêm các video đã xem %1$s.
 %1$s were already saved,%1$s đã được lưu trước đó
-%1$s · Adrmodtt's list only,%1$s · Chỉ danh sách của Adrmodtt
+%1$s · AWTMODS's list only,%1$s · Chỉ danh sách của AWTMODS
 %1$s · current value only,%1$s · Chỉ giá trị hiện tại
 %1$s · declared by TikTok,%1$s · Do TikTok công bố
 "%1$s · declared by TikTok, with a current value","%1$s · Do TikTok công bố, kèm theo giá trị hiện tại"
@@ -130,7 +130,7 @@ A diagnostic report is already being saved,Báo cáo chẩn đoán đang đượ
 "A different account is signed in. Switch back to the one you set this up on, or enter who to message again.","Một tài khoản khác đã đăng nhập. Hãy chuyển lại tài khoản bạn đã thiết lập tính năng này, hoặc nhập lại người cần nhắn tin."
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.,Chạm đúp vào tin nhắn sẽ không còn thả tim nữa. Chạm một lần và nhấn giữ vẫn hoạt động như trước.
 A few seconds,Vài giây
-A file named adrmodtt-safe-mode in TikTok's folder under Android/data paused Adrmodtt. Your settings stay as they are.,Một tệp có tên adrmodtt-safe-mode trong thư mục của TikTok dưới Android/data đã tạm dừng Adrmodtt. Cài đặt của bạn được giữ nguyên.
+A file named hushfeed-safe-mode in TikTok's folder under Android/data paused AWTMODS. Your settings stay as they are.,Một tệp có tên hushfeed-safe-mode trong thư mục của TikTok dưới Android/data đã tạm dừng AWTMODS. Cài đặt của bạn được giữ nguyên.
 A forced value applies to this copy of TikTok whichever account is signed in. It can't get past a check the server makes.,Giá trị bắt buộc áp dụng cho bản sao TikTok này bất kể tài khoản nào đăng nhập. Nó không thể vượt qua một số kiểm tra từ máy chủ.
 "A good place to stop, if you want one.","Một nơi tuyệt vời để dừng lại, nếu bạn muốn."
 "A green square in the top corner while TikTok has the camera open, and an orange diamond while it records sound. They go when the access ends.",Hình vuông màu xanh lá cây ở góc trên khi TikTok mở máy ảnh và hình thoi màu cam khi ghi âm. Chúng sẽ biến mất khi kết thúc quyền truy cập.
@@ -153,7 +153,7 @@ AI chat,Trò chuyện AI
 AI-generated posts,Bài đăng do AI tạo
 About,Giới thiệu
 About %1$s of storage at this limit,Khoảng %1$s dung lượng lưu trữ ở giới hạn này
-About Adrmodtt,Giới thiệu về Adrmodtt
+About AWTMODS,Giới thiệu về AWTMODS
 About overrides,Giới thiệu về các ghi đè
 "Above moves the caption and the buttons up a little so the time fits over the right end of the bar. When something else is in the way, the time goes beside the bar.","Tùy chọn Phía trên dịch chuyển chú thích và các nút lên trên một chút để thời gian hiển thị vừa vặn ở đầu bên phải của thanh tiến trình. Khi có thành phần khác cản trở, thời gian sẽ tự động chuyển sang hiển thị bên cạnh thanh tiến trình."
 Above the bar,Phía trên thanh tiến trình
@@ -169,8 +169,8 @@ Add a button beside the block control to send feedback about the current video.,
 Add a button that hides the current creator on this phone without blocking them.,Thêm một nút ẩn nhà sáng tạo hiện tại trên điện thoại này mà không cần chặn họ.
 Add a creator,Thêm nhà sáng tạo
 "Add a line along the bottom of a sound's cover while its preview plays, with the time played and the preview's length. Tap or drag it to move through the preview.","Thêm một đường dọc theo cạnh dưới của bìa âm thanh khi phát bản xem trước, hiển thị thời gian đã phát và độ dài bản xem trước. Chạm hoặc kéo thanh đó để di chuyển trong bản xem trước."
-Add a seen-history file saved by Adrmodtt to the videos @%1$s has seen. A video in both keeps the newer date.,Thêm tệp lịch sử đã xem được lưu bởi Adrmodtt vào danh sách video mà @%1$s đã xem. Video xuất hiện ở cả hai sẽ giữ lại mốc thời gian mới hơn.
-Add a seen-history file saved by Adrmodtt to this account's seen videos. A video in both keeps the newer date.,Thêm tệp lịch sử đã xem được lưu bởi Adrmodtt vào danh sách video đã xem của tài khoản này. Video xuất hiện ở cả hai sẽ giữ lại mốc thời gian mới hơn.
+Add a seen-history file saved by AWTMODS to the videos @%1$s has seen. A video in both keeps the newer date.,Thêm tệp lịch sử đã xem được lưu bởi AWTMODS vào danh sách video mà @%1$s đã xem. Video xuất hiện ở cả hai sẽ giữ lại mốc thời gian mới hơn.
+Add a seen-history file saved by AWTMODS to this account's seen videos. A video in both keeps the newer date.,Thêm tệp lịch sử đã xem được lưu bởi AWTMODS vào danh sách video đã xem của tài khoản này. Video xuất hiện ở cả hai sẽ giữ lại mốc thời gian mới hơn.
 Add a separate button that skips videos using the current sound.,Thêm một nút riêng biệt để bỏ qua các video sử dụng âm thanh hiện tại.
 "Add a thin line along the bottom of a video story that you can drag to go back or skip ahead. The time shows while you drag, and a tap on it still moves between stories.",Thêm một đường mảnh dọc theo cạnh dưới của tin (story) video mà bạn có thể kéo để tua lại hoặc tua tới. Thời gian sẽ hiển thị khi bạn kéo và chạm vào đó vẫn giúp chuyển đổi giữa các tin.
 Add apps to Share via,Thêm ứng dụng vào mục Chia sẻ qua
@@ -348,7 +348,7 @@ Capture crash reports locally,Lưu cục bộ báo cáo sự cố
 Free memory early,Giải phóng bộ nhớ sớm
 Capture the feed,Thu thập bảng tin
 "Capturing. Find the problem, then come back to stop.","Đang ghi lại. Hãy tìm sự cố, sau đó quay lại để dừng."
-Changes in Adrmodtt %1$s,Thay đổi trong Adrmodtt %1$s
+Changes in AWTMODS %1$s,Thay đổi trong AWTMODS %1$s
 Changes to %1$s at %2$s,Thay đổi thành %1$s lúc %2$s
 Check for already-saved videos,Kiểm tra các video đã lưu trước đó
 Check the brackets and quotes in this JSON,Kiểm tra dấu ngoặc và dấu nháy trong JSON này
@@ -429,7 +429,7 @@ Copy bio and IDs,Sao chép tiểu sử và ID
 Copy build details,Sao chép chi tiết bản dựng
 Copy comments without username,Sao chép bình luận không kèm tên người dùng
 Copy only the comment text when using TikTok's copy comment action.,Chỉ sao chép nội dung bình luận khi sử dụng thao tác sao chép bình luận của TikTok.
-Copy or save which patches and options this Adrmodtt was built with.,Sao chép hoặc lưu các bản vá và tùy chọn đã được sử dụng để xây dựng Adrmodtt này.
+Copy or save which patches and options this AWTMODS was built with.,Sao chép hoặc lưu các bản vá và tùy chọn đã được sử dụng để xây dựng AWTMODS này.
 Copy quick report,Sao chép báo cáo nhanh
 Copy report,Sao chép báo cáo
 Copy the full link for short links,Sao chép liên kết đầy đủ cho liên kết rút gọn
@@ -572,7 +572,7 @@ Drag up or down along the left or right edge of a video to change what that edge
 Drama and Series,Phim ngắn và Phim bộ
 "Draw a larger handle and a slightly thicker line on the progress bar, so it's easier to see where you are.",Vẽ một tay cầm lớn hơn và một đường thanh tiến trình dày hơn một chút để bạn dễ dàng nhận biết vị trí hiện tại.
 "Draw the main feed's floating pill as glass, lighter and more see-through, with a bright rim along its top edge. Needs Floating bottom bar.","Thiết kế thanh viên thuốc nổi của bảng tin chính theo hiệu ứng kính, nhạt màu và trong suốt hơn với viền sáng dọc theo mép trên. Yêu cầu bật Thanh nổi dưới cùng."
-Each area shows how many of the things Adrmodtt looks for were found in this TikTok and how many are missing.,Mỗi khu vực hiển thị số lượng mục mà Adrmodtt tìm kiếm có trong TikTok này và số lượng bị thiếu.
+Each area shows how many of the things AWTMODS looks for were found in this TikTok and how many are missing.,Mỗi khu vực hiển thị số lượng mục mà AWTMODS tìm kiếm có trong TikTok này và số lượng bị thiếu.
 Earlier this session,Đã hoàn thành trong phiên này
 Easier comment likes,Thích bình luận dễ dàng hơn
 Edge strip width,Độ rộng dải cạnh
@@ -703,7 +703,7 @@ Forget the %1$s videos @%2$s has seen.,Quên %1$s video mà @%2$s đã xem.
 Forget the seen video.,Quên video đã xem.
 Forget the video @%2$s has seen.,Quên video mà @%2$s đã xem.
 Forget what has been counted today and end any hold. The budgets themselves are left alone.,Quên những gì đã tính toán trong hôm nay và kết thúc mọi trạng thái giữ. Ngân sách cốt lõi vẫn được giữ nguyên.
-"Forget which videos Adrmodtt saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.","Quên các video mà Adrmodtt đã lưu tại đây, để quá trình kiểm tra video đã lưu bắt đầu lại từ đầu. Các tệp đã lưu và cài đặt của bạn vẫn được giữ nguyên. Tắt tính năng kiểm tra sẽ không xóa bản ghi này."
+"Forget which videos AWTMODS saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.","Quên các video mà AWTMODS đã lưu tại đây, để quá trình kiểm tra video đã lưu bắt đầu lại từ đầu. Các tệp đã lưu và cài đặt của bạn vẫn được giữ nguyên. Tắt tính năng kiểm tra sẽ không xóa bản ghi này."
 Forgetting saved videos,Đang xóa bộ nhớ video đã lưu
 Forgotten. Tap to put them back.,Đã xóa khỏi bộ nhớ. Chạm để khôi phục lại.
 Found %1$s in your chats.,Đã tìm thấy %1$s trong các đoạn chat của bạn.
@@ -773,7 +773,7 @@ Hide Thoughts on profiles,Ẩn mục Suy nghĩ trên trang cá nhân
 Hide TikTok Shop,Ẩn TikTok Shop
 Hide TikTok Shop in search,Ẩn TikTok Shop trong kết quả tìm kiếm
 "Hide TikTok Shop posts from the feed, and the shop buttons under captions.",Ẩn các bài đăng TikTok Shop khỏi bảng tin và các nút mua sắm bên dưới chú thích.
-"Hide TikTok's ""Search: ..."" banner above the comment count. This doesn't hide the comments or Adrmodtt's comment-search box.","Ẩn biểu ngữ ""Tìm kiếm: ..."" của TikTok phía trên số lượng bình luận. Thao tác này không ẩn các bình luận hay hộp tìm kiếm bình luận của Adrmodtt."
+"Hide TikTok's ""Search: ..."" banner above the comment count. This doesn't hide the comments or AWTMODS's comment-search box.","Ẩn biểu ngữ ""Tìm kiếm: ..."" của TikTok phía trên số lượng bình luận. Thao tác này không ẩn các bình luận hay hộp tìm kiếm bình luận của AWTMODS."
 Hide TikTok's Auto scroll button,Ẩn nút Tự động cuộn của TikTok
 Hide TikTok's short drama episodes and the cards that promote them.,Ẩn các tập phim ngắn của TikTok và thẻ quảng cáo phim.
 Hide TikTok's wind-down screens,Ẩn màn hình nhắc nhở nghỉ ngơi của TikTok
@@ -867,7 +867,7 @@ Hide the Clear display controls,Ẩn các điều khiển xóa hiển thị
 Hide the Footnotes banner TikTok shows on a video that has a note attached. The video and its comments stay as they are.,Ẩn biểu ngữ Chú thích mà TikTok hiển thị trên video có đính kèm ghi chú. Video và phần bình luận được giữ nguyên.
 Hide the Full screen button,Ẩn nút Toàn màn hình
 Hide the Full screen button over videos. Playback and automatic rotation keep working as before.,Ẩn nút toàn màn hình trên video. Quá trình phát và tự động xoay màn hình vẫn hoạt động bình thường như trước.
-Hide the Hushfeed row,Ẩn mục Hushfeed
+Hide the AWTMODS row,Ẩn mục AWTMODS
 Hide Settings and privacy rows,Ẩn mục trong Cài đặt và quyền riêng tư
 "Pick the rows to take out of TikTok's Settings and privacy page. This applies the next time the page opens, and a section left with no rows loses its title too.","Chọn các mục cần bỏ khỏi trang Cài đặt và quyền riêng tư của TikTok. Thay đổi có hiệu lực ở lần mở trang tiếp theo, và phần nào không còn mục nào cũng mất luôn tiêu đề."
 Activity center,Trung tâm hoạt động
@@ -1030,18 +1030,18 @@ How much of a video you watch before it's hidden next time. Zero counts it after
 How much the video behind the glass pill on the main feed is blurred.,Mức độ làm mờ phần video nằm phía sau thanh viên thuốc bằng kính trên bảng tin chính.
 How tall the main feed's floating pill is inside the bar. Compact leaves more of the video showing around it. The tabs keep their size and their taps.,Chiều cao của thanh viên thuốc nổi trên bảng tin chính bên trong thanh điều hướng. Tùy chọn Nhỏ gọn sẽ hiển thị nhiều không gian video xung quanh hơn. Các thẻ vẫn giữ nguyên kích thước và vùng chạm.
 "How wide each edge strip is, as a percent of the screen width.","Độ rộng của từng dải mép màn hình, tính theo tỷ lệ phần trăm chiều rộng màn hình."
-Adrmodtt,Adrmodtt
-Adrmodtt blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.,Adrmodtt đã chặn các báo cáo của TikTok tại đây. Tính năng này chưa xác nhận việc bạn có bị loại hoàn toàn khỏi danh sách người xem hay không.
-Adrmodtt can't read the creator pattern %1$s,Adrmodtt không thể đọc mẫu nhà sáng tạo %1$s
-Adrmodtt is active,Adrmodtt đang hoạt động
-Adrmodtt is paused,Adrmodtt đã tạm dừng
-Adrmodtt is paused. Ghost mode isn't active.,Adrmodtt đã tạm dừng. Chế độ ẩn danh (Ghost mode) không hoạt động.
-Adrmodtt turns back on when TikTok restarts.,Adrmodtt sẽ bật trở lại khi TikTok khởi động lại.
-"Adrmodtt's downloader doesn't fill this in, so it's kept as typed: %1$s","Trình tải xuống của Adrmodtt không điền thông tin này, nên được giữ nguyên theo nội dung đã nhập: %1$s"
-Adrmodtt's downloader: %1$s,Trình tải xuống của Adrmodtt: %1$s
-"Adrmodtt's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",Các công tắc của Adrmodtt đã tạm dừng. Cài đặt của bạn vẫn được lưu. Các thay đổi khi vá (như tên hoặc biểu tượng ứng dụng) vẫn được giữ nguyên.
+AWTMODS,AWTMODS
+AWTMODS blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.,AWTMODS đã chặn các báo cáo của TikTok tại đây. Tính năng này chưa xác nhận việc bạn có bị loại hoàn toàn khỏi danh sách người xem hay không.
+AWTMODS can't read the creator pattern %1$s,AWTMODS không thể đọc mẫu nhà sáng tạo %1$s
+AWTMODS is active,AWTMODS đang hoạt động
+AWTMODS is paused,AWTMODS đã tạm dừng
+AWTMODS is paused. Ghost mode isn't active.,AWTMODS đã tạm dừng. Chế độ ẩn danh (Ghost mode) không hoạt động.
+AWTMODS turns back on when TikTok restarts.,AWTMODS sẽ bật trở lại khi TikTok khởi động lại.
+"AWTMODS's downloader doesn't fill this in, so it's kept as typed: %1$s","Trình tải xuống của AWTMODS không điền thông tin này, nên được giữ nguyên theo nội dung đã nhập: %1$s"
+AWTMODS's downloader: %1$s,Trình tải xuống của AWTMODS: %1$s
+"AWTMODS's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",Các công tắc của AWTMODS đã tạm dừng. Cài đặt của bạn vẫn được lưu. Các thay đổi khi vá (như tên hoặc biểu tượng ứng dụng) vẫn được giữ nguyên.
 "If that name is taken, Android adds a number to the new file.","Nếu tên đó đã tồn tại, Android sẽ thêm một số vào tệp mới."
-"If that name is taken, Adrmodtt adds a number to the new file.","Nếu tên đó đã tồn tại, Adrmodtt sẽ thêm một số vào tệp mới."
+"If that name is taken, AWTMODS adds a number to the new file.","Nếu tên đó đã tồn tại, AWTMODS sẽ thêm một số vào tệp mới."
 Import a font file,Nhập tệp phông chữ
 Import finished,Nhập hoàn tất
 Import loaded values,Nhập các giá trị đã tải
@@ -1079,7 +1079,7 @@ Keep offline videos out of the feed,Không hiển thị video ngoại tuyến tr
 Keep offline videos until you delete them,Giữ video ngoại tuyến cho đến khi bạn tự xóa
 Keep photos as TikTok sent them,Ảnh giữ nguyên định dạng TikTok gửi
 Keep playing in the background,Tiếp tục phát ở nền
-"Keep playing in the background is on in Adrmodtt's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.","Tiếp tục phát ở nền đang bật trong cài đặt Phát của Adrmodtt, do đó TikTok nhận giá trị 2 cho khóa này và ghi đè ở đây sẽ không có hiệu lực cho đến khi tắt công tắc đó."
+"Keep playing in the background is on in AWTMODS's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.","Tiếp tục phát ở nền đang bật trong cài đặt Phát của AWTMODS, do đó TikTok nhận giá trị 2 cho khóa này và ghi đè ở đây sẽ không có hiệu lực cho đến khi tắt công tắc đó."
 Keep the Favorites tab,Giữ thẻ Yêu thích
 Keep the For You feed on your real SIM,Giữ mục Dành cho bạn trên SIM thực của bạn
 Keep the LIVE quality after TikTok restarts,Giữ nguyên chất lượng LIVE sau khi TikTok khởi động lại
@@ -1200,7 +1200,7 @@ Logging diagnostics until %1$s,Đang ghi nhật ký chẩn đoán cho đến %1$
 Logging until %1$s. Tap to stop now.,Đang ghi nhật ký cho đến %1$s. Chạm để dừng ngay.
 "Logs for 15 minutes, then stops on its own. Restarting TikTok doesn't move the end, and the switch above stays as you set it.",Ghi nhật ký trong 15 phút rồi tự động dừng. Việc khởi động lại TikTok không làm thay đổi thời gian kết thúc và công tắc phía trên vẫn giữ nguyên như bạn đã đặt.
 Long press,Nhấn giữ
-Long-press Home for Adrmodtt settings,Nhấn giữ nút Trang chủ để vào cài đặt Adrmodtt
+Long-press Home for AWTMODS settings,Nhấn giữ nút Trang chủ để vào cài đặt AWTMODS
 Long-press Profile for Watch history,Nhấn giữ trang cá nhân để xem Lịch sử xem
 "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its username and user ID, and a video's share sheet one that copies the video ID. On a LIVE profile card, long-press the name, username or bio to copy it, or tap the copy mark by the username.","Nhấn giữ tiểu sử để sao chép. Bảng chia sẻ trang cá nhân sẽ có các nút sao chép tên người dùng và ID người dùng, bảng chia sẻ video có nút sao chép ID video. Trên thẻ trang cá nhân LIVE, nhấn giữ tên, tên người dùng hoặc tiểu sử để sao chép, hoặc chạm vào biểu tượng sao chép bên cạnh tên người dùng."
 Long-press menu on every post,Menu nhấn giữ trên mọi bài đăng
@@ -1330,7 +1330,7 @@ None of these gates takes a true or false value,Không cổng nào nhận giá t
 None recorded,Không ghi lại được gì
 Normal,Bình thường
 "Not a handle or id, so ignored: %1$s",Không phải handle hoặc ID nên bị bỏ qua: %1$s
-"Not a part Adrmodtt fills in, so it's kept as typed: %1$s","Không phải phần Adrmodtt tự điền, nên được giữ nguyên theo nội dung đã nhập: %1$s"
+"Not a part AWTMODS fills in, so it's kept as typed: %1$s","Không phải phần AWTMODS tự điền, nên được giữ nguyên theo nội dung đã nhập: %1$s"
 Not blocked,Không bị chặn
 Not interested in this video,Không quan tâm đến video này
 Not read yet,Chưa đọc
@@ -1369,7 +1369,7 @@ On or off,Bật hoặc tắt
 "On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.","Trên bảng tin chính, vuốt ngón tay dọc theo các thẻ và kính lúp sẽ trượt theo. Thả tay ra để mở thẻ đó. Thao tác chạm và nhấn giữ vẫn hoạt động như trước. Yêu cầu bật Kính lúp dạng kính trên thẻ hiện tại."
 Liquid glass when held,Kính lỏng khi nhấn giữ
 "On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.","Trên bảng tin chính, giữ ngón tay trên các thẻ và kính lúp sẽ trượt đến dưới ngón tay rồi phồng lên, thẻ bên dưới to ra, rồi tất cả rung nhẹ trở lại khi bạn thả tay. Trên Android 13 trở lên, các thẻ bị bẻ cong ở viền kính và tách thành nhiều màu, và khi bật Làm mờ video phía sau thanh điều hướng thì video cũng vậy. Yêu cầu bật Kính lúp dạng kính trên thẻ hiện tại."
-On. Hushfeed hasn't seen TikTok send any reports since it started.,Bật. Hushfeed chưa thấy TikTok gửi bất kỳ báo cáo nào kể từ khi khởi động.
+On. AWTMODS hasn't seen TikTok send any reports since it started.,Bật. AWTMODS chưa thấy TikTok gửi bất kỳ báo cáo nào kể từ khi khởi động.
 "Once today's budget runs out, the hold stays and can't be dismissed. The budget settings are locked until the day starts over. Turn this off any time before the budget runs out.","Một khi ngân sách hôm nay dùng hết, trạng thái tạm giữ sẽ tiếp tục duy trì và không thể bỏ qua. Cài đặt ngân sách sẽ bị khóa cho đến khi bắt đầu ngày mới. Hãy tắt tính năng này bất kỳ lúc nào trước khi hết ngân sách."
 One area was checked and everything it needs is here.,Đã kiểm tra một khu vực và mọi thứ cần thiết đều có ở đây.
 One at a time,Một tệp mỗi lần
@@ -1390,7 +1390,7 @@ Only tabs TikTok has loaded on this device are shown here. This doesn't force un
 Only the first %1$s characters of the sample were checked.,Chỉ có %1$s ký tự đầu tiên của mẫu được kiểm tra.
 Only these caption languages,Chỉ các ngôn ngữ phụ đề này
 Open,Mở
-Open Adrmodtt settings,Mở cài đặt Adrmodtt
+Open AWTMODS settings,Mở cài đặt AWTMODS
 Open TikTok on,Mở TikTok tại
 "Open a share sheet once, then return here to choose its actions.",Hãy mở bảng chia sẻ một lần rồi quay lại đây để chọn các thao tác cho nó.
 Open and close TikTok's screens without their slide. Swipes inside a screen still follow your finger.,Mở và đóng các màn hình của TikTok mà không có hiệu ứng trượt. Các thao tác vuốt bên trong màn hình vẫn đi theo ngón tay của bạn.
@@ -1405,8 +1405,8 @@ Open the comments at full height,Mở bảng bình luận toàn màn hình
 Open the feed anyway,Vẫn mở bảng tin
 "Open the feed anyway, %1$d left today","Vẫn mở bảng tin, hôm nay còn lại %1$d lần"
 "Open the feed anyway, the last time today","Vẫn mở bảng tin, lần cuối cùng trong hôm nay"
-Open the feed once so Adrmodtt can see which bottom tabs TikTok loaded.,Mở bảng tin một lần để Adrmodtt có thể nhận diện các thẻ dưới cùng mà TikTok đã tải.
-Open the feed once so Adrmodtt can see which tabs TikTok loaded.,Mở bảng tin một lần để Adrmodtt có thể nhận diện các thẻ mà TikTok đã tải.
+Open the feed once so AWTMODS can see which bottom tabs TikTok loaded.,Mở bảng tin một lần để AWTMODS có thể nhận diện các thẻ dưới cùng mà TikTok đã tải.
+Open the feed once so AWTMODS can see which tabs TikTok loaded.,Mở bảng tin một lần để AWTMODS có thể nhận diện các thẻ mà TikTok đã tải.
 Open the profile again and try once more,Hãy mở lại trang cá nhân và thử lại một lần nữa
 Open the search page,Mở trang tìm kiếm
 Open the story again and try once more,Hãy mở lại tin (story) và thử lại một lần nữa
@@ -1443,10 +1443,10 @@ Own profile counts,Số liệu trang cá nhân của bạn
 Paid partnerships,Hợp tác trả phí
 Pass TikTok's install checks,Vượt qua các kiểm tra cài đặt của TikTok
 Pause,Tạm dừng
-Pause Hushfeed,Tạm dừng Hushfeed
+Pause AWTMODS,Tạm dừng AWTMODS
 Settings theme,Giao diện cài đặt
-Hushfeed language,Ngôn ngữ của Hushfeed
-For Hushfeed's settings and messages. TikTok keeps its own language.,Cho phần cài đặt và thông báo của Hushfeed. TikTok vẫn giữ ngôn ngữ riêng.
+AWTMODS language,Ngôn ngữ của AWTMODS
+For AWTMODS's settings and messages. TikTok keeps its own language.,Cho phần cài đặt và thông báo của AWTMODS. TikTok vẫn giữ ngôn ngữ riêng.
 English,English
 العربية,العربية
 Azərbaycan dili,Azərbaycan dili
@@ -1463,8 +1463,8 @@ Tiếng Việt,Tiếng Việt
 Match TikTok,Theo TikTok
 Always dark,Luôn tối
 Always light,Luôn sáng
-Colors these settings and Hushfeed's own pop-ups.,Tô màu các cài đặt này và cửa sổ bật lên của Hushfeed.
-"Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",Tạm dừng các công tắc của Hushfeed sau khi TikTok khởi động lại. Cài đặt của bạn vẫn được lưu. Các thay đổi thực hiện khi vá (như tên hoặc biểu tượng ứng dụng) vẫn được giữ nguyên.
+Colors these settings and AWTMODS's own pop-ups.,Tô màu các cài đặt này và cửa sổ bật lên của AWTMODS.
+"Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",Tạm dừng các công tắc của AWTMODS sau khi TikTok khởi động lại. Cài đặt của bạn vẫn được lưu. Các thay đổi thực hiện khi vá (như tên hoặc biểu tượng ứng dụng) vẫn được giữ nguyên.
 Pause the video while comments are open,Tạm dừng video khi đang mở phần bình luận
 Paused,Đã tạm dừng
 Pauses the video behind the comment sheet while you read. It plays on from the same spot when the sheet closes.,Tạm dừng video phía sau bảng bình luận trong khi bạn đọc. Video sẽ tiếp tục phát từ vị trí đó khi đóng bảng bình luận.
@@ -1561,7 +1561,7 @@ Put every setting back to its default straight away. Your current settings are k
 Put the comment search away,Thu gọn tìm kiếm bình luận
 "Tap a circle in a playlist or a profile, Liked or Favorites grid. Pick all selects up to %1$s loaded posts. Tap Save to see progress or cancel.","Chạm vào vòng tròn trong danh sách phát hoặc lưới hồ sơ, Đã thích hay Yêu thích. Chọn tất cả sẽ đánh dấu tối đa %1$s bài đã tải. Chạm vào Lưu để xem tiến trình hoặc hủy."
 "Puts a save button in the sheet a story's Share button opens. It saves the story you're watching, and holding a story still pauses it.",Thêm nút lưu vào bảng mở ra khi nhấn nút Chia sẻ của tin (story). Nút này giúp lưu tin bạn đang xem và việc nhấn giữ tin vẫn giữ chức năng tạm dừng.
-"Puts a ✓ by videos and photo posts you saved with Adrmodtt, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.",Hiển thị dấu ✓ bên cạnh các video và bài đăng ảnh bạn đã lưu bằng Adrmodtt trên lưới trang cá nhân và bên cạnh mốc thời gian trên bảng tin. Chỉ hoạt động khi tính năng Kiểm tra các video đã lưu trước đó đang bật.
+"Puts a ✓ by videos and photo posts you saved with AWTMODS, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.",Hiển thị dấu ✓ bên cạnh các video và bài đăng ảnh bạn đã lưu bằng AWTMODS trên lưới trang cá nhân và bên cạnh mốc thời gian trên bảng tin. Chỉ hoạt động khi tính năng Kiểm tra các video đã lưu trước đó đang bật.
 "Puts your time zone after the time to the second, like EDT.","Hiển thị múi giờ của bạn chính xác đến từng giây phía sau mốc thời gian, ví dụ như EDT."
 Putting seen videos back,Đang khôi phục lại các video đã xem
 Putting the saved videos back,Đang khôi phục lại các video đã lưu
@@ -1609,7 +1609,7 @@ Removed: %1$d,Đã xóa: %1$d
 "Removed: %1$d. The other %2$d are still there. Open your Inbox, then try again.",Đã xóa: %1$d. Còn %2$d tin nhắn khác vẫn ở đó. Vui lòng mở Hộp thư đến rồi thử lại.
 Removes every message that was kept. Each chat shows TikTok's usual notice that a message was unsent.,Xóa tất cả các tin nhắn đã được giữ lại. Mỗi khung chat sẽ hiển thị thông báo quen thuộc của TikTok rằng một tin nhắn đã bị thu hồi.
 Removing the kept messages,Đang xóa các tin nhắn được giữ lại
-"Reopen Adrmodtt settings, then choose the file","Mở lại cài đặt Adrmodtt, sau đó chọn tệp"
+"Reopen AWTMODS settings, then choose the file","Mở lại cài đặt AWTMODS, sau đó chọn tệp"
 Replace values when TikTok asks for them,Thay thế các giá trị khi TikTok yêu cầu
 Replay a story from the start when it ends instead of moving to the next one. Tap or swipe to move on.,Phát lại tin (story) từ đầu khi kết thúc thay vì chuyển sang tin tiếp theo. Chạm hoặc vuốt để chuyển tiếp.
 Replay in the background,Phát lại ở nền
@@ -1735,7 +1735,7 @@ Saved the photos as a video in %1$s,Đã lưu các ảnh dưới dạng video tr
 "Saved to %1$s, but without sound","Đã lưu vào %1$s, nhưng không có âm thanh"
 Saved videos forgotten. The files are still there.,Đã xóa lịch sử ghi nhớ các video đã lưu. Các tệp vẫn còn nguyên trên máy.
 Saved videos put back,Đã khôi phục lại các video đã lưu
-"Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Adrmodtt.",Các video đã lưu sẽ hiển thị @username và dòng đầu tiên của chú thích ở góc dưới bên trái. Điện thoại sẽ mã hóa lại toàn bộ video để thực hiện việc này nên thời gian lưu sẽ lâu hơn. Áp dụng cho các lượt lưu do Adrmodtt thực hiện.
+"Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by AWTMODS.",Các video đã lưu sẽ hiển thị @username và dòng đầu tiên của chú thích ở góc dưới bên trái. Điện thoại sẽ mã hóa lại toàn bộ video để thực hiện việc này nên thời gian lưu sẽ lâu hơn. Áp dụng cho các lượt lưu do AWTMODS thực hiện.
 "Saved, but a later save may make a second copy","Đã lưu, nhưng lần sau có thể tạo bản thứ hai"
 "Saved, override off","Đã lưu, tắt ghi đè"
 Saved. Restart TikTok to apply this.,Đã lưu. Khởi động lại TikTok để áp dụng.
@@ -1744,10 +1744,10 @@ Asks TikTok to clear its caches when its memory nears the point where Android cl
 Saves at once,Số lượt lưu đồng thời
 Saves right now,Các lượt lưu đang thực hiện
 "Saves subtitle (SRT) files with the video. They go to Movies on Android 11 and newer, Download on Android 10, and your video folder on older versions. On Android 11 and newer with Save details on, the video moves to Download or Documents and the subtitles stay in Movies.","Lưu tệp phụ đề (SRT) cùng với video. Tệp sẽ lưu vào thư mục Phim (Movies) trên Android 11 trở lên, thư mục Tải xuống (Download) trên Android 10 và thư mục video của bạn trên các bản cũ hơn. Trên Android 11 trở lên nếu bật Lưu chi tiết, video sẽ chuyển sang Tải xuống hoặc Tài liệu còn phụ đề vẫn ở thư mục Phim."
-"Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Adrmodtt.","Lưu chú thích, nhà sáng tạo, liên kết và ngày đăng trong một tệp văn bản bên cạnh video, hoặc chung một tệp cho các ảnh gốc của bài đăng ảnh. Trên Android 10 trở lên, chúng nằm trong Tải xuống hoặc Tài liệu dưới cùng tên thư mục. Áp dụng cho các lượt lưu do Adrmodtt thực hiện."
+"Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by AWTMODS.","Lưu chú thích, nhà sáng tạo, liên kết và ngày đăng trong một tệp văn bản bên cạnh video, hoặc chung một tệp cho các ảnh gốc của bài đăng ảnh. Trên Android 10 trở lên, chúng nằm trong Tải xuống hoặc Tài liệu dưới cùng tên thư mục. Áp dụng cho các lượt lưu do AWTMODS thực hiện."
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.,Lưu tệp chi tiết dưới dạng định dạng JSON thay vì văn bản thuần túy. Hữu ích nếu bạn muốn đọc dữ liệu bằng công cụ khác.
 "Saves wait for Wi-Fi or another network that isn't metered, for up to 30 minutes, and stop if you leave it. Saving a frame still works anywhere.",Tiến trình lưu sẽ chờ mạng Wi-Fi hoặc mạng không tính phí dữ liệu trong tối đa 30 phút và sẽ dừng lại nếu bạn ngắt kết nối. Việc lưu khung hình vẫn hoạt động ở mọi mạng.
-Saves your Adrmodtt settings and Feature Gate Lab rules to a file.,Lưu cài đặt Adrmodtt và các quy tắc Feature Gate Lab của bạn vào một tệp.
+Saves your AWTMODS settings and Feature Gate Lab rules to a file.,Lưu cài đặt AWTMODS và các quy tắc Feature Gate Lab của bạn vào một tệp.
 Saving,Đang lưu
 Saving %1$s of %2$s,Đang lưu %1$s/%2$s
 Saving %1$s of %2$s: %3$s,Đang lưu %1$s/%2$s: %3$s
@@ -1814,7 +1814,7 @@ Send it now,Gửi ngay bây giờ
 Send links to another app,Gửi liên kết sang ứng dụng khác
 Sending feedback,Đang gửi phản hồi
 Sending the message,Đang gửi tin nhắn
-"Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Adrmodtt also connect directly, after their own address checks. Other apps aren't affected.","Gửi lưu lượng truy cập bảng tin, tìm kiếm, bình luận và các dữ liệu ứng dụng khác của TikTok qua proxy bên dưới. Video và luồng LIVE vẫn kết nối trực tiếp. Các lượt lưu và tra cứu liên kết rút gọn từ Adrmodtt cũng kết nối trực tiếp sau khi tự kiểm tra địa chỉ. Các ứng dụng khác không bị ảnh hưởng."
+"Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from AWTMODS also connect directly, after their own address checks. Other apps aren't affected.","Gửi lưu lượng truy cập bảng tin, tìm kiếm, bình luận và các dữ liệu ứng dụng khác của TikTok qua proxy bên dưới. Video và luồng LIVE vẫn kết nối trực tiếp. Các lượt lưu và tra cứu liên kết rút gọn từ AWTMODS cũng kết nối trực tiếp sau khi tự kiểm tra địa chỉ. Các ứng dụng khác không bị ảnh hưởng."
 "Sends one message a day to each person below at the time below, so your streaks keep going on days you don't open TikTok.","Gửi một tin nhắn mỗi ngày cho mỗi người bên dưới vào thời gian đã chọn, giúp duy trì chuỗi tin nhắn liên tục (streak) vào những ngày bạn không mở TikTok."
 Sends today's message right away. The daily one then waits for tomorrow.,Gửi ngay tin nhắn của ngày hôm nay. Tin nhắn hàng ngày sau đó sẽ chờ đến ngày mai.
 Sent to %1$d/%2$d chats. The rest still need a message.,Đã gửi tới %1$d/%2$d đoạn chat. Các đoạn chat còn lại vẫn cần gửi tin nhắn.
@@ -2027,7 +2027,7 @@ Sticker destination,Thư mục lưu nhãn dán
 Sticker saved to %1$s,Đã lưu nhãn dán vào %1$s
 "With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.","Khi đổi SIM, TikTok có thể liên tục hiện lại các video bạn đã xem. Bật mục này để ngăn điều đó. Tìm kiếm nhãn dán và các phần còn lại của TikTok vẫn sẽ thấy SIM ở trên, trong khi mục Dành cho bạn sẽ yêu cầu các video theo quốc gia và nhà mạng trên SIM thực của điện thoại. Địa chỉ IP và lịch sử tài khoản vẫn được tính."
 Use the preset for TikTok's servers,Dùng cấu hình sẵn cho máy chủ TikTok
-"TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.","Máy chủ TikTok chọn TikTok của quốc gia nào cho bạn dựa trên SIM mà chúng được báo. Hushfeed báo cho chúng SIM thực của bạn để hình ảnh tải được ở nơi bạn đang ở, trừ ở những quốc gia mà TikTok bị chặn hoặc bị hạn chế. Bật mục này nếu khu vực của bạn không đổi hoặc bạn không đăng bài được. Khi đó, không có VPN thì hình ảnh có thể không tải được."
+"TikTok's servers pick which country's TikTok you get by the SIM they're told about. AWTMODS tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.","Máy chủ TikTok chọn TikTok của quốc gia nào cho bạn dựa trên SIM mà chúng được báo. AWTMODS báo cho chúng SIM thực của bạn để hình ảnh tải được ở nơi bạn đang ở, trừ ở những quốc gia mà TikTok bị chặn hoặc bị hạn chế. Bật mục này nếu khu vực của bạn không đổi hoặc bạn không đăng bài được. Khi đó, không có VPN thì hình ảnh có thể không tải được."
 "Stickers can't be saved to the folder in that file, so your sticker folder was kept","Không thể lưu nhãn dán vào thư mục trong tệp đó, do đó thư mục nhãn dán của bạn được giữ nguyên"
 Stickers: %1$s,Nhãn dán: %1$s
 Still here. Nothing is waiting.,Vẫn ở đây. Không có tác vụ nào đang chờ.
@@ -2078,7 +2078,7 @@ Stops TikTok from reading your phone's motion and compass sensors. Apps can use 
 "Stops websites you open from inside TikTok from reaching back into the app. TikTok's own pages, such as Activity center, Watch history, shop checkout and CAPTCHA, keep working.","Ngăn các trang web bạn mở từ bên trong TikTok truy cập ngược lại vào ứng dụng. Các trang riêng của TikTok như Trung tâm hoạt động, Lịch sử xem, Thanh toán shop và CAPTCHA vẫn hoạt động bình thường."
 Storage almost full. Recording saved to %1$s,Bộ nhớ gần đầy. Đã lưu bản ghi vào %1$s
 Store TikTok thinks it came from,Cửa hàng ứng dụng mà TikTok nhận diện nguồn nguồn cài đặt
-"Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Adrmodtt.","Lưu chú thích, nhà sáng tạo, ngày đăng và liên kết trực tiếp vào bên trong tệp video để trình phát phương tiện có thể đọc được. Áp dụng cho các lượt lưu do Adrmodtt thực hiện."
+"Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by AWTMODS.","Lưu chú thích, nhà sáng tạo, ngày đăng và liên kết trực tiếp vào bên trong tệp video để trình phát phương tiện có thể đọc được. Áp dụng cho các lượt lưu do AWTMODS thực hiện."
 Stories,Tin (Stories)
 Story,Tin (Story)
 Story position,Vị trí tin (story)
@@ -2099,7 +2099,7 @@ Swiping a message sideways no longer starts a reply to it. Taps and long presses
 "Swiping right on the For You feed no longer opens TikTok's side menu, with Your orders, TikTok Minis and more.","Vuốt sang phải trên bảng tin Dành cho bạn sẽ không còn mở menu bên của TikTok (chứa các mục Đơn hàng của bạn, TikTok Minis, v.v.)."
 System,Hệ thống
 Tag saved videos with their details,Gắn nhãn thông tin chi tiết vào video đã lưu
-"Take Adrmodtt out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Adrmodtt settings is on. If neither press can open them, the row stays.","Gỡ mục Adrmodtt khỏi phần Cài đặt và quyền riêng tư của TikTok. Để mở các cài đặt này, hãy nhấn giữ chữ Dành cho bạn ở đầu bảng tin hoặc nhấn giữ nút Trang chủ (Home) nếu đã bật tính năng Nhấn giữ nút Trang chủ để vào cài đặt Adrmodtt. Nếu cả hai cách đều không mở được, mục này vẫn hiển thị."
+"Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for AWTMODS settings is on. If neither press can open them, the row stays.","Gỡ mục AWTMODS khỏi phần Cài đặt và quyền riêng tư của TikTok. Để mở các cài đặt này, hãy nhấn giữ chữ Dành cho bạn ở đầu bảng tin hoặc nhấn giữ nút Trang chủ (Home) nếu đã bật tính năng Nhấn giữ nút Trang chủ để vào cài đặt AWTMODS. Nếu cả hai cách đều không mở được, mục này vẫn hiển thị."
 "Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.","Gỡ thanh Thêm bình luận khỏi các video mở từ trang cá nhân, hashtag, âm thanh hoặc tìm kiếm để video lấp đầy màn hình xuống tận đáy. Nút bình luận ở bên phải vẫn mở phần bình luận bình thường."
 "Take the pulsing LIVE ring off profile pictures on the feed, in comments and on profiles. Tapping the picture of a creator who's live opens their profile instead of the LIVE.","Gỡ vòng viền LIVE nhấp nháy khỏi ảnh đại diện trên bảng tin, trong bình luận và trên trang cá nhân. Chạm vào ảnh đại diện của nhà sáng tạo đang phát trực tiếp sẽ mở trang cá nhân của họ thay vì tham gia buổi LIVE."
 Remove rings on the feed,Xóa vòng viền trên bảng tin
@@ -2124,19 +2124,19 @@ Tap the feed Follow button twice within %1$d seconds.,Chạm vào nút Theo dõi
 Tap the like heart twice within %1$d seconds. Removing a like stays immediate.,Chạm 2 lần vào biểu tượng thả tim trong %1$d giây. Việc bỏ thích vẫn có hiệu lực ngay lập tức.
 Tap to start the feed,Chạm để bắt đầu phát bảng tin
 "Tap to start, then scroll until the feed problem shows up and come back here to save it. The file has no captions or names, and videos and creators appear only as short codes. Read it before you share it.","Chạm để bắt đầu, sau đó cuộn đến khi sự cố bảng tin xuất hiện rồi quay lại đây để lưu. Tệp không chứa chú thích hay tên thật, video và nhà sáng tạo chỉ hiển thị dưới dạng mã ngắn. Hãy đọc kỹ trước khi chia sẻ."
-"Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.","Chạm, sau đó chuyển đến màn hình có nội dung bạn muốn ẩn. Sau %1$d giây, Hushfeed sẽ ghi lại cấu trúc màn hình đó (không chứa văn bản) để phục vụ báo cáo chẩn đoán."
+"Tap, then go to the screen with what you want hidden. After %1$d seconds AWTMODS records how that screen is built, without any of its text, for the diagnostic report.","Chạm, sau đó chuyển đến màn hình có nội dung bạn muốn ẩn. Sau %1$d giây, AWTMODS sẽ ghi lại cấu trúc màn hình đó (không chứa văn bản) để phục vụ báo cáo chẩn đoán."
 Tapping a sticker someone sent you in a chat opens a box with Save media. Holding one of TikTok's own stickers in a chat puts Save media in its menu too. Turn this off to skip both.,"Chạm vào nhãn dán người khác gửi trong đoạn chat sẽ mở ra hộp có tùy chọn ""Lưu phương tiện"". Nhấn giữ một nhãn dán của chính TikTok trong đoạn chat cũng thêm ""Lưu phương tiện"" vào menu của nó. Tắt tính năng này để bỏ qua cả hai."
 Tapping more under a video opens its comments with the whole caption at the top instead of spreading the caption over the video. A tap on the caption itself does the same. Photo posts keep TikTok's own page for this.,"Chạm vào ""Xem thêm"" bên dưới video sẽ mở phần bình luận với toàn bộ chú thích hiển thị ở trên cùng thay vì đè lên video. Chạm trực tiếp vào chú thích cũng có tác dụng tương tự. Bài đăng ảnh vẫn giữ nguyên trang mặc định của TikTok cho tính năng này."
 Technical details,Chi tiết kỹ thuật
 "Technical details, %1$s","Chi tiết kỹ thuật, %1$s"
 Text sticker words,Từ ngữ trong nhãn dán chữ
 That JSON file doesn't contain the supported TikTok watch history.,Tệp JSON đó không chứa lịch sử xem TikTok được hỗ trợ.
-That backup was written by a newer Adrmodtt than this one. Nothing was altered.,Bản sao lưu đó được tạo bởi phiên bản Adrmodtt mới hơn phiên bản này. Không có thay đổi nào được thực hiện.
+That backup was written by a newer AWTMODS than this one. Nothing was altered.,Bản sao lưu đó được tạo bởi phiên bản AWTMODS mới hơn phiên bản này. Không có thay đổi nào được thực hiện.
 That creator is already in the list,Nhà sáng tạo đó đã có trong danh sách
 "That creator pattern could stall the feed, so it wasn't added: %1$s",Mẫu nhà sáng tạo đó có thể làm gián đoạn bảng tin nên chưa được thêm: %1$s
 "That creator pattern is too long, so it wasn't added: %1$s",Mẫu nhà sáng tạo đó quá dài nên chưa được thêm: %1$s
 That file has more than %1$s watch-history entries.,Tệp đó chứa hơn %1$s mục lịch sử xem.
-That file is larger than %1$s MB. Choose a seen-history file saved by Adrmodtt.,Tệp đó lớn hơn %1$s MB. Vui lòng chọn tệp lịch sử đã xem do Adrmodtt lưu.
+That file is larger than %1$s MB. Choose a seen-history file saved by AWTMODS.,Tệp đó lớn hơn %1$s MB. Vui lòng chọn tệp lịch sử đã xem do AWTMODS lưu.
 That file is larger than %1$s MB. Choose a smaller font file.,Tệp đó lớn hơn %1$s MB. Vui lòng chọn tệp phông chữ nhỏ hơn.
 That file is larger than %1$s MB. Choose a smaller watch-history export.,Tệp đó lớn hơn %1$s MB. Vui lòng chọn bản xuất lịch sử xem nhỏ hơn.
 That file is too large to be a settings backup. Nothing was altered.,Tệp đó quá lớn để làm bản sao lưu cài đặt. Không có thay đổi nào được thực hiện.
@@ -2144,14 +2144,14 @@ That file isn't a font Android can use. Choose a .ttf or .otf file.,Tệp đó k
 "That file isn't a loaded-values export, or it's larger than the Lab accepts",Tệp đó không phải bản xuất giá trị đã tải hoặc kích thước lớn hơn mức Lab hỗ trợ
 "That file isn't readable text, so it may have been damaged in transit. Nothing was altered.","Tệp đó không chứa văn bản đọc được, có thể đã bị lỗi trong quá trình truyền tải. Không có thay đổi nào được thực hiện."
 That file lists more than %1$s videos. Nothing was restored.,Tệp đó liệt kê hơn %1$s video. Không có dữ liệu nào được khôi phục.
-"That file was saved by a newer Adrmodtt. Update Adrmodtt, then try again.",Tệp đó được lưu bởi phiên bản Adrmodtt mới hơn. Hãy cập nhật Adrmodtt rồi thử lại.
+"That file was saved by a newer AWTMODS. Update AWTMODS, then try again.",Tệp đó được lưu bởi phiên bản AWTMODS mới hơn. Hãy cập nhật AWTMODS rồi thử lại.
 "That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.","Tên thư mục chứa ký tự Android không cho phép. Vui lòng sử dụng chữ cái, chữ số, khoảng trắng hoặc dấu gạch ngang."
 That is %1$d minutes today,Thời gian hôm nay là %1$d phút
 That is %1$d videos today,Số lượng hôm nay là %1$d video
 That is one minute today,Thời gian hôm nay là 1 phút
 That is one video today,Số lượng hôm nay là 1 video
-That isn't a Adrmodtt settings backup. Nothing was altered.,Đó không phải tệp sao lưu cài đặt của Adrmodtt. Không có thay đổi nào được thực hiện.
-"That isn't a seen-history file saved by Adrmodtt. For TikTok's own data export, use Import watch history.","Đó không phải tệp lịch sử đã xem do Adrmodtt lưu. Đối với bản xuất dữ liệu của TikTok, hãy dùng tính năng Nhập lịch sử xem."
+That isn't a AWTMODS settings backup. Nothing was altered.,Đó không phải tệp sao lưu cài đặt của AWTMODS. Không có thay đổi nào được thực hiện.
+"That isn't a seen-history file saved by AWTMODS. For TikTok's own data export, use Import watch history.","Đó không phải tệp lịch sử đã xem do AWTMODS lưu. Đối với bản xuất dữ liệu của TikTok, hãy dùng tính năng Nhập lịch sử xem."
 "That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.","Đó không phải tên gói ứng dụng hợp lệ. Hãy thử dạng như com.example.downloader, hoặc để trống để tiếp tục lưu trong TikTok."
 That list has too many entries. Keep it to %1$s or fewer.,Danh sách đó có quá nhiều mục. Vui lòng giữ tối đa %1$s mục.
 That list is too large. Keep it to %1$s KB or less.,Danh sách đó quá lớn. Vui lòng giữ dung lượng tối đa %1$s KB.
@@ -2159,13 +2159,13 @@ That loosens the budget. It waits until %1$s.,Thao tác này làm nới lỏng n
 That loosens the lock. It waits until %1$s.,Thao tác này làm nới lỏng khóa. Nó sẽ có hiệu lực từ %1$s.
 That preset isn't recognized. Choose another.,Cấu hình đó không hợp lệ. Hãy chọn cấu hình khác.
 That seen-history file is damaged or was edited. Nothing was restored.,Tệp lịch sử đã xem đó bị hỏng hoặc đã bị chỉnh sửa. Không có dữ liệu nào được khôi phục.
-That settings backup contains a feed rule list larger than Adrmodtt accepts. Nothing was altered.,Bản sao lưu cài đặt đó chứa danh sách quy tắc bảng tin vượt quá dung lượng Adrmodtt cho phép. Không có thay đổi nào được thực hiện.
-That settings backup holds a value Adrmodtt can't read. Nothing was altered.,Bản sao lưu cài đặt đó chứa giá trị Adrmodtt không thể đọc được. Không có thay đổi nào được thực hiện.
+That settings backup contains a feed rule list larger than AWTMODS accepts. Nothing was altered.,Bản sao lưu cài đặt đó chứa danh sách quy tắc bảng tin vượt quá dung lượng AWTMODS cho phép. Không có thay đổi nào được thực hiện.
+That settings backup holds a value AWTMODS can't read. Nothing was altered.,Bản sao lưu cài đặt đó chứa giá trị AWTMODS không thể đọc được. Không có thay đổi nào được thực hiện.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.,Bản sao lưu cài đặt đó chứa nhiều quy tắc Feature Gate Lab hơn mức Lab cho phép. Không có thay đổi nào được thực hiện.
 That settings backup is damaged or only partly downloaded. Nothing was altered.,Bản sao lưu cài đặt đó bị hỏng hoặc chỉ mới tải xuống một phần. Không có thay đổi nào được thực hiện.
 "That settings backup is incomplete, so it may have been cut short. Nothing was altered.","Bản sao lưu cài đặt đó không hoàn chỉnh, có thể đã bị cắt ngắn. Không có thay đổi nào được thực hiện."
 That settings change didn't go through. Nothing was altered.,Thay đổi cài đặt đó chưa được áp dụng. Không có thay đổi nào được thực hiện.
-That sticker is in a format Adrmodtt can't read,Nhãn dán đó ở định dạng Adrmodtt không thể đọc được
+That sticker is in a format AWTMODS can't read,Nhãn dán đó ở định dạng AWTMODS không thể đọc được
 That watch-history file is damaged. Nothing was imported.,Tệp lịch sử xem đó bị hỏng. Không có dữ liệu nào được nhập.
 The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.,Hàng Hoạt động ghi nhận lượt thích và bình luận trên bài đăng của bạn sẽ bị gỡ khỏi Hộp thư đến. Thông báo về chúng vẫn được gửi đến.
 The Archive row leaves the Inbox. Archived chats are kept.,Hàng Lưu trữ sẽ bị gỡ khỏi Hộp thư đến. Các cuộc trò chuyện đã lưu trữ vẫn được giữ nguyên.
@@ -2176,7 +2176,7 @@ The Lab couldn't open. Go back and open it again.,Không thể mở Lab. Vui lò
 The Message requests row leaves the Inbox. Requests keep arriving and wait there until you turn this off.,Hàng Yêu cầu tin nhắn sẽ bị gỡ khỏi Hộp thư đến. Các yêu cầu vẫn tiếp tục đến và chờ ở đó cho đến khi bạn tắt tùy chọn này.
 The New followers row leaves the top of the Inbox. The accounts still follow you.,Hàng Người theo dõi mới sẽ bị gỡ khỏi đầu Hộp thư đến. Các tài khoản đó vẫn tiếp tục theo dõi bạn.
 The Tako assistant's conversation leaves the Inbox list. The Tako bubble on the feed has its own switch under Feed tabs.,Cuộc trò chuyện với trợ lý Tako sẽ bị gỡ khỏi danh sách Hộp thư đến. Bong bóng Tako trên bảng tin có công tắc riêng trong mục Thẻ bảng tin.
-"The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Adrmodtt settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.","Nút Dịch bình luận trong phòng LIVE cần có SIM Nhật Bản. Hãy bật Ghi đè chi tiết SIM trong cài đặt Adrmodtt > Khu vực, đặt cấu hình quốc gia SIM thành Japan, NTT DOCOMO (44010), sau đó khởi động lại TikTok."
+"The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.","Nút Dịch bình luận trong phòng LIVE cần có SIM Nhật Bản. Hãy bật Ghi đè chi tiết SIM trong cài đặt AWTMODS > Khu vực, đặt cấu hình quốc gia SIM thành Japan, NTT DOCOMO (44010), sau đó khởi động lại TikTok."
 The accounts TikTok suggests you follow no longer take up rows in the Inbox.,Các tài khoản mà TikTok đề xuất bạn theo dõi không còn chiếm các hàng trong Hộp thư đến.
 The accounts TikTok suggests you follow no longer take up rows in the Inbox. An empty Following tab no longer shows Trending creators either.,Các tài khoản mà TikTok đề xuất bạn theo dõi không còn chiếm các hàng trong Hộp thư đến. Mục Đang theo dõi trống cũng không còn hiện các nhà sáng tạo thịnh hành nữa.
 The activity status control leaves the Inbox header. Whether others see you as active is unchanged.,Bộ điều khiển trạng thái hoạt động sẽ bị gỡ khỏi phần đầu Hộp thư đến. Trạng thái hiển thị hoạt động của bạn với người khác không thay đổi.
@@ -2201,7 +2201,7 @@ The feed is open again,Bảng tin đã mở trở lại
 The feed stops when this video ends.,Bảng tin sẽ dừng khi video này kết thúc.
 "The feed waits for one tap before it starts playing again when you come back to the app. Messages, profiles and search are still one tap away.","Bảng tin sẽ chờ một lần chạm trước khi tự động phát lại khi bạn quay lại ứng dụng. Tin nhắn, trang cá nhân và tìm kiếm vẫn sẵn sàng truy cập chỉ với một chạm."
 "The file app still has the last file. Try again once it lets go, or restart TikTok.","Ứng dụng quản lý tệp vẫn đang giữ tệp gần nhất. Vui lòng thử lại sau khi ứng dụng đó giải phóng tệp, hoặc khởi động lại TikTok."
-The file adrmodtt-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Adrmodtt back on.,Không thể xóa tệp adrmodtt-safe-mode. Hãy xóa tệp này khỏi thư mục của TikTok trong Android/data để bật lại Adrmodtt.
+The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on.,Không thể xóa tệp hushfeed-safe-mode. Hãy xóa tệp này khỏi thư mục của TikTok trong Android/data để bật lại AWTMODS.
 The frame couldn't be read. Try again.,Không thể đọc khung hình này. Vui lòng thử lại.
 The frame couldn't be saved. Try again.,Không thể lưu khung hình này. Vui lòng thử lại.
 "The hour both budgets reset, on a 24 hour clock. The default is 4 in the morning, so a late night still counts as the same day.","Thời điểm đặt lại cả hai ngân sách, sử dụng định dạng 24 giờ. Mặc định là 4 giờ sáng, do đó thời gian thức khuya vẫn tính vào cùng một ngày."
@@ -2262,7 +2262,7 @@ This configuration has no fields that can be copied and changed safely on this b
 This file has no loaded values in it,Tệp này không chứa giá trị đã tải nào
 This file isn't a loaded-values export,Tệp này không phải là bản xuất giá trị đã tải
 This gate type isn't supported,Loại cổng này không được hỗ trợ
-"This key isn't in Adrmodtt's list, so its type can't be checked. Reset the override.",Khóa này không nằm trong danh sách của Adrmodtt nên không thể kiểm tra kiểu dữ liệu. Vui lòng đặt lại ghi đè.
+"This key isn't in AWTMODS's list, so its type can't be checked. Reset the override.",Khóa này không nằm trong danh sách của AWTMODS nên không thể kiểm tra kiểu dữ liệu. Vui lòng đặt lại ghi đè.
 "This key touches account safety. Forcing it can change login, region, payment or security checks.","Khóa này đụng chạm đến an toàn tài khoản. Ép buộc nó có thể thay đổi các kiểm tra về đăng nhập, khu vực, thanh toán hoặc bảo mật."
 "This line opens a rule and doesn't finish it: %1$s. Write two phrases as ""a"" & ""b"" for both, or ""a"" !& ""b"" for the first without the second.","Dòng này mở đầu một quy tắc nhưng chưa kết thúc: %1$s. Hãy viết hai cụm từ dạng “a” & “b” nếu cần cả hai, hoặc “a” !& “b” nếu cần cụm thứ nhất mà không có cụm thứ hai."
 This list is too long to preview here. Saving still follows the usual limit.,Danh sách này quá dài để xem trước tại đây. Việc lưu vẫn tuân theo giới hạn thông thường.
@@ -2289,7 +2289,7 @@ TikTok can't lock without a phone screen lock,TikTok không khóa được nếu
 Screen lock didn't open. Tap Unlock to try again.,Không mở được khóa màn hình. Chạm Mở khóa để thử lại.
 "TikTok checks how it was signed and installed. This answers those checks the way the Play Store version would. Try it if follows or likes undo themselves after a refresh. It may not help, since TikTok has other checks.",TikTok kiểm tra cách ứng dụng được ký chữ ký số và cài đặt. Tùy chọn này phản hồi các kiểm tra đó theo cách của bản Play Store. Hãy thử nếu các lượt theo dõi hoặc thích tự động hủy sau khi làm mới. Tùy chọn có thể không hiệu quả nếu TikTok dùng các biện pháp kiểm tra khác.
 TikTok closed during these saves,TikTok đã đóng trong quá trình lưu
-"TikTok closed three times within a minute of starting, so Adrmodtt paused itself. Your settings stay as they are.","TikTok đã đóng 3 lần trong vòng một phút kể từ khi khởi động, do đó Adrmodtt đã tự động tạm dừng. Cài đặt của bạn vẫn được giữ nguyên."
+"TikTok closed three times within a minute of starting, so AWTMODS paused itself. Your settings stay as they are.","TikTok đã đóng 3 lần trong vòng một phút kể từ khi khởi động, do đó AWTMODS đã tự động tạm dừng. Cài đặt của bạn vẫn được giữ nguyên."
 TikTok closed. What was recorded is saved to %1$s,TikTok đã đóng. Nội dung đã ghi hình được lưu vào %1$s
 TikTok closes at %1$s,TikTok đóng lúc %1$s
 TikTok default,TikTok mặc định
@@ -2367,7 +2367,7 @@ Try a different word or clear the search.,Hãy thử từ khóa khác hoặc xó
 Try a different word or clear the search. Switches from patches you didn't tick in Morphe Manager aren't listed.,Hãy thử từ khóa khác hoặc xóa tìm kiếm. Các công tắc từ các bản vá bạn chưa chọn trong Morphe Manager sẽ không được liệt kê.
 "Try again, or go back to TikTok.",Thử lại hoặc quay lại TikTok.
 Turn Clear display on or off,Bật hoặc tắt xóa hiển thị
-Turn Adrmodtt back on,Bật lại Adrmodtt
+Turn AWTMODS back on,Bật lại AWTMODS
 Turn off double tap to react,Tắt chạm đúp để thả cảm xúc
 Turn off haptics,Tắt phản hồi rung
 Turn off push notifications,Tắt thông báo đẩy
@@ -2473,7 +2473,7 @@ Views range,Khoảng lượt xem
 Visual search,Tìm kiếm hình ảnh (Visual search)
 Volume,Âm lượng
 Wait a day to loosen the budget,Chờ một ngày để nới lỏng ngân sách
-"Wait a day to loosen the budget is on, so Adrmodtt stays on","Tính năng chờ một ngày để nới lỏng ngân sách đang bật, do đó Adrmodtt tiếp tục hoạt động"
+"Wait a day to loosen the budget is on, so AWTMODS stays on","Tính năng chờ một ngày để nới lỏng ngân sách đang bật, do đó AWTMODS tiếp tục hoạt động"
 Wait before hiding the controls.,Thời gian chờ trước khi ẩn các điều khiển.
 Wait for loading to finish,Đợi quá trình tải hoàn tất
 Waiting for Wi-Fi,Đang chờ kết nối Wi-Fi
@@ -2489,7 +2489,7 @@ What gets sent each day.,Dữ liệu được gửi đi mỗi ngày.
 Send a spark instead,Gửi tia lửa thay thế
 "Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.","Gửi tia lửa của chính TikTok, giống nút chuỗi trong cuộc trò chuyện, thay cho tin nhắn."
 What's new,Có gì mới
-"When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Adrmodtt opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.","Khi tính năng Sao chép liên kết trả về liên kết rút gọn dạng vt.tiktok.com hoặc vm.tiktok.com, Adrmodtt sẽ tự động mở ngầm một lần để tìm liên kết video đầy đủ và sao chép liên kết đó thay thế. TikTok sẽ ghi nhận lượt truy cập này và kết nối trực tiếp ngay cả khi đang bật proxy. Các liên kết bạn gửi sang ứng dụng khác được giữ nguyên bản gốc."
+"When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, AWTMODS opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.","Khi tính năng Sao chép liên kết trả về liên kết rút gọn dạng vt.tiktok.com hoặc vm.tiktok.com, AWTMODS sẽ tự động mở ngầm một lần để tìm liên kết video đầy đủ và sao chép liên kết đó thay thế. TikTok sẽ ghi nhận lượt truy cập này và kết nối trực tiếp ngay cả khi đang bật proxy. Các liên kết bạn gửi sang ứng dụng khác được giữ nguyên bản gốc."
 "When TikTok is in dark mode, the list of collections you get by holding the Favorites button is dark too instead of white.","Khi TikTok ở chế độ tối, danh sách bộ sưu tập mở ra khi nhấn giữ nút Mục yêu thích cũng hiển thị màu tối thay vì màu trắng."
 Search in Add to collection,Tìm trong Thêm vào bộ sưu tập
 Adds a search field at the top of the Add to collection sheet. It shows the collections whose name has any word you type.,Thêm ô tìm kiếm ở đầu bảng Thêm vào bộ sưu tập. Ô này hiện các bộ sưu tập có tên chứa bất kỳ từ nào bạn gõ.
@@ -2507,7 +2507,7 @@ When to send,Thời điểm gửi
 "When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.","Khi bạn mở TikTok từ biểu tượng ứng dụng, video đầu tiên trên bảng tin sẽ chờ một lần chạm trước khi bắt đầu phát. Các liên kết, thông báo hoặc lối tắt mở ứng dụng hoạt động bình thường như cũ."
 Where the time goes,Vị trí hiển thị thời gian
 "While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.","Khi chế độ Hiển thị rõ ràng đang bật, ẩn thêm thanh tiến trình, nút đóng, nút tạm dừng và nút tốc độ ở phía dưới. Bạn vẫn có thể kéo dọc theo mép dưới để tua video. Để thoát chế độ này, hãy nhấn giữ video rồi chạm vào Khôi phục hiển thị hoặc dùng cử chỉ chụm hai ngón tay trên màn hình."
-"While diagnostic logging is on, a message names the part of Adrmodtt that failed. Off keeps failures in the report only.","Khi bật ghi nhật ký chẩn đoán, một thông báo sẽ chỉ định phần nào của Adrmodtt gặp lỗi. Khi tắt, lỗi sẽ chỉ được ghi lại trong báo cáo."
+"While diagnostic logging is on, a message names the part of AWTMODS that failed. Off keeps failures in the report only.","Khi bật ghi nhật ký chẩn đoán, một thông báo sẽ chỉ định phần nào của AWTMODS gặp lỗi. Khi tắt, lỗi sẽ chỉ được ghi lại trong báo cáo."
 Who to message,Gửi tin nhắn cho ai
 Window width needed to enable the layout. Restart TikTok to apply this.,Chiều rộng cửa sổ cần thiết để bật bố cục này. Khởi động lại TikTok để áp dụng.
 "With TikTok in dark mode, a LIVE room still opens its share menu, fan club and other panels in light colors. This opens them dark.","Khi TikTok ở chế độ tối, phòng LIVE vẫn mở menu chia sẻ, câu lạc bộ người hâm mộ và các bảng khác bằng giao diện sáng màu. Tùy chọn này sẽ hiển thị chúng ở chế độ tối."
@@ -2547,13 +2547,13 @@ That file made the save button send links to %1$s,Tệp đó khiến nút lưu g
 "Your operator's numeric code, like 310260.","Mã số nhà mạng của bạn, ví dụ 310260."
 Your seen history changed before the import finished. Choose the file again.,Lịch sử đã xem của bạn đã thay đổi trước khi quá trình nhập hoàn tất. Vui lòng chọn lại tệp.
 Your settings,Cài đặt của bạn
-"Zero means no limit. Counts the videos Adrmodtt advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",Số 0 nghĩa là không giới hạn. Đếm số video mà Adrmodtt đã tự động chuyển qua hộ bạn (không tính các video bạn tự vuốt) và tính lại từ đầu khi bảng tin được xây dựng lại hoặc khi bạn thay đổi con số này.
+"Zero means no limit. Counts the videos AWTMODS advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",Số 0 nghĩa là không giới hạn. Đếm số video mà AWTMODS đã tự động chuyển qua hộ bạn (không tính các video bạn tự vuốt) và tính lại từ đầu khi bảng tin được xây dựng lại hoặc khi bạn thay đổi con số này.
 "Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.","Số 0 nghĩa là lối thoát khỏi thời gian tạm dừng luôn khả dụng. Bất kỳ số nào khác quy định số lần tính năng này hoạt động mỗi ngày. Khi dùng hết số lần, trạng thái tạm dừng sẽ duy trì đến hết ngày. Tùy chọn này bị bỏ qua khi ngân sách đang bị khóa (tính năng khóa sẽ vô hiệu hóa lối thoát)."
 "Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.","Số 0 hiển thị thông báo và để yên bảng tin. Bất kỳ giá trị nào khác sẽ che phủ bảng tin trong từng đó phút ngay khi đạt đến giới hạn ngân sách. Tin nhắn, trang cá nhân và tìm kiếm vẫn hoạt động bình thường và không có video nào trong bảng tin bị loại bỏ."
 "Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.","Số 0 để tắt tính năng này. Nhắc nhở ngắn gọn sau từng đó phút xem và tiếp tục nhắc lại sau khoảng thời gian tương tự. Thời gian sử dụng tin nhắn, trang cá nhân hoặc tìm kiếm không được tính, và không có thông báo nào hiển thị khi bảng tin đang tạm dừng."
 "Zero switches this off. After that many minutes with no touch on the screen, the video stops and TikTok goes to the background, for when you fall asleep watching. Any touch starts the wait over.","Số 0 để tắt tính năng này. Sau khoảng thời gian không có bất kỳ thao tác chạm nào trên màn hình, video sẽ dừng lại và TikTok chuyển chạy ngầm, rất hữu ích khi bạn ngủ quên lúc xem video. Mọi thao tác chạm sẽ tính lại thời gian chờ từ đầu."
 "Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.","Số 0 để tắt tính năng này. Đếm số phút trình phát hoạt động trong bảng tin. Thời gian sử dụng tin nhắn, trang cá nhân hoặc tìm kiếm không được tính."
-"Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Adrmodtt moved past for you.",Số 0 để tắt tính năng này. Đếm mọi video xuất hiện trên bảng tin và thông báo khi bạn đạt đến giới hạn. Tách biệt với giới hạn phiên tự động chuyển tiếp trong phần Phát lại (vốn chỉ đếm các video do Adrmodtt tự động chuyển qua).
+"Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos AWTMODS moved past for you.",Số 0 để tắt tính năng này. Đếm mọi video xuất hiện trên bảng tin và thông báo khi bạn đạt đến giới hạn. Tách biệt với giới hạn phiên tự động chuyển tiếp trong phần Phát lại (vốn chỉ đếm các video do AWTMODS tự động chuyển qua).
 autoplay auto play,tự động phát autoplay
 collapsed,Đã thu gọn
 debug debugging logs logging,gỡ lỗi gỡ lỗi nhật ký ghi nhật ký
@@ -2574,7 +2574,7 @@ Copy name,Sao chép tên
 Background play in the long-press menu,Phát nền trong menu nhấn giữ
 "Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.","Thêm mục phát nền của TikTok vào menu nhấn giữ để bạn chọn cho từng video, còn các video khác dừng như bình thường. Không có tác dụng khi Tiếp tục phát ở nền đang bật. Khởi động lại TikTok để áp dụng."
 "1, from Background play in the long-press menu","1, từ Phát nền trong menu nhấn giữ"
-"Background play in the long-press menu is on in Adrmodtt's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.","Phát nền trong menu nhấn giữ đang bật trong cài đặt Phát của Adrmodtt, do đó TikTok nhận giá trị 1 cho khóa này và ghi đè ở đây sẽ không có hiệu lực cho đến khi tắt công tắc đó."
+"Background play in the long-press menu is on in AWTMODS's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.","Phát nền trong menu nhấn giữ đang bật trong cài đặt Phát của AWTMODS, do đó TikTok nhận giá trị 1 cho khóa này và ghi đè ở đây sẽ không có hiệu lực cho đến khi tắt công tắc đó."
 Keep LIVEs from these creators,Giữ LIVE của các nhà sáng tạo này
 "With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.","Khi bật Ẩn video LIVE, LIVE của các nhà sáng tạo này vẫn được giữ lại khi TikTok gửi đến. Phân tách tên người dùng hoặc ID người dùng bằng dấu phẩy."
 "Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.","Không bắt buộc. Để trống nếu proxy không có mật khẩu. TikTok đăng nhập qua một trạm chuyển tiếp nhỏ trên điện thoại này, các ứng dụng khác trên máy có thể truy cập trạm đó khi TikTok đang mở."
@@ -2639,7 +2639,7 @@ Watch history cleared,Đã xóa lịch sử xem
 Couldn't open that video. Try again.,Không mở được video này. Hãy thử lại.
 Keep the next videos in full screen,Giữ các video tiếp theo ở chế độ toàn màn hình
 "Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.","Ở hầu hết các trang, chế độ toàn màn hình chỉ mở video của bạn nên không có gì để vuốt tiếp. Tùy chọn này mang theo các video sau đó."
-"Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Adrmodtt's settings stay.","Tắt cho đến khi bạn nhấn. Xóa dữ liệu TikTok một lần ở lần khởi động tiếp theo và cấp Android ID cùng ID quảng cáo mới, để TikTok thấy một điện thoại nó chưa gặp. Bạn sẽ bị đăng xuất và mất bản nháp. Cài đặt Adrmodtt vẫn còn."
+"Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. AWTMODS's settings stay.","Tắt cho đến khi bạn nhấn. Xóa dữ liệu TikTok một lần ở lần khởi động tiếp theo và cấp Android ID cùng ID quảng cáo mới, để TikTok thấy một điện thoại nó chưa gặp. Bạn sẽ bị đăng xuất và mất bản nháp. Cài đặt AWTMODS vẫn còn."
 "In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.","Đang dùng: TikTok thấy danh tính bạn tạo ở đây, và nó giữ nguyên ở mỗi lần khởi động. Nhấn để tạo cái khác, việc này lại xóa dữ liệu TikTok."
 Couldn't finish wiping TikTok's data. Tap to try again.,Không thể xóa xong dữ liệu TikTok. Nhấn để thử lại.
 Use this phone's own IDs,Dùng ID của chính điện thoại này
@@ -2671,7 +2671,7 @@ Your other feed tabs,Các thẻ bảng tin khác của bạn
 Hidden feed tabs in the Home menu,Thẻ bảng tin đã ẩn trong menu Trang chủ
 "Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.","Các thẻ bảng tin bạn đã tắt ở trên vẫn có trong menu Trang chủ, không có tên phía trên bảng tin. Vuốt giữa các bảng tin cũng đến được các thẻ đó. Khởi động lại TikTok để áp dụng."
 Show read receipts,Hiện trạng thái đã đọc
-Hushfeed settings,Cài đặt Hushfeed
+AWTMODS settings,Cài đặt AWTMODS
 Compact long-press menu everywhere,Menu nhấn giữ gọn ở mọi nơi
 "A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.","Nhấn giữ một video sẽ mở bảng chia sẻ nhỏ của TikTok cả ở Dành cho bạn, giống video của nhà sáng tạo. Nó được ưu tiên hơn hai công tắc menu đầy đủ ở trên. Cần đặt Nhấn giữ ở mặc định của TikTok."
 Hide streak pop-ups,Ẩn cửa sổ bật lên chuỗi
@@ -2793,7 +2793,7 @@ Hide On this day,Ẩn Ngày này năm xưa (On this day)
 "The On this day memory at the front of the stories tray goes, and the stories after it move into its place. Nothing is deleted.","Kỷ niệm On this day ở đầu khay chứa tin sẽ bị gỡ, các tin phía sau sẽ dồn lên thế chỗ. Không có gì bị xóa."
 Hide profile pictures in comments,Ẩn ảnh đại diện trong bình luận
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.,Ẩn ảnh bên cạnh mỗi bình luận và trả lời. Tên và bình luận sẽ dịch sang để lấp chỗ trống.
-Hide CAPTCHA popups in Adrmodtt skips these,Ẩn cửa sổ CAPTCHA trong Adrmodtt bỏ qua chúng
+Hide CAPTCHA popups in AWTMODS skips these,Ẩn cửa sổ CAPTCHA trong AWTMODS bỏ qua chúng
 LIVE feed countries,Quốc gia cho bảng tin LIVE
 "Separate country codes with commas, like BR, MX. Each page of the LIVE feed asks TikTok for rooms from one of them, taking turns. TikTok doesn't say which country a room is in, and your IP address and account still count, so rooms from elsewhere can still show up. This works without the switches above. Leave empty for TikTok's usual rooms.","Phân tách mã quốc gia bằng dấu phẩy, ví dụ BR, MX. Mỗi trang của bảng tin LIVE sẽ yêu cầu TikTok đưa phòng từ một trong các quốc gia đó, lần lượt từng nước. TikTok không cho biết phòng ở quốc gia nào, và địa chỉ IP cùng tài khoản của bạn vẫn có ảnh hưởng, nên phòng từ nơi khác vẫn có thể xuất hiện. Tùy chọn này hoạt động mà không cần các công tắc ở trên. Để trống để xem các phòng thông thường của TikTok."
 Jump to a date on Liked grids,Chuyển đến ngày trên lưới video đã thích
@@ -2819,9 +2819,9 @@ AMOLED dark mode,Chế độ tối AMOLED
 Dark mode,Chế độ tối
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.,Bật giao diện tối có sẵn trong TikTok Lite nhưng không bao giờ cho chọn. Khởi động lại TikTok Lite để thấy thay đổi.
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.","Tô chế độ tối bằng màu đã chọn khi vá, đen tuyền trừ khi chọn màu khác. Tắt đi để dùng các sắc xám tối của chính TikTok. Chế độ sáng không thay đổi. Khởi động lại TikTok để xem thay đổi."
-Check for Adrmodtt updates,Kiểm tra bản cập nhật Adrmodtt
-"Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a card when it is. The request carries your Adrmodtt version and nothing else.","Mỗi ngày một lần khi mở TikTok, hỏi GitHub xem đã có Adrmodtt mới hơn chưa và hiện một thẻ nếu có. Yêu cầu chỉ gửi kèm phiên bản Adrmodtt của bạn."
-Adrmodtt %1$s is out,Adrmodtt %1$s đã ra mắt
+Check for AWTMODS updates,Kiểm tra bản cập nhật AWTMODS
+"Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a card when it is. The request carries your AWTMODS version and nothing else.","Mỗi ngày một lần khi mở TikTok, hỏi GitHub xem đã có AWTMODS mới hơn chưa và hiện một thẻ nếu có. Yêu cầu chỉ gửi kèm phiên bản AWTMODS của bạn."
+AWTMODS %1$s is out,AWTMODS %1$s đã ra mắt
 "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.","Bạn đang dùng %1$s. Hãy cập nhật bản vá trong Morphe Manager, rồi vá lại TikTok."
 Update,Cập nhật
 Dismiss,Bỏ qua
@@ -3048,8 +3048,8 @@ Write the month as a word,Viết tháng bằng chữ
 "Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.","Hiển thị tên nhà sáng tạo, ngày, chú thích và dòng nhạc trên video ở mức này, và vẫn nhấn được. Ở 100 chúng theo Làm mờ điều khiển video. Ở 0 chúng bị ẩn."
 LIVE buttons in the long-press menu,Nút LIVE trong menu nhấn giữ
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.,Bỏ nút Ghi hình và Tự động chạm cùng con mắt của Chế độ ẩn danh khỏi video và đưa chúng vào menu hiện ra khi nhấn giữ giữa LIVE.
-Hushfeed menu in a LIVE's share panel,Menu Hushfeed trong bảng chia sẻ của LIVE
-"Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.","Thêm hàng Menu Hushfeed vào bảng mà nút chia sẻ của LIVE mở ra. Hàng này hiện menu của cửa sổ nhỏ trên phòng, để bạn đổi chất lượng, ghi hoặc chia sẻ mà không cần thoát toàn màn hình."
+AWTMODS menu in a LIVE's share panel,Menu AWTMODS trong bảng chia sẻ của LIVE
+"Adds a AWTMODS menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.","Thêm hàng Menu AWTMODS vào bảng mà nút chia sẻ của LIVE mở ra. Hàng này hiện menu của cửa sổ nhỏ trên phòng, để bạn đổi chất lượng, ghi hoặc chia sẻ mà không cần thoát toàn màn hình."
 Auto tap started,Đã bắt đầu tự động chạm
 Hide stories from accounts you don't follow,Ẩn tin từ tài khoản bạn không theo dõi
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.,Tin từ các tài khoản bạn không theo dõi sẽ rời khỏi khay chứa tin. Tin từ các tài khoản bạn theo dõi vẫn ở lại.
@@ -3157,7 +3157,7 @@ Jump to a date on Favorites grids,Chuyển đến ngày trên lưới Yêu thíc
 "Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.","Thêm một nút ở góc trên của lưới Yêu thích để bắt đầu danh sách video đã lưu từ năm hoặc tháng bạn chọn, nhờ đó video cũ hơn được tải mà không phải cuộn qua video mới hơn. Chọn Yêu thích mới nhất ở đó để quay lại."
 Newest saves,Yêu thích mới nhất
 Pick a built-in font,Chọn phông chữ có sẵn
-Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.,Chọn một trong %1$s phông chữ đi kèm Hushfeed. Mỗi phông được hiển thị theo kiểu riêng của nó.
+Pick one of %1$s fonts that come with AWTMODS. Each is shown in its own style.,Chọn một trong %1$s phông chữ đi kèm AWTMODS. Mỗi phông được hiển thị theo kiểu riêng của nó.
 Built-in fonts,Phông chữ có sẵn
 Delete,Xóa
 Delete your picked posts,Xóa bài đăng đã chọn của bạn
@@ -3169,7 +3169,7 @@ Swipe LIVEs in your Following row's order,Vuốt LIVE theo thứ tự hàng Đan
 Remember saved videos,Ghi nhớ video đã lưu
 "Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.","Lưu trên điện thoại này ảnh bìa, nhà sáng tạo, chú thích và ngày đăng của từng video trong mục Yêu thích của bạn khi lưới tải video đó. Nếu sau này video bị xóa hoặc chuyển sang riêng tư, ô của video sẽ hiện ảnh bìa và nhà sáng tạo đã lưu thay cho ô màu xám, và chạm vào sẽ hiện phần còn lại. Những video đã biến mất từ trước thì không thể khôi phục."
 Unavailable saved videos,Video đã lưu không còn khả dụng
-See the saved videos that went away after Hushfeed remembered them,Xem các video đã lưu đã biến mất sau khi Hushfeed ghi nhớ chúng
+See the saved videos that went away after AWTMODS remembered them,Xem các video đã lưu đã biến mất sau khi AWTMODS ghi nhớ chúng
 Saved videos that go away show up here,Video đã lưu bị biến mất sẽ hiện ở đây
 Unavailable saved videos cleared,Đã xóa video không khả dụng
 Unavailable saved video,Video đã lưu không khả dụng
@@ -3192,7 +3192,7 @@ Account facts in rounded bars,Thông tin tài khoản trong thanh bo tròn
 Hide lines in Account facts,Ẩn các dòng trong Thông tin tài khoản
 Pick what to leave off the Account facts sheet. The rest stays on it.,Chọn những gì cần bỏ khỏi cửa sổ Thông tin tài khoản. Phần còn lại vẫn giữ nguyên.
 Profile picture links,Liên kết ảnh đại diện
-Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.,Tất cả các dòng đều đang ẩn. Bỏ chọn vài ô trong Ẩn các dòng trong Thông tin tài khoản trong cài đặt Hushfeed.
+Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.,Tất cả các dòng đều đang ẩn. Bỏ chọn vài ô trong Ẩn các dòng trong Thông tin tài khoản trong cài đặt AWTMODS.
 Show the value before copying,Hiện giá trị trước khi sao chép
 "The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.","Các nút Sao chép tên, Sao chép tên người dùng, Sao chép ID người dùng và Sao chép ID video trên bảng chia sẻ sẽ mở một cửa sổ nhỏ có giá trị và nút Sao chép thay vì sao chép ngay. Thông tin tài khoản mở ở cuối màn hình với nút Sao chép trên mỗi dòng."
 Display name,Tên hiển thị
@@ -3229,9 +3229,9 @@ After the view count,Sau số lượt xem
 Above the view count,Phía trên số lượt xem
 Above the view count takes the video length along with the date.,Phía trên số lượt xem sẽ đưa cả độ dài video đi cùng ngày.
 Show notices at the top,Hiện thông báo ở phía trên
-"Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.","Đặt các thông báo của Hushfeed, như khi lưu xong hoặc nút Hoàn tác sau khi chặn, ngay dưới thanh trạng thái thay vì phía trên thanh thẻ. Vuốt thông báo sang trái hoặc phải để đóng."
+"Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.","Đặt các thông báo của AWTMODS, như khi lưu xong hoặc nút Hoàn tác sau khi chặn, ngay dưới thanh trạng thái thay vì phía trên thanh thẻ. Vuốt thông báo sang trái hoặc phải để đóng."
 Blur behind notices,Làm mờ phía sau thông báo
-Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,"Làm mờ video phía sau các thông báo của Hushfeed để chúng trông như kính mờ. Yêu cầu Android 12 trở lên. Khi không nằm trên video, thông báo vẫn giữ giao diện tối thông thường."
+Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,"Làm mờ video phía sau các thông báo của AWTMODS để chúng trông như kính mờ. Yêu cầu Android 12 trở lên. Khi không nằm trên video, thông báo vẫn giữ giao diện tối thông thường."
 Glass sheets and menus,Bảng và menu dạng kính
 "Use glass for sheets, long-press menus, message alerts and block warnings. Android 12 and up can blur the background. LIVE panels stay as they are.","Dùng hiệu ứng kính cho các bảng, menu nhấn giữ, thông báo tin nhắn và cảnh báo chặn. Android 12 trở lên có thể làm mờ nền. Các bảng LIVE vẫn giữ nguyên."
 Local edits on other profiles,Chỉnh sửa cục bộ trên hồ sơ khác
@@ -3294,7 +3294,7 @@ Keep out of the Inbox,Không cho vào Hộp thư đến
 Hold saves with,Giữ để lưu bằng
 Same as Download,Giống Tải xuống
 Your other app,Ứng dụng khác của bạn
-"Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.","Ứng dụng khác của bạn là ứng dụng đặt trong Gửi liên kết sang ứng dụng khác. Với Hushfeed, thao tác giữ vẫn lưu tại đây kể cả khi đã đặt ứng dụng đó. Với Ứng dụng khác của bạn, chỉ thao tác giữ gửi liên kết sang đó, mọi lần lưu khác vẫn lưu tại đây."
+"Your other app is the one set in Send links to another app. With AWTMODS, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.","Ứng dụng khác của bạn là ứng dụng đặt trong Gửi liên kết sang ứng dụng khác. Với AWTMODS, thao tác giữ vẫn lưu tại đây kể cả khi đã đặt ứng dụng đó. Với Ứng dụng khác của bạn, chỉ thao tác giữ gửi liên kết sang đó, mọi lần lưu khác vẫn lưu tại đây."
 Save sound,Lưu âm thanh
 Save sound button in the share sheet,Nút lưu âm thanh trong bảng chia sẻ
 "Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.","Thêm nút Lưu âm thanh cạnh nút Tải xuống khi bạn chia sẻ video, để bạn chỉ lưu âm thanh của video. Dùng định dạng được chọn trong Định dạng âm thanh, và trên Android 10 trở lên, tệp được lưu vào thư mục Nhạc (Music) dưới cùng tên thư mục với video của bạn."
@@ -3360,11 +3360,11 @@ Share in a LIVE's small window,Chia sẻ trong cửa sổ thu nhỏ của LIVE
 Share this LIVE,Chia sẻ LIVE này
 No LIVE found to share. Reopen the LIVE.,Không thấy LIVE để chia sẻ. Hãy mở lại LIVE.
 The small window's button opens,Nút trong cửa sổ thu nhỏ mở
-Hushfeed menu,Menu Hushfeed
-"Hushfeed menu, recording","Menu Hushfeed, đang ghi"
+AWTMODS menu,Menu AWTMODS
+"AWTMODS menu, recording","Menu AWTMODS, đang ghi"
 Your phone's share sheet,Bảng chia sẻ của điện thoại
-"Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.","Thêm một nút vào cửa sổ thu nhỏ của LIVE để mở menu Hushfeed hoặc bảng chia sẻ của điện thoại trong khi LIVE vẫn phát trong cửa sổ. Không có gì được gửi tới TikTok, nên vẫn dùng được khi bật Chế độ ẩn danh."
-"Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.","Menu Hushfeed đổi chất lượng phát, ghi hình, sao chép tên người dùng của chủ phòng, chia sẻ LIVE và đặt chất lượng ghi. Trên Android 14 trở lên, bảng chia sẻ cũng có Ghi hình."
+"Adds a button to a LIVE's small window that opens AWTMODS's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.","Thêm một nút vào cửa sổ thu nhỏ của LIVE để mở menu AWTMODS hoặc bảng chia sẻ của điện thoại trong khi LIVE vẫn phát trong cửa sổ. Không có gì được gửi tới TikTok, nên vẫn dùng được khi bật Chế độ ẩn danh."
+"AWTMODS's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.","Menu AWTMODS đổi chất lượng phát, ghi hình, sao chép tên người dùng của chủ phòng, chia sẻ LIVE và đặt chất lượng ghi. Trên Android 14 trở lên, bảng chia sẻ cũng có Ghi hình."
 Stream quality,Chất lượng phát
 Recording quality,Chất lượng ghi
 Switched to %1$s,Đã chuyển sang %1$s
@@ -3372,7 +3372,7 @@ Recording quality: %1$s,Chất lượng ghi: %1$s
 Couldn't change the quality. Reopen the LIVE.,Không đổi được chất lượng. Hãy mở lại LIVE.
 No LIVE found. Reopen the LIVE.,Không thấy LIVE. Hãy mở lại LIVE.
 Save video,Lưu video
-Hushfeed menu in the small window,Menu Hushfeed trong cửa sổ thu nhỏ
+AWTMODS menu in the small window,Menu AWTMODS trong cửa sổ thu nhỏ
 Custom,Tùy chỉnh
 Lynx text color,Màu chữ Lynx
 "The red words on TikTok's Lynx pages, like the suggested searches. As patched keeps the color picked while patching.","Các chữ đỏ trên các trang Lynx của TikTok, như các tìm kiếm gợi ý. Như khi vá giữ màu đã chọn khi vá."
@@ -3416,7 +3416,7 @@ Skipped one with no date,Đã bỏ qua 1 mục không có ngày
 Skipped %1$s with no date,Đã bỏ qua %1$s mục không có ngày
 The LIVE stayed at %1$s,LIVE vẫn ở %1$s
 Auto,Tự động
-"Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.","Đặt một nút vào cửa sổ thu nhỏ của video để mở menu Hushfeed với Lưu video, Sao chép tên người dùng và Chia sẻ. Video trước chuyển vào menu, và cả Video tiếp theo khi cửa sổ ở kích thước nhỏ nhất. Video vẫn tiếp tục phát trong cửa sổ."
+"Puts a button in a video's small window that opens AWTMODS's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.","Đặt một nút vào cửa sổ thu nhỏ của video để mở menu AWTMODS với Lưu video, Sao chép tên người dùng và Chia sẻ. Video trước chuyển vào menu, và cả Video tiếp theo khi cửa sổ ở kích thước nhỏ nhất. Video vẫn tiếp tục phát trong cửa sổ."
 Like color,Màu thích
 The heart on a video you liked and its animation. As patched keeps the color picked while patching.,Trái tim trên video bạn đã thích và hiệu ứng của nó. Như khi vá giữ màu đã chọn khi vá.
 Save color,Màu lưu
@@ -3436,7 +3436,7 @@ Moves Animated text's colors along the view counts on profile grids.,Làm màu c
 Hide Popular LIVE on the search page,Ẩn LIVE phổ biến trên trang tìm kiếm
 Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.,Ẩn danh sách LIVE phổ biến gồm các tài khoản đang phát trực tiếp trên trang tìm kiếm của TikTok trước khi bạn nhập. Lịch sử tìm kiếm của bạn được giữ lại.
 About your TikTok account,Về tài khoản TikTok của bạn
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.","Điều khoản của TikTok không cho phép các phiên bản ứng dụng đã bị thay đổi như bản này, nhưng đến nay chưa ai báo tài khoản bị cấm vì dùng Hushfeed. Các công tắc có dấu ! màu đỏ thay đổi những gì ứng dụng gửi cho ByteDance, công ty đứng sau TikTok, nên họ có thể thấy khi chúng đang bật. Hãy để chúng tắt nếu bạn muốn an toàn."
+"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using AWTMODS. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.","Điều khoản của TikTok không cho phép các phiên bản ứng dụng đã bị thay đổi như bản này, nhưng đến nay chưa ai báo tài khoản bị cấm vì dùng AWTMODS. Các công tắc có dấu ! màu đỏ thay đổi những gì ứng dụng gửi cho ByteDance, công ty đứng sau TikTok, nên họ có thể thấy khi chúng đang bật. Hãy để chúng tắt nếu bạn muốn an toàn."
 TikTok can see this.,TikTok có thể thấy điều này.
 Content,Nội dung
 Media and storage,Phương tiện và bộ nhớ
@@ -3444,7 +3444,7 @@ Look,Giao diện
 Colors and language,Màu sắc và ngôn ngữ
 "Theme, animated text and language","Chủ đề, chữ chuyển động và ngôn ngữ"
 Pause and diagnostics,Tạm dừng và chẩn đoán
-"Pause Hushfeed, logging, hook status and reports","Tạm dừng Hushfeed, nhật ký, trạng thái hook và báo cáo"
+"Pause AWTMODS, logging, hook status and reports","Tạm dừng AWTMODS, nhật ký, trạng thái hook và báo cáo"
 Show categories as a grid,Hiển thị danh mục dạng lưới
 Tap to apply changes,Nhấn để áp dụng thay đổi
 Reset to defaults,Đặt lại về mặc định
@@ -3454,7 +3454,7 @@ Export settings,Xuất cài đặt
 Import settings,Nhập cài đặt
 If your account gets suspended,Nếu tài khoản của bạn bị đình chỉ
 What to do,Cần làm gì
-"Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.","Mở thông báo cấm trong TikTok và nhấn Kháng nghị. Nếu thông báo không còn, hãy vào Cài đặt và quyền riêng tư, rồi Báo cáo sự cố, và yêu cầu xem xét lại. Hãy tạm dừng Hushfeed trong lúc chờ."
+"Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait.","Mở thông báo cấm trong TikTok và nhấn Kháng nghị. Nếu thông báo không còn, hãy vào Cài đặt và quyền riêng tư, rồi Báo cáo sự cố, và yêu cầu xem xét lại. Hãy tạm dừng AWTMODS trong lúc chờ."
 TikTok's help page for banned accounts,Trang trợ giúp của TikTok về tài khoản bị cấm
 Read the warning from the top of these settings again,Đọc lại cảnh báo ở đầu phần cài đặt này
 Schedule posts,Lên lịch bài đăng
@@ -3502,7 +3502,7 @@ A different time for each chat,Thời điểm riêng cho từng đoạn chat
 A different message for each chat,Tin nhắn riêng cho từng đoạn chat
 Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.,Mỗi ngày chọn một tin nhắn cho từng đoạn chat từ các dòng trong Tin nhắn. Viết mỗi tin nhắn trên một dòng riêng.
 Add built-in messages,Thêm tin nhắn có sẵn
-Adds a few short emoji messages that come with Hushfeed to the ones it picks from.,Thêm vài tin nhắn emoji ngắn đi kèm Hushfeed vào danh sách để chọn.
+Adds a few short emoji messages that come with AWTMODS to the ones it picks from.,Thêm vài tin nhắn emoji ngắn đi kèm AWTMODS vào danh sách để chọn.
 Missed messages,Tin nhắn bị lỡ
 "Each try that didn't go through, newest first, with the chat and why.","Mỗi lần thử không thành công, mới nhất trước, kèm đoạn chat và lý do."
 Nothing was missed,Không lỡ tin nào
@@ -3522,7 +3522,7 @@ Hide TikTok's sticker sets,Ẩn bộ nhãn dán của TikTok
 Hide the Create a story page,Ẩn trang Tạo tin
 Hide prompts to post a story or add close friends after the last story. Restart TikTok to apply this.,Ẩn lời mời đăng tin hoặc thêm bạn thân sau tin cuối cùng. Khởi động lại TikTok để áp dụng thay đổi.
 "Ask before Not interested, Unfollow and Block","Hỏi trước khi Không quan tâm, bỏ theo dõi và chặn"
-"A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.","Một bảng ngắn sẽ hỏi bạn có chắc không trước khi Không quan tâm, bỏ theo dõi hoặc chặn được thực hiện. Hủy sẽ không gửi gì. Áp dụng cho nút Không quan tâm và Chặn của Hushfeed, Không quan tâm trong menu chia sẻ và nhấn giữ của TikTok, và nút Đang theo dõi mà TikTok hiển thị cho tài khoản bạn theo dõi."
+"A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers AWTMODS's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.","Một bảng ngắn sẽ hỏi bạn có chắc không trước khi Không quan tâm, bỏ theo dõi hoặc chặn được thực hiện. Hủy sẽ không gửi gì. Áp dụng cho nút Không quan tâm và Chặn của AWTMODS, Không quan tâm trong menu chia sẻ và nhấn giữ của TikTok, và nút Đang theo dõi mà TikTok hiển thị cho tài khoản bạn theo dõi."
 Not interested in this video?,Không quan tâm đến video này?
 Block this creator?,Chặn nhà sáng tạo này?
 Unfollow this account?,Bỏ theo dõi tài khoản này?
@@ -3649,8 +3649,8 @@ Viewer,Người xem
 Creator,Nhà sáng tạo
 Research,Nghiên cứu
 That file is too large to be a preset,Tệp đó quá lớn để là cấu hình sẵn
-That file isn't a Hushfeed preset,Tệp đó không phải cấu hình sẵn của Hushfeed
-"That preset is from a newer Hushfeed. Update Hushfeed, then import it again.",Cấu hình sẵn đó đến từ Hushfeed mới hơn. Hãy cập nhật Hushfeed rồi nhập lại.
+That file isn't a AWTMODS preset,Tệp đó không phải cấu hình sẵn của AWTMODS
+"That preset is from a newer AWTMODS. Update AWTMODS, then import it again.",Cấu hình sẵn đó đến từ AWTMODS mới hơn. Hãy cập nhật AWTMODS rồi nhập lại.
 Nothing in that preset can be changed here,Không có gì trong cấu hình sẵn đó đổi được ở đây
 Minimum account age,Tuổi tài khoản tối thiểu
 "Days. Zero keeps every account. Hides posts from accounts made more recently, like the brand new ones content farms post from. The age comes from the account's ID, and Creator exceptions still show.","Số ngày. Đặt bằng 0 sẽ giữ mọi tài khoản. Ẩn bài đăng từ các tài khoản được tạo gần đây hơn, như những tài khoản mới tinh mà các trang trại nội dung dùng để đăng. Tuổi được lấy từ ID của tài khoản, và Ngoại lệ nhà sáng tạo vẫn hiển thị."
@@ -3683,7 +3683,7 @@ Keep offline videos coming in For You,Tiếp tục hiện video ngoại tuyến 
 Repost from a comment's menu,Đăng lại từ menu của bình luận
 "Press and hold a comment to find TikTok's Repost in its menu, on accounts TikTok doesn't offer it to. TikTok can still turn a repost down.","Nhấn giữ một bình luận để thấy Đăng lại của TikTok trong menu, kể cả trên tài khoản TikTok không cung cấp tính năng này. TikTok vẫn có thể từ chối lượt đăng lại."
 Keep a follow history,Lưu lịch sử theo dõi
-"Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.","Mỗi lần Hushfeed đọc toàn bộ danh sách người theo dõi hoặc đang theo dõi của bạn, nó ghi lại ai mới đến và ai đã rời đi, kèm ngày. Các mục đọc danh sách là Xuất danh sách người theo dõi và đang theo dõi, Bỏ theo dõi tài khoản không theo dõi lại bạn và Cập nhật ngay trong Lịch sử theo dõi. Tất cả chỉ lưu trên điện thoại này."
+"Each time AWTMODS reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.","Mỗi lần AWTMODS đọc toàn bộ danh sách người theo dõi hoặc đang theo dõi của bạn, nó ghi lại ai mới đến và ai đã rời đi, kèm ngày. Các mục đọc danh sách là Xuất danh sách người theo dõi và đang theo dõi, Bỏ theo dõi tài khoản không theo dõi lại bạn và Cập nhật ngay trong Lịch sử theo dõi. Tất cả chỉ lưu trên điện thoại này."
 Follow history,Lịch sử theo dõi
 "Who followed you or stopped since the history started, with dates, and who followed you back. It can be saved as a CSV from here.","Ai đã bắt đầu hoặc ngừng theo dõi bạn kể từ khi lịch sử bắt đầu, kèm ngày, và ai đã theo dõi lại bạn. Có thể lưu dưới dạng CSV từ đây."
 Update now,Cập nhật ngay
@@ -3895,11 +3895,11 @@ WebDAV folder (HTTPS),Thư mục WebDAV (HTTPS)
 Password,Mật khẩu
 Couldn't set up WebDAV. Check the folder and credentials.,Không thể thiết lập WebDAV. Kiểm tra thư mục và thông tin đăng nhập.
 Saved locally. WebDAV failed.,Đã lưu. WebDAV bị lỗi.
-Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.,"Tải các video mới mà Hushfeed lưu trong thư viện lên một thư mục HTTPS. Nếu có lỗi tạm thời, ứng dụng sẽ thử lại hai lần."
+Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.,"Tải các video mới mà AWTMODS lưu trong thư viện lên một thư mục HTTPS. Nếu có lỗi tạm thời, ứng dụng sẽ thử lại hai lần."
 Locked vault,Kho có khóa
 Saved to the locked vault,Đã lưu vào kho có khóa
 Copy a video to your gallery,Sao chép một video vào thư viện
-Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.,Mã hóa video Hushfeed tại đây thay vì lưu vào thư viện hoặc WebDAV. Bản ghi LIVE vẫn ở trong thư viện. Hãy xuất video trước khi gỡ cài đặt.
+Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.,Mã hóa video AWTMODS tại đây thay vì lưu vào thư viện hoặc WebDAV. Bản ghi LIVE vẫn ở trong thư viện. Hãy xuất video trước khi gỡ cài đặt.
 Archive new posts,Lưu trữ bài đăng mới
 Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.,Thêm Theo dõi bài mới vào bảng chia sẻ hồ sơ. Lưu bài mới trong bảng đó lưu các bài đăng công khai mới cho phép tải xuống của người bạn theo dõi. Không có gì được kiểm tra cho đến khi bạn nhấn. Thao tác này không thêm ai vào danh sách đang theo dõi.
 Watch creator,Theo dõi bài mới
@@ -4083,7 +4083,7 @@ Show all comments,Hiện tất cả bình luận
 Highlight %1$s,Làm nổi bật %1$s
 Stop highlighting %1$s,Ngừng làm nổi bật %1$s
 Couldn't filter these comments. Open them again.,Không lọc được các bình luận này. Hãy mở lại.
-"Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows Hushfeed adds stay there.",Luôn mở trình đơn đầy đủ của TikTok khi bạn nhấn giữ một bình luận để gửi bình luận đó vào cuộc trò chuyện. Các mục Hushfeed thêm vào vẫn ở đó.
+"Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows AWTMODS adds stay there.",Luôn mở trình đơn đầy đủ của TikTok khi bạn nhấn giữ một bình luận để gửi bình luận đó vào cuộc trò chuyện. Các mục AWTMODS thêm vào vẫn ở đó.
 Blocks,Chặn
 Say when someone blocks you,Báo khi có người chặn bạn
 "When someone blocks or unblocks you, a short note says so. It covers people you follow or chat with, and anyone else TikTok has shown you before, like commenters, followers and profiles you opened. It only uses what TikTok loads anyway, so a note can come late, and some blocks never show. Account facts shows it too.","Khi có người chặn hoặc bỏ chặn bạn, một thông báo ngắn sẽ cho biết. Tính năng này áp dụng cho người bạn theo dõi hoặc trò chuyện, và bất kỳ ai TikTok từng hiển thị cho bạn, như người bình luận, người theo dõi và hồ sơ bạn đã mở. Tính năng chỉ dùng dữ liệu TikTok vốn đã tải, nên thông báo có thể đến muộn và một số lượt chặn không bao giờ hiện ra. Thông tin tài khoản cũng hiển thị điều này."
@@ -4190,9 +4190,9 @@ Small (0.85x),Nhỏ (0.85x)
 Hide your own videos in For You,Ẩn video của chính bạn trong Dành cho bạn
 "Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.","Bài đăng của chính bạn mà TikTok chèn vào Dành cho bạn sẽ không xuất hiện ở đó. Hồ sơ của bạn, Đang theo dõi và bài đăng bạn mở từ liên kết hoặc thông báo vẫn giữ chúng."
 You're offline. It'll send once you're online.,Bạn đang ngoại tuyến. Sẽ gửi khi có mạng lại.
-Hushfeed is paused: TikTok kept closing at start,Hushfeed đang tạm dừng: TikTok cứ đóng khi khởi động
-Hushfeed is paused by the hushfeed-safe-mode file,Tệp hushfeed-safe-mode đã tạm dừng Hushfeed
-Turn it back on in Hushfeed settings,Bật lại trong cài đặt Hushfeed
+AWTMODS is paused: TikTok kept closing at start,AWTMODS đang tạm dừng: TikTok cứ đóng khi khởi động
+AWTMODS is paused by the hushfeed-safe-mode file,Tệp hushfeed-safe-mode đã tạm dừng AWTMODS
+Turn it back on in AWTMODS settings,Bật lại trong cài đặt AWTMODS
 Proxy not in use: its host is empty,Không dùng proxy: máy chủ đang trống
 Proxy not in use: its port is empty,Không dùng proxy: cổng đang trống
 Proxy not in use: its host isn't valid,Không dùng proxy: máy chủ không hợp lệ
@@ -4267,7 +4267,7 @@ Exported %1$s and %2$s,Đã xuất %1$s và %2$s
 %1$d replies,%1$d phản hồi
 "1 result so far, and more not counted",Cho đến nay có 1 kết quả và còn nhiều kết quả khác chưa được tính
 "Pick from your message contacts. Chats with a streak come first, then recent ones.","Chọn từ danh bạ tin nhắn. Các cuộc trò chuyện có chuỗi hiện trước, sau đó là các cuộc gần đây."
-"Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.","Chưa ai báo bị cấm vì Hushfeed, nhưng TikTok có thể thấy các công tắc có dấu ! màu đỏ, nên hãy để chúng tắt cho an toàn."
+"Nobody has reported a ban from AWTMODS, but TikTok can see the switches with a red !, so leave those off to be safe.","Chưa ai báo bị cấm vì AWTMODS, nhưng TikTok có thể thấy các công tắc có dấu ! màu đỏ, nên hãy để chúng tắt cho an toàn."
 Smooth progress bar,Thanh tiến trình mượt
 "Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.","Để thanh tiến trình trôi mượt khi video phát thay vì nhích từng bước nhỏ. Đây là hiệu ứng trôi mượt của chính TikTok, mà đa số tài khoản không có."
 Plain names in comments,Tên thường trong bình luận

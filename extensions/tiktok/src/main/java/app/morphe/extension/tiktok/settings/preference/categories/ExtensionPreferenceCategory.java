@@ -550,7 +550,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
             addPreference(new FollowerSearchPreference(context));
             addPreference(new FollowListExportPreference(context));
             addPreference(new TogglePreference(context, "Keep a follow history",
-                    "Each time Hushfeed reads your whole followers or following list, it notes who's new and "
+                    "Each time AWTMODS reads your whole followers or following list, it notes who's new and "
                             + "who's gone, with the date. Export followers and following, Unfollow accounts that "
                             + "don't follow you back and Update now under Follow history all read them. It stays "
                             + "on this phone.",
@@ -925,10 +925,10 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         }
         addPreference(new TogglePreference(
                 context,
-                "Hide the Adrmodtt row",
-                "Take Adrmodtt out of TikTok's Settings and privacy. To open these settings, press "
+                "Hide the AWTMODS row",
+                "Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press "
                         + "and hold For You at the top of the feed, or Home if Long-press Home for "
-                        + "Adrmodtt settings is on. If neither press can open them, the row stays.",
+                        + "AWTMODS settings is on. If neither press can open them, the row stays.",
                 Settings.HIDE_SETTINGS_ROW
         ));
         addPreference(new SettingsRowChecklistPreference(context));
@@ -936,13 +936,13 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         addPreference(new TogglePreference(
                 context,
                 "Show notices at the top",
-                "Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",
+                "Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",
                 Settings.NOTICES_AT_TOP
         ));
         addPreference(new TogglePreference(
                 context,
                 "Blur behind notices",
-                "Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.",
+                "Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.",
                 Settings.NOTICE_BLUR
         ));
         // Shown from the same start of TikTok's main screen as the settings row, so every bundle has it.
@@ -974,9 +974,9 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         // Asked from the same opening of TikTok as the startup message (#377).
         addPreference(new TogglePreference(
                 context,
-                "Check for Adrmodtt updates",
-                "Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a "
-                        + "card when it is. The request carries your Adrmodtt version and nothing else.",
+                "Check for AWTMODS updates",
+                "Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a "
+                        + "card when it is. The request carries your AWTMODS version and nothing else.",
                 Settings.CHECK_FOR_UPDATES
         ));
         if (SettingsStatus.firstLaunchSetupEnabled) {

@@ -44,8 +44,8 @@ public class RowTextStartTest {
     @Test public void aRowsTitleAndSummaryBothStartOnTheMirroredSide() {
         SwitchPreference pause = new SwitchPreference(activity);
         pause.setKey("pause_row");
-        pause.setTitle("Pause Adrmodtt");
-        pause.setSummary("Turns every Adrmodtt change off until you turn it back on.");
+        pause.setTitle("Pause Hushfeed");
+        pause.setSummary("Turns every Hushfeed change off until you turn it back on.");
         Preference opensAPage = new Preference(activity);
         opensAPage.setKey("opens_a_page");
         opensAPage.setTitle("Diagnostics");

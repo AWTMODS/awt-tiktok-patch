@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -23,7 +23,7 @@ val shareSheetToolsPatch = bytecodePatch(
     name = "Share sheet tools",
     description = "Lets you hide people, apps and buttons you don't use from the share sheet, " +
         "add apps you do use, and copy a video's link with one press on Share. Starts off. " +
-        "Turn it on in Adrmodtt settings > Share sheet.",
+        "Turn it on in AWTMODS settings > Share sheet.",
 ) {
     category("Interaction")
     dependsOn(settingsPatch, sharedExtensionPatch, ownedShareActionsPatch)

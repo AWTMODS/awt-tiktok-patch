@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.download;
 
@@ -613,11 +613,11 @@ final class SaveProgress {
             box = new LinearLayout(activity);
             box.setOrientation(LinearLayout.HORIZONTAL);
             box.setGravity(Gravity.CENTER_VERTICAL);
-            box.setTag("adrmodtt_save_waiting_row");
+            box.setTag("hushfeed_save_waiting_row");
             box.setPadding(SettingsUi.dp(activity, 16), 0, SettingsUi.dp(activity, 16), 0);
             Notices.dress(box);
             line = new TextView(activity);
-            line.setTag("adrmodtt_save_waiting");
+            line.setTag("hushfeed_save_waiting");
             line.setTextColor(SettingsUi.OVERLAY_TEXT);
             line.setTextSize(TypedValue.COMPLEX_UNIT_SP, SettingsUi.TEXT_BODY_SMALL);
             line.setPadding(0, SettingsUi.dp(activity, 8), 0, SettingsUi.dp(activity, 8));

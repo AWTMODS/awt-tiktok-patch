@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.diagnostics
 
@@ -71,7 +71,7 @@ internal fun checkTargetBuild(
     if (missingTargetAnchors(anchors, lookup).isEmpty()) return
     val release = version?.let { " $it" }.orEmpty()
     throw PatchException(
-        "This $app$release file is a different build from the one Hushfeed was made for, and its patches " +
+        "This $app$release file is a different build from the one AWTMODS was made for, and its patches " +
             "would land in the wrong places. APKMirror can list more than one file per release. " +
             "Patch $files instead."
     )

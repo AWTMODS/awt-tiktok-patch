@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.navigation;
 
@@ -29,7 +29,7 @@ import app.morphe.extension.tiktok.wellbeing.IdleLeave;
 import app.morphe.extension.tiktok.wellbeing.MotionCues;
 
 /**
- * A long press on the Home tab opens Adrmodtt's settings (#45), which otherwise sit behind
+ * A long press on the Home tab opens Hushfeed's settings (#45), which otherwise sit behind
  * Profile, the menu and TikTok's settings list.
  *
  * <p>TikTok gives that press nothing of its own: on 47.0.3 a held Home acts as a tap. A tab that
@@ -83,7 +83,7 @@ public final class HomeTabSettingsShortcut {
             if (!Settings.HOME_TAB_OPENS_SETTINGS.get()) return false;
             TikTokActivityHook.openSettings();
         } catch (Throwable error) {
-            Logger.printException(() -> "Could not open Adrmodtt settings from the Home tab", error);
+            Logger.printException(() -> "Could not open AWTMODS settings from the Home tab", error);
         }
         // Handled, so the release that ends the press isn't also a tap that reloads the feed.
         return true;
@@ -182,7 +182,7 @@ public final class HomeTabSettingsShortcut {
         return FRONT.get();
     }
 
-    /** Whether the settings long press is on this tab, which is then Adrmodtt's and not TikTok's. */
+    /** Whether the settings long press is on this tab, which is then Hushfeed's and not TikTok's. */
     static boolean holds(View view) {
         return view != null && attached.get() == view;
     }

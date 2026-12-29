@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.download;
 
@@ -62,7 +62,7 @@ import java.util.WeakHashMap;
  * on, the bar also offers Delete while every picked post is your own ({@link PostDelete}).
  * TikTok's own tap and long press on a cell are
  * never replaced: the circle and the cover are views of ours laid over the cell, and they go
- * (GONE, then removed on the next bind) when the switch is off or Adrmodtt is paused.
+ * (GONE, then removed on the next bind) when the switch is off or Hushfeed is paused.
  *
  * <p>Main thread only: binds and taps both arrive there.
  */

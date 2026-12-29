@@ -30,11 +30,11 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 /**
- * What add-on bundles patched in beside Adrmodtt rely on, as README's "Add-on bundles" section
+ * What add-on bundles patched in beside Hushfeed rely on, as README's "Add-on bundles" section
  * lists it. BDCrusher's tiktok-interaction-addons wraps the settings fragment's createMasterMenu
  * and onResume, puts its row after one of the Your feed page keys, and builds its own page from
  * the public settings members below. Its patch refuses to apply when one of them is gone or no
- * longer public, so a rename here breaks those bundles without a single Adrmodtt test noticing.
+ * longer public, so a rename here breaks those bundles without a single Hushfeed test noticing.
  *
  * <p>Every name is a string on purpose: an IDE rename updates direct references in tests too,
  * and this test has to fail on exactly that.
@@ -89,7 +89,7 @@ public class AddonContractTest {
 
         method(publicClass("app.morphe.extension.tiktok.settings.L10n"), true, String.class, "t",
                 Context.class, String.class);
-        method(publicClass("app.morphe.extension.shared.settings.AdrmodttPause"), true, boolean.class,
+        method(publicClass("app.morphe.extension.shared.settings.HushfeedPause"), true, boolean.class,
                 "isPaused");
 
         Class<?> ui = publicClass(PREFERENCE + "SettingsUi");

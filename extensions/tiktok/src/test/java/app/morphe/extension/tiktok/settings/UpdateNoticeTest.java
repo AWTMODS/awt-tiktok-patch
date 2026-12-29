@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.settings;
 
@@ -46,7 +46,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.PausedProcess;
 import app.morphe.extension.tiktok.SettingsContextRule;
 
-/** The opt-in card that says a newer Adrmodtt is out (#377). */
+/** The opt-in card that says a newer Hushfeed is out (#377). */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public class UpdateNoticeTest {
@@ -77,9 +77,9 @@ public class UpdateNoticeTest {
     private static final String NOTES = "Hushfeed v0.82.0 has 148 patches for global TikTok 48.4.2. "
             + "Patch it with the same signing key.\r\n\r\n"
             + "New in this release\n\n"
-            + "- `Check for Adrmodtt updates` tells you in TikTok when a newer Adrmodtt is out. "
+            + "- `Check for Hushfeed updates` tells you in TikTok when a newer Hushfeed is out. "
             + "Once a day at most.\n"
-            + "- [Startup message](https://github.com/SysAdminDoc/AdrModTT/issues/347) shows a "
+            + "- [Startup message](https://github.com/SysAdminDoc/HushFeed/issues/347) shows a "
             + "message you write. It starts off.\n"
             + "- **Bold** move, v0.82.0 works on 48.4.2 (the `.apkm` too).\n"
             + "\nBug Fixes\n\n"
@@ -160,14 +160,14 @@ public class UpdateNoticeTest {
     @Test public void aNewerReleaseShowsTheCard() throws Exception {
         try (ActivityController<Activity> controller = screen()) {
             assertTrue(open(controller.get(), "0.81.0"));
-            assertEquals("one request, naming Adrmodtt and its version",
-                    List.of("Adrmodtt/0.81.0"), asked);
+            assertEquals("one request, naming Hushfeed and its version",
+                    List.of("Hushfeed/0.81.0"), asked);
             assertEquals("the try is kept", now, (long) Settings.UPDATE_CHECKED_AT.get());
 
             AlertDialog card = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull("no card for a newer release", card);
             assertTrue(card.isShowing());
-            assertEquals("Adrmodtt v0.82.0 is out", String.valueOf(shadowOf(card).getTitle()));
+            assertEquals("Hushfeed v0.82.0 is out", String.valueOf(shadowOf(card).getTitle()));
             assertEquals("You have 0.81.0. Update the patches in Morphe Manager, then patch TikTok again.",
                     String.valueOf(shadowOf(card).getMessage()));
             assertEquals("Update", card.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
@@ -179,7 +179,7 @@ public class UpdateNoticeTest {
         UpdateNotice.Notes notes = UpdateNotice.notesOf(NOTES);
         assertEquals(List.of(
                 "New in this release",
-                "• Check for Adrmodtt updates tells you in TikTok when a newer Adrmodtt is out.",
+                "• Check for Hushfeed updates tells you in TikTok when a newer Hushfeed is out.",
                 "• Startup message shows a message you write.",
                 "• Bold move, v0.82.0 works on 48.4.2 (the .apkm too).",
                 "",
@@ -221,7 +221,7 @@ public class UpdateNoticeTest {
             assertNotNull(card);
             assertEquals("You have 0.81.0. Update the patches in Morphe Manager, then patch TikTok again.\n\n"
                             + "New in this release\n"
-                            + "• Check for Adrmodtt updates tells you in TikTok when a newer Adrmodtt is out.\n"
+                            + "• Check for Hushfeed updates tells you in TikTok when a newer Hushfeed is out.\n"
                             + "• Startup message shows a message you write.\n"
                             + "• Bold move, v0.82.0 works on 48.4.2 (the .apkm too).\n\n"
                             + "Bug Fixes\n"
@@ -263,7 +263,7 @@ public class UpdateNoticeTest {
             assertTrue(open(activity, "0.81.0"));
             AlertDialog next = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull("a newer release than the dismissed one stayed away", next);
-            assertEquals("Adrmodtt v0.83.0 is out", String.valueOf(shadowOf(next).getTitle()));
+            assertEquals("Hushfeed v0.83.0 is out", String.valueOf(shadowOf(next).getTitle()));
         }
     }
 
@@ -303,7 +303,7 @@ public class UpdateNoticeTest {
             // Robolectric only refuses an activity it can't resolve once it's asked to.
             shadowOf(activity.getApplication()).checkActivities(true);
             Intent page = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/SysAdminDoc/AdrModTT/releases/tag/v0.82.0"));
+                    Uri.parse("https://github.com/SysAdminDoc/HushFeed/releases/tag/v0.82.0"));
             ResolveInfo browser = new ResolveInfo();
             browser.activityInfo = new ActivityInfo();
             browser.activityInfo.packageName = "com.example.browser";

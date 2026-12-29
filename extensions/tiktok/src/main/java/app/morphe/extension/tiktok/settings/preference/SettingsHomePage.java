@@ -150,22 +150,7 @@ final class SettingsHomePage {
             groupLabels.add(label);
             for (Section section : sections) addMenu(screen, section).setOrder(order++);
             if (app && FeatureGateLabRuntime.isInstalled()) addFeatureGateLab(screen).setOrder(order++);
-            if (app) addAbout(screen).setOrder(order++);
         }
-        // Detailed state and recovery, with Turn Hushfeed back on while paused.
-        SettingsStatusPreference status = new SettingsStatusPreference(context,
-                () -> fragment.openSection(Section.DIAGNOSTICS));
-        status.setTurnBackOnAction(fragment::turnHushfeedBackOn);
-        status.setOrder(order);
-        screen.addPreference(status);
-        reportRow = addReportProblem(screen);
-        reportRow.setOrder(30_000);
-        // The view switch takes 30 010 here, or its place under the search in the list view.
-        addExportImport(screen);
-        suspendedMenu = addSuspended(screen);
-        suspendedMenu.setOrder(30_030);
-        supportRow = addSupport(screen);
-        supportRow.setOrder(30_040);
         // Pause and the looks are on their pages, built now so the rows are always there to find.
         SettingsMenuPreference diagnostics = sectionMenus.get(Section.DIAGNOSTICS);
         if (diagnostics != null) {
@@ -337,7 +322,7 @@ final class SettingsHomePage {
         steps.setPersistent(false);
         steps.setSelectable(false);
         steps.setTitle(L10n.t(context, "What to do"));
-        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait."));
+        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait."));
         // An icon like every row in a category, so the two line up (HushGram's first step wears PHONE).
         mark(steps, SettingsIcons.PHONE);
         steps.setOrder(0);

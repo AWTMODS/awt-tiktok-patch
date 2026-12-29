@@ -145,7 +145,7 @@ public final class LiveMenuSheet {
                 dialog.dismiss();
                 LiveWindowMenu.act(row.kind == LiveWindowMenu.MESSAGE ? activity : app, room, row);
             }, dialog::dismiss);
-            dialog.setTitle(L10n.t("Hushfeed menu"));
+            dialog.setTitle(L10n.t("AWTMODS menu"));
             dialog.setContentView(sheet.screen);
             dialog.show();
             shown = new WeakReference<>(dialog);

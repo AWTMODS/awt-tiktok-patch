@@ -38,7 +38,7 @@ import java.util.List;
 /**
  * Glass Stories pill (#409): the Following tab's Stories pill trades TikTok's flat gray for the
  * bar's glass with round ends and the video behind it blurred, under a switch of its own, and
- * gets TikTok's own background back once the switch is off or Adrmodtt is paused.
+ * gets TikTok's own background back once the switch is off or Hushfeed is paused.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 33)
@@ -116,7 +116,7 @@ public class StoriesPillGlassTest {
         Settings.GLASS_STORIES_PILL.save(true);
         assertTrue(StoriesPillGlass.wanted());
         PausedProcess.set(true);
-        assertFalse("Pause Adrmodtt turns it off", StoriesPillGlass.wanted());
+        assertFalse("Pause Hushfeed turns it off", StoriesPillGlass.wanted());
     }
 
     @Test public void followingAndTheOtherFeedTabsCanHaveTheirOwnGlass() {

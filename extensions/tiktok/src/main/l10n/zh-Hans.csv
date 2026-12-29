@@ -91,7 +91,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.,已关闭 %1$d 个覆盖�
 %1$s watched video added.,%1$s 已添加观看视频.
 %1$s watched videos added.,%1$s 观看了已添加的视频.
 %1$s were already saved,%1$s 已保存
-%1$s · Adrmodtt's list only,仅 %1$s · Adrmodtt 的列表
+%1$s · AWTMODS's list only,仅 %1$s · AWTMODS 的列表
 %1$s · current value only,%1$s · 仅当前值
 %1$s · declared by TikTok,%1$s · 由 TikTok 声明
 "%1$s · declared by TikTok, with a current value",%1$s · 由 TikTok 声明，具有当前值
@@ -137,7 +137,7 @@ A diagnostic report is already being saved,诊断报告已保存
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.,双击消息不再为其添加爱心。单击并长按即可像以前一样工作.
 A few seconds,几秒钟
 Couldn't read a field value. Check and try again.,无法读取字段值，请检查后重试.
-A file named adrmodtt-safe-mode in TikTok's folder under Android/data paused Adrmodtt. Your settings stay as they are.,Android/data 下 TikTok 的文件夹中名为 adrmodtt-safe-mode 的文件已暂停 Adrmodtt。你的设置保持原样.
+A file named hushfeed-safe-mode in TikTok's folder under Android/data paused AWTMODS. Your settings stay as they are.,Android/data 下 TikTok 的文件夹中名为 hushfeed-safe-mode 的文件已暂停 AWTMODS。你的设置保持原样.
 A forced value applies to this copy of TikTok whichever account is signed in. It can't get past a check the server makes.,无论登录哪个账号，强制值都会应用于 TikTok 的此副本。它无法通过服务器进行的检查.
 "A good place to stop, if you want one.",如果你想要的话，这是一个停下来的好地方.
 "A green square in the top corner while TikTok has the camera open, and an orange diamond while it records sound. They go when the access ends.",当 TikTok 打开相机时，顶部角落会出现一个绿色方块，而在录制声音时，会出现一个橙色菱形。当访问结束时他们就会离开.
@@ -159,7 +159,7 @@ A web address someone left in a comment can be tapped instead of copied out by h
 AI-generated posts,AI 生成的帖子
 About,关于
 About %1$s of storage at this limit,在此限制下大约有 %1$s 的存储空间
-About Adrmodtt,关于Adrmodtt
+About AWTMODS,关于AWTMODS
 About overrides,关于覆盖
 Account facts,账号事实
 Account facts copied,已复制账号事实
@@ -173,8 +173,8 @@ Add a button beside the block control that turns the feed's sound off and on.,�
 Add a button beside the block control to send feedback about the current video.,在块控件旁边添加一个按钮以发送有关当前视频的反馈.
 Add a button that hides the current creator on this phone without blocking them.,添加一个按钮，隐藏此手机上的当前创建者而不阻止他们.
 Add a creator,添加创作者
-Add a seen-history file saved by Adrmodtt to the videos @%1$s has seen. A video in both keeps the newer date.,将 Adrmodtt 保存的观看历史文件添加到 @%1$s 看过的视频中。两者中的视频都保留了最新的日期.
-Add a seen-history file saved by Adrmodtt to this account's seen videos. A video in both keeps the newer date.,将 Adrmodtt 保存的观看历史记录文件添加到此账号的观看视频中。两者中的视频都保留了最新的日期.
+Add a seen-history file saved by AWTMODS to the videos @%1$s has seen. A video in both keeps the newer date.,将 AWTMODS 保存的观看历史文件添加到 @%1$s 看过的视频中。两者中的视频都保留了最新的日期.
+Add a seen-history file saved by AWTMODS to this account's seen videos. A video in both keeps the newer date.,将 AWTMODS 保存的观看历史记录文件添加到此账号的观看视频中。两者中的视频都保留了最新的日期.
 Add a separate button that skips videos using the current sound.,添加一个单独的按钮，使用当前声音跳过视频.
 "Add a thin line along the bottom of a video story that you can drag to go back or skip ahead. The time shows while you drag, and a tap on it still moves between stories.",沿着视频故事的底部添加一条细线，你可以拖动该细线来返回或向前跳过。拖动时会显示时间，并且点击它仍然会在故事之间移动.
 Add apps to Share via,添加应用程序以通过以下方式共享
@@ -336,7 +336,7 @@ Captions,字幕
 Capture crash reports locally,本地捕获崩溃报告
 Free memory early,提前释放内存
 Capture the feed,捕获信息流
-Changes in Adrmodtt %1$s,Adrmodtt %1$s 的变化
+Changes in AWTMODS %1$s,AWTMODS %1$s 的变化
 Changes to %1$s at %2$s,更改为 %1$s（位于 %2$s）
 Check for already-saved videos,检查已保存的视频
 Choose %1$d to %2$d videos. Values outside this range use the nearest valid limit. Restart TikTok to apply this.,选择 %1$d 到 %2$d 视频。超出此范围的值使用最接近的有效限值。重新启动 TikTok 以应用此操作.
@@ -419,7 +419,7 @@ Copy bio and IDs,复制个人简介和 ID
 Copy build details,复制构建详细信息
 Copy comments without username,复制评论，无需用户名
 Copy only the comment text when using TikTok's copy comment action.,使用 TikTok 的复制评论操作时仅复制评论文本.
-Copy or save which patches and options this Adrmodtt was built with.,复制或保存构建此 Adrmodtt 所使用的补丁和选项.
+Copy or save which patches and options this AWTMODS was built with.,复制或保存构建此 AWTMODS 所使用的补丁和选项.
 Copy quick report,复制快速报告
 Copy report,复印报告
 Copy the full link for short links,复制短链接的完整链接
@@ -551,7 +551,7 @@ Downloads,下载
 Drag up or down along the left or right edge of a video to change what that edge strip is set to below. By default that's the screen brightness on the left and the volume on the right. Swiping anywhere else still scrolls the feed.,沿着视频的左边缘或右边缘向上或向下拖动以更改边缘条在下方的设置。默认情况下，左侧是屏幕亮度，右侧是音量。在其他地方滑动仍然会滚动信息流.
 Drama and Series,戏剧和连续剧
 "Draw a larger handle and a slightly thicker line on the progress bar, so it's easier to see where you are.",在进度条上画一个更大的手柄和一条稍粗的线，这样就更容易看到你所在的位置.
-Each area shows how many of the things Adrmodtt looks for were found in this TikTok and how many are missing.,每个区域显示在这个 TikTok 中找到了 Adrmodtt 寻找的东西以及丢失了多少东西.
+Each area shows how many of the things AWTMODS looks for were found in this TikTok and how many are missing.,每个区域显示在这个 TikTok 中找到了 AWTMODS 寻找的东西以及丢失了多少东西.
 Easier comment likes,评论点赞更简单
 Edge strip width,封边条宽度
 Empty,空
@@ -665,7 +665,7 @@ Forget the %1$s videos @%2$s has seen.,忘记 @%2$s 看过的 %1$s 视频.
 Forget the seen video.,忘记看过的视频了.
 Forget the video @%2$s has seen.,忘记@%2$s 看过的视频.
 Forget what has been counted today and end any hold. The budgets themselves are left alone.,忘记今天已计算的内容并结束任何保留。预算本身就不用管了.
-"Forget which videos Adrmodtt saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.",忘记 Adrmodtt 保存在此处的视频，因此已保存的检查会重新开始。保存的文件和你的设置将保留。关闭检查并不会删除该记录.
+"Forget which videos AWTMODS saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.",忘记 AWTMODS 保存在此处的视频，因此已保存的检查会重新开始。保存的文件和你的设置将保留。关闭检查并不会删除该记录.
 Forgetting saved videos,忘记保存的视频
 Forgotten. Tap to put them back.,被遗忘了。点击将它们放回去.
 Found %1$s in your chats.,在你的聊天中发现%1$s.
@@ -720,7 +720,7 @@ Hide Thoughts on profiles,隐藏对个人资料的想法
 Hide TikTok Shop,隐藏 TikTok 商店
 Hide TikTok Shop in search,隐藏 TikTok 搜索中的商店
 "Hide TikTok Shop posts from the feed, and the shop buttons under captions.",隐藏信息流中的 TikTok 商店帖子，以及说明文字下方的商店按钮.
-"Hide TikTok's ""Search: ..."" banner above the comment count. This doesn't hide the comments or Adrmodtt's comment-search box.",隐藏评论计数上方 TikTok 的“搜索：...”横幅。这不会隐藏评论或 Adrmodtt 的评论搜索框.
+"Hide TikTok's ""Search: ..."" banner above the comment count. This doesn't hide the comments or AWTMODS's comment-search box.",隐藏评论计数上方 TikTok 的“搜索：...”横幅。这不会隐藏评论或 AWTMODS 的评论搜索框.
 Hide TikTok's Auto scroll button,隐藏 TikTok 的自动滚动按钮
 Hide TikTok's short drama episodes and the cards that promote them.,隐藏 TikTok 的短剧剧集和宣传它们的卡片.
 Hide TikTok's wind-down screens,隐藏 TikTok 的放松屏幕
@@ -927,19 +927,19 @@ Hook status,挂钩状态
 How far each edge press moves the video.,每次边缘按压会使视频移动多远.
 How much of a video you watch before it's hidden next time. Zero counts it after a few seconds.,下次视频被隐藏之前你观看了多少视频。几秒钟后零开始计数.
 "How wide each edge strip is, as a percent of the screen width.",每个边缘条的宽度，以屏幕宽度的百分比表示.
-Adrmodtt,Adrmodtt
-Adrmodtt blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.,Adrmodtt 在此屏蔽了 TikTok 的报告。它尚未确认你是否不在观看者列表中.
-Adrmodtt can't read the creator pattern %1$s,Adrmodtt 无法读取创建者模式 %1$s
+AWTMODS,AWTMODS
+AWTMODS blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.,AWTMODS 在此屏蔽了 TikTok 的报告。它尚未确认你是否不在观看者列表中.
+AWTMODS can't read the creator pattern %1$s,AWTMODS 无法读取创建者模式 %1$s
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.,已隐藏 CAPTCHA，卡住请关闭“隐藏验证码弹出窗口”.
-Adrmodtt is active,Adrmodtt 处于活动状态
-Adrmodtt is paused,Adrmodtt 已暂停
-Adrmodtt is paused. Ghost mode isn't active.,Adrmodtt 已暂停。幽灵模式未激活.
-Adrmodtt turns back on when TikTok restarts.,当 TikTok 重新启动时，Adrmodtt 将重新打开.
-"Adrmodtt's downloader doesn't fill this in, so it's kept as typed: %1$s",Adrmodtt 的下载器不会填写此内容，因此它保留为键入的内容：%1$s
-Adrmodtt's downloader: %1$s,Adrmodtt 的下载器：%1$s
-"Adrmodtt's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",Adrmodtt 的开关已暂停。你的设置将保持保存。修补时所做的更改（例如应用程序的名称或图标）将保留.
+AWTMODS is active,AWTMODS 处于活动状态
+AWTMODS is paused,AWTMODS 已暂停
+AWTMODS is paused. Ghost mode isn't active.,AWTMODS 已暂停。幽灵模式未激活.
+AWTMODS turns back on when TikTok restarts.,当 TikTok 重新启动时，AWTMODS 将重新打开.
+"AWTMODS's downloader doesn't fill this in, so it's kept as typed: %1$s",AWTMODS 的下载器不会填写此内容，因此它保留为键入的内容：%1$s
+AWTMODS's downloader: %1$s,AWTMODS 的下载器：%1$s
+"AWTMODS's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",AWTMODS 的开关已暂停。你的设置将保持保存。修补时所做的更改（例如应用程序的名称或图标）将保留.
 "If that name is taken, Android adds a number to the new file.",如果该名称已被使用，Android 会向新文件添加一个数字.
-"If that name is taken, Adrmodtt adds a number to the new file.",如果该名称已被使用，Adrmodtt 会向新文件添加一个数字.
+"If that name is taken, AWTMODS adds a number to the new file.",如果该名称已被使用，AWTMODS 会向新文件添加一个数字.
 Import a font file,导入字体文件
 Import finished,导入完成
 Import loaded values,导入加载的值
@@ -974,7 +974,7 @@ Keep long press from reposting,长按禁止转发
 Keep offline videos out of the feed,将离线视频排除在信息流之外
 Keep offline videos until you delete them,保留离线视频，直到你将其删除
 Keep playing in the background,继续在后台播放
-"Keep playing in the background is on in Adrmodtt's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.",在 Adrmodtt 的播放设置中，“继续在后台播放”处于打开状态，因此 TikTok 该键的值为 2，并且在该开关关闭之前，此处的覆盖不会产生任何效果.
+"Keep playing in the background is on in AWTMODS's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.",在 AWTMODS 的播放设置中，“继续在后台播放”处于打开状态，因此 TikTok 该键的值为 2，并且在该开关关闭之前，此处的覆盖不会产生任何效果.
 Keep the Favorites tab,保留收藏夹选项卡
 Keep the LIVE quality after TikTok restarts,TikTok 重新启动后保持 LIVE 质量
 Keep the clock and status icons off the screen while TikTok is open. Swipe down from the top to peek at them.,当 TikTok 打开时，使时钟和状态图标远离屏幕。从顶部向下滑动即可查看它们.
@@ -994,7 +994,7 @@ Keep watching in a small window,继续在小窗口观看
 Kinds of post,帖子种类
 LIVE,LIVE
 LIVE chat auto-translate,LIVE 聊天自动翻译
-"The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Adrmodtt settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.","LIVE 直播间里的“翻译评论”按钮还需要日本 SIM 卡。在 Adrmodtt 设置 > 地区中开启“覆盖 SIM 卡详细信息”，将“SIM 卡国家/地区预设”设为 Japan, NTT DOCOMO (44010)，然后重启 TikTok."
+"The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.","LIVE 直播间里的“翻译评论”按钮还需要日本 SIM 卡。在 AWTMODS 设置 > 地区中开启“覆盖 SIM 卡详细信息”，将“SIM 卡国家/地区预设”设为 Japan, NTT DOCOMO (44010)，然后重启 TikTok."
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.,TikTok 允许的横屏视频会在视频下方显示添加单行评论的按钮，全屏时还会显示单行评论栏。其他视频保持不变.
 LIVE feed,LIVE 信息流
 LIVE followers range,LIVE 关注者范围
@@ -1071,7 +1071,7 @@ Logging diagnostics until %1$s,记录诊断直到 %1$s
 Logging until %1$s. Tap to stop now.,记录直到 %1$s。点击立即停止.
 "Logs for 15 minutes, then stops on its own. Restarting TikTok doesn't move the end, and the switch above stays as you set it.",记录 15 分钟，然后自行停止。重新启动 TikTok 不会移动结尾，并且上面的开关保持你设置的状态.
 Long press,长按
-Long-press Home for Adrmodtt settings,长按 Home 进行 Adrmodtt 设置
+Long-press Home for AWTMODS settings,长按 Home 进行 AWTMODS 设置
 "Long-press a bio to copy it. A profile's share sheet gets buttons that copy its username and user ID, and a video's share sheet one that copies the video ID. On a LIVE profile card, long-press the name, username or bio to copy it, or tap the copy mark by the username.",长按个人简介即可复制它。配置文件的共享表有复制其用户名和用户 ID 的按钮，视频的共享表有复制视频 ID 的按钮在 LIVE 个人资料卡上，长按名称、用户名或简介即可复制，也可点按用户名旁的复制标记.
 Long-press menu on every post,在每个帖子上长按菜单
 Looking for apps,寻找应用程序
@@ -1093,7 +1093,7 @@ Users,用户
 Videos,视频
 "With the SIM changed, TikTok can keep showing videos you've already watched. Turn this on to stop that. Sticker search and the rest of TikTok still see the SIM above, while For You asks for videos with your phone's own SIM country and carrier. Your IP address and account history still count.",更改 SIM 卡后，TikTok 可能会反复显示你已经看过的视频。打开此项即可避免。贴纸搜索和 TikTok 的其他部分仍会看到上面的 SIM 卡，而“推荐”会按你手机自己的 SIM 卡国家和运营商请求视频。你的 IP 地址和账号历史仍会起作用.
 Use the preset for TikTok's servers,TikTok 服务器也使用预设
-"TikTok's servers pick which country's TikTok you get by the SIM they're told about. Hushfeed tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.",TikTok 服务器会按告知它们的 SIM 卡决定你看到哪个国家/地区的 TikTok。Hushfeed 会告诉它们你的真实 SIM 卡，让图片在你所在的地方正常加载，但在 TikTok 被封锁或受限的国家/地区除外。如果你的地区改不过来或无法发布，请打开此项。这样在没有 VPN 时图片可能无法加载.
+"TikTok's servers pick which country's TikTok you get by the SIM they're told about. AWTMODS tells them your real SIM so pictures load where you are, except in countries where TikTok is blocked or restricted. Turn this on if your region won't change or you can't post. Pictures may then not load without a VPN.",TikTok 服务器会按告知它们的 SIM 卡决定你看到哪个国家/地区的 TikTok。AWTMODS 会告诉它们你的真实 SIM 卡，让图片在你所在的地方正常加载，但在 TikTok 被封锁或受限的国家/地区除外。如果你的地区改不过来或无法发布，请打开此项。这样在没有 VPN 时图片可能无法加载.
 Match text stickers too,也匹配文字贴纸
 Matches the rule: %1$s,匹配规则：%1$s
 Maximum,最大
@@ -1190,7 +1190,7 @@ Extra bold,特粗
 Caption height in Clear display,清屏时的字幕高度
 "Lifts the kept caption above its usual spot in Clear display. Use 0 for the usual spot, or up to %1$d.",清屏时，将保留的字幕上移。填 0 使用原来的位置，最高可设为 %1$d.
 "Not a handle or id, so ignored: %1$s",不是句柄或 ID，因此被忽略：%1$s
-"Not a part Adrmodtt fills in, so it's kept as typed: %1$s",Adrmodtt 部分未填写，因此保持键入的状态：%1$s
+"Not a part AWTMODS fills in, so it's kept as typed: %1$s",AWTMODS 部分未填写，因此保持键入的状态：%1$s
 Not blocked,没有被阻止
 Not interested in this video,对这个视频不感兴趣
 Not read yet,尚未阅读
@@ -1223,7 +1223,7 @@ On or off,打开或关闭
 "On the Friends tab, hide posts, reposts and LIVEs from accounts that aren't a mutual follow, suggested accounts included. Your own posts stay.",在“好友”选项卡上，隐藏非相互关注账号（包括建议账号）的帖子、转发和直播。你自己的帖子会保留.
 Latest first on Following,“关注”页最新优先
 "Play the Following feed newest post first. A newer post that loads later moves up to right after the video you're watching, and nothing you've already scrolled past moves. Ads and LIVEs keep their place.",“关注”页按发布时间从新到旧播放。稍后加载的较新内容会排到你正在看的视频之后，你已经划过的内容不会变动。广告和直播保持原位.
-On. Hushfeed hasn't seen TikTok send any reports since it started.,上。自启动以来，Hushfeed 尚未看到 TikTok 发送任何报告.
+On. AWTMODS hasn't seen TikTok send any reports since it started.,上。自启动以来，AWTMODS 尚未看到 TikTok 发送任何报告.
 "Once today's budget runs out, the hold stays and can't be dismissed. The budget settings are locked until the day starts over. Turn this off any time before the budget runs out.",一旦今天的预算用完，保留将继续存在且无法撤销。预算设置将被锁定，直到新的一天开始。在预算用完之前随时关闭此功能.
 One area was checked and everything it needs is here.,检查了一个区域，所需的一切都在这里.
 "One language code, like en or es. Comments and captions TikTok translates come out in this language instead of the app's. Leave it empty to keep TikTok's choice.",一种语言代码，例如 en 或 es。评论和标题 TikTok 翻译为这种语言而不是应用程序的语言。将其留空以保留 TikTok 的选择.
@@ -1241,7 +1241,7 @@ Only tabs TikTok has loaded on this device are shown here. This doesn't force un
 Only the first %1$s characters of the sample were checked.,仅检查样本的前 %1$s 字符.
 Only these caption languages,仅这些字幕语言
 Open,打开
-Open Adrmodtt settings,打开 Adrmodtt 设置
+Open AWTMODS settings,打开 AWTMODS 设置
 Open TikTok on,打开 TikTok 于
 "Open a share sheet once, then return here to choose its actions.",打开共享表一次，然后返回此处选择其操作.
 Open and close TikTok's screens without their slide. Swipes inside a screen still follow your finger.,打开和关闭 TikTok 的屏幕，无需滑动。在屏幕内滑动仍会跟随你的手指.
@@ -1253,8 +1253,8 @@ Open shared videos alone,单独打开共享视频
 Open the feed anyway,无论如何打开信息流
 "Open the feed anyway, %1$d left today",无论如何打开信息流，%1$d 今天离开
 "Open the feed anyway, the last time today",无论如何，今天最后一次打开信息流
-Open the feed once so Adrmodtt can see which bottom tabs TikTok loaded.,打开一次信息流，以便 Adrmodtt 可以看到 TikTok 加载了哪些底部选项卡.
-Open the feed once so Adrmodtt can see which tabs TikTok loaded.,打开一次信息流，以便 Adrmodtt 可以看到 TikTok 加载了哪些选项卡.
+Open the feed once so AWTMODS can see which bottom tabs TikTok loaded.,打开一次信息流，以便 AWTMODS 可以看到 TikTok 加载了哪些底部选项卡.
+Open the feed once so AWTMODS can see which tabs TikTok loaded.,打开一次信息流，以便 AWTMODS 可以看到 TikTok 加载了哪些选项卡.
 Open the profile again and try once more,再次打开配置文件并再试一次
 Open the story again and try once more,再次打开故事并再试一次
 "Open your profile once, then return here to choose its shortcuts.",打开你的个人资料一次，然后返回此处选择其快捷方式.
@@ -1291,10 +1291,10 @@ Paid partnerships,付费合作伙伴
 Creator commission posts,创作者佣金帖子
 Pass TikTok's install checks,通过 TikTok 的安装检查
 Pause,暂停
-Pause Hushfeed,暂停Hushfeed
+Pause AWTMODS,暂停AWTMODS
 Settings theme,设置主题
-Hushfeed language,Hushfeed 语言
-For Hushfeed's settings and messages. TikTok keeps its own language.,用于 Hushfeed 的设置和消息。TikTok 保持自己的语言.
+AWTMODS language,AWTMODS 语言
+For AWTMODS's settings and messages. TikTok keeps its own language.,用于 AWTMODS 的设置和消息。TikTok 保持自己的语言.
 English,English
 العربية,العربية
 Azərbaycan dili,Azərbaycan dili
@@ -1311,8 +1311,8 @@ Tiếng Việt,Tiếng Việt
 Match TikTok,跟随 TikTok
 Always dark,始终深色
 Always light,始终浅色
-Colors these settings and Hushfeed's own pop-ups.,为这些设置和 Hushfeed 自己的弹窗配色.
-"Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",TikTok 重新启动后暂停 Hushfeed 的开关。你的设置将保持保存。修补时所做的更改（例如应用程序的名称或图标）将保留.
+Colors these settings and AWTMODS's own pop-ups.,为这些设置和 AWTMODS 自己的弹窗配色.
+"Pause AWTMODS's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",TikTok 重新启动后暂停 AWTMODS 的开关。你的设置将保持保存。修补时所做的更改（例如应用程序的名称或图标）将保留.
 Pause the video while comments are open,评论开放时暂停视频
 Paused,已暂停
 Pauses the video behind the comment sheet while you read. It plays on from the same spot when the sheet closes.,当你阅读时，将视频暂停在评论表后面。当纸张关闭时，它会从同一位置播放.
@@ -1404,7 +1404,7 @@ Put back the settings saved before the last restore or reset.,恢复上次恢复
 Put every setting back to its default straight away. Your current settings are kept for Undo.,立即将所有设置恢复为默认值。你当前的设置将保留以供撤消.
 "Tap a circle in a playlist or a profile, Liked or Favorites grid. Pick all selects up to %1$s loaded posts. Tap Save to see progress or cancel.",点按播放列表或个人主页、喜欢、收藏网格中的圆圈。全选可选中最多 %1$s 条已加载的帖子。点按保存即可查看进度或取消.
 "Puts a save button in the sheet a story's Share button opens. It saves the story you're watching, and holding a story still pauses it.",在故事的共享按钮打开的工作表中放置一个保存按钮。它会保存你正在观看的故事，并且保留故事仍然会暂停它.
-"Puts a ✓ by videos and photo posts you saved with Adrmodtt, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.",在你使用 Adrmodtt 保存的视频和照片帖子旁边、个人资料网格上以及信息流中的时间旁边打上 ✓。仅当检查已保存的视频处于打开状态时才有效.
+"Puts a ✓ by videos and photo posts you saved with AWTMODS, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.",在你使用 AWTMODS 保存的视频和照片帖子旁边、个人资料网格上以及信息流中的时间旁边打上 ✓。仅当检查已保存的视频处于打开状态时才有效.
 "Puts your time zone after the time to the second, like EDT.",将你的时区置于时间之后，如 EDT.
 Putting seen videos back,放回看过的视频
 Putting the saved videos back,将保存的视频放回去
@@ -1443,7 +1443,7 @@ Remove the LIVE ring,取下 LIVE 环
 Remove the imported font,删除导入的字体
 Remove watermark,去除水印
 Removed %1$s,已删除 %1$s
-"Reopen Adrmodtt settings, then choose the file",重新打开 Adrmodtt 设置，然后选择文件
+"Reopen AWTMODS settings, then choose the file",重新打开 AWTMODS 设置，然后选择文件
 Replace values when TikTok asks for them,当 TikTok 要求时替换值
 Replay a story from the start when it ends instead of moving to the next one. Tap or swipe to move on.,故事结束时从头开始重播，而不是转到下一个故事。点击或滑动以继续.
 Replay in the background,在后台重播
@@ -1559,16 +1559,16 @@ Saved the photos as a video in %1$s,将照片另存为 %1$s 中的视频
 "Saved to %1$s, but without sound",已保存到 %1$s，但没有声音
 Saved videos forgotten. The files are still there.,已保存的视频被遗忘。文件还在那里.
 Saved videos put back,保存的视频放回
-"Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Adrmodtt.",保存的视频在左下角显示@用户名和标题的第一行。手机会再次对整个视频进行编码来完成此操作，因此保存时间会更长。适用于 Adrmodtt 进行的保存.
+"Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by AWTMODS.",保存的视频在左下角显示@用户名和标题的第一行。手机会再次对整个视频进行编码来完成此操作，因此保存时间会更长。适用于 AWTMODS 进行的保存.
 "Saved, override off",已保存，覆盖关闭
 Saved. Restart TikTok to apply this.,已保存。重新启动 TikTok 以应用此操作.
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.,在此手机上保存 TikTok 的最新崩溃报告，以便将其纳入诊断报告中.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.,当 TikTok 的内存接近 Android 关闭主屏幕、动态从头开始的界限时，请 TikTok 先清理缓存.
 "Saves subtitle (SRT) files with the video. They go to Movies on Android 11 and newer, Download on Android 10, and your video folder on older versions. On Android 11 and newer with Save details on, the video moves to Download or Documents and the subtitles stay in Movies.",与视频一起保存字幕 (SRT) 文件。他们会在 Android 11 及更高版本上转到“电影”，在 Android 10 上转到“下载”，在旧版本上会转到你的视频文件夹。在 Android 11 及更高版本上，如果打开“保存详细信息”，视频将移至“下载”或“文档”，而字幕仍保留在“电影”中.
-"Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Adrmodtt.",将标题、创建者、链接和发布日期保存在视频旁边的文本文件中，图片帖子的原图则共用一个文件。在 Android 10 及更高版本上，它们会进入同一文件夹名称下的“下载”或“文档”。适用于 Adrmodtt 进行的保存.
+"Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by AWTMODS.",将标题、创建者、链接和发布日期保存在视频旁边的文本文件中，图片帖子的原图则共用一个文件。在 Android 10 及更高版本上，它们会进入同一文件夹名称下的“下载”或“文档”。适用于 AWTMODS 进行的保存.
 Couldn't write the details file. Save the post again.,详情文件未能写入，请重新保存该帖子.
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.,以 JSON 格式而不是纯文本格式保存详细信息文件。如果其他工具可以读取它，则很有用.
-Saves your Adrmodtt settings and Feature Gate Lab rules to a file.,将 Adrmodtt 设置和功能门实验室规则保存到文件中.
+Saves your AWTMODS settings and Feature Gate Lab rules to a file.,将 AWTMODS 设置和功能门实验室规则保存到文件中.
 Saving,节省
 Saving %1$s of %2$s,节省 %2$s 的 %1$s
 Saving %1$s of %2$s: %3$s,保存 %2$s 的 %1$s： %3$s
@@ -1631,7 +1631,7 @@ Send it now,立即发送
 Send links to another app,发送链接到另一个应用程序
 Sending feedback,发送反馈
 Sending the message,发送消息
-"Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Adrmodtt also connect directly, after their own address checks. Other apps aren't affected.",通过下面的代理发送 TikTok 的信息流、搜索、评论和其他应用程序流量。视频和 LIVE 流仍然直接连接。在检查自己的地址后，来自 Adrmodtt 的保存和短链接查找也会直接连接。其他应用程序不受影响.
+"Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from AWTMODS also connect directly, after their own address checks. Other apps aren't affected.",通过下面的代理发送 TikTok 的信息流、搜索、评论和其他应用程序流量。视频和 LIVE 流仍然直接连接。在检查自己的地址后，来自 AWTMODS 的保存和短链接查找也会直接连接。其他应用程序不受影响.
 "Sends one message a day to each person below at the time below, so your streaks keep going on days you don't open TikTok.",每天在下面的时间向下面的每个人发送一条消息，这样你的连胜在你不打开 TikTok 的日子里会继续下去.
 Sends today's message right away. The daily one then waits for tomorrow.,立即发送今天的消息。日常的就等明天吧.
 Sent to %1$d/%2$d chats. The rest still need a message.,发送到 %1$d/%2$d 聊天。剩下的还需要留言.
@@ -1893,7 +1893,7 @@ Type another model,输入其他型号
 "Stops the bedtime wind-down, the breathing exercise and the daily limit screen TikTok puts over the feed. Works only on accounts TikTok knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when TikTok says time is up on, the daily limit screen still shows so that switch can work.",停止就寝时间放松、呼吸练习和每日限制屏幕 TikTok 关闭信息流。仅适用于 TikTok 知道属于成人的账号。青少年账号以及家长与 Family Pairing 关联的账号请保留。当 TikTok 说时间到时离开时，每日限制屏幕仍然显示，以便开关可以工作.
 "Stops websites you open from inside TikTok from reaching back into the app. TikTok's own pages, such as Activity center, Watch history, shop checkout and CAPTCHA, keep working.",阻止你从 TikTok 内部打开的网站返回应用程序。 TikTok自己的页面，如活动中心、观看历史、商店结账和验证码继续运行.
 Store TikTok thinks it came from,TikTok 认为自己来自哪个商店
-"Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Adrmodtt.",将标题、创建者、发布日期和链接存储在视频文件中，供媒体播放器读取。适用于 Adrmodtt 进行的保存.
+"Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by AWTMODS.",将标题、创建者、发布日期和链接存储在视频文件中，供媒体播放器读取。适用于 AWTMODS 进行的保存.
 Stories,故事
 Story,故事
 Story position,故事位置
@@ -1932,20 +1932,20 @@ Tap the feed Follow button twice within %1$d seconds.,在 %1$d 秒内点击信�
 Tap the like heart twice within %1$d seconds. Removing a like stays immediate.,在 %1$d 秒内点击相似的心两次。立即删除点赞.
 Tap to start the feed,点击以开始信息流
 "Tap to start, then scroll until the feed problem shows up and come back here to save it. The file has no captions or names, and videos and creators appear only as short codes. Read it before you share it.",点击开始，然后滚动直到出现信息流问题，然后返回此处保存。该文件没有标题或名称，视频和创建者仅显示为短代码。在分享之前先阅读它.
-"Tap, then go to the screen with what you want hidden. After %1$d seconds Adrmodtt records how that screen is built, without any of its text, for the diagnostic report.",点击，然后转到包含你想要隐藏的内容的屏幕。 %1$d 秒后，Adrmodtt 记录该屏幕的构建方式（不包含任何文本）以用于诊断报告.
+"Tap, then go to the screen with what you want hidden. After %1$d seconds AWTMODS records how that screen is built, without any of its text, for the diagnostic report.",点击，然后转到包含你想要隐藏的内容的屏幕。 %1$d 秒后，AWTMODS 记录该屏幕的构建方式（不包含任何文本）以用于诊断报告.
 Tapping more under a video opens its comments with the whole caption at the top instead of spreading the caption over the video. A tap on the caption itself does the same. Photo posts keep TikTok's own page for this.,点击视频下方的“更多”会打开评论，整个标题位于顶部，而不是将标题散布在视频上。点击标题本身也能起到同样的作用。为此，照片帖子保留 TikTok 自己的页面.
 Technical details,技术细节
 "Technical details, %1$s",技术细节，%1$s
 Text sticker words,文字贴纸字
 That JSON file doesn't contain the supported TikTok watch history.,该 JSON 文件不包含受支持的 TikTok 观看历史记录.
-That backup was written by a newer Adrmodtt than this one. Nothing was altered.,该备份是由比这个更新的 Adrmodtt 编写的。一切都没有改变.
+That backup was written by a newer AWTMODS than this one. Nothing was altered.,该备份是由比这个更新的 AWTMODS 编写的。一切都没有改变.
 That creator is already in the list,该创建者已在列表中
 Skipped a creator pattern that could stall: %1$s,已跳过可能卡住的创作者模式：%1$s
 "That creator pattern could stall the feed, so it wasn't added: %1$s",该创建者模式可能会导致信息流停止，因此未添加它：%1$s
 Skipped a creator pattern that's too long: %1$s,已跳过过长的创作者模式：%1$s
 "That creator pattern is too long, so it wasn't added: %1$s",该创建者模式太长，因此未添加：%1$s
 That file has more than %1$s watch-history entries.,该文件具有超过 %1$s 观看历史记录条目.
-That file is larger than %1$s MB. Choose a seen-history file saved by Adrmodtt.,该文件大于 %1$s MB。选择 Adrmodtt 保存的查看历史记录文件.
+That file is larger than %1$s MB. Choose a seen-history file saved by AWTMODS.,该文件大于 %1$s MB。选择 AWTMODS 保存的查看历史记录文件.
 That file is larger than %1$s MB. Choose a smaller font file.,该文件大于 %1$s MB。选择较小的字体文件.
 That file is larger than %1$s MB. Choose a smaller watch-history export.,该文件大于 %1$s MB。选择较小的观看历史记录导出.
 That file is too large to be a settings backup. Nothing was altered.,该文件太大，无法作为设置备份。一切都没有改变.
@@ -1953,14 +1953,14 @@ That file isn't a font Android can use. Choose a .ttf or .otf file.,该文件不
 "That file isn't a loaded-values export, or it's larger than the Lab accepts",该文件不是加载值导出，或者它大于实验室接受的大小
 "That file isn't readable text, so it may have been damaged in transit. Nothing was altered.",该文件不是可读文本，因此可能在传输过程中已损坏。一切都没有改变.
 That file lists more than %1$s videos. Nothing was restored.,该文件列出了超过 %1$s 个视频。什么都没有恢复.
-"That file was saved by a newer Adrmodtt. Update Adrmodtt, then try again.",该文件由较新的 Adrmodtt 保存。更新 Adrmodtt，然后重试.
+"That file was saved by a newer AWTMODS. Update AWTMODS, then try again.",该文件由较新的 AWTMODS 保存。更新 AWTMODS，然后重试.
 "That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.",该文件夹名称包含 Android 不允许的字符。使用字母、数字、空格或破折号.
 That is %1$d minutes today,今天是 %1$d 分钟
 That is %1$d videos today,这是今天的 %1$d 视频
 That is one minute today,这是今天的一分钟
 That is one video today,这是今天的一个视频
-That isn't a Adrmodtt settings backup. Nothing was altered.,这不是 Adrmodtt 设置备份。一切都没有改变.
-"That isn't a seen-history file saved by Adrmodtt. For TikTok's own data export, use Import watch history.",这不是 Adrmodtt 保存的可见历史文件。对于 TikTok 自己的数据导出，请使用导入观察历史记录.
+That isn't a AWTMODS settings backup. Nothing was altered.,这不是 AWTMODS 设置备份。一切都没有改变.
+"That isn't a seen-history file saved by AWTMODS. For TikTok's own data export, use Import watch history.",这不是 AWTMODS 保存的可见历史文件。对于 TikTok 自己的数据导出，请使用导入观察历史记录.
 "That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.",这不是应用程序名称。尝试类似 com.example.downloader 的内容，或者将框留空以继续保存在 TikTok 中.
 Check the brackets and quotes in this JSON,检查此 JSON 的括号和引号
 That list has too many entries. Keep it to %1$s or fewer.,该列表的条目太多。将其保持在 %1$s 或更少.
@@ -1969,13 +1969,13 @@ That loosens the budget. It waits until %1$s.,这会放松预算。它会等到 
 That loosens the lock. It waits until %1$s.,这样锁就松开了。它会等到 %1$s.
 That preset isn't recognized. Choose another.,该预设无法识别。选择另一个.
 That seen-history file is damaged or was edited. Nothing was restored.,该查看历史文件已损坏或已被编辑。什么都没有恢复.
-That settings backup contains a feed rule list larger than Adrmodtt accepts. Nothing was altered.,该设置备份包含的信息流规则列表大于 Adrmodtt 接受的大小。一切都没有改变.
-That settings backup holds a value Adrmodtt can't read. Nothing was altered.,该设置备份保存的值 Adrmodtt 无法读取。一切都没有改变.
+That settings backup contains a feed rule list larger than AWTMODS accepts. Nothing was altered.,该设置备份包含的信息流规则列表大于 AWTMODS 接受的大小。一切都没有改变.
+That settings backup holds a value AWTMODS can't read. Nothing was altered.,该设置备份保存的值 AWTMODS 无法读取。一切都没有改变.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.,该设置备份保存的功能门实验室规则多于实验室所占用的规则。一切都没有改变.
 That settings backup is damaged or only partly downloaded. Nothing was altered.,该设置备份已损坏或仅下载了部分。一切都没有改变.
 "That settings backup is incomplete, so it may have been cut short. Nothing was altered.",该设置备份不完整，因此可能已被缩短。一切都没有改变.
 That settings change didn't go through. Nothing was altered.,该设置更改没有完成。一切都没有改变.
-That sticker is in a format Adrmodtt can't read,该贴纸的格式为 Adrmodtt 无法读取
+That sticker is in a format AWTMODS can't read,该贴纸的格式为 AWTMODS 无法读取
 That watch-history file is damaged. Nothing was imported.,该观看历史文件已损坏。没有进口任何东西.
 The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.,对你帖子的点赞和评论的活动行会离开收件箱。关于他们的通知仍然会到达.
 The Archive row leaves the Inbox. Archived chats are kept.,存档行离开收件箱。存档的聊天记录将被保留.
@@ -2012,7 +2012,7 @@ The feed is open again,信息流再次开放
 The feed stops when this video ends.,当该视频结束时，信息流将停止.
 "The feed waits for one tap before it starts playing again when you come back to the app. Messages, profiles and search are still one tap away.",当你返回应用程序时，信息流会等待一次点击，然后才会再次开始播放。消息、个人资料和搜索仍然只需轻轻一按即可完成.
 "The file app still has the last file. Try again once it lets go, or restart TikTok.",文件应用程序仍然保留着最后一个文件。松开后重试，或重新启动 TikTok.
-The file adrmodtt-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn Adrmodtt back on.,无法删除文件 adrmodtt-safe-mode。将其从 Android/data 下的 TikTok 文件夹中删除，以重新打开 Adrmodtt.
+The file hushfeed-safe-mode couldn't be removed. Delete it from TikTok's folder under Android/data to turn AWTMODS back on.,无法删除文件 hushfeed-safe-mode。将其从 Android/data 下的 TikTok 文件夹中删除，以重新打开 AWTMODS.
 The frame couldn't be read. Try again.,无法读取该框架。再试一次.
 The frame couldn't be saved. Try again.,无法保存该帧。再试一次.
 "The hour both budgets reset, on a 24 hour clock. The default is 4 in the morning, so a late night still counts as the same day.",两个预算重置的时间，采用 24 小时制。默认时间为凌晨 4 点，因此深夜仍算作同一天.
@@ -2082,7 +2082,7 @@ This file has no loaded values in it,该文件中没有加载的值
 This file isn't a loaded-values export,此文件不是加载值的导出文件
 This gate type isn't supported,不支持此门类型
 This original sound isn't on YouTube Music,此原声不在 YouTube Music 上
-"This key isn't in Adrmodtt's list, so its type can't be checked. Reset the override.",该键不在 Adrmodtt 的列表中，因此无法检查其类型。重置覆盖.
+"This key isn't in AWTMODS's list, so its type can't be checked. Reset the override.",该键不在 AWTMODS 的列表中，因此无法检查其类型。重置覆盖.
 "This key touches account safety. Forcing it can change login, region, payment or security checks.",这个键涉及账号安全。强制设置它可能会改变登录、地区、付款或安全检查.
 "This line opens a rule and doesn't finish it: %1$s. Write two phrases as ""a"" & ""b"" for both, or ""a"" !& ""b"" for the first without the second.",此行打开一条规则但未完成它：%1$s。将两个短语写为“a”和“b”，或者将第一个短语写为“a”！&“b”，而没有第二个.
 This list is too long to preview here. Saving still follows the usual limit.,此列表太长，无法在此处预览。储蓄仍遵循通常的限额.
@@ -2113,7 +2113,7 @@ Thumbs down blocks the commenter,大拇指朝下屏蔽评论者
 TikTok account facts,TikTok 账号事实
 "TikTok checks how it was signed and installed. This answers those checks the way the Play Store version would. Try it if follows or likes undo themselves after a refresh. It may not help, since TikTok has other checks.",TikTok 检查它是如何签名和安装的。这将按照 Play 商店版本的方式回答这些检查。如果关注或喜欢在刷新后自行撤消，请尝试一下。它可能没有帮助，因为 TikTok 还有其他检查.
 TikTok closed during these saves,TikTok 在这些保存期间关闭
-"TikTok closed three times within a minute of starting, so Adrmodtt paused itself. Your settings stay as they are.",TikTok 在启动后一分钟内关闭了 3 次，因此 Adrmodtt 自行暂停。你的设置保持原样.
+"TikTok closed three times within a minute of starting, so AWTMODS paused itself. Your settings stay as they are.",TikTok 在启动后一分钟内关闭了 3 次，因此 AWTMODS 自行暂停。你的设置保持原样.
 TikTok closed. What was recorded is saved to %1$s,TikTok 已关闭。录制的内容保存到 %1$s
 TikTok closes at %1$s,TikTok 收盘于 %1$s
 TikTok default,TikTok 默认值
@@ -2186,7 +2186,7 @@ Transparent,透明
 Try a different word or clear the search.,尝试使用不同的单词或清除搜索.
 Try a different word or clear the search. Switches from patches you didn't tick in Morphe Manager aren't listed.,尝试使用不同的单词或清除搜索。未列出你未在 Morphe Manager 中勾选的补丁的切换.
 "Try again, or go back to TikTok.",再试一次，或返回 TikTok.
-Turn Adrmodtt back on,重新打开 Adrmodtt
+Turn AWTMODS back on,重新打开 AWTMODS
 Turn off double tap to react,关闭双击即可做出反应
 Turn off haptics,关闭触觉
 Turn off push notifications,关闭推送通知
@@ -2283,7 +2283,7 @@ Views range,观看范围
 Visual search,视觉搜索
 Volume,体积
 Wait a day to loosen the budget,等一天放松预算
-"Wait a day to loosen the budget is on, so Adrmodtt stays on",等待一天放松预算，所以 Adrmodtt 保持不变
+"Wait a day to loosen the budget is on, so AWTMODS stays on",等待一天放松预算，所以 AWTMODS 保持不变
 Wait before hiding the controls.,隐藏控件之前请等待.
 Wait for loading to finish,等待加载完成
 Waiting for the file app to let go of the last file. Restart TikTok if it doesn't.,等待文件应用程序释放最后一个文件。如果没有，请重新启动 TikTok.
@@ -2298,7 +2298,7 @@ What gets sent each day.,每天发送什么.
 Send a spark instead,改为发送火花
 "Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.",发送 TikTok 自己的火花，即聊天中连续互动按钮发送的那种，代替消息.
 What's new,有什么新消息
-"When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Adrmodtt opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.",当“复制链接”提供简短的 vt.tiktok.com 或 vm.tiktok.com 链接时，Adrmodtt 在后台打开一次以找到完整的视频链接并复制该链接。 TikTok 看到该访问，即使代理打开，它也会直接连接。你发送到另一个应用程序的链接将按原样消失.
+"When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, AWTMODS opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.",当“复制链接”提供简短的 vt.tiktok.com 或 vm.tiktok.com 链接时，AWTMODS 在后台打开一次以找到完整的视频链接并复制该链接。 TikTok 看到该访问，即使代理打开，它也会直接连接。你发送到另一个应用程序的链接将按原样消失.
 "When TikTok is in dark mode, the list of collections you get by holding the Favorites button is dark too instead of white.",当 TikTok 处于深色模式时，你通过按住“收藏夹”按钮获得的收藏列表也是深色的，而不是白色的.
 Search in Add to collection,在“添加到收藏夹”中搜索
 Adds a search field at the top of the Add to collection sheet. It shows the collections whose name has any word you type.,在“添加到收藏夹”面板顶部添加搜索框，显示名称含有你输入的任一词语的收藏夹.
@@ -2313,7 +2313,7 @@ When to send,何时发送
 "When you leave TikTok while a video plays, it keeps playing in a small window over your other apps, with buttons to pause it and to go to the previous or next video. Works in the feed, in LIVEs and on videos you open from a profile, search or a sound. Needs Android 8 or later.",当你在视频播放时离开 TikTok 时，视频会在其他应用程序上方的小窗口中继续播放，并有按钮可以暂停以及切换到上一个或下一个视频。适用于信息流、LIVE 以及通过个人资料、搜索或声音打开的视频。需要 Android 8 或更高版本.
 "When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.",当你从图标打开 TikTok 时，信息流中的第一个视频会等待点击一下才能播放。链接、通知或快捷方式照常打开.
 "While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.",清屏时也隐藏底部的进度条、关闭按钮、暂停按钮和倍速按钮。你仍可沿屏幕底边拖动来调整播放进度。要退出清屏，请长按视频并点按“恢复显示”，或用双指捏合屏幕.
-"While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.",当诊断日志记录打开时，一条消息会指出 Hushfeed 失败的部分。关闭仅在报告中保留失败.
+"While diagnostic logging is on, a message names the part of AWTMODS that failed. Off keeps failures in the report only.",当诊断日志记录打开时，一条消息会指出 AWTMODS 失败的部分。关闭仅在报告中保留失败.
 Who to message,给谁发消息
 Window width needed to enable the layout. Restart TikTok to apply this.,启用布局所需的窗口宽度。重新启动 TikTok 以应用此操作.
 "With TikTok in dark mode, a LIVE room still opens its share menu, fan club and other panels in light colors. This opens them dark.",TikTok 处于深色模式时，LIVE 房间仍会以浅色打开分享菜单、粉丝团和其他面板。开启后它们会以深色打开.
@@ -2351,12 +2351,12 @@ That file made the save button send links to %1$s,该文件让保存按钮把链
 "Your operator's numeric code, like 310260.",你的运营商的数字代码，例如 310260.
 Your seen history changed before the import finished. Choose the file again.,在导入完成之前，你看到的历史记录发生了变化。再次选择该文件.
 Your settings,你的设置
-"Zero means no limit. Counts the videos Adrmodtt advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",零意味着没有限制。计算 Adrmodtt 为你提前过去的视频，而不是你自己刷过的视频，并在重建信息流或你更改此数字时重新开始.
+"Zero means no limit. Counts the videos AWTMODS advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.",零意味着没有限制。计算 AWTMODS 为你提前过去的视频，而不是你自己刷过的视频，并在重建信息流或你更改此数字时重新开始.
 "Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.",零意味着脱离困境的出路始终存在。任何其他数字都是每天工作的次数。一旦用完，保留就会一直保留到新的一天开始。在预算被锁定时被忽略，从而消除了出路.
 "Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.",零显示通知并保留信息流。一旦达到预算，其他任何内容都会覆盖那么多分钟的信息流。消息、个人资料和搜索继续运行，信息流中的任何内容都不会丢失.
 "Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.",零将其关闭。在观看了几分钟之后的简短提醒，以及在同样的情况之后再次提醒。消息、个人资料或搜索的时间不计算在内，并且在信息流暂停时不会显示任何内容.
 "Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.",零将其关闭。计算玩家在信息流中运行的分钟数。消息、个人资料或搜索的时间不计算在内.
-"Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Adrmodtt moved past for you.",零将其关闭。计算信息流中出现的每个视频，并在达到限制时告诉你。与“播放”下的自动前进会话限制分开，后者仅计算为你移动过去的视频 Adrmodtt.
+"Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos AWTMODS moved past for you.",零将其关闭。计算信息流中出现的每个视频，并在达到限制时告诉你。与“播放”下的自动前进会话限制分开，后者仅计算为你移动过去的视频 AWTMODS.
 collapsed,崩溃了
 debug debugging logs logging,调试调试日志记录
 expanded,扩大
@@ -2435,8 +2435,8 @@ Some recording files remain. Try deleting them again.,仍有录制文件未删�
 "Expanded","已展开"
 "Collapsed","已折叠"
 This setting isn't available. Search for another setting.,此设置不可用. 请搜索其他设置.
-Hide the Hushfeed row,隐藏 Hushfeed 入口
-"Take Hushfeed out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for Hushfeed settings is on. If neither press can open them, the row stays.",从 TikTok 的“设置和隐私”中移除 Hushfeed。要打开这些设置，请长按信息流顶部的“推荐”，如果已开启“长按 Home 进行 Hushfeed 设置”，也可以长按 Home。如果两者都无法打开，此行会保留.
+Hide the AWTMODS row,隐藏 AWTMODS 入口
+"Take AWTMODS out of TikTok's Settings and privacy. To open these settings, press and hold For You at the top of the feed, or Home if Long-press Home for AWTMODS settings is on. If neither press can open them, the row stays.",从 TikTok 的“设置和隐私”中移除 AWTMODS。要打开这些设置，请长按信息流顶部的“推荐”，如果已开启“长按 Home 进行 AWTMODS 设置”，也可以长按 Home。如果两者都无法打开，此行会保留.
 Hide Settings and privacy rows,隐藏“设置和隐私”中的行
 "Pick the rows to take out of TikTok's Settings and privacy page. This applies the next time the page opens, and a section left with no rows loses its title too.",选择要从 TikTok 的“设置和隐私”页面中移除的行。下次打开该页面时生效，没有剩余行的分区也会隐藏其标题.
 Activity center,活动中心
@@ -2574,7 +2574,7 @@ Copy name,复制昵称
 Background play in the long-press menu,长按菜单中的后台播放
 "Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.",把 TikTok 自带的后台播放选项加到长按菜单，你可以只为某个视频开启，其他视频照常停止。继续在后台播放开启时此项无效。重启 TikTok 后生效.
 "1, from Background play in the long-press menu",1，来自长按菜单中的后台播放
-"Background play in the long-press menu is on in Adrmodtt's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.",在 Adrmodtt 的播放设置中，“长按菜单中的后台播放”处于打开状态，因此 TikTok 该键的值为 1，并且在该开关关闭之前，此处的覆盖不会产生任何效果.
+"Background play in the long-press menu is on in AWTMODS's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.",在 AWTMODS 的播放设置中，“长按菜单中的后台播放”处于打开状态，因此 TikTok 该键的值为 1，并且在该开关关闭之前，此处的覆盖不会产生任何效果.
 Keep LIVEs from these creators,保留这些创作者的直播
 "With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.",开启“隐藏 LIVE 视频”时，TikTok 推送的这些创作者的直播会保留。用逗号分隔用户名或用户 ID.
 "Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.",可选。代理没有密码时请留空。TikTok 通过此手机上的一个小型中继登录，TikTok 打开期间，此手机上的其他应用也可以访问该中继.
@@ -2639,7 +2639,7 @@ Watch history cleared,观看历史已清除
 Couldn't open that video. Try again.,无法打开该视频。请重试.
 Keep the next videos in full screen,全屏时保留后面的视频
 "Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.",在大多数页面上，全屏只打开当前视频，无处可滑。开启后会带上它后面的视频.
-"Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Adrmodtt's settings stay.","点按前不会生效. 在下次启动时清除一次 TikTok 的数据,并给它新的 Android ID 和广告 ID,让它看到一部没见过的手机. 你会退出登录并丢失草稿. Adrmodtt 的设置会保留."
+"Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. AWTMODS's settings stay.","点按前不会生效. 在下次启动时清除一次 TikTok 的数据,并给它新的 Android ID 和广告 ID,让它看到一部没见过的手机. 你会退出登录并丢失草稿. AWTMODS 的设置会保留."
 "In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.","使用中: TikTok 看到的是你在这里创建的身份,每次启动都保持不变. 点按可再创建一个,这会再次清除 TikTok 的数据."
 Couldn't finish wiping TikTok's data. Tap to try again.,未能清除完 TikTok 的数据. 点按重试.
 Use this phone's own IDs,使用这部手机自己的 ID
@@ -2671,7 +2671,7 @@ Your other feed tabs,其他信息流标签页
 Hidden feed tabs in the Home menu,在“首页”菜单中显示隐藏的信息流标签页
 "Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.",你在上方关闭的信息流标签页会保留在“首页”菜单中，但信息流上方不显示其名称。在信息流之间滑动也能到达这些标签页。重新启动 TikTok 以应用此更改.
 Show read receipts,显示已读回执
-Hushfeed settings,Hushfeed 设置
+AWTMODS settings,AWTMODS 设置
 Compact long-press menu everywhere,处处使用紧凑的长按菜单
 "A long press on a video opens TikTok's small share sheet on For You too, the same one a creator's videos get. It wins over the two full-menu switches above. It needs Long press on TikTok default.",长按视频时，推荐页也会打开 TikTok 的小分享面板，与创作者主页的视频相同。它的优先级高于上面两个完整菜单开关。需要将“长按”设为 TikTok 默认.
 Hide streak pop-ups,隐藏连续互动弹窗
@@ -2793,7 +2793,7 @@ Hide On this day,隐藏那年今日 (On this day)
 "The On this day memory at the front of the stories tray goes, and the stories after it move into its place. Nothing is deleted.",故事托盘最前面的那年今日 (On this day) 回忆会消失，后面的故事会补上它的位置。不会删除任何内容.
 Hide profile pictures in comments,隐藏评论中的头像
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.,隐藏每条评论和回复旁的头像。名字和评论会移过去补上它的位置.
-Hide CAPTCHA popups in Adrmodtt skips these,Adrmodtt 的“隐藏验证码弹出窗口”可跳过此类验证
+Hide CAPTCHA popups in AWTMODS skips these,AWTMODS 的“隐藏验证码弹出窗口”可跳过此类验证
 LIVE feed countries,LIVE 信息流的国家/地区
 "Separate country codes with commas, like BR, MX. Each page of the LIVE feed asks TikTok for rooms from one of them, taking turns. TikTok doesn't say which country a room is in, and your IP address and account still count, so rooms from elsewhere can still show up. This works without the switches above. Leave empty for TikTok's usual rooms.","用逗号分隔国家/地区代码，例如 BR, MX。LIVE 信息流的每一页会轮流向 TikTok 请求其中一个国家/地区的直播间。TikTok 不会说明直播间所在的国家/地区，而且你的 IP 地址和账号仍会起作用，因此仍可能出现其他地方的直播间。无需打开上面的开关即可使用。留空则显示 TikTok 平常的直播间."
 Jump to a date on Liked grids,在“喜欢”网格中跳到某个日期
@@ -2819,9 +2819,9 @@ AMOLED dark mode,AMOLED 深色模式
 Dark mode,深色模式
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.,开启 TikTok Lite 自带但从不让你选择的深色主题。重新启动 TikTok Lite 即可看到变化.
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.",用打补丁时选择的颜色填充深色模式，除非选了别的颜色，否则为纯黑。关闭后使用 TikTok 自己的深灰色。浅色模式不变。重新启动 TikTok 以查看更改.
-Check for Adrmodtt updates,检查 Adrmodtt 更新
-"Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a card when it is. The request carries your Adrmodtt version and nothing else.",每天打开 TikTok 时最多向 GitHub 询问一次是否有更新的 Adrmodtt，有的话显示一张卡片。请求中只带有你的 Adrmodtt 版本.
-Adrmodtt %1$s is out,Adrmodtt %1$s 已发布
+Check for AWTMODS updates,检查 AWTMODS 更新
+"Once a day when TikTok opens, ask GitHub if a newer AWTMODS is out and show a card when it is. The request carries your AWTMODS version and nothing else.",每天打开 TikTok 时最多向 GitHub 询问一次是否有更新的 AWTMODS，有的话显示一张卡片。请求中只带有你的 AWTMODS 版本.
+AWTMODS %1$s is out,AWTMODS %1$s 已发布
 "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.",你使用的是 %1$s。请在 Morphe Manager 中更新补丁，然后重新为 TikTok 打补丁.
 Update,更新
 Dismiss,忽略
@@ -3048,8 +3048,8 @@ Write the month as a word,用文字写月份
 "Draws the creator's name, the date, the caption and the music line over the video at this level, and they still take taps. At 100 they follow Fade the video controls. At 0 they're hidden.",以此级别在视频上显示创作者名称、日期、说明文字和音乐行，它们仍可点按。为 100 时跟随淡入淡出视频控件。为 0 时隐藏.
 LIVE buttons in the long-press menu,长按菜单中的 LIVE 按钮
 Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts them in the menu you get by holding the middle of a LIVE.,将记录和自动点击按钮以及幽灵模式的眼睛从视频上移到长按 LIVE 中间时出现的菜单中.
-Hushfeed menu in a LIVE's share panel,LIVE 分享面板中的 Hushfeed 菜单
-"Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.",在 LIVE 的分享按钮打开的面板中添加 Hushfeed 菜单一行。它会在直播间上方显示小窗口的菜单，让你无需退出全屏即可更改画质、录制或分享.
+AWTMODS menu in a LIVE's share panel,LIVE 分享面板中的 AWTMODS 菜单
+"Adds a AWTMODS menu row to the panel a LIVE's share button opens. It shows the small window's menu over the room, so you can change quality, record or share without leaving full screen.",在 LIVE 的分享按钮打开的面板中添加 AWTMODS 菜单一行。它会在直播间上方显示小窗口的菜单，让你无需退出全屏即可更改画质、录制或分享.
 Auto tap started,自动点击已开始
 Hide stories from accounts you don't follow,隐藏你未关注账号的故事
 Stories from accounts you don't follow leave the stories tray. Stories from accounts you follow stay.,你未关注账号的故事会离开故事托盘。你关注账号的故事会保留.
@@ -3157,7 +3157,7 @@ Jump to a date on Favorites grids,在“收藏”网格中跳到某个日期
 "Adds a button to the Favorites grid's top corner that starts your saved videos at a year or month you pick, so older saves load without scrolling past newer ones. Pick Newest saves there to go back.",在“收藏”网格的顶角添加一个按钮，让你收藏的视频从你选择的年份或月份开始，这样无需滑过较新的收藏就能加载较早的收藏。在那里选择“最新的收藏”即可返回.
 Newest saves,最新的收藏
 Pick a built-in font,选择内置字体
-Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.,从 Hushfeed 自带的 %1$s 种字体中选择一种。每种字体都以其自身样式显示.
+Pick one of %1$s fonts that come with AWTMODS. Each is shown in its own style.,从 AWTMODS 自带的 %1$s 种字体中选择一种。每种字体都以其自身样式显示.
 Built-in fonts,内置字体
 Delete,删除
 Delete your picked posts,删除你选中的帖子
@@ -3169,7 +3169,7 @@ Swipe LIVEs in your Following row's order,按“关注”页直播栏的顺序�
 Remember saved videos,记住收藏的视频
 "Keeps the cover, creator, caption and post date of each video in your Favorites on this phone as the grid loads it. If one is later deleted or made private, its tile shows the kept cover and creator instead of a grey box, and a tap shows the rest. Videos that were already gone can't be recovered.",网格加载“收藏”中的视频时，把每个视频的封面、创作者、文案和发布日期保存在这部手机上。如果某个视频之后被删除或设为私密，它的格子会显示保存的封面和创作者，而不是灰色方块，轻点可查看其余内容。之前已经消失的视频无法恢复.
 Unavailable saved videos,不可用的收藏视频
-See the saved videos that went away after Hushfeed remembered them,查看在 Hushfeed 记住之后消失的收藏视频
+See the saved videos that went away after AWTMODS remembered them,查看在 AWTMODS 记住之后消失的收藏视频
 Saved videos that go away show up here,消失的收藏视频会显示在这里
 Unavailable saved videos cleared,不可用的收藏视频已清除
 Unavailable saved video,不可用的收藏视频
@@ -3192,7 +3192,7 @@ Account facts in rounded bars,用圆角条显示账号事实
 Hide lines in Account facts,隐藏账号事实中的行
 Pick what to leave off the Account facts sheet. The rest stays on it.,选择要从账号事实窗口中去掉的内容。其余的保留.
 Profile picture links,头像链接
-Every line is hidden. Clear some boxes under Hide lines in Account facts in Hushfeed settings.,所有行都已隐藏。在 Hushfeed 设置的“隐藏账号事实中的行”里取消勾选一些项目.
+Every line is hidden. Clear some boxes under Hide lines in Account facts in AWTMODS settings.,所有行都已隐藏。在 AWTMODS 设置的“隐藏账号事实中的行”里取消勾选一些项目.
 Show the value before copying,复制前先显示内容
 "The Copy name, Copy username, Copy user ID and Copy video ID buttons on a share sheet open a small sheet with the value and a Copy button instead of copying right away. Account facts opens at the bottom with a Copy button on every line.",分享面板上的“复制昵称”“复制用户名”“复制用户 ID”和“复制视频 ID”按钮会先打开一个显示内容和“复制”按钮的小窗口，而不是直接复制。账号事实会在屏幕底部打开，每一行都有“复制”按钮.
 Display name,昵称
@@ -3229,9 +3229,9 @@ After the view count,在观看次数后面
 Above the view count,在观看次数上方
 Above the view count takes the video length along with the date.,选择在观看次数上方时，视频时长会和日期一起移过去.
 Show notices at the top,在顶部显示通知
-"Put Hushfeed's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",把 Hushfeed 的通知（比如保存完成或屏蔽作者后的“撤消”）放在状态栏正下方，而不是标签栏上方。向左或向右滑动通知即可关闭.
+"Put AWTMODS's notices, like a finished save or a block's Undo, just under the status bar instead of above the tab bar. Swipe a notice left or right to close it.",把 AWTMODS 的通知（比如保存完成或屏蔽作者后的“撤消”）放在状态栏正下方，而不是标签栏上方。向左或向右滑动通知即可关闭.
 Blur behind notices,模糊通知后面的视频
-Blur the video behind Hushfeed's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,模糊 Hushfeed 通知后面的视频，让它们看起来像磨砂玻璃。需要 Android 12 及以上版本。不在视频上时，它们保持普通的深色外观.
+Blur the video behind AWTMODS's notices so they look like frosted glass. Needs Android 12 and up. Away from a video they keep the plain dark look.,模糊 AWTMODS 通知后面的视频，让它们看起来像磨砂玻璃。需要 Android 12 及以上版本。不在视频上时，它们保持普通的深色外观.
 Glass sheets and menus,玻璃面板和菜单
 "Use glass for sheets, long-press menus, message alerts and block warnings. Android 12 and up can blur the background. LIVE panels stay as they are.",为面板、长按菜单、消息通知和拉黑提示启用玻璃效果。Android 12 及更高版本可模糊背景。LIVE 直播面板保持原样.
 Local edits on other profiles,在别人的主页上做本机修改
@@ -3294,7 +3294,7 @@ Keep out of the Inbox,不在收件箱中显示
 Hold saves with,长按时的保存方式
 Same as Download,与“下载”相同
 Your other app,你的另一个应用
-"Your other app is the one set in Send links to another app. With Hushfeed, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.",你的另一个应用就是在“发送链接到另一个应用程序”中设置的那个。选 Hushfeed 时，即使设置了它，长按也会在这里保存。选“你的另一个应用”时，只有长按会把链接发到那里，其他保存都留在这里.
+"Your other app is the one set in Send links to another app. With AWTMODS, the hold saves here even when that's set. With Your other app, only the hold sends the link there and every other save stays here.",你的另一个应用就是在“发送链接到另一个应用程序”中设置的那个。选 AWTMODS 时，即使设置了它，长按也会在这里保存。选“你的另一个应用”时，只有长按会把链接发到那里，其他保存都留在这里.
 Save sound,保存声音
 Save sound button in the share sheet,分享菜单中的“保存声音”按钮
 "Adds Save sound next to Download when you share a video, so you can save just its sound. It uses the format picked under Sound format, and on Android 10 and later it lands in Music under the same folder name as your videos.",分享视频时，在“下载”旁边添加“保存声音”，让你只保存它的声音。它使用在“声音格式”中选择的格式，在 Android 10 及更高版本上，它会保存到 Music 中与你的视频同名的文件夹里.
@@ -3360,11 +3360,11 @@ Share in a LIVE's small window,在 LIVE 小窗口中分享
 Share this LIVE,分享此 LIVE
 No LIVE found to share. Reopen the LIVE.,未找到可分享的 LIVE，请重新打开 LIVE.
 The small window's button opens,小窗口按钮打开
-Hushfeed menu,Hushfeed 菜单
-"Hushfeed menu, recording",Hushfeed 菜单，正在录制
+AWTMODS menu,AWTMODS 菜单
+"AWTMODS menu, recording",AWTMODS 菜单，正在录制
 Your phone's share sheet,手机的分享面板
-"Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.",在 LIVE 小窗口中添加一个按钮，打开 Hushfeed 菜单或手机的分享面板，LIVE 继续在窗口中播放。不会向 TikTok 发送任何内容，因此开启幽灵模式时也能使用.
-"Hushfeed's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.",Hushfeed 菜单可以切换直播画质、录制、复制主播的用户名、分享 LIVE 并设置录制画质。在 Android 14 或更高版本上，分享面板也有记录.
+"Adds a button to a LIVE's small window that opens AWTMODS's menu or your phone's share sheet while the LIVE keeps playing in the window. Nothing goes to TikTok, so it works with Ghost mode on.",在 LIVE 小窗口中添加一个按钮，打开 AWTMODS 菜单或手机的分享面板，LIVE 继续在窗口中播放。不会向 TikTok 发送任何内容，因此开启幽灵模式时也能使用.
+"AWTMODS's menu switches the stream quality, records, copies the host's username, shares the LIVE and sets the recording quality. The share sheet has Record too on Android 14 or later.",AWTMODS 菜单可以切换直播画质、录制、复制主播的用户名、分享 LIVE 并设置录制画质。在 Android 14 或更高版本上，分享面板也有记录.
 Stream quality,直播画质
 Recording quality,录制画质
 Switched to %1$s,已切换到 %1$s
@@ -3372,7 +3372,7 @@ Recording quality: %1$s,录制画质：%1$s
 Couldn't change the quality. Reopen the LIVE.,无法切换画质，请重新打开 LIVE.
 No LIVE found. Reopen the LIVE.,未找到 LIVE，请重新打开 LIVE.
 Save video,保存视频
-Hushfeed menu in the small window,小窗口中的 Hushfeed 菜单
+AWTMODS menu in the small window,小窗口中的 AWTMODS 菜单
 Custom,自定义
 Lynx text color,Lynx 文字颜色
 "The red words on TikTok's Lynx pages, like the suggested searches. As patched keeps the color picked while patching.",TikTok Lynx 页面上的红色文字，例如搜索建议。按补丁保留打补丁时选择的颜色.
@@ -3416,7 +3416,7 @@ Skipped one with no date,已跳过 1 项无日期的内容
 Skipped %1$s with no date,已跳过 %1$s 项无日期的内容
 The LIVE stayed at %1$s,LIVE 仍为 %1$s
 Auto,自动
-"Puts a button in a video's small window that opens Hushfeed's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.",在视频小窗口中放一个按钮，打开 Hushfeed 菜单，其中有保存视频、复制用户名和分享。“上一个视频”移到菜单中，窗口最小时“下一个视频”也会移入。视频继续在窗口中播放.
+"Puts a button in a video's small window that opens AWTMODS's menu with Save video, Copy username and Share. Previous moves into the menu, and Next too while the window is at its smallest. The video keeps playing in the window.",在视频小窗口中放一个按钮，打开 AWTMODS 菜单，其中有保存视频、复制用户名和分享。“上一个视频”移到菜单中，窗口最小时“下一个视频”也会移入。视频继续在窗口中播放.
 Like color,点赞颜色
 The heart on a video you liked and its animation. As patched keeps the color picked while patching.,你点赞的视频上的爱心及其动画。按补丁保留打补丁时选择的颜色.
 Save color,收藏颜色
@@ -3436,7 +3436,7 @@ Moves Animated text's colors along the view counts on profile grids.,让“动�
 Hide Popular LIVE on the search page,在搜索页面上隐藏热门 LIVE
 Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.,在 TikTok 的搜索页面上键入内容之前，隐藏正在直播的账号组成的“热门 LIVE”列表。你的搜索历史记录会保留.
 About your TikTok account,关于你的 TikTok 账号
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.",TikTok 的条款不允许使用像这样修改过的应用版本，但到目前为止，还没有人报告过账号因使用 Hushfeed 而被封禁。标有红色 ! 的开关会改变应用告诉 ByteDance（TikTok 背后的公司）的内容，因此它能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
+"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using AWTMODS. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.",TikTok 的条款不允许使用像这样修改过的应用版本，但到目前为止，还没有人报告过账号因使用 AWTMODS 而被封禁。标有红色 ! 的开关会改变应用告诉 ByteDance（TikTok 背后的公司）的内容，因此它能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
 TikTok can see this.,TikTok 能看到这一点.
 Content,内容
 Media and storage,媒体和存储
@@ -3444,7 +3444,7 @@ Look,外观
 Colors and language,颜色和语言
 "Theme, animated text and language",主题、动态文字和语言
 Pause and diagnostics,暂停和诊断
-"Pause Hushfeed, logging, hook status and reports",暂停Hushfeed、日志记录、挂钩状态和报告
+"Pause AWTMODS, logging, hook status and reports",暂停AWTMODS、日志记录、挂钩状态和报告
 Show categories as a grid,以网格显示类别
 Tap to apply changes,点击以应用更改
 Reset to defaults,恢复默认设置
@@ -3454,7 +3454,7 @@ Export settings,导出设置
 Import settings,导入设置
 If your account gets suspended,如果你的账号被封停
 What to do,怎么办
-"Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait.",在 TikTok 中打开封禁通知并点击“申诉”。如果通知已不见，请前往“设置和隐私”，然后“报告问题”，并请求复核。等待期间请暂停 Hushfeed.
+"Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause AWTMODS while you wait.",在 TikTok 中打开封禁通知并点击“申诉”。如果通知已不见，请前往“设置和隐私”，然后“报告问题”，并请求复核。等待期间请暂停 AWTMODS.
 TikTok's help page for banned accounts,TikTok 关于被封禁账号的帮助页面
 Read the warning from the top of these settings again,再次阅读设置顶部的警告
 Schedule posts,定时发布
@@ -3502,7 +3502,7 @@ A different time for each chat,每个聊天不同时间
 A different message for each chat,每个聊天不同留言
 Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.,每天从留言的各行中为每个聊天挑一条消息。每条消息单独写一行.
 Add built-in messages,添加内置消息
-Adds a few short emoji messages that come with Hushfeed to the ones it picks from.,把 Hushfeed 自带的几条简短表情消息加入可选消息中.
+Adds a few short emoji messages that come with AWTMODS to the ones it picks from.,把 AWTMODS 自带的几条简短表情消息加入可选消息中.
 Missed messages,错过的消息
 "Each try that didn't go through, newest first, with the chat and why.",每次没有成功的尝试，最新的在前，附聊天和原因.
 Nothing was missed,没有错过任何消息
@@ -3522,7 +3522,7 @@ Hide TikTok's sticker sets,隐藏 TikTok 的贴纸集
 Hide the Create a story page,隐藏“创建故事”页面
 Hide prompts to post a story or add close friends after the last story. Restart TikTok to apply this.,隐藏最后一条快拍后发布快拍或添加密友的提示。重启 TikTok 后生效.
 "Ask before Not interested, Unfollow and Block",在“不感兴趣”、取消关注和阻止前先询问
-"A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers Hushfeed's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.",在“不感兴趣”、取消关注或阻止生效前，会弹出一个简短的窗口询问你是否确定。点“取消”则不会发送任何内容。适用于 Hushfeed 的“不感兴趣”和“阻止”按钮、TikTok 分享和长按菜单中的“不感兴趣”，以及 TikTok 为你关注的账号显示的“已关注”按钮.
+"A short sheet asks if you're sure before Not interested, unfollowing or blocking goes through. Cancel sends nothing. It covers AWTMODS's Not interested and Block buttons, Not interested in TikTok's share and long press menu, and the Following button TikTok shows for accounts you follow.",在“不感兴趣”、取消关注或阻止生效前，会弹出一个简短的窗口询问你是否确定。点“取消”则不会发送任何内容。适用于 AWTMODS 的“不感兴趣”和“阻止”按钮、TikTok 分享和长按菜单中的“不感兴趣”，以及 TikTok 为你关注的账号显示的“已关注”按钮.
 Not interested in this video?,对这个视频不感兴趣?
 Block this creator?,阻止该创作者?
 Unfollow this account?,取消关注该账号?
@@ -3649,8 +3649,8 @@ Viewer,观众
 Creator,创作者
 Research,研究
 That file is too large to be a preset,这个文件太大，不是预设
-That file isn't a Hushfeed preset,这个文件不是 Hushfeed 预设
-"That preset is from a newer Hushfeed. Update Hushfeed, then import it again.",这个预设来自更新版本的 Hushfeed。请更新 Hushfeed 后再导入.
+That file isn't a AWTMODS preset,这个文件不是 AWTMODS 预设
+"That preset is from a newer AWTMODS. Update AWTMODS, then import it again.",这个预设来自更新版本的 AWTMODS。请更新 AWTMODS 后再导入.
 Nothing in that preset can be changed here,这个预设中没有可在此更改的内容
 Minimum account age,最低账号年龄
 "Days. Zero keeps every account. Hides posts from accounts made more recently, like the brand new ones content farms post from. The age comes from the account's ID, and Creator exceptions still show.",天。零保留所有账号。隐藏创建时间更近的账号发布的帖子，例如内容农场用来发帖的全新账号。年龄取自账号 ID，创作者例外仍会显示.
@@ -3683,7 +3683,7 @@ Keep offline videos coming in For You,在“推荐”页循环播放离线视频
 Repost from a comment's menu,从评论菜单转发
 "Press and hold a comment to find TikTok's Repost in its menu, on accounts TikTok doesn't offer it to. TikTok can still turn a repost down.",长按评论即可在菜单中找到 TikTok 的“转发”，即使 TikTok 没有向该账号提供此功能。TikTok 仍可能拒绝转发.
 Keep a follow history,保留关注历史
-"Each time Hushfeed reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.",每当 Hushfeed 读取你完整的粉丝或关注列表时，都会记下谁是新来的、谁离开了，并附上日期。会读取列表的有：导出粉丝和关注列表、取消关注没有回关你的账号，以及关注历史中的立即更新。所有内容都只保存在这部手机上.
+"Each time AWTMODS reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.",每当 AWTMODS 读取你完整的粉丝或关注列表时，都会记下谁是新来的、谁离开了，并附上日期。会读取列表的有：导出粉丝和关注列表、取消关注没有回关你的账号，以及关注历史中的立即更新。所有内容都只保存在这部手机上.
 Follow history,关注历史
 "Who followed you or stopped since the history started, with dates, and who followed you back. It can be saved as a CSV from here.",自记录开始以来谁关注了你或取消了关注（附日期），以及谁回关了你。可以在这里保存为 CSV.
 Update now,立即更新
@@ -3895,11 +3895,11 @@ WebDAV folder (HTTPS),WebDAV 文件夹 (HTTPS)
 Password,密码
 Couldn't set up WebDAV. Check the folder and credentials.,无法设置 WebDAV. 请检查文件夹和登录信息.
 Saved locally. WebDAV failed.,已保存到本地。WebDAV 上传失败.
-Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.,将 Hushfeed 新保存到相册的视频上传到 HTTPS 文件夹. 遇到临时错误会重试两次.
+Upload new gallery videos saved by AWTMODS to an HTTPS folder. Temporary failures get two retries.,将 AWTMODS 新保存到相册的视频上传到 HTTPS 文件夹. 遇到临时错误会重试两次.
 Locked vault,加密保险箱
 Saved to the locked vault,已保存到加密保险箱
 Copy a video to your gallery,复制视频到相册
-Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.,在此加密 Hushfeed 视频，不保存到相册或 WebDAV. LIVE 录像仍保存在相册中. 卸载前请先导出视频.
+Encrypt AWTMODS videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.,在此加密 AWTMODS 视频，不保存到相册或 WebDAV. LIVE 录像仍保存在相册中. 卸载前请先导出视频.
 Archive new posts,存档新作品
 Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.,在个人资料分享菜单中加入“监看创作者”。在同一菜单中点按“保存新作品”，即可保存你监看的创作者允许下载的新公开作品。在你点按之前不会检查任何内容，也不会关注任何人.
 Watch creator,监看创作者
@@ -4083,7 +4083,7 @@ Show all comments,显示所有评论
 Highlight %1$s,高亮 %1$s
 Stop highlighting %1$s,取消高亮 %1$s
 Couldn't filter these comments. Open them again.,无法筛选这些评论。请重新打开.
-"Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows Hushfeed adds stay there.",长按评论时始终打开 TikTok 的完整菜单，方便把评论发送到聊天。Hushfeed 添加的选项仍在其中.
+"Always open TikTok's full menu when you hold a comment, so you can send it to a chat. The rows AWTMODS adds stay there.",长按评论时始终打开 TikTok 的完整菜单，方便把评论发送到聊天。AWTMODS 添加的选项仍在其中.
 Blocks,拉黑
 Say when someone blocks you,有人拉黑你时提示
 "When someone blocks or unblocks you, a short note says so. It covers people you follow or chat with, and anyone else TikTok has shown you before, like commenters, followers and profiles you opened. It only uses what TikTok loads anyway, so a note can come late, and some blocks never show. Account facts shows it too.",有人拉黑你或取消拉黑时，会弹出一条简短提示。范围包括你关注或聊过天的人，以及 TikTok 以前向你展示过的其他人，例如评论者、粉丝和你打开过的主页。它只使用 TikTok 本来就会加载的信息，所以提示可能来得晚，有些拉黑也永远不会显示。账号事实里也会显示.
@@ -4190,9 +4190,9 @@ Small (0.85x),小 (0.85x)
 Hide your own videos in For You,在“推荐”中隐藏你自己的视频
 "Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.",TikTok 塞进“推荐”的你自己的作品不会出现在那里。你的主页、关注页以及从链接或通知打开的作品仍会保留它们.
 You're offline. It'll send once you're online.,你已离线。恢复联网后就会发送.
-Hushfeed is paused: TikTok kept closing at start,Hushfeed 已暂停：TikTok 启动时反复关闭
-Hushfeed is paused by the hushfeed-safe-mode file,hushfeed-safe-mode 文件让 Hushfeed 暂停了
-Turn it back on in Hushfeed settings,可在 Hushfeed 设置中重新打开
+AWTMODS is paused: TikTok kept closing at start,AWTMODS 已暂停：TikTok 启动时反复关闭
+AWTMODS is paused by the hushfeed-safe-mode file,hushfeed-safe-mode 文件让 AWTMODS 暂停了
+Turn it back on in AWTMODS settings,可在 AWTMODS 设置中重新打开
 Proxy not in use: its host is empty,代理未使用：主机为空
 Proxy not in use: its port is empty,代理未使用：端口为空
 Proxy not in use: its host isn't valid,代理未使用：主机无效
@@ -4267,7 +4267,7 @@ Exported %1$s and %2$s,已导出 %1$s 和 %2$s
 %1$d replies,%1$d 条回复
 "1 result so far, and more not counted",到目前为止 1 个结果，还有更多结果未计算在内
 "Pick from your message contacts. Chats with a streak come first, then recent ones.",从消息联系人中选择，有火花的聊天排在前面，其次是最近的聊天.
-"Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.",目前还没有人报告因 Hushfeed 被封禁，但 TikTok 能看到标有红色 ! 的开关，所以为了稳妥请保持关闭.
+"Nobody has reported a ban from AWTMODS, but TikTok can see the switches with a red !, so leave those off to be safe.",目前还没有人报告因 AWTMODS 被封禁，但 TikTok 能看到标有红色 ! 的开关，所以为了稳妥请保持关闭.
 Smooth progress bar,平滑进度条
 "Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.",让进度条在视频播放时平滑移动，而不是一小步一小步地跳。这是 TikTok 自带的平滑效果，大多数账号都没有.
 Plain names in comments,评论中的普通名字

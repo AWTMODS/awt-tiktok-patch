@@ -87,7 +87,7 @@ final class ColorsAndLanguagePage {
         ChoicePreference theme = new ChoicePreference(context, "Settings theme", Settings.SETTINGS_THEME,
                 new String[]{"Match TikTok", "Always dark", "Always light"},
                 new String[]{"tiktok", "dark", "light"})
-                .withNote("Colors these settings and Hushfeed's own pop-ups.");
+                .withNote("Colors these settings and AWTMODS's own pop-ups.");
         mark(theme, SettingsIcons.MOON);
         theme.setOnPreferenceChangeListener((preference, value) -> {
             Settings.SETTINGS_THEME.save(String.valueOf(value));
@@ -147,9 +147,9 @@ final class ColorsAndLanguagePage {
      * one picked here whatever TikTok shows. The page is built again so every row reads the pick.
      */
     private ChoicePreference languageRow(Context context) {
-        ChoicePreference language = new ChoicePreference(context, "Hushfeed language", Settings.HUSHFEED_LANGUAGE,
+        ChoicePreference language = new ChoicePreference(context, "AWTMODS language", Settings.HUSHFEED_LANGUAGE,
                 L10n.PICK_LABELS, L10n.PICK_VALUES)
-                .withNote("For Hushfeed's settings and messages. TikTok keeps its own language.");
+                .withNote("For AWTMODS's settings and messages. TikTok keeps its own language.");
         language.setIcon(SettingsMenuPreference.lineIconDrawable(context, SettingsMenuPreference.Icon.REGION));
         language.setOnPreferenceChangeListener((preference, value) -> {
             Settings.HUSHFEED_LANGUAGE.save(String.valueOf(value));

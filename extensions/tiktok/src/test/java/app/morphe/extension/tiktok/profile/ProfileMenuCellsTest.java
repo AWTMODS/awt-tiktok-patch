@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.profile;
 
@@ -46,7 +46,7 @@ import org.robolectric.annotation.Config;
 /**
  * Hide Balance in the profile menu (#194). The patch asks {@link ProfileMenuCells#hide} about each
  * cell of the menu your profile's top right button opens, by id. The switch starts off, hides the
- * Balance cell and nothing else, and leaves TikTok's menu alone while Adrmodtt is paused.
+ * Balance cell and nothing else, and leaves TikTok's menu alone while Hushfeed is paused.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)

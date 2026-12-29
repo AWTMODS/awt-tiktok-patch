@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.privacy;
 
@@ -295,7 +295,7 @@ final class TikTokCalls {
                 case "hashCode":
                     return System.identityHashCode(proxy);
                 case "toString":
-                    return "Adrmodtt account cleanup observer";
+                    return "AWTMODS account cleanup observer";
                 default:
                     return defaultFor(method.getReturnType());
             }

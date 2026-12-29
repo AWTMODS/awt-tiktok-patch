@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.live;
 
@@ -180,7 +180,7 @@ public final class LiveRecordChip {
         }
     }
 
-    /** True while the switch is on and Adrmodtt isn't paused. */
+    /** True while the switch is on and Hushfeed isn't paused. */
     public static boolean enabled() {
         return SettingsStatus.liveControlsEnabled && Settings.RECORD_LIVE.get() && !Setting.isPaused();
     }
@@ -479,7 +479,7 @@ public final class LiveRecordChip {
     }
 
     /**
-     * Marks {@code view} as the Adrmodtt button at {@code rank} in the room's stack, sitting at
+     * Marks {@code view} as the Hushfeed button at {@code rank} in the room's stack, sitting at
      * {@code wantedTop} unless something to tap is there, and {@code gap} below whatever it moves under.
      */
     public static void markStacked(View view, int rank, int wantedTop, int gap) {
@@ -645,7 +645,7 @@ public final class LiveRecordChip {
     }
 
     /**
-     * Whether a recording of the room's screen is under way, so every Adrmodtt button over the
+     * Whether a recording of the room's screen is under way, so every Hushfeed button over the
      * room stays out of it (#265). Main thread only.
      */
     public static boolean filmingScreen() {

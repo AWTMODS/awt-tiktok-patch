@@ -54,7 +54,7 @@ function Get-BundleManifestFacts {
 
     $sourceFields = @{}
     foreach ($name in @('Commit', 'Clean', 'Start', 'End')) {
-        $matches = [regex]::Matches($text, "(?m)^Adrmodtt-Source-${name}:([^`r`n]*)")
+        $matches = [regex]::Matches($text, "(?m)^Hushfeed-Source-${name}:([^`r`n]*)")
         if ($matches.Count -gt 1) { throw "The bundle repeats source field ${name}: $BundlePath" }
         $sourceFields[$name] = if ($matches.Count -eq 1) { $matches[0].Groups[1].Value.Trim() } else { '' }
     }
@@ -90,8 +90,8 @@ function Resolve-Aapt2 {
         }
         return $Explicit
     }
-    if ($env:ADRMODTT_AAPT2 -and (Test-Path -LiteralPath $env:ADRMODTT_AAPT2 -PathType Leaf)) {
-        return $env:ADRMODTT_AAPT2
+    if ($env:HUSHFEED_AAPT2 -and (Test-Path -LiteralPath $env:HUSHFEED_AAPT2 -PathType Leaf)) {
+        return $env:HUSHFEED_AAPT2
     }
 
     $sdk = $env:ANDROID_HOME

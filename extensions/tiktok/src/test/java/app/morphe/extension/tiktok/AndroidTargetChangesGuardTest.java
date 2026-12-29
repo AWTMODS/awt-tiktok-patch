@@ -184,7 +184,7 @@ public class AndroidTargetChangesGuardTest {
         REVIEWED_ADDRESSES.put("https://music.youtube.com/search?q=",
                 "not fetched: built for an ACTION_VIEW intent handed to the installed YouTube "
                         + "Music app, which opens it as its own search");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/adrmodtt",
+        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed",
                 "not fetched: the source link on the About row, opened in the reader's browser");
         REVIEWED_ADDRESSES.put("http://",
                 "not a host: the scheme itself, which Network requests matches to find the "
@@ -194,9 +194,9 @@ public class AndroidTargetChangesGuardTest {
                 "not a host: the scheme itself, put in front of an address that arrived without "
                         + "one before a browser is asked to open it, and asked about before a "
                         + "share link is reused");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/adrmodtt/blob/main/CHANGELOG.md",
+        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed/blob/main/CHANGELOG.md",
                 "not fetched: the full release history link, opened in the reader's browser");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/adrmodtt/blob/main/LICENSE",
+        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed/blob/main/LICENSE",
                 "not fetched: the button beside the notice, opened in the reader's browser");
         REVIEWED_ADDRESSES.put("https://github.com/MorpheApp/morphe-patches",
                 "not fetched: printed inside the notice the Licenses row shows");
@@ -206,7 +206,7 @@ public class AndroidTargetChangesGuardTest {
                 "not fetched: printed inside the notice the Licenses row shows");
         REVIEWED_ADDRESSES.put("https://www.gnu.org/licenses/lgpl-2.1.txt",
                 "not fetched: printed inside the notice the Licenses row shows (jump3r's license)");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/AdrModTT/issues/new",
+        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/HushFeed/issues/new",
                 "not fetched: the bug form Report a problem fills in, opened in the reader's "
                         + "browser");
         REVIEWED_ADDRESSES.put("https://github.com/login?return_to=",

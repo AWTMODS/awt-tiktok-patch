@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.download;
 
@@ -30,7 +30,7 @@ public final class RecordingExport {
     private RecordingExport() {}
 
     static void open(Activity activity, String id) {
-        if (activity.getFragmentManager().findFragmentByTag("adrmodtt-recording-export") != null)
+        if (activity.getFragmentManager().findFragmentByTag("hushfeed-recording-export") != null)
             return;
         Request request = new Request();
         Bundle arguments = new Bundle();
@@ -38,7 +38,7 @@ public final class RecordingExport {
         request.setArguments(arguments);
         activity.getFragmentManager()
                 .beginTransaction()
-                .add(request, "adrmodtt-recording-export")
+                .add(request, "hushfeed-recording-export")
                 .commitAllowingStateLoss();
     }
 
@@ -74,7 +74,7 @@ public final class RecordingExport {
             if (uri == null || activity == null) return;
             Context app = activity.getApplicationContext();
             Utils.runOnOwnThread(
-                    "adrmodtt-recording-export",
+                    "hushfeed-recording-export",
                     () -> {
                         try {
                             exportTo(app, id, uri);

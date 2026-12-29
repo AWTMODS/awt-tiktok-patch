@@ -358,7 +358,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     "Hold a comment to share",
                     "Always open TikTok's full menu when you hold a comment, so you can send it to a "
-                            + "chat. The rows Hushfeed adds stay there.",
+                            + "chat. The rows AWTMODS adds stay there.",
                     Settings.COMMENT_SHARE_PANEL
             ));
             addPreference(new TogglePreference(
@@ -406,7 +406,7 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     "Hide search suggestions above comments",
                     "Hide TikTok's \"Search: ...\" banner above the comment count. "
-                            + "This doesn't hide the comments or Adrmodtt's comment-search box.",
+                            + "This doesn't hide the comments or AWTMODS's comment-search box.",
                     Settings.HIDE_COMMENT_SEARCH_SUGGESTIONS
             ));
             addPreference(new TogglePreference(

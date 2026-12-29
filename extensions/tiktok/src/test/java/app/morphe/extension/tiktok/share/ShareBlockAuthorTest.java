@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.share;
 
@@ -174,7 +174,7 @@ public class ShareBlockAuthorTest {
         assertEquals(1, constructed);
         assertEquals("Block this creator", ShareBlockAuthor.label(finished.get(2)));
         assertTrue(ShareActionCatalog.entries(ShareSurface.VIDEO).stream().anyMatch(entry ->
-                entry.key.equals("adrmodtt block author") && entry.label.equals("Block this creator")));
+                entry.key.equals("hushfeed block author") && entry.label.equals("Block this creator")));
     }
 
     @Test public void blocksThePackageAuthorAndUndoKeepsThatIdentityWithoutAdvancingTheFeed() {

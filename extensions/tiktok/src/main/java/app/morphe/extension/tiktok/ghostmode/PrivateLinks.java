@@ -102,7 +102,7 @@ public final class PrivateLinks {
     static Hop hop = LinkResolver::redirectTarget;
     /** Where a short link is opened. Tests open it in place. Refuses when no thread starts. */
     static Executor opener = task -> {
-        if (!Utils.runOnOwnThread("Hushfeed private link", task)) throw new RejectedExecutionException("no thread");
+        if (!Utils.runOnOwnThread("AWTMODS private link", task)) throw new RejectedExecutionException("no thread");
     };
     static Starter starter = intent -> {
         Context context = Utils.getContext();

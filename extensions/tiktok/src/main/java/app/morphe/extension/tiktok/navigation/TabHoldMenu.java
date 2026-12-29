@@ -230,7 +230,7 @@ public final class TabHoldMenu {
     }
 
     private static Item settings(Context context) {
-        return new Item(L10n.t(context, "Hushfeed settings"), mark(context, ShortcutGlyph.Kind.GEAR),
+        return new Item(L10n.t(context, "AWTMODS settings"), mark(context, ShortcutGlyph.Kind.GEAR),
                 TikTokActivityHook::openSettings);
     }
 

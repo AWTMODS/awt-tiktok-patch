@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.settings;
 
@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** Adrmodtt's preferences files on the keep-list of TikTok's launch-crash cleanup. */
+/** Hushfeed's preferences files on the keep-list of TikTok's launch-crash cleanup. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
 public class LaunchCrashCleanupTest {
@@ -61,8 +61,8 @@ public class LaunchCrashCleanupTest {
             "(?:getSharedPreferences|new SharedPrefCategory|getDefaultSharedPreferences"
                     + "|getPreferences|setSharedPreferencesName)\\s*\\(");
 
-    @Test public void tiktoksListKeepsItsOrderAndGainsAdrmodttsFiles() {
-        String[] kept = LaunchCrashCleanup.keepAdrmodttFiles(TIKTOK_KEEPS.clone());
+    @Test public void tiktoksListKeepsItsOrderAndGainsHushfeedsFiles() {
+        String[] kept = LaunchCrashCleanup.keepHushfeedFiles(TIKTOK_KEEPS.clone());
         assertArrayEquals("TikTok's own names moved or went", TIKTOK_KEEPS,
                 Arrays.copyOf(kept, TIKTOK_KEEPS.length));
         assertEquals(Arrays.asList("morphe_prefs", "morphe_feature_gate_lab",
@@ -76,10 +76,10 @@ public class LaunchCrashCleanupTest {
                         "hushfeed_favorites_position", "hushfeed_timed_live", "hushfeed_profile_visits",
                         "hushfeed_history_shortcuts"),
                 Arrays.asList(kept).subList(TIKTOK_KEEPS.length, kept.length));
-        assertArrayEquals(LaunchCrashCleanup.ADRMODTT_FILES, LaunchCrashCleanup.keepAdrmodttFiles(null));
+        assertArrayEquals(LaunchCrashCleanup.HUSHFEED_FILES, LaunchCrashCleanup.keepHushfeedFiles(null));
     }
 
-    @Test public void everyPreferencesFileAdrmodttOpensIsKept() throws Exception {
+    @Test public void everyPreferencesFileHushfeedOpensIsKept() throws Exception {
         // The first argument of every opening call: a kept constant, or the one field that a
         // kept constant is handed to. Anything else is a file TikTok's cleanup would delete.
         Map<String, List<String>> expected = new TreeMap<>();
@@ -122,10 +122,10 @@ public class LaunchCrashCleanupTest {
         // TikTok's own store-region file, only read for the image report, so it isn't Hushfeed's to keep.
         expected.put("spoof/sim/ImageLoads.java", Arrays.asList("STORE_PREFS"));
         assertEquals("a call opens preferences that TikTok's launch-crash cleanup would delete; "
-                        + "add the file's name to LaunchCrashCleanup.ADRMODTT_FILES and the call to this list",
+                        + "add the file's name to LaunchCrashCleanup.HUSHFEED_FILES and the call to this list",
                 expected, openersByName());
 
-        List<String> kept = Arrays.asList(LaunchCrashCleanup.ADRMODTT_FILES);
+        List<String> kept = Arrays.asList(LaunchCrashCleanup.HUSHFEED_FILES);
         assertTrue(kept.contains(Setting.preferences.name));
         assertTrue(kept.contains(constant(JavaCrashCapture.class, "PREFS_NAME")));
         assertTrue(kept.contains(FeatureGateLabStore.PREFS_NAME));

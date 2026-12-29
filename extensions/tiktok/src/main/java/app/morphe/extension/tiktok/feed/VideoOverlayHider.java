@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -35,7 +35,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceIdCache;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
-import app.morphe.extension.shared.settings.AdrmodttPause;
+import app.morphe.extension.shared.settings.HushfeedPause;
 import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.cleardisplay.RememberClearDisplayPatch;
 import app.morphe.extension.tiktok.interaction.VideoFit;
@@ -692,7 +692,7 @@ public final class VideoOverlayHider {
                 return;
             }
             // Swipe for brightness and volume wraps the window once, and gives the brightness
-            // back on this pass when its switch goes off or Adrmodtt is paused.
+            // back on this pass when its switch goes off or Hushfeed is paused.
             EdgeSwipeLevels.sync(activity);
             // The names above the feed follow their own switch on the strip TikTok's tab filter
             // hides; this pass is the one thing that runs on every layout, so it carries the ask.
@@ -728,17 +728,17 @@ public final class VideoOverlayHider {
             // a swipe and that clear the incoming video would show its buttons, caption, music,
             // the tabs and (with the controls hidden) TikTok's ordinary progress bar (#84).
             // Carried over, they stay away across the swipe.
-            boolean carry = !AdrmodttPause.isPaused() && RememberClearDisplayPatch.isCarryingClear();
+            boolean carry = !HushfeedPause.isPaused() && RememberClearDisplayPatch.isCarryingClear();
             if (carry != carriedLast) {
                 carriedLast = carry;
                 Logger.printDebug(() -> "Video overlay: " + (carry ? "holding" : "letting go of")
                         + " the controls for a carried clear");
             }
-            boolean clearLive = !AdrmodttPause.isPaused()
+            boolean clearLive = !HushfeedPause.isPaused()
                     && (RememberClearDisplayPatch.isClearDisplayNow() || carry);
             // The fade belongs to the overlay patch: a value saved before a repatch without it
             // does nothing, and Pause answers the stock look.
-            boolean overlaysOn = !AdrmodttPause.isPaused() && SettingsStatus.videoOverlaysEnabled;
+            boolean overlaysOn = !HushfeedPause.isPaused() && SettingsStatus.videoOverlaysEnabled;
             int chosenFade = overlaysOn ? Math.max(0, Math.min(100, Settings.FADE_CONTROLS_OPACITY.get())) : 100;
             // The caption frame's own level (#462): under 100 it wins over the fade for that frame.
             int chosenCaption = overlaysOn ? Math.max(0, Math.min(100, Settings.FADE_CAPTION_OPACITY.get())) : 100;
@@ -3697,7 +3697,7 @@ public final class VideoOverlayHider {
      * <p>The layout listener runs this class on every layout of the window, and an opened video
      * lays out many times while it settles. Each pass resolved every candidate name again and
      * compared every view in the window with every candidate, which on the S22 was the larger part
-     * of the main-thread time Adrmodtt added to opening a video from search (#344).
+     * of the main-thread time Hushfeed added to opening a video from search (#344).
      */
     static final class CandidateIds {
         final String packageName;

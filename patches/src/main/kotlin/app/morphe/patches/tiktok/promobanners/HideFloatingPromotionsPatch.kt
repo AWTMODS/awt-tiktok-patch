@@ -72,7 +72,7 @@ internal object ProfileRewardsIconBinderFingerprint : Fingerprint(
 val hideFloatingPromotionsPatch = bytecodePatch(
     name = "Hide floating promotions",
     description = "Hides the floating promotion badges, coins and timers on the feed, and can " +
-        "hide the rewards button on your profile. Starts off. Turn it on in Adrmodtt settings > " +
+        "hide the rewards button on your profile. Starts off. Turn it on in AWTMODS settings > " +
         "Feed screen, and App for the rewards button.",
     default = true,
 ) {

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.playback;
 
@@ -2273,7 +2273,7 @@ public final class PictureInPicture {
 
     @RequiresApi(26)
     private static RemoteAction menuAction(Context context) {
-        String label = L10n.t("Hushfeed menu");
+        String label = L10n.t("AWTMODS menu");
         return new RemoteAction(LivePipRecord.menuIcon(), label, label, pending(context, ACTION_MENU, 3));
     }
 

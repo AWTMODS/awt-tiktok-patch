@@ -134,7 +134,7 @@ public final class StickerGallerySaver {
             StickerAsset asset = findDmStickerAsset(template);
             if (asset == null) {
                 HookStatus.missingMember(HOOK_FAMILY, "model", "DM sticker", "usable sticker source");
-                Utils.showToastShort(L10n.t("That sticker is in a format Adrmodtt can't read"));
+                Utils.showToastShort(L10n.t("That sticker is in a format AWTMODS can't read"));
                 return;
             }
             Activity activity = tapped == null ? null : activityFrom(tapped.getContext());
@@ -923,7 +923,7 @@ public final class StickerGallerySaver {
 
             Bitmap bitmap = decodeStaticSticker(source);
             if (bitmap == null) return SaveResult.failure(
-                    L10n.t("That sticker is in a format Adrmodtt can't read"));
+                    L10n.t("That sticker is in a format AWTMODS can't read"));
 
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -1199,7 +1199,7 @@ public final class StickerGallerySaver {
             boolean renames
     ) throws IOException {
         // The row went in under a placeholder, so a publish that does not name the file leaves
-        // one called adrmodtt-pending-1a2b3c.webp in the gallery. Nothing here reads the name
+        // one called hushfeed-pending-1a2b3c.webp in the gallery. Nothing here reads the name
         // back afterwards, so this is where that gets caught.
         if (renames && values.getAsString(MediaStore.MediaColumns.DISPLAY_NAME) == null) {
             throw new IOException("Sticker publish did not name the file");

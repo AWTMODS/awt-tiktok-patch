@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.live;
 
@@ -133,7 +133,7 @@ public final class LiveAutoTap {
     private static long heldSince;
     private static String lastNoSpot;
 
-    /** True while the switch is on and Adrmodtt isn't paused. */
+    /** True while the switch is on and Hushfeed isn't paused. */
     static boolean enabled() {
         return SettingsStatus.liveControlsEnabled && Settings.LIVE_AUTO_TAP.get() && !Setting.isPaused();
     }

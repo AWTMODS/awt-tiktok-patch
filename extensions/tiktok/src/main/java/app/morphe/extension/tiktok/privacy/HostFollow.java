@@ -61,7 +61,7 @@ public final class HostFollow {
         try {
             Executor executor = executorForTests;
             if (executor != null) executor.execute(work);
-            else new Thread(work, "Hushfeed LIVE follow").start();
+            else new Thread(work, "AWTMODS LIVE follow").start();
         } catch (RuntimeException failure) {
             synchronized (SENDING) {
                 SENDING.remove(key);

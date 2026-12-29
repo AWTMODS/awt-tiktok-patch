@@ -387,17 +387,17 @@ public final class FeedPresets {
         try {
             root = SettingsJson.parseObject(text);
         } catch (JSONException | IOException unreadable) {
-            throw new RejectedFile("That file isn't a Hushfeed preset");
+            throw new RejectedFile("That file isn't a AWTMODS preset");
         }
         if (!FORMAT.equals(root.optString("format"))) {
-            throw new RejectedFile("That file isn't a Hushfeed preset");
+            throw new RejectedFile("That file isn't a AWTMODS preset");
         }
         Object schema = root.opt("schema");
         if (schema != null && (!(schema instanceof Number) || ((Number) schema).intValue() > SCHEMA)) {
-            throw new RejectedFile("That preset is from a newer Hushfeed. Update Hushfeed, then import it again.");
+            throw new RejectedFile("That preset is from a newer AWTMODS. Update AWTMODS, then import it again.");
         }
         JSONObject settings = root.optJSONObject("settings");
-        if (settings == null) throw new RejectedFile("That file isn't a Hushfeed preset");
+        if (settings == null) throw new RejectedFile("That file isn't a AWTMODS preset");
         Map<String, Object> values = new LinkedHashMap<>();
         int dropped = readValues(settings, values);
         if (values.isEmpty()) throw new RejectedFile("Nothing in that preset can be changed here");

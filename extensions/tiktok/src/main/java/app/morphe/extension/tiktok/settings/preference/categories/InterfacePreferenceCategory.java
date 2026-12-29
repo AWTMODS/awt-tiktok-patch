@@ -37,7 +37,7 @@ import app.morphe.extension.tiktok.settings.preference.TogglePreference;
 
 /**
  * Everything drawn on the feed itself, grouped by where it sits: the right column, the buttons
- * Adrmodtt adds, the text beside the video, what is around it, what pops over it, then
+ * Hushfeed adds, the text beside the video, what is around it, what pops over it, then
  * captions, clear display and gestures. The status bar and screenshot switches cover the whole
  * app, so they're on App. The page used to be one 27-row "Feed controls" card after the
  * captions, in the order the patches were written.
@@ -1618,9 +1618,9 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
                         Settings.HOLD_SAVE_TO_DOWNLOAD));
                 // #570: the hold and Download can go to different places.
                 addPreference(new ChoicePreference(context, "Hold saves with", Settings.HOLD_SAVE_WITH,
-                        new String[]{"Same as Download", "Hushfeed", "Your other app"},
+                        new String[]{"Same as Download", "AWTMODS", "Your other app"},
                         new String[]{"same", "hushfeed", "app"})
-                        .withNote("Your other app is the one set in Send links to another app. With Hushfeed, "
+                        .withNote("Your other app is the one set in Send links to another app. With AWTMODS, "
                                 + "the hold saves here even when that's set. With Your other app, only the hold "
                                 + "sends the link there and every other save stays here."));
             }
@@ -1682,7 +1682,7 @@ public final class InterfacePreferenceCategory extends ConditionalPreferenceCate
             // #639: one switch for a short "are you sure" sheet before the actions that are hard to undo.
             addPreference(new TogglePreference(context, "Ask before Not interested, Unfollow and Block",
                     "A short sheet asks if you're sure before Not interested, unfollowing or blocking goes "
-                            + "through. Cancel sends nothing. It covers Hushfeed's Not interested and Block "
+                            + "through. Cancel sends nothing. It covers AWTMODS's Not interested and Block "
                             + "buttons, Not interested in TikTok's share and long press menu, and the Following "
                             + "button TikTok shows for accounts you follow.",
                     Settings.ASK_BEFORE_ACTIONS));

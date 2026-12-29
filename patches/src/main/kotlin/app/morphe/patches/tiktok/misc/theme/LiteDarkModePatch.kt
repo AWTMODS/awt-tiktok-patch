@@ -61,7 +61,7 @@ internal fun MutableMethod.hookLiteDarkMode(): Int {
 val liteDarkModePatch = bytecodePatch(
     name = "Dark mode",
     description = "Turns on the dark theme TikTok Lite carries but never lets you pick. Starts off. " +
-        "Turn it on in Hushfeed settings > App, then restart TikTok Lite.",
+        "Turn it on in AWTMODS settings > App, then restart TikTok Lite.",
 ) {
     category("Interface")
     dependsOn(settingsPatch, sharedExtensionPatch)

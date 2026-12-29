@@ -116,7 +116,7 @@ val hideTikTokStickerSetsPatch = bytecodePatch(
     name = "Hide TikTok's sticker sets",
     description = "Hides TikTok's own sticker sets in the sticker panel in comments and chats, " +
         "the ones it adds for you and any from its sticker store. Sets you made stay. Starts off. " +
-        "Turn it on in Hushfeed settings > Comments.",
+        "Turn it on in AWTMODS settings > Comments.",
     default = true,
 ) {
     category("Comments")

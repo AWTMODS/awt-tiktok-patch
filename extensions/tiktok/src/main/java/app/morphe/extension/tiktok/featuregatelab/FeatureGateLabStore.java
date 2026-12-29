@@ -674,7 +674,7 @@ public final class FeatureGateLabStore {
             // SIM spoof on, Country Code JP and the NTT DOCOMO preset, after a restart or two (#98).
             new Preset("live_translate", "LIVE chat auto-translate", CATALOG_BUILDS,
                     LIVE_RULE + "live_auto_translate_model_audience:INT:2")
-                    .note("The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok."),
+                    .note("The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok."),
             // TikTok's own small window for a LIVE you host (#778). Leaving the app pauses a camera
             // LIVE; with anchor_float_window_continue_live at 1 (FloatWindowContinueLiveABSetting on
             // 48.3.3 and 48.4.2) the LIVE settings before you go LIVE offer a small window that keeps the camera

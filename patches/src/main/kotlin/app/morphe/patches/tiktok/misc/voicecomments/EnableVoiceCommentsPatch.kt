@@ -25,7 +25,7 @@ val enableVoiceCommentsPatch = bytecodePatch(
     name = "Enable voice comments",
     description = "Lets you turn on TikTok's voice comments, so you can record and post a " +
         "spoken comment, for accounts that don't have them yet. Other people can play the ones " +
-        "you post. Starts off. Turn it on in Hushfeed settings > Comments.",
+        "you post. Starts off. Turn it on in AWTMODS settings > Comments.",
 ) {
     category("Comments")
     dependsOn(sharedExtensionPatch, settingsPatch)

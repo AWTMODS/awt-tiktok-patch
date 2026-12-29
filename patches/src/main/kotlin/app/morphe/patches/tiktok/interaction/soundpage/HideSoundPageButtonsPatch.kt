@@ -27,7 +27,7 @@ internal object HashtagPageResumeFingerprint : Fingerprint(
 val hideSoundPageButtonsPatch = bytecodePatch(
     name = "Hide sound page buttons",
     description = "Hide Jam Sound and Use sound on sound pages or Join this hashtag on hashtag pages. " +
-        "Both switches start off in Hushfeed settings > Feed screen.",
+        "Both switches start off in AWTMODS settings > Feed screen.",
 ) {
     category("Feed")
     dependsOn(settingsPatch, sharedExtensionPatch)

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.privacy;
 
@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * at once or queues for a batch, and the batch send. That report (/aweme/v1/aweme/stats/) is
  * how TikTok counts a view, and Watch history is built from it on TikTok's side. It also carries
  * how long the video before played, so For You learns less while it's held back. Read on every
- * call, so a change applies to the next video, and while Adrmodtt is paused the switch answers
+ * call, so a change applies to the next video, and while Hushfeed is paused the switch answers
  * off and TikTok reports as it ships. Off by default even with the patch picked: people use
  * Watch history to find a video again.
  *
@@ -178,7 +178,7 @@ public final class WatchHistoryRecording {
             boolean on = Settings.STOP_WATCH_HISTORY.savedValue();
             lines.add("Keep videos out of Watch history: " + (on ? "on" : "off"));
             if (on && !Settings.STOP_WATCH_HISTORY.get()) {
-                lines.add("Hushfeed is paused, so TikTok sends every view report");
+                lines.add("AWTMODS is paused, so TikTok sends every view report");
             }
             lines.add("View reports since TikTok started: " + REPORTS.get());
             int size = batchSize;

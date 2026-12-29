@@ -49,7 +49,7 @@ val removePermissionsPatch = patch(
     name = "Remove chosen permissions",
     description = "Takes the permissions you list, like READ_CONTACTS or ACCESS_FINE_LOCATION, " +
         "out of TikTok, so Android never asks you for them or grants them. Type them in this " +
-        "patch's options, separated by commas. INTERNET and the ones Hushfeed's own patches add " +
+        "patch's options, separated by commas. INTERNET and the ones AWTMODS's own patches add " +
         "can't be taken out. It needs little memory to patch: on its own it fits in 384 MB. " +
         "TikTok can close when it reaches for one you took away.",
     default = false,
@@ -91,7 +91,7 @@ internal fun chosenPermissions(raw: String?): List<String> {
     val needed = names.filter { it in HUSHFEED_PERMISSIONS }
     if (needed.isNotEmpty()) {
         throw PatchException(
-            "Remove chosen permissions: Hushfeed's own patches add ${needed.joinToString()}, so take " +
+            "Remove chosen permissions: AWTMODS's own patches add ${needed.joinToString()}, so take " +
                 (if (needed.size == 1) "it" else "them") + " off the list.",
         )
     }

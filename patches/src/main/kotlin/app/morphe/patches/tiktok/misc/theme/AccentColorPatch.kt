@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.misc.theme
 
@@ -52,7 +52,7 @@ val accentColorPatch = resourcePatch(
         "phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. " +
         "Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save " +
         "bookmark can take colors of their own. The buttons and red text can switch between " +
-        "TikTok's red, the five colors and a color of your own later in Hushfeed settings > App, " +
+        "TikTok's red, the five colors and a color of your own later in AWTMODS settings > App, " +
         "without patching again, and so can the follow plus, the unread dots, the like heart, the " +
         "save bookmark and the text on Lynx pages.",
     default = false,
@@ -97,8 +97,8 @@ val accentColorPatch = resourcePatch(
     val inAppPicker by booleanOption(
         key = "inAppPicker",
         default = true,
-        title = "Picker in Hushfeed settings",
-        description = "Adds Accent color, Lynx text color, Like color and Save color to Hushfeed " +
+        title = "Picker in AWTMODS settings",
+        description = "Adds Accent color, Lynx text color, Like color and Save color to AWTMODS " +
             "settings > App, so the buttons, the red text, the follow plus, the unread dots, the text " +
             "on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five " +
             "colors or a color of your own without patching again. Turn this off if a 32-bit Morphe " +
@@ -516,7 +516,7 @@ internal fun splitRedPalette(png: ByteArray): Pair<ByteArray, ByteArray>? {
 internal fun wallpaperIconLayers(name: String): Pair<String, String> =
     "${WALLPAPER_ICON_PREFIX}${name}_white" to "${WALLPAPER_ICON_PREFIX}${name}_tint"
 
-internal const val WALLPAPER_ICON_PREFIX = "adrmodtt_wallpaper_"
+internal const val WALLPAPER_ICON_PREFIX = "hushfeed_wallpaper_"
 
 /**
  * The drawable that takes [name]'s place with the wallpaper choice: its white layer, and over it
@@ -601,7 +601,7 @@ internal fun accentRecolor(wallpaper: Boolean, target: String, literals: Mutable
 internal const val WALLPAPER_COLORS_FILE = "colors.xml"
 
 /** What every color the wallpaper choice adds is named from. */
-internal const val WALLPAPER_COLOR_PREFIX = "adrmodtt_accent_"
+internal const val WALLPAPER_COLOR_PREFIX = "hushfeed_accent_"
 
 /**
  * Android's system accent ramp as (tone, step) pairs: `system_accent1_<step>` has a tone (the L*
@@ -670,7 +670,7 @@ internal fun wallpaperColorPaths(res: File, prefix: String = WALLPAPER_COLOR_PRE
 internal val LYNX_TEXT_REDS = listOf("#FF576F", "#E10543")
 
 /** What the color each Lynx red becomes is named from. The extension looks these names up. */
-internal const val LYNX_COLOR_PREFIX = "adrmodtt_lynx_"
+internal const val LYNX_COLOR_PREFIX = "hushfeed_lynx_"
 
 internal fun lynxColorName(literal: String): String =
     LYNX_COLOR_PREFIX + String.format(Locale.ROOT, "%06x", literalRgb(literal) ?: throw IllegalArgumentException("not a color literal: $literal"))

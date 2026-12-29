@@ -48,7 +48,7 @@ public class OtherBundlesTest {
     private static final String[] TIKTOK = {
             "LX/0dCd;", "Lcom/ss/android/ugc/aweme/main/MainActivity;", "Ljava/lang/String;", "run",
     };
-    private static final String[] ADRMODTT = {
+    private static final String[] HUSHFEED = {
             "Lapp/morphe/extension/R;", "Lapp/morphe/extension/shared/Utils;",
             "Lapp/morphe/extension/tiktok/feedfilter/FeedFilter;",
     };
@@ -60,15 +60,15 @@ public class OtherBundlesTest {
     }
 
     @Test
-    public void aAdrmodttOnlyApkSaysNone() throws Exception {
-        File apk = apk(dex(concat(TIKTOK, ADRMODTT)));
+    public void aHushfeedOnlyApkSaysNone() throws Exception {
+        File apk = apk(dex(concat(TIKTOK, HUSHFEED)));
         assertEquals(Collections.emptyMap(), OtherBundles.scan(Collections.singletonList(apk)));
     }
 
     @Test
-    public void aClassUnderAdrmodttsPackagesThatIsNotOnItsListIsAnotherBundles() throws Exception {
-        // Another TikTok bundle built from the same template keeps Adrmodtt's package names.
-        File apk = apk(dex(concat(TIKTOK, ADRMODTT, new String[]{
+    public void aClassUnderHushfeedsPackagesThatIsNotOnItsListIsAnotherBundles() throws Exception {
+        // Another TikTok bundle built from the same template keeps Hushfeed's package names.
+        File apk = apk(dex(concat(TIKTOK, HUSHFEED, new String[]{
                 "Lapp/morphe/extension/shared/Extra;", "Lapp/morphe/extension/tiktok/other/Foreign;",
         })));
         String crash = "[STACK TRACE]\njava.lang.IllegalStateException\n"
@@ -76,37 +76,37 @@ public class OtherBundlesTest {
                 + "Caused by: java.lang.NullPointerException\n"
                 + "\tat app.morphe.extension.tiktok.feedfilter.FeedFilter.filter(FeedFilter.java:9)\n";
 
-        OtherBundles.useOwnClassesForTests(new HashSet<>(Arrays.asList(ADRMODTT)));
+        OtherBundles.useOwnClassesForTests(new HashSet<>(Arrays.asList(HUSHFEED)));
         assertEquals("{app.morphe.extension.shared=1, app.morphe.extension.tiktok=1}",
                 OtherBundles.scan(Collections.singletonList(apk)).toString());
         assertEquals(Arrays.asList(
                 "latest_crash_top_app_frame: at app.morphe.extension.tiktok.other.Foreign.run(Foreign.java:3)",
                 "latest_crash_top_app_frame_from: another patch bundle (app.morphe.extension.tiktok)",
                 "latest_crash_cause_app_frame: at app.morphe.extension.tiktok.feedfilter.FeedFilter.filter(FeedFilter.java:9)",
-                "latest_crash_cause_app_frame_from: Adrmodtt",
+                "latest_crash_cause_app_frame_from: Hushfeed",
                 "latest_crash_frames_from_other_bundles: 1"),
                 OtherBundles.crashLines(crash, null));
 
         // An APK patched before the list existed goes by package name and can't tell them apart.
         OtherBundles.useOwnClassesForTests(Collections.emptySet());
         assertEquals(Collections.emptyMap(), OtherBundles.scan(Collections.singletonList(apk)));
-        assertEquals("latest_crash_top_app_frame_from: Adrmodtt", OtherBundles.crashLines(crash, null).get(1));
+        assertEquals("latest_crash_top_app_frame_from: Hushfeed", OtherBundles.crashLines(crash, null).get(1));
     }
 
     @Test
-    public void aSavedCrashInAClassAnEarlierAdrmodttHadIsStillAdrmodtts() throws Exception {
+    public void aSavedCrashInAClassAnEarlierHushfeedHadIsStillHushfeeds() throws Exception {
         // Saved before an update that renamed the class, so the new list doesn't hold it.
         String crash = "[STACK TRACE]\njava.lang.IllegalStateException\n"
                 + "\tat app.morphe.extension.tiktok.renamed.Gone.run(Gone.java:3)\n";
-        OtherBundles.useOwnClassesForTests(new HashSet<>(Arrays.asList(ADRMODTT)));
-        File alone = apk(dex(concat(TIKTOK, ADRMODTT)));
+        OtherBundles.useOwnClassesForTests(new HashSet<>(Arrays.asList(HUSHFEED)));
+        File alone = apk(dex(concat(TIKTOK, HUSHFEED)));
         List<String> lines = OtherBundles.crashLines(crash,
                 new OtherBundles.Scan(OtherBundles.scan(Collections.singletonList(alone)), null));
-        assertEquals("latest_crash_top_app_frame_from: Adrmodtt (an earlier build)", lines.get(1));
+        assertEquals("latest_crash_top_app_frame_from: Hushfeed (an earlier build)", lines.get(1));
         assertEquals("latest_crash_frames_from_other_bundles: 0", lines.get(2));
 
         // Another bundle under the same names in this APK could own it, so it isn't told apart.
-        File shared = apk(dex(concat(TIKTOK, ADRMODTT, new String[]{"Lapp/morphe/extension/tiktok/other/Foreign;"})));
+        File shared = apk(dex(concat(TIKTOK, HUSHFEED, new String[]{"Lapp/morphe/extension/tiktok/other/Foreign;"})));
         lines = OtherBundles.crashLines(crash,
                 new OtherBundles.Scan(OtherBundles.scan(Collections.singletonList(shared)), null));
         assertEquals("latest_crash_top_app_frame_from: another patch bundle (app.morphe.extension.tiktok)", lines.get(1));
@@ -132,7 +132,7 @@ public class OtherBundlesTest {
         // The bundle's classes sit in one dex file and the hooks that call them in another, so
         // the same name turns up twice and must be counted once.
         File apk = apk(
-                dex(concat(TIKTOK, ADRMODTT, new String[]{
+                dex(concat(TIKTOK, HUSHFEED, new String[]{
                         "Lapp/ftl/extension/dpi/DensityPatch$1;", "Lapp/ftl/extension/dpi/DensityPatch;",
                         "Lapp/ftl/extension/addsave/SaveDataPatch;",
                 })),
@@ -247,7 +247,7 @@ public class OtherBundlesTest {
         String ours = "[STACK TRACE]\njava.lang.RuntimeException\n"
                 + "\tat android.os.Handler.dispatchMessage(Handler.java:106)\n"
                 + "\tat app.morphe.extension.tiktok.feedfilter.FeedFilter.filter(FeedFilter.java:9)\n";
-        assertEquals("latest_crash_top_app_frame_from: Adrmodtt", OtherBundles.crashLines(ours, null).get(1));
+        assertEquals("latest_crash_top_app_frame_from: Hushfeed", OtherBundles.crashLines(ours, null).get(1));
 
         String tiktok = "[STACK TRACE]\njava.lang.RuntimeException\n"
                 + "\tat com.android.billingclient.api.BillingClientImpl.a(Unknown Source:2)\n"
@@ -275,11 +275,11 @@ public class OtherBundlesTest {
     }
 
     @Test
-    public void adrmodttsOwnMp3EncoderCountsAsAdrmodtt() {
+    public void hushfeedsOwnMp3EncoderCountsAsHushfeed() {
         String crash = "[STACK TRACE]\njava.lang.ArrayIndexOutOfBoundsException\n"
                 + "\tat de.sciss.jump3r.mp3.Lame.lame_encode_buffer(Lame.java:120)\n"
                 + "\tat app.morphe.extension.tiktok.download.Mp3Transcoder.encode(Mp3Transcoder.java:80)\n";
-        assertEquals("latest_crash_top_app_frame_from: Adrmodtt", OtherBundles.crashLines(crash, null).get(1));
+        assertEquals("latest_crash_top_app_frame_from: Hushfeed", OtherBundles.crashLines(crash, null).get(1));
     }
 
     @Test
@@ -339,7 +339,7 @@ public class OtherBundlesTest {
         BaseSettings.DEBUG_LOG_FILTERS.save("all");
         HookStatus.clear();
         LogBufferManager.clearLogBuffer();
-        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, ADRMODTT,
+        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, HUSHFEED,
                 new String[]{"Lapp/ftl/extension/dpi/DensityPatch;"})))));
         LogBufferManager.persistCrashReport(context, "schema: 1\ncomplete: true\n\n[STACK TRACE]\n"
                 + "java.lang.IllegalStateException: boom\n"
@@ -359,14 +359,14 @@ public class OtherBundlesTest {
     }
 
     @Test
-    public void aAdrmodttOnlyReportSaysNoneAndAnUnreadableOneSaysWhy() throws Exception {
+    public void aHushfeedOnlyReportSaysNoneAndAnUnreadableOneSaysWhy() throws Exception {
         Utils.setContext(RuntimeEnvironment.getApplication());
         BaseSettings.DEBUG_LOG_FILTERS.save("all");
         HookStatus.clear();
         LogBufferManager.clearLogBuffer();
         HookStatus.missingViewId("comments", "jlk");
 
-        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, ADRMODTT)))));
+        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, HUSHFEED)))));
         OtherBundles.scanForTests();
         assertTrue(LogBufferManager.buildExportText(),
                 LogBufferManager.buildExportText().contains("[OTHER PATCH BUNDLES]\nextension_packages: none\n"));
@@ -377,7 +377,7 @@ public class OtherBundlesTest {
         assertTrue(report, report.contains("extension_packages: could not be read ("));
 
         // Left out with the hook table when the reader chose other categories.
-        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, ADRMODTT)))));
+        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, HUSHFEED)))));
         OtherBundles.scanForTests();
         BaseSettings.DEBUG_LOG_FILTERS.save(DiagnosticCategory.FEED_AND_NAVIGATION.value);
         LogBufferManager.appendEvent(DiagnosticCategory.FEED_AND_NAVIGATION, "Test", "INFO", "feed moved");
@@ -387,7 +387,7 @@ public class OtherBundlesTest {
 
     @Test
     public void theExportChoiceReadsTheApkOnlyForAReportThatShowsTheSection() throws Exception {
-        File apk = apk(dex(concat(TIKTOK, ADRMODTT)));
+        File apk = apk(dex(concat(TIKTOK, HUSHFEED)));
         OtherBundles.useApksForTests(Collections.singletonList(apk));
         try (var controller = Robolectric.buildActivity(Activity.class).setup()) {
             Activity activity = controller.get();
@@ -427,7 +427,7 @@ public class OtherBundlesTest {
         BaseSettings.DEBUG_LOG_FILTERS.save("all");
         HookStatus.clear();
         LogBufferManager.clearLogBuffer();
-        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, ADRMODTT,
+        OtherBundles.useApksForTests(Collections.singletonList(apk(dex(concat(TIKTOK, HUSHFEED,
                 new String[]{"Lapp/ftl/extension/dpi/DensityPatch;"})))));
         OtherBundles.scanForTests();
         try {

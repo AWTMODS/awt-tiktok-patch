@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.videooverlays
 
@@ -151,7 +151,7 @@ val avatarRingsPatch = bytecodePatch(
     description = "Takes the story and LIVE rings off profile pictures, so tapping a picture " +
         "opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story " +
         "from their profile picture or their chat in the Inbox. Starts off. Turn it on in " +
-        "Adrmodtt settings > Feed screen.",
+        "AWTMODS settings > Feed screen.",
     default = true,
 ) {
     category("Feed")

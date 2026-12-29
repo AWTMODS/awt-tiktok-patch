@@ -138,7 +138,7 @@ public final class PostDelete {
             executor.execute(work);
             return;
         }
-        Thread thread = new Thread(work, "Hushfeed post delete");
+        Thread thread = new Thread(work, "AWTMODS post delete");
         thread.setDaemon(true);
         thread.start();
     }

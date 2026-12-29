@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.live
 
@@ -2869,7 +2869,7 @@ val liveControlsPatch = bytecodePatch(
         "clear screen in more LIVE rooms, hide the chat that scrolls over a LIVE, keep your quality pick " +
         "after TikTok restarts, and " +
         "line up the LIVEs you swipe to after one from the Following row in that row's order. " +
-        "Starts off. Turn it on in Hushfeed settings > Playback. " +
+        "Starts off. Turn it on in AWTMODS settings > Playback. " +
         "It also keeps a LIVE in the feed from showing the Service+ row of the LIVE before it " +
         "(or hides that row altogether), can hide the AI summary on LIVE previews, " +
         "can have a LIVE preview play the stream instead of a highlight from earlier in it, " +
@@ -3018,12 +3018,12 @@ val liveControlsPatch = bytecodePatch(
         // 2026-10-18): its replacement span draws it in the bio view's own light-theme text
         // color, skipping the link color. The extension makes the link color the view's text
         // color while the switch is on in dark mode.
-        LiveProfileBioFingerprint.methodOrNull?.let { hookBioLink(it) }
+        hookBioLink(LiveProfileBioFingerprint.method)
         // Its labels, the shop rating and sold count chips among them, come with the server's
         // colors for the light card: dark text and icons on a faint see-through chip, dark on
         // the dark card (Login2, 2026-10-19). The extension makes each chip's color what it is
         // over the light card while the switch is on in dark mode.
-        LiveProfileLabelsFingerprint.methodOrNull?.let { hookCardLabels(it) }
+        hookCardLabels(LiveProfileLabelsFingerprint.method)
         // Its upcoming event box is a fixed white shape under text in the card theme's colors,
         // light on white on the dark card (Login2, 2026-10-20). The extension gives the box a
         // see-through light fill while the switch is on in dark mode and its text came out light.

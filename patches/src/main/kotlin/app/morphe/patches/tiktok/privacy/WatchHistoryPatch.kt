@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.privacy
 
@@ -163,7 +163,7 @@ val watchHistoryPatch = bytecodePatch(
     name = "Stop recording watch history",
     description = "Stops TikTok adding the videos you watch to your Watch history. The catch: " +
         "your views stop counting, and For You learns less about what you like. Starts off. Turn " +
-        "it on in Hushfeed settings > Privacy. TikTok can see this one.",
+        "it on in AWTMODS settings > Privacy. TikTok can see this one.",
 ) {
     category("Privacy")
     dependsOn(settingsPatch, sharedExtensionPatch)

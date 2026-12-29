@@ -60,14 +60,14 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      * to it, quietly: unlike a search result's target it isn't flashed and changes nothing else.
      */
     private static final String ARG_RETURN_ROW = "morphe_settings_return_row";
-    /** Between the page and the row in a return marker: "home#adrmodtt_paused". */
+    /** Between the page and the row in a return marker: "home#hushfeed_paused". */
     private static final char ROW_MARK = '#';
     /** The page names a restart's return marker carries ({@link #pageKey}). */
     public static final String PAGE_HOME = "home";
     /** The Feature Gate Lab, which the settings screen opens over home after a restart from it. */
     public static final String PAGE_LAB = "lab";
     static final String REPORT_PROBLEM_KEY = "action_report_problem";
-    static final String SUPPORT_KEY = "action_support_adrmodtt";
+    static final String SUPPORT_KEY = "action_support_hushfeed";
     static final String SUPPORT_URL = "https://ko-fi.com/X8K126YVER";
     static final String PAGE_SEARCH = "search";
     private static final String PAGE_HUB = "hub:";
@@ -175,7 +175,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         REGION("Region", "Country and network preferences", SettingsMenuPreference.Icon.REGION),
         BEHAVIOR("App", "Layout, search, profile and system", SettingsMenuPreference.Icon.BEHAVIOR),
         LOOK("Colors and language", "Theme, animated text and language", SettingsMenuPreference.Icon.PALETTE),
-        DIAGNOSTICS("Pause and diagnostics", "Pause Hushfeed, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
+        DIAGNOSTICS("Pause and diagnostics", "Pause AWTMODS, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
         BACKUP("Backup and restore", "Save, restore, reset and undo your settings", SettingsMenuPreference.Icon.BACKUP);
 
         final String title;
@@ -195,7 +195,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      * are gone, and a restart marker naming one of those opens the home page.
      */
     enum Hub {
-        ABOUT("About Hushfeed", "Version, changes and licenses");
+        ABOUT("About AWTMODS", "Version, changes and licenses");
 
         final String title;
         final String description;
@@ -211,7 +211,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             ImportSeenVideoHistoryPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Adrmodtt settings, then choose the file"));
+                    "Reopen AWTMODS settings, then choose the file"));
         }
     }
 
@@ -221,7 +221,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             ImportedFontPreference.pickFile(activeFragment, emoji);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen AWTMODS settings, then choose the file"));
         }
     }
 
@@ -231,7 +231,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             CustomBadgePreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen AWTMODS settings, then choose the file"));
         }
     }
 
@@ -241,13 +241,13 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             LikesExportPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Adrmodtt settings, then choose the file"));
+                    "Reopen AWTMODS settings, then choose the file"));
         }
     }
 
     /**
      * Owes a restart for a file the next start reads rather than a setting, the way turning
-     * Adrmodtt back on owes one for its marker file, and says so on the page open now.
+     * Hushfeed back on owes one for its marker file, and says so on the page open now.
      */
     static void noteFileRestartPending(String key) {
         AbstractPreferenceFragment.restartPending.add(key);
@@ -268,7 +268,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             SeenHistoryFilePreference.pickFile(activeFragment, request);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Adrmodtt settings, then choose the file"));
+                    "Reopen AWTMODS settings, then choose the file"));
         }
     }
 
@@ -1340,6 +1340,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         // A search started on a category's page ends on that page, which shows none of About's rows.
         closePage();
         home.expandAbout();
+        if (home.aboutMenu == null) return;
         revealInline(targetKey == null ? home.aboutMenu.getKey() : targetKey, null);
     }
 

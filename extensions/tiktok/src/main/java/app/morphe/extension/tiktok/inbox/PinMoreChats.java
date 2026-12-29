@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.inbox;
 
@@ -18,7 +18,7 @@ import app.morphe.extension.tiktok.settings.Settings;
  * the app already shows the pins made there, so the check lives only in the app. While the setting
  * is on the cap reads as {@link #LIFTED_LIMIT}, a number far above what anyone pins but small
  * enough that TikTok's own arithmetic on it can't overflow. Every other answer is TikTok's, and so
- * is the answer while the setting is off, while Adrmodtt is paused and before the application
+ * is the answer while the setting is off, while Hushfeed is paused and before the application
  * context exists. TikTok reads the value once per launch, so the setting asks for a restart.
  */
 @SuppressWarnings("unused")

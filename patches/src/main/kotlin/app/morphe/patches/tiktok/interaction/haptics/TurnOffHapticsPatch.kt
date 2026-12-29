@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.haptics
 
@@ -80,7 +80,7 @@ internal fun hapticsInstallIndex(method: Method): Int {
 val turnOffHapticsPatch = bytecodePatch(
     name = "Turn off haptics",
     description = "Stops the little vibrations TikTok makes when you tap or hold things. Your " +
-        "keyboard and your phone's own vibrations stay. Starts off. Turn it on in Adrmodtt " +
+        "keyboard and your phone's own vibrations stay. Starts off. Turn it on in AWTMODS " +
         "settings > App.",
 ) {
     category("Interaction")

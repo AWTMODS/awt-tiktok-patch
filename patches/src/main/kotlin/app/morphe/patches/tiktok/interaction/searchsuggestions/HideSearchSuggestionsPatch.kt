@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */
@@ -391,7 +391,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
     name = "Hide search suggestions",
     description = "Hides the searches TikTok suggests before you type, and can hide the " +
         "Popular LIVE list and the search rewards banner. Your own search history stays. Starts " +
-        "off. Turn it on in Hushfeed settings > App.",
+        "off. Turn it on in AWTMODS settings > App.",
 ) {
     category("Search")
     dependsOn(settingsPatch, sharedExtensionPatch)

@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.extension.tiktok.navigation;
 
@@ -493,7 +493,7 @@ public class BottomBarHeightTest {
         return (FrameLayout.LayoutParams) view.getLayoutParams();
     }
 
-    @Test public void pausedAdrmodttKeepsTikToksBar() {
+    @Test public void pausedHushfeedKeepsTikToksBar() {
         Settings.BOTTOM_BAR_HEIGHT.save(BottomBarHeight.TALLER);
         setPaused(true);
         BottomBarHeight.resetForTests();

@@ -159,7 +159,7 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
         ));
         addPreference(new TogglePreference(
                 context,
-                "Long-press Home for Adrmodtt settings",
+                "Long-press Home for AWTMODS settings",
                 "Press and hold the Home tab to open these settings. A tap on Home works as before.",
                 Settings.HOME_TAB_OPENS_SETTINGS
         ));
@@ -346,7 +346,7 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                 new SwitchListPreference.Item(L10n.t(context, "Refresh For You"), Settings.HOLD_HOME_REFRESH),
                 new SwitchListPreference.Item(L10n.t(context, "Create"), Settings.HOLD_HOME_CREATE),
                 new SwitchListPreference.Item(L10n.t(context, "Search this image"), Settings.HOLD_HOME_IMAGE_SEARCH),
-                new SwitchListPreference.Item(L10n.t(context, "Hushfeed settings"), Settings.HOLD_HOME_SETTINGS)));
+                new SwitchListPreference.Item(L10n.t(context, "AWTMODS settings"), Settings.HOLD_HOME_SETTINGS)));
         addPreference(new TogglePreference(
                 context,
                 "Hidden feed tabs in the Home menu",
@@ -359,7 +359,7 @@ public class FeedNavigationPreferenceCategory extends ConditionalPreferenceCateg
                     new SwitchListPreference.Item(L10n.t(context, "Hide read receipts"), Settings.HOLD_INBOX_READ_RECEIPTS)));
         }
         addHoldMenuItems(context, "tab_hold_menu_profile", "In the Profile menu", Arrays.asList(
-                new SwitchListPreference.Item(L10n.t(context, "Hushfeed settings"), Settings.HOLD_PROFILE_SETTINGS),
+                new SwitchListPreference.Item(L10n.t(context, "AWTMODS settings"), Settings.HOLD_PROFILE_SETTINGS),
                 new SwitchListPreference.Item(L10n.t(context, "Watch history"), Settings.HOLD_PROFILE_WATCH_HISTORY),
                 new SwitchListPreference.Item(L10n.t(context, "Activity center"), Settings.HOLD_PROFILE_ACTIVITY_CENTER),
                 new SwitchListPreference.Item(L10n.t(context, "Switch account"), Settings.HOLD_PROFILE_SWITCH_ACCOUNT)));
