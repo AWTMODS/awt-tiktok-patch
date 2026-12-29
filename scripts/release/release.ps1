@@ -1,7 +1,7 @@
 #Requires -Version 7
 <#
 .SYNOPSIS
-    One command for a Adrmodtt release: cut, test, bundle, apply, walk, publish, index.
+    One command for a Hushfeed release: cut, test, bundle, apply, walk, publish, index.
 
 .DESCRIPTION
     Works in its own detached worktree under the temp folder, made from origin/main, so the main
@@ -14,7 +14,7 @@
 
     Device, key and fixture details live in the untracked JSON file $env:HUSH_RELEASE_CONFIG
     names, under this repo's name:
-      { "adrmodtt": { "fixtureDirs": ["..."], "labels": { "<serial>": "a Galaxy phone" },
+      { "hushfeed": { "fixtureDirs": ["..."], "labels": { "<serial>": "a Galaxy phone" },
                       "keys": { "default": { "Keystore": "...", "KeyAlias": "...", "KeystoreType": "...",
                                              "KeystorePassword": "", "KeyPassword": "..." } },
                       "walk": { "<package>": ["<serial>", "avd:<name>"] } } }
@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 
 # What differs from repo to repo.
 $Repo = @{
-    Name = 'adrmodtt'; Title = 'Adrmodtt'; Repository = 'SysAdminDoc/AdrModTT'; Prefix = 'ADRMODTT'; Verify = 'com.zhiliaoapp.musically'
+    Name = 'hushfeed'; Title = 'Hushfeed'; Repository = 'SysAdminDoc/HushFeed'; Prefix = 'HUSHFEED'; Verify = 'com.zhiliaoapp.musically'
     Tests = @('--continue', ':extensions:tiktok:test', ':patches:test', ':extensions:shared:library:lint', ':extensions:tiktok:lint')
 }
 
@@ -462,9 +462,7 @@ if ($DryRun) {
 }
 if ($problems.Count) { throw "Can't start: $($problems -join '; ')" }
 
-Remove-Item -Path env:MORPHE_SIGNING_KEY -ErrorAction SilentlyContinue # buildAndroid signs with ADRMODTT_BUNDLE_SIGNING_KEY and refuses this one
-$env:GITHUB_ACTOR = gh api user --jq .login
-$env:GITHUB_TOKEN = gh auth token
+Remove-Item -Path env:MORPHE_SIGNING_KEY -ErrorAction SilentlyContinue # buildAndroid signs with HUSHFEED_BUNDLE_SIGNING_KEY and refuses this one
 
 if (-not (Test-Path -LiteralPath (Join-Path $work '.git'))) {
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $work) | Out-Null

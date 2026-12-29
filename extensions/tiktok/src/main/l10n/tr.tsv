@@ -1,4 +1,4 @@
-%1$s isn't a language code. Use two letters, like en, es or de.	%1$s bir dil kodu değil. en, es veya de gibi iki harf kullan.
+%1$s isn't a language code. Use a code like en, es or fil.	%1$s bir dil kodu değil. en, es veya fil gibi bir kod kullan.
 Adds Save cover next to Download when you share a video, so you save the cover only when you want it. While this is on, Download saves just the video, even with Save the cover as well on.	Bir videoyu paylaşırken İndir'in yanına Kapağı kaydet ekler, böylece kapağı yalnızca istediğinde kaydedersin. Bu açıkken, Kapağı da kaydet açık olsa bile İndir yalnızca videoyu kaydeder.
 Also hide them on profiles	Profillerde de gizle
 Applies to Save the sound as well and to Save the original sound on a long press. Opus makes a smaller file. Opus and MP3 are encoded again from TikTok's copy, unless it's an MP3 already.	Sesi de kaydet ve uzun basmadaki Orijinal sesi kaydet için geçerlidir. Opus daha küçük bir dosya oluşturur. Opus ve MP3, TikTok'un kopyasından yeniden kodlanır, ama kopya zaten MP3 ise olduğu gibi kaydedilir.
@@ -31,7 +31,7 @@ Puts a save button in the sheet a story's Share button opens. It saves the story
 Save a story from its share sheet	Hikayeyi paylaşım menüsünden kaydet
 Save cover	Kapağı kaydet
 Save cover button in the share sheet	Paylaşım menüsünde Kapağı kaydet düğmesi
-Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Adrmodtt.	Kaydedilen videolarda sol alt köşede @kullanıcı adı ve açıklamanın ilk satırı görünür. Bunun için telefon videonun tamamını yeniden kodlar, bu yüzden kaydetmek daha uzun sürer. Adrmodtt'in yaptığı kayıtlar için geçerlidir.
+Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Hushfeed.	Kaydedilen videolarda sol alt köşede @kullanıcı adı ve açıklamanın ilk satırı görünür. Bunun için telefon videonun tamamını yeniden kodlar, bu yüzden kaydetmek daha uzun sürer. Hushfeed'in yaptığı kayıtlar için geçerlidir.
 Sound format	Ses biçimi
 Speed up this video, double tap again to undo	Bu videoyu hızlandır, geri almak için tekrar çift dokun
 Only a watermarked copy existed. Saved to %1$s	Yalnızca filigranlı kopya vardı. Kaydedildi: %1$s
@@ -50,7 +50,7 @@ Writing the caption on the video: %1$s	Açıklama videonun üzerine yazılıyor:
 Your TikTok account changed. Choose the file again for this account.	TikTok hesabınız değişti. Bu hesap için dosyayı yeniden seçin.
 Reading watch history	İzleme geçmişi okunuyor
 Importing watch history	İzleme geçmişi içe aktarılıyor
-Reopen Adrmodtt settings, then choose the file	Adrmodtt ayarlarını yeniden açıp dosyayı seçin
+Reopen Hushfeed settings, then choose the file	Hushfeed ayarlarını yeniden açıp dosyayı seçin
 Couldn't start the import. Try again in a moment.	İçe aktarma başlatılamadı. Biraz sonra yeniden deneyin.
 Your seen history changed before the import finished. Choose the file again.	İçe aktarma bitmeden izleme geçmişiniz değişti. Dosyayı yeniden seçin.
 Couldn't import watch history. Your saved history is unchanged.	İzleme geçmişi içe aktarılamadı. Kayıtlı geçmişiniz değişmedi.
@@ -89,7 +89,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	%1$d geçersiz kılma kap
 %1$s appears more than once in this file.	%1$s bu dosyada birden fazla kez geçiyor.
 %1$s destinations must start with %2$s	%1$s hedefleri %2$s ile başlamalı
 %1$s is too long for a settings backup. Shorten it, then save the backup again.	%1$s bir ayar yedeği için çok uzun. Kısaltın, ardından yedeği yeniden kaydedin.
-%1$s isn't a language code, so no video would ever match it. Use two letters, like en, es or de.	%1$s bir dil kodu değil, bu yüzden hiçbir video eşleşmez. en, es veya de gibi iki harf kullan.
+%1$s isn't a language code, so no video would ever match it. Use a code like en, es or fil.	%1$s bir dil kodu değil, bu yüzden hiçbir video eşleşmez. en, es veya fil gibi bir kod kullan.
 %1$s needs fixing. %2$s.	%1$s düzeltilmeli. %2$s.
 %1$s is a kind of value the Lab can't override.	%1$s, Lab'in geçersiz kılamayacağı bir değer türü.
 %1$s has type %2$s, but the file says %3$s.	%1$s türü %2$s, ama dosyada %3$s yazıyor.
@@ -103,7 +103,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	%1$d geçersiz kılma kap
 %1$s videos left	%1$s video kaldı
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.	%1$s video, her hesap kendi listesini tutmadan önce kaydedildi. Onları buraya ekleyene kadar hiçbir şeyi gizlemezler.
 %1$s was rejected. %2$s	%1$s reddedildi. %2$s
-%1$s · Adrmodtt's list only	%1$s · yalnızca Adrmodtt listesinde
+%1$s · Hushfeed's list only	%1$s · yalnızca Hushfeed listesinde
 %1$s · current value only	%1$s · yalnızca geçerli değer
 %1$s · declared by TikTok	%1$s · TikTok tarafından tanımlı
 %1$s · declared by TikTok, with a current value	%1$s · TikTok tarafından tanımlı, geçerli değeri var
@@ -205,7 +205,7 @@ Stickers can't be saved to the folder in that file, so your sticker folder was k
 Stop TikTok's speed tests	TikTok'un hız testlerini durdur
 Skipped a creator pattern that could stall: %1$s	Takılabilecek üretici kalıbı atlandı: %1$s
 That creator pattern could stall the feed, so it wasn't added: %1$s	Bu içerik üreticisi kalıbı akışı kilitleyebileceği için eklenmedi: %1$s
-This key isn't in Adrmodtt's list, so its type can't be checked. Reset the override.	Bu anahtar Adrmodtt listesinde yok, bu yüzden türü denetlenemiyor. Geçersiz kılmayı sıfırla.
+This key isn't in Hushfeed's list, so its type can't be checked. Reset the override.	Bu anahtar Hushfeed listesinde yok, bu yüzden türü denetlenemiyor. Geçersiz kılmayı sıfırla.
 This key touches account safety. Forcing it can change login, region, payment or security checks.	Bu anahtar hesap güvenliğine dokunur. Zorlamak giriş, bölge, ödeme veya güvenlik denetimlerini değiştirebilir.
 Activity	Etkinlik
 Activity center (PIA)	Etkinlik merkezi (PIA)
@@ -330,7 +330,7 @@ Clear all Lab data (overrides, switch, recordings)	Tüm Lab verilerini temizle (
 Clear all suggested accounts	Önerilen tüm hesapları temizle
 Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.	Son olayları, kayıtlı çökme raporlarını, kaydedilmiş bir ekran düzenini ve yukarıdaki Hook status sonuçlarını temizler.
 Record a screen's layout	Bir ekranın düzenini kaydet
-Tap, then go to the screen with what you want hidden. After %1$d seconds Adrmodtt records how that screen is built, without any of its text, for the diagnostic report.	Dokun, sonra gizlemek istediğin şeyin olduğu ekrana git. %1$d saniye sonra Adrmodtt o ekranın nasıl kurulduğunu, metnini almadan, tanılama raporu için kaydeder.
+Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.	Dokun, sonra gizlemek istediğin şeyin olduğu ekrana git. %1$d saniye sonra Hushfeed o ekranın nasıl kurulduğunu, metnini almadan, tanılama raporu için kaydeder.
 TikTok sometimes tests your phone's speed in a background process that can use a lot of memory. This stops that test from starting. One already running ends when TikTok restarts.	TikTok bazen telefonunun hızını çok bellek kullanabilen bir arka plan işleminde test eder. Bu, testin başlamasını engeller. Zaten çalışan bir test, TikTok yeniden başlayınca biter.
 Waiting to record. Go to the screen you want recorded.	Kayıt bekleniyor. Kaydedilmesini istediğin ekrana git.
 A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.	Bir ekran düzeni kaydedildi. Göndermek için tanılama raporunu dışa aktar ya da başka birini kaydetmek için dokun.
@@ -456,7 +456,7 @@ Diagnostic report copied to the clipboard	Tanılama raporu panoya kopyalandı
 Diagnostics	Tanılama
 Disable	Devre dışı bırak
 Stop analytics and tracking	Analitiği ve izlemeyi durdur
-Long-press Home for Adrmodtt settings	Adrmodtt ayarları için Ana Sayfa'ya basılı tut
+Long-press Home for Hushfeed settings	Hushfeed ayarları için Ana Sayfa'ya basılı tut
 Press and hold the Home tab to open these settings. A tap on Home works as before.	Bu ayarları açmak için Ana Sayfa sekmesine basılı tut. Ana Sayfa'ya dokunmak eskisi gibi çalışır.
 Search instead of Home	Ana Sayfa yerine Arama
 The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.	Ana Sayfa sekmesi bir arama düğmesine dönüşür. Simgesi ve adı Arama olur ve dokunmak Sana Özel yerine TikTok aramasını açar. TikTok Gelen Kutusu'nda, Gelen Kutusu gizliyse Profil'de açılır, böylece açtığında akış oynamaz.
@@ -485,7 +485,7 @@ Drag to move, release to place	Taşımak için sürükle, yerleştirmek için b�
 Drama and Series	Drama ve Seri
 Shows TikTok's text in your phone's font instead of TikTok Sans. Icons and gift animations keep their own fonts. Restart TikTok to see the change.	TikTok'un yazısını TikTok Sans yerine telefonunun yazı tipiyle gösterir. Simgeler ve hediye animasyonları kendi yazı tiplerini korur. Değişikliği görmek için TikTok'u yeniden başlat.
 Hide the notification saying somebody new followed you before it reaches the drawer. Every other notification is left alone, and the follower still appears in the Inbox.	Birinin seni takip etmeye başladığını söyleyen bildirimi bildirim paneline ulaşmadan gizle. Diğer tüm bildirimlere dokunulmaz ve takipçi yine Gelen Kutusu'nda görünür.
-Each area shows how many of the things Adrmodtt looks for were found in this TikTok and how many are missing.	Her alan, Adrmodtt'in aradığı şeylerden kaçının bu TikTok'ta bulunduğunu ve kaçının eksik olduğunu gösterir.
+Each area shows how many of the things Hushfeed looks for were found in this TikTok and how many are missing.	Her alan, Hushfeed'in aradığı şeylerden kaçının bu TikTok'ta bulunduğunu ve kaçının eksik olduğunu gösterir.
 Easier comment likes	Daha kolay yorum beğenme
 Empty	Boş
 Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.	Ana ekranda TikTok simgesine basılı tuttuğunda açılan menüyü boşalt. Bunu kapatırsan TikTok'tan kısayolları yeniden oluşturması istenir. Simgeye dokunmak yine uygulamayı açar ve kendi sabitlediğin bir kısayol koyduğun yerde kalır.
@@ -597,7 +597,7 @@ Hide Series	Serileri gizle
 Hide TikTok Shop	TikTok Shop'u gizle
 Hide TikTok Shop posts from the feed, and the shop buttons under captions.	TikTok Shop gönderilerini akıştan, mağaza düğmelerini de açıklamaların altından gizle.
 Shop order updates and coupon messages no longer take up rows in the Inbox. Your orders are unchanged.	Mağaza sipariş güncellemeleri ve kupon mesajları artık Gelen Kutusu'nda satır kaplamaz. Siparişlerin değişmez.
-Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Adrmodtt's comment-search box.	Yorum sayısının üzerindeki TikTok'un "Ara: ..." bandını gizle. Bu, yorumları veya Adrmodtt'in yorum arama kutusunu gizlemez.
+Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Hushfeed's comment-search box.	Yorum sayısının üzerindeki TikTok'un "Ara: ..." bandını gizle. Bu, yorumları veya Hushfeed'in yorum arama kutusunu gizlemez.
 Hide the quick emoji row and automatic sticker suggestions that appear while you type. The emoji and sticker buttons still work.	Yazarken görünen hızlı emoji satırını ve otomatik çıkartma önerilerini gizle. Emoji ve çıkartma düğmeleri çalışmaya devam eder.
 Hide activity	Etkinliği gizle
 Hide activity status	Etkinlik durumunu gizle
@@ -700,8 +700,8 @@ Hide the question cards TikTok slides over a video near its end, and the Not int
 Hide the rewards shortcut	Ödül kısayolunu gizle
 Hide the right column	Sağ sütunu gizle
 The row of story avatars across the top of the Inbox goes. Stories still play from the feed and from profiles.	Gelen Kutusu'nun üst kısmındaki hikaye avatarları satırı kalkar. Hikayeler akıştan ve profillerden oynatılmaya devam eder.
-Hide the save button on the feed	Akıştaki kaydet düğmesini gizle
-Hide the save button in the right column. Ticking Save in the list above hides it too.	Sağ sütundaki kaydet düğmesini gizle. Yukarıdaki listede Kaydet'i işaretlemek de onu gizler.
+Hide the Favorites button on the feed	Akıştaki kaydet düğmesini gizle
+Hide the Favorites button in the right column. Ticking Favorites in the list above hides it too.	Sağ sütundaki kaydet düğmesini gizle. Yukarıdaki listede Kaydet'i işaretlemek de onu gizler.
 Hide the search bar below videos	Videoların altındaki arama çubuğunu gizle
 Hide the search button on the feed	Akıştaki arama düğmesini gizle
 Hide the tab names above the feed	Akışın üstündeki sekme adlarını gizle
@@ -736,9 +736,9 @@ Hold the feed after the budget	Bütçe dolunca akışı beklet
 Home	Ana Sayfa
 Hook status	Kanca durumu
 How far each edge press moves the video.	Kenara her basışın videoyu ne kadar sardığı.
-Adrmodtt can't read the creator pattern %1$s	Adrmodtt %1$s üretici kalıbını okuyamıyor
+Hushfeed can't read the creator pattern %1$s	Hushfeed %1$s üretici kalıbını okuyamıyor
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	Gizlendi. Sorun varsa kapat: CAPTCHA pencerelerini gizle.
-Adrmodtt is active	Adrmodtt etkin
+Hushfeed is active	Hushfeed etkin
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.	İçerik üreticisi kapatmış olsa bile Düet ve Stitch seçeneklerini gösterir. TikTok sonucu yine de kabul etmeyebilir.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.	İçerik üreticisi içeriğin yeniden kullanılmasını kapatmış olsa bile paylaşım menüsünde ve hikâyelerde Hikâyeye Ekle seçeneğini gösterir. TikTok paylaşımı yine de reddedebilir.
 Import finished	İçe aktarma tamamlandı
@@ -926,8 +926,8 @@ Open website links from profiles, stories, chats and videos in your system brows
 Open the feed anyway	Akışı yine de aç
 Open the feed anyway, %1$d left today	Akışı yine de aç, bugün %1$d hak kaldı
 Open the feed anyway, the last time today	Akışı yine de aç, bugün son kez
-Open the feed once so Adrmodtt can see which bottom tabs TikTok loaded.	Adrmodtt'in TikTok'un hangi alt sekmeleri yüklediğini görebilmesi için akışı bir kez aç.
-Open the feed once so Adrmodtt can see which tabs TikTok loaded.	Adrmodtt'in TikTok'un hangi sekmeleri yüklediğini görebilmesi için akışı bir kez aç.
+Open the feed once so Hushfeed can see which bottom tabs TikTok loaded.	Hushfeed'in TikTok'un hangi alt sekmeleri yüklediğini görebilmesi için akışı bir kez aç.
+Open the feed once so Hushfeed can see which tabs TikTok loaded.	Hushfeed'in TikTok'un hangi sekmeleri yüklediğini görebilmesi için akışı bir kez aç.
 Open the profile again and try once more	Profili yeniden aç ve bir kez daha dene
 Open the story again and try once more	Hikayeyi yeniden aç ve bir kez daha dene
 Open TikTok on	TikTok'u şu sayfada aç
@@ -1063,7 +1063,7 @@ Saved photos, covers, story photos and stickers that don't move are the exact fi
 Save field values	Alan değerlerini kaydet
 Save full report	Raporun tamamını kaydet
 Save media	Medyayı kaydet
-Saves your Adrmodtt settings and Feature Gate Lab rules to a file.	Adrmodtt ayarlarını ve Feature Gate Lab kurallarını bir dosyaya kaydeder.
+Saves your Hushfeed settings and Feature Gate Lab rules to a file.	Hushfeed ayarlarını ve Feature Gate Lab kurallarını bir dosyaya kaydeder.
 Save subtitles beside videos	Altyazıları videoların yanına kaydet
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	TikTok'un son çökme raporunu bu telefona kaydeder, böylece tanılama raporuna eklenebilir.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	TikTok'un belleği, Android'in ana ekranı kapatıp akışın baştan başladığı noktaya yaklaştığında TikTok'tan önbelleklerini temizlemesini ister.
@@ -1259,7 +1259,7 @@ Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	B
 Tap to start the feed	Akışı başlatmak için dokun
 Technical details	Teknik ayrıntılar
 Technical details, %1$s	Teknik ayrıntılar, %1$s
-That backup was written by a newer Adrmodtt than this one. Nothing was altered.	Bu yedek, bundan daha yeni bir Adrmodtt sürümüyle yazılmış. Hiçbir şey değiştirilmedi.
+That backup was written by a newer Hushfeed than this one. Nothing was altered.	Bu yedek, bundan daha yeni bir Hushfeed sürümüyle yazılmış. Hiçbir şey değiştirilmedi.
 That creator is already in the list	Bu içerik üreticisi zaten listede
 Skipped a creator pattern that's too long: %1$s	Çok uzun üretici kalıbı atlandı: %1$s
 That creator pattern is too long, so it wasn't added: %1$s	Bu içerik üreticisi kalıbı çok uzun olduğu için eklenmedi: %1$s
@@ -1269,20 +1269,20 @@ That file is too large to be a settings backup. Nothing was altered.	Bu dosya bi
 That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.	Bu klasör adında Android'in izin vermediği bir karakter var. Harf, rakam, boşluk veya kısa çizgi kullan.
 That is %1$d minutes today	Bugün %1$d dakika etti
 That is %1$d videos today	Bugün %1$d video etti
-That isn't a Adrmodtt settings backup. Nothing was altered.	Bu bir Adrmodtt ayar yedeği değil. Hiçbir şey değiştirilmedi.
+That isn't a Hushfeed settings backup. Nothing was altered.	Bu bir Hushfeed ayar yedeği değil. Hiçbir şey değiştirilmedi.
 That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.	Bu bir uygulama adı değil. com.example.downloader gibi bir şey dene ya da TikTok'a kaydetmeye devam etmek için kutuyu boş bırak.
 That is one minute today	Bugün bir dakika etti
 That is one video today	Bugün bir video etti
 That list has too many entries. Keep it to %1$s or fewer.	Bu listede çok fazla giriş var. %1$s veya daha az olsun.
 That list is too large. Keep it to %1$s KB or less.	Bu liste çok büyük. %1$s KB veya daha küçük olsun.
 That preset isn't recognized. Choose another.	Bu hazır ayar tanınmıyor. Başka birini seç.
-That settings backup contains a feed rule list larger than Adrmodtt accepts. Nothing was altered.	Bu ayar yedeği, Adrmodtt'in kabul ettiğinden büyük bir akış kuralı listesi içeriyor. Hiçbir şey değiştirilmedi.
-That settings backup holds a value Adrmodtt can't read. Nothing was altered.	Bu ayar yedeğinde Adrmodtt'in okuyamadığı bir değer var. Hiçbir şey değiştirilmedi.
+That settings backup contains a feed rule list larger than Hushfeed accepts. Nothing was altered.	Bu ayar yedeği, Hushfeed'in kabul ettiğinden büyük bir akış kuralı listesi içeriyor. Hiçbir şey değiştirilmedi.
+That settings backup holds a value Hushfeed can't read. Nothing was altered.	Bu ayar yedeğinde Hushfeed'in okuyamadığı bir değer var. Hiçbir şey değiştirilmedi.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.	Bu ayar yedeğinde Lab'in aldığından fazla Feature Gate Lab kuralı var. Hiçbir şey değiştirilmedi.
 That settings backup is damaged or only partly downloaded. Nothing was altered.	Bu ayar yedeği hasarlı ya da yalnızca bir kısmı indirilmiş. Hiçbir şey değiştirilmedi.
 That settings backup is incomplete, so it may have been cut short. Nothing was altered.	Bu ayar yedeği eksik, yarıda kesilmiş olabilir. Hiçbir şey değiştirilmedi.
 That settings change didn't go through. Nothing was altered.	Bu ayar değişikliği uygulanamadı. Hiçbir şey değiştirilmedi.
-That sticker is in a format Adrmodtt can't read	Bu çıkartma Adrmodtt'in okuyamadığı bir biçimde
+That sticker is in a format Hushfeed can't read	Bu çıkartma Hushfeed'in okuyamadığı bir biçimde
 The Lab can't check this. TikTok gets it exactly as typed.	Lab bunu denetleyemiyor. TikTok bunu tam yazıldığı gibi alır.
 The Lab couldn't open. Go back and open it again.	Lab açılamadı. Geri dön ve yeniden aç.
 %2$s rules, but the limit is %1$s. Nothing changed.	%2$s kural olurdu, sınır %1$s. Hiçbir şey değişmedi.
@@ -1365,7 +1365,7 @@ Turns off at %1$s	%1$s saatinde kapanır
 That loosens the budget. It waits until %1$s.	Bu bütçeyi gevşetir. %1$s saatine kadar bekler.
 That loosens the lock. It waits until %1$s.	Bu kilidi gevşetir. %1$s saatine kadar bekler.
 Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.	Bütçeyi gevşetmek için bir gün bekle açıkken bugün baştan başlatılamaz. Gün %1$s saatinde yeniden başlar.
-Wait a day to loosen the budget is on, so Adrmodtt stays on	Bütçeyi gevşetmek için bir gün bekle açık, bu yüzden Adrmodtt açık kalıyor
+Wait a day to loosen the budget is on, so Hushfeed stays on	Bütçeyi gevşetmek için bir gün bekle açık, bu yüzden Hushfeed açık kalıyor
 Today has moved on, so there's nothing to put back	Bugün ilerledi, bu yüzden geri konacak bir şey yok
 Today is back where it was	Bugün eski haline döndü
 Today started over. Tap again to put the counts back.	Bugün baştan başladı. Sayıları geri koymak için yeniden dokun.
@@ -1439,7 +1439,7 @@ WebP, exactly as TikTok sent it	WebP, tam TikTok'un gönderdiği haliyle
 What TikTok gets	TikTok'un aldığı
 When TikTok requests this key, return the selected value below	TikTok bu anahtarı istediğinde aşağıda seçilen değeri döndür
 When a video ends in full screen, stay on it instead of moving to the next one. Swiping still moves on.	Tam ekranda bir video bittiğinde bir sonrakine geçmek yerine onda kalır. Kaydırmak yine ilerletir.
-While diagnostic logging is on, a message names the part of Adrmodtt that failed. Off keeps failures in the report only.	Tanılama günlüğü açıkken bir mesaj, Adrmodtt'in hata veren bölümünün adını söyler. Kapalıyken hatalar yalnızca raporda kalır.
+While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.	Tanılama günlüğü açıkken bir mesaj, Hushfeed'in hata veren bölümünün adını söyler. Kapalıyken hatalar yalnızca raporda kalır.
 Window width needed to enable the layout. Restart TikTok to apply this.	Düzeni etkinleştirmek için gereken pencere genişliği. Bunu uygulamak için TikTok'u yeniden başlat.
 Words, countries and languages	Kelimeler, ülkeler ve diller
 Write the video's sound beside it, in the format picked under Sound format. Android 10 and later file audio separately, so it lands in Music under the same folder name as your videos.	Videonun sesini, Ses biçimi altında seçilen biçimde videonun yanına yaz. Android 10 ve sonrası ses dosyalarını ayrı tutar, bu yüzden dosya Music altında, videolarınla aynı adlı klasöre gider.
@@ -1451,10 +1451,10 @@ Your filters hid everything TikTok sent, %1$d times in a row. Most were %2$s.	Fi
 Your operator's name, like T-Mobile.	Operatörünün adı, örneğin T-Mobile.
 Your operator's numeric code, like 310260.	Operatörünün sayısal kodu, örneğin 310260.
 Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.	Sıfır, bekletmeden çıkış yolunun her zaman olduğu anlamına gelir. Başka bir sayı, bunun günde kaç kez işe yaradığıdır. Bittiğinde bekletme, gün yeniden başlayana kadar kalır. Bütçe kilitliyken yok sayılır, çünkü kilit çıkış yolunu kaldırır.
-Zero means no limit. Counts the videos Adrmodtt advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Sıfır, sınır yok demektir. Kendi kaydırdıklarını değil, Adrmodtt'in senin için geçtiği videoları sayar ve akış yeniden oluşturulduğunda ya da bu sayıyı değiştirdiğinde baştan başlar.
+Zero means no limit. Counts the videos Hushfeed advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Sıfır, sınır yok demektir. Kendi kaydırdıklarını değil, Hushfeed'in senin için geçtiği videoları sayar ve akış yeniden oluşturulduğunda ya da bu sayıyı değiştirdiğinde baştan başlar.
 Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.	Sıfır, bildirimi gösterir ve akışa dokunmaz. Başka bir değer, bir bütçeye ulaşıldığında akışın üstünü o kadar dakika boyunca örter. Mesajlar, profiller ve arama çalışmaya devam eder ve akıştaki hiçbir şey atılmaz.
 Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.	Sıfır bunu kapatır. O kadar dakika izledikten sonra kısa bir hatırlatma gelir, aynı süre geçince bir tane daha. Mesajlarda, bir profilde veya aramada geçen süre sayılmaz ve akış bekletmedeyken hiçbir şey gösterilmez.
-Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Adrmodtt moved past for you.	Sıfır bunu kapatır. Akışta çıkan her videoyu sayar ve sınıra ulaştığında sana haber verir. Oynatma altındaki otomatik ilerleme oturum sınırından ayrıdır; o yalnızca Adrmodtt'in senin yerine geçtiği videoları sayar.
+Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Hushfeed moved past for you.	Sıfır bunu kapatır. Akışta çıkan her videoyu sayar ve sınıra ulaştığında sana haber verir. Oynatma altındaki otomatik ilerleme oturum sınırından ayrıdır; o yalnızca Hushfeed'in senin yerine geçtiği videoları sayar.
 Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.	Sıfır bunu kapatır. Oynatıcının akışta çalışarak geçirdiği dakikaları say. Mesajlarda, bir profilde veya aramada geçen süre sayılmaz.
 collapsed	daraltıldı
 expanded	genişletildi
@@ -1604,7 +1604,7 @@ Allow storage for TikTok to save the clip	Klibi kaydetmek için TikTok'a depolam
 This original sound isn't on YouTube Music	Bu orijinal ses YouTube Music'te yok
 Not a handle or id, so ignored: %1$s	Hesap adı veya kimlik değil, bu yüzden yok sayıldı: %1$s
 What's new	Yenilikler
-Changes in Adrmodtt %1$s	Adrmodtt %1$s sürümündeki değişiklikler
+Changes in Hushfeed %1$s	Hushfeed %1$s sürümündeki değişiklikler
 Reviewed presets	Doğrulanmış hazır ayarlar
 Show See translation	Çeviriyi gör seçeneğini göster
 Reviewed for TikTok %1$s	TikTok %1$s için doğrulandı
@@ -1619,12 +1619,12 @@ Preset doesn't match the gates. Nothing changed.	Hazır ayar kapılarla eşleşm
 About overrides	Geçersiz kılmalar hakkında
 Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.	Adı oluşturmak için {creator}, {date} ve {video_id} kullan. Her içerik üreticisini ayrı klasöre koymak için {creator}/ ile başla. Dosya uzantısı otomatik eklenir.
 Save details beside the video	Ayrıntıları videonun yanına kaydet
-Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Adrmodtt.	Açıklamayı, içerik üreticisini, bağlantıyı ve paylaşım tarihini videonun yanında bir metin dosyasına, fotoğraf gönderisinin orijinal fotoğrafları için ise tek bir dosyaya kaydeder. Android 10 ve üzerinde bunlar aynı klasör adıyla Download veya Documents içine gider. Adrmodtt'in yaptığı kayıtlar için geçerlidir.
+Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Hushfeed.	Açıklamayı, içerik üreticisini, bağlantıyı ve paylaşım tarihini videonun yanında bir metin dosyasına, fotoğraf gönderisinin orijinal fotoğrafları için ise tek bir dosyaya kaydeder. Android 10 ve üzerinde bunlar aynı klasör adıyla Download veya Documents içine gider. Hushfeed'in yaptığı kayıtlar için geçerlidir.
 Couldn't write the details file. Save the post again.	Ayrıntı dosyası yazılamadı. Gönderiyi yeniden kaydet.
 Check for already-saved videos	Önceden kaydedilen videoları kontrol et
 Forget saved videos	Kaydedilen videoları unut
 Undo forgetting saved videos	Kaydedilen videoları unutmayı geri al
-Forget which videos Adrmodtt saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Adrmodtt'in burada hangi videoları kaydettiğini unutur, böylece zaten kaydedilmiş kontrolü baştan başlar. Kaydedilen dosyalar ve ayarların kalır. Kontrolü kapatmak bu kaydı silmez.
+Forget which videos Hushfeed saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Hushfeed'in burada hangi videoları kaydettiğini unutur, böylece zaten kaydedilmiş kontrolü baştan başlar. Kaydedilen dosyalar ve ayarların kalır. Kontrolü kapatmak bu kaydı silmez.
 Forgetting saved videos	Kaydedilen videolar unutuluyor
 Putting the saved videos back	Kaydedilen videolar geri getiriliyor
 Forgotten. Tap to put them back.	Unutuldu. Geri getirmek için dokun.
@@ -1660,10 +1660,10 @@ Saving video: %1$s	Video kaydediliyor: %1$s
 Saving %1$s of %2$s: %3$s	%1$s / %2$s kaydediliyor: %3$s
 Couldn't save the change. Try again.	Değişiklik kaydedilemedi. Tekrar dene.
 Off. TikTok can report views and typing.	Kapalı. TikTok görüntülemeleri ve yazıyor durumunu bildirebilir.
-Adrmodtt is paused. Ghost mode isn't active.	Adrmodtt duraklatıldı. Hayalet modu etkin değil.
+Hushfeed is paused. Ghost mode isn't active.	Hushfeed duraklatıldı. Hayalet modu etkin değil.
 Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.	Sorun algılandı. Hikâye görüntülemeleri yine de bildirilebilir. Hayalet modu tanılamasına bak. Uyarı, TikTok yeniden başlatılana kadar kalır.
-Adrmodtt blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Adrmodtt burada TikTok'un raporlarını engelledi. İzleyici listelerinde görünmediğini henüz doğrulamadı.
-On. Adrmodtt hasn't seen TikTok send any reports since it started.	Açık. Adrmodtt, TikTok başladığından beri onun herhangi bir rapor gönderdiğini görmedi.
+Hushfeed blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Hushfeed burada TikTok'un raporlarını engelledi. İzleyici listelerinde görünmediğini henüz doğrulamadı.
+On. Hushfeed hasn't seen TikTok send any reports since it started.	Açık. Hushfeed, TikTok başladığından beri onun herhangi bir rapor gönderdiğini görmedi.
 Ghost mode diagnostics	Hayalet modu tanılaması
 The partial file couldn't be removed. Delete it from the folder you chose.	Eksik dosya kaldırılamadı. Seçtiğin klasörden sil.
 The backup didn't start and its partial file couldn't be removed. Delete it from the folder you chose.	Yedekleme başlamadı ve eksik dosyası kaldırılamadı. Seçtiğin klasörden sil.
@@ -1679,7 +1679,7 @@ The video you're watching keeps playing after you leave TikTok Lite or turn the 
 Playing in the background	Arka planda oynatılıyor
 Replay in the background	Arka planda yeniden oynat
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	TikTok arka planda oynarken bir video bittiğinde, bildirimdeki Oynat'a basmanı beklemek yerine baştan başlar. Bir arama veya başka bir uygulamanın sesi onu yine duraklatır.
-Keep playing in the background is on in Adrmodtt's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Adrmodtt'in Oynatma ayarlarında Arka planda oynatmaya devam et açık, bu yüzden TikTok bu anahtar için 2 alır ve buradaki bir geçersiz kılma o anahtar kapanana kadar etkisizdir.
+Keep playing in the background is on in Hushfeed's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Hushfeed'in Oynatma ayarlarında Arka planda oynatmaya devam et açık, bu yüzden TikTok bu anahtar için 2 alır ve buradaki bir geçersiz kılma o anahtar kapanana kadar etkisizdir.
 2, from Keep playing in the background	2, Arka planda oynatmaya devam et ayarından
 Let the last video finish	Son videonun bitmesine izin ver
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Bütçe bittiğinde ekrandaki video, bekletme başlamadan önce sonuna kadar oynar ve bu sırada başka bir videoya kaydıramazsın. Karartma akışı zaten karartmışsa bekletme hemen başlar. Bir bekletme gerekir. En fazla %1$d dakika bekler.
@@ -1745,7 +1745,7 @@ Hide the Clear display controls leaves the progress bar in sight, so you can sti
 While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.	Temiz ekran açıkken alttaki ilerleme çubuğunu, kapatma düğmesini, duraklatma ve hız düğmelerini de gizle. Videoda ileri geri gitmek için yine de alt kenar boyunca sürükleyebilirsin. Temiz ekrandan çıkmak için videoya basılı tut ve Ekranı geri yükle'ye dokun. Ekranda iki parmağını birbirine yaklaştırarak da çıkabilirsin.
 Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.	Bir profilden, hashtag'den, sesten veya aramadan açtığın videolardaki yorum yazma çubuğunu kaldır, böylece video ekranı en alta kadar doldurur. Sağdaki yorum düğmesi yorumları açmaya devam eder.
 Build details	Derleme ayrıntıları
-Copy or save which patches and options this Adrmodtt was built with.	Bu Adrmodtt'in hangi yamalar ve seçeneklerle oluşturulduğunu kopyala veya kaydet.
+Copy or save which patches and options this Hushfeed was built with.	Bu Hushfeed'in hangi yamalar ve seçeneklerle oluşturulduğunu kopyala veya kaydet.
 Copy build details	Derleme ayrıntılarını kopyala
 Save build details	Derleme ayrıntılarını kaydet
 Build details copied to the clipboard	Derleme ayrıntıları panoya kopyalandı
@@ -1876,7 +1876,6 @@ Export JSON	JSON dışa aktar
 1 comment or reply loaded	1 yorum veya yanıt yüklendi
 %1$d comments and replies loaded	%1$d yorum ve yanıt yüklendi
 No comments are loaded to export yet.	Dışa aktarılacak yüklenmiş yorum henüz yok.
-Exported %1$d comments and %2$d replies	%1$d yorum ve %2$d yanıt dışa aktarıldı
 # context: Shown beside the Export buttons while the replies load. The first number is the replies loaded so far, the second how many TikTok says there are
 Loading replies, %1$d of %2$d	Yanıtlar yükleniyor, %1$d / %2$d
 Some replies weren't loaded, so they aren't in the file.	Bazı yanıtlar yüklenemedi, bu yüzden dosyada yoklar.
@@ -1978,7 +1977,7 @@ Logging until %1$s. Tap to stop now.	%1$s saatine kadar kaydediliyor. Şimdi dur
 Logging diagnostics until %1$s	Tanılama %1$s saatine kadar kaydediliyor
 Timed logging stopped	Süreli kayıt durduruldu
 Preview with a made-up post:	Uydurma bir gönderiyle önizleme:
-Adrmodtt's downloader: %1$s	Adrmodtt indiricisi: %1$s
+Hushfeed's downloader: %1$s	Hushfeed indiricisi: %1$s
 TikTok's downloader: %1$s	TikTok indiricisi: %1$s
 Sound: %1$s	Ses: %1$s
 Details: %1$s	Ayrıntılar: %1$s
@@ -1986,15 +1985,15 @@ Subtitles: %1$s	Altyazılar: %1$s
 Stickers: %1$s	Çıkartmalar: %1$s
 Live photo clips: %1$s	Canlı fotoğraf klipleri: %1$s
 TikTok's own name	TikTok'un kendi adı
-Not a part Adrmodtt fills in, so it's kept as typed: %1$s	Adrmodtt'in doldurduğu bir parça değil, bu yüzden yazdığın gibi kalır: %1$s
-Adrmodtt's downloader doesn't fill this in, so it's kept as typed: %1$s	Adrmodtt'in indiricisi bunu doldurmaz, bu yüzden yazdığın gibi kalır: %1$s
+Not a part Hushfeed fills in, so it's kept as typed: %1$s	Hushfeed'in doldurduğu bir parça değil, bu yüzden yazdığın gibi kalır: %1$s
+Hushfeed's downloader doesn't fill this in, so it's kept as typed: %1$s	Hushfeed'in indiricisi bunu doldurmaz, bu yüzden yazdığın gibi kalır: %1$s
 If that name is taken, Android adds a number to the new file.	Bu ad alınmışsa Android yeni dosyaya bir sayı ekler.
-If that name is taken, Adrmodtt adds a number to the new file.	Bu ad alınmışsa Adrmodtt yeni dosyaya bir sayı ekler.
+If that name is taken, Hushfeed adds a number to the new file.	Bu ad alınmışsa Hushfeed yeni dosyaya bir sayı ekler.
 Don't start the first video	İlk videoyu başlatma
 When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.	TikTok'u simgesinden açtığında akıştaki ilk video oynamadan önce bir dokunuş bekler. Bağlantı, bildirim veya kısayol her zamanki gibi açılır.
 Network proxy	Ağ proxy'si
 Send TikTok through a proxy	TikTok'u bir proxy üzerinden gönder
-Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Adrmodtt also connect directly, after their own address checks. Other apps aren't affected.	TikTok'un akışını, aramasını, yorumlarını ve diğer uygulama trafiğini aşağıdaki proxy üzerinden gönderir. Videolar ve LIVE yayınları yine doğrudan bağlanır. Adrmodtt'in kaydetme işlemleri ve kısa bağlantı sorguları da kendi adres denetimlerinden sonra doğrudan bağlanır. Diğer uygulamalar etkilenmez.
+Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Hushfeed also connect directly, after their own address checks. Other apps aren't affected.	TikTok'un akışını, aramasını, yorumlarını ve diğer uygulama trafiğini aşağıdaki proxy üzerinden gönderir. Videolar ve LIVE yayınları yine doğrudan bağlanır. Hushfeed'in kaydetme işlemleri ve kısa bağlantı sorguları da kendi adres denetimlerinden sonra doğrudan bağlanır. Diğer uygulamalar etkilenmez.
 Proxy type	Proxy türü
 HTTP	HTTP
 SOCKS5	SOCKS5
@@ -2032,8 +2031,8 @@ Save seen history to a file	Görülen videoları bir dosyaya kaydet
 Restore seen history from a file	Görülen videoları bir dosyadan geri yükle
 Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	@%1$s hesabının gördüğü videoları ve ne zaman görüldüklerini bir JSON dosyasına kaydet. Dosyayı açan herkes bu izleme geçmişini görebilir.
 Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Bu hesabın gördüğü videoları ve ne zaman görüldüklerini bir JSON dosyasına kaydet. Dosyayı açan herkes bu izleme geçmişini görebilir.
-Add a seen-history file saved by Adrmodtt to the videos @%1$s has seen. A video in both keeps the newer date.	Adrmodtt'in kaydettiği bir geçmiş dosyasını @%1$s hesabının gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
-Add a seen-history file saved by Adrmodtt to this account's seen videos. A video in both keeps the newer date.	Adrmodtt'in kaydettiği bir geçmiş dosyasını bu hesabın gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
+Add a seen-history file saved by Hushfeed to the videos @%1$s has seen. A video in both keeps the newer date.	Hushfeed'in kaydettiği bir geçmiş dosyasını @%1$s hesabının gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
+Add a seen-history file saved by Hushfeed to this account's seen videos. A video in both keeps the newer date.	Hushfeed'in kaydettiği bir geçmiş dosyasını bu hesabın gördüğü videolara ekle. İkisinde de olan bir video daha yeni tarihi korur.
 Sign in to TikTok before saving or restoring seen history.	Görülen videoları kaydetmeden veya geri yüklemeden önce TikTok'a giriş yapın.
 Saving seen history	Görülen videolar kaydediliyor
 Reading the seen-history file	Geçmiş dosyası okunuyor
@@ -2057,10 +2056,10 @@ Added %1$s seen videos.	%1$s görülen video eklendi.
 %1$s older seen video was dropped to keep the newest %2$s.	En yeni %2$s video korunsun diye %1$s eski görülen video silindi.
 %1$s older seen videos were dropped to keep the newest %2$s.	En yeni %2$s video korunsun diye %1$s eski görülen video silindi.
 Couldn't restore seen history. Your saved history is unchanged.	Görülen videolar geri yüklenemedi. Kayıtlı geçmişiniz değişmedi.
-That file is larger than %1$s MB. Choose a seen-history file saved by Adrmodtt.	Bu dosya %1$s MB'tan büyük. Adrmodtt'in kaydettiği bir geçmiş dosyası seçin.
+That file is larger than %1$s MB. Choose a seen-history file saved by Hushfeed.	Bu dosya %1$s MB'tan büyük. Hushfeed'in kaydettiği bir geçmiş dosyası seçin.
 That file lists more than %1$s videos. Nothing was restored.	Bu dosyada %1$s videodan fazlası var. Hiçbir şey geri yüklenmedi.
-That isn't a seen-history file saved by Adrmodtt. For TikTok's own data export, use Import watch history.	Bu, Adrmodtt'in kaydettiği bir geçmiş dosyası değil. TikTok'un kendi veri dışa aktarımı için İzleme geçmişini içe aktar'ı kullanın.
-That file was saved by a newer Adrmodtt. Update Adrmodtt, then try again.	Bu dosya Adrmodtt'in daha yeni bir sürümüyle kaydedilmiş. Adrmodtt'i güncelleyip tekrar deneyin.
+That isn't a seen-history file saved by Hushfeed. For TikTok's own data export, use Import watch history.	Bu, Hushfeed'in kaydettiği bir geçmiş dosyası değil. TikTok'un kendi veri dışa aktarımı için İzleme geçmişini içe aktar'ı kullanın.
+That file was saved by a newer Hushfeed. Update Hushfeed, then try again.	Bu dosya Hushfeed'in daha yeni bir sürümüyle kaydedilmiş. Hushfeed'i güncelleyip tekrar deneyin.
 That seen-history file is damaged or was edited. Nothing was restored.	Bu geçmiş dosyası bozuk ya da düzenlenmiş. Hiçbir şey geri yüklenmedi.
 Turn off haptics	Dokunsal titreşimi kapat
 Stop the short vibrations TikTok plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	TikTok'un kendi dokunuşlarında ve hareketlerinde çaldığı kısa titreşimleri durdurur. Klavyen ve telefonunun kendi dokunsal titreşimleri olduğu gibi kalır.
@@ -2095,7 +2094,7 @@ Turns off TikTok's notification service, so nothing it sends reaches your notifi
 Save details as JSON	Ayrıntıları JSON olarak kaydet
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.	Ayrıntı dosyasını düz metin yerine JSON biçiminde kaydeder. Başka bir araç okuyacaksa işe yarar.
 Tag saved videos with their details	Kaydedilen videolara ayrıntılarını etiket olarak yaz
-Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Adrmodtt.	Açıklamayı, içerik üreticisini, paylaşım tarihini ve bağlantıyı videonun dosyasının içine yazar; medya oynatıcılar bunları okuyabilir. Adrmodtt'in yaptığı kayıtlar için geçerlidir.
+Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Hushfeed.	Açıklamayı, içerik üreticisini, paylaşım tarihini ve bağlantıyı videonun dosyasının içine yazar; medya oynatıcılar bunları okuyabilir. Hushfeed'in yaptığı kayıtlar için geçerlidir.
 Save the video's cover	Videonun kapağını kaydet
 Save the cover as well	Kapağı da kaydet
 Save the video's cover picture at the largest size TikTok has, each time you tap Download. It goes to your photo folder, named after the video.	İndir'e her dokunduğunda videonun kapak resmini TikTok'taki en büyük boyutta kaydet. Fotoğraf klasörüne, videonun adıyla gider.
@@ -2136,11 +2135,11 @@ Liked videos	Beğenilen videolar
 Public	Herkese açık
 Copy	Kopyala
 Copy the full link for short links	Kısa bağlantılarda tam bağlantıyı kopyala
-When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Adrmodtt opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Bağlantıyı kopyala kısa bir vt.tiktok.com veya vm.tiktok.com bağlantısı verdiğinde, Adrmodtt onu arka planda bir kez açıp videonun tam bağlantısını bulur ve onu kopyalar. TikTok bu ziyareti görür ve bir proxy açık olsa bile doğrudan bağlanır. Başka bir uygulamaya gönderdiğin bağlantılar olduğu gibi gider.
+When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Hushfeed opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Bağlantıyı kopyala kısa bir vt.tiktok.com veya vm.tiktok.com bağlantısı verdiğinde, Hushfeed onu arka planda bir kez açıp videonun tam bağlantısını bulur ve onu kopyalar. TikTok bu ziyareti görür ve bir proxy açık olsa bile doğrudan bağlanır. Başka bir uygulamaya gönderdiğin bağlantılar olduğu gibi gider.
 Full link copied	Tam bağlantı kopyalandı
 Mark saved videos	Kaydedilen videoları işaretle
-Puts a ✓ by videos and photo posts you saved with Adrmodtt, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Adrmodtt ile kaydettiğin videolara ve fotoğraf gönderilerine profil ızgaralarında ve akışta saatin yanında ✓ koyar. Yalnızca “Önceden kaydedilen videoları kontrol et” açıkken çalışır.
-Also replaces the saved region and country code TikTok sends with every request. Signing in still sends your real region. Your IP address and your account's own rules still apply.	TikTok'un her istekle gönderdiği kayıtlı bölgeyi ve ülke kodunu da değiştirir. Giriş yaparken gerçek bölgen yine gönderilir. IP adresin ve hesabının kendi kuralları geçerli olmaya devam eder.
+Puts a ✓ by videos and photo posts you saved with Hushfeed, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Hushfeed ile kaydettiğin videolara ve fotoğraf gönderilerine profil ızgaralarında ve akışta saatin yanında ✓ koyar. Yalnızca “Önceden kaydedilen videoları kontrol et” açıkken çalışır.
+Also replaces the saved region and country code TikTok sends with every request. Signing in and TikTok Rewards still send your real region. Your IP address and your account's own rules still apply.	TikTok'un her istekle gönderdiği kayıtlı bölgeyi ve ülke kodunu da değiştirir. Giriş yaparken ve TikTok Rewards'ta gerçek bölgen yine gönderilir. IP adresin ve hesabının kendi kuralları geçerli olmaya devam eder.
 Turn off double tap to react	Tepki için çift dokunmayı kapat
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.	Bir mesaja çift dokunmak artık ona kalp eklemiyor. Tek dokunma ve uzun basma eskisi gibi çalışır.
 Turn off swipe to reply	Yanıtlamak için kaydırmayı kapat
@@ -2180,7 +2179,7 @@ Hide the Thoughts bubble TikTok shows above a profile picture, and the prompt to
 Turn on Thoughts	Thoughts'u aç
 Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts TikTok hasn't turned them on for. TikTok's servers may still refuse to post one. Restart TikTok to apply this.	TikTok'un Thoughts'u açmadığı hesaplarda Thoughts'u profillerde ve Gelen Kutusu'nda, bir tane paylaşma önerisiyle birlikte göster. TikTok'un sunucuları yine de paylaşımı reddedebilir. Bunu uygulamak için TikTok'u yeniden başlat.
 
-About Adrmodtt	Adrmodtt hakkında
+About Hushfeed	Hushfeed hakkında
 Version, changes and licenses	Sürüm, değişiklikler ve lisanslar
 Paused	Duraklatıldı
 Budgets and reminders	Sınırlar ve hatırlatmalar
@@ -2296,16 +2295,16 @@ Your feed	Akışın
 Saving and sharing	Kaydetme ve paylaşım
 # context: a heading on the settings home page, over Privacy, App, Region, Backup and restore and Feature Gate Lab
 Privacy and app	Gizlilik ve uygulama
-# context: a heading on the settings home page, over Adrmodtt's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
-Adrmodtt	Adrmodtt
-Open Adrmodtt settings	Adrmodtt ayarlarını aç
+# context: a heading on the settings home page, over Hushfeed's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
+Hushfeed	Hushfeed
+Open Hushfeed settings	Hushfeed ayarlarını aç
 Several photos in one comment	Bir yorumda birden fazla fotoğraf
 Scrolling comments on videos	Videoların üzerinde kayan yorumlar
 See-through bottom bar	Şeffaf alt çubuk
 Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.	Ana akışta videonun ekranın altına kadar uzanmasını sağlar ve sekmeleri arkalarında çubuk olmadan videonun üzerinde gösterir.
 LIVE chat auto-translate	LIVE sohbetini otomatik çevir
 
-The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Adrmodtt settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Bir LIVE odasındaki Yorumları çevir düğmesi için ayrıca Japon SIM gerekir. Adrmodtt ayarları > Bölge içinde SIM bilgilerini geçersiz kıl seçeneğini aç, SIM ülke hazır ayarı olarak Japan, NTT DOCOMO (44010) seç, sonra TikTok'u yeniden başlat.
+The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	Bir LIVE odasındaki Yorumları çevir düğmesi için ayrıca Japon SIM gerekir. Hushfeed ayarları > Bölge içinde SIM bilgilerini geçersiz kıl seçeneğini aç, SIM ülke hazır ayarı olarak Japan, NTT DOCOMO (44010) seç, sonra TikTok'u yeniden başlat.
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	TikTok'un izin verdiği geniş videolarda videonun altında tek satırlık yorum ekleme düğmesi, tam ekranda da bunlar için bir çubuk görünür. Diğer videolar aynı kalır.
 
 Pick posts to save from grids and playlists	Izgaralardan ve çalma listelerinden kaydedilecek gönderileri seç
@@ -2633,9 +2632,9 @@ Couldn't make the sticker. Try again.	Çıkartma oluşturulamadı. Yeniden dene.
 Couldn't read that photo. Try another one.	Bu fotoğraf okunamadı. Başka birini dene.
 This account can't make stickers	Bu hesap çıkartma oluşturamaz
 Sticker added to Saved	Çıkartma kaydedilenlere eklendi
-# context: the comment sticker panel. Recently used is a heading Adrmodtt adds above Saved, over the last stickers you sent. TikTok's own label for it isn't in the APK, so this is the usual phone wording
+# context: the comment sticker panel. Recently used is a heading Hushfeed adds above Saved, over the last stickers you sent. TikTok's own label for it isn't in the APK, so this is the usual phone wording
 Recently used	Son kullanılanlar
-# context: A video's share sheet. Make sticker is a button Adrmodtt adds after Save cover, and it turns the video's cover into one of your saved comment stickers. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
+# context: A video's share sheet. Make sticker is a button Hushfeed adds after Save cover, and it turns the video's cover into one of your saved comment stickers. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
 Make sticker	Çıkartma oluştur
 TikTok refused the comment: %1$s	TikTok yorumu reddetti: %1$s
 TikTok refused the like: %1$s	TikTok beğeniyi reddetti: %1$s
@@ -2647,7 +2646,7 @@ Copy name	Adı kopyala
 Background play in the long-press menu	Uzun basma menüsünde arka planda oynatma
 Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.	TikTok'un kendi arka planda oynatma satırını uzun basma menüsüne ekler, böylece onu tek bir video için seçersiniz ve diğer videolar her zamanki gibi durur. Arka planda oynatmaya devam et açıkken etkisi yoktur. Uygulamak için TikTok'u yeniden başlatın.
 1, from Background play in the long-press menu	1, Uzun basma menüsünde arka planda oynatma ayarından
-Background play in the long-press menu is on in Adrmodtt's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Adrmodtt'in Oynatma ayarlarında Uzun basma menüsünde arka planda oynatma açık, bu yüzden TikTok bu anahtar için 1 alır ve buradaki bir geçersiz kılma o anahtar kapanana kadar etkisizdir.
+Background play in the long-press menu is on in Hushfeed's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Hushfeed'in Oynatma ayarlarında Uzun basma menüsünde arka planda oynatma açık, bu yüzden TikTok bu anahtar için 1 alır ve buradaki bir geçersiz kılma o anahtar kapanana kadar etkisizdir.
 Keep LIVEs from these creators	Bu içerik üreticilerinin CANLI yayınlarını tut
 With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.	CANLI videolarını gizle açıkken bu içerik üreticilerinin CANLI yayınları TikTok gönderdiğinde kalır. Kullanıcı adlarını veya kullanıcı kimliklerini virgülle ayırın.
 Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.	İsteğe bağlı. Parolasız bir proxy için boş bırakın. TikTok bu telefondaki küçük bir aktarıcı üzerinden oturum açar, TikTok açıkken buradaki diğer uygulamalar da ona erişebilir.
@@ -2655,8 +2654,8 @@ Proxy %1$s needs a user name and password	%1$s proxy'si ad ve parola istiyor
 Proxy %1$s refused your user name or password	%1$s proxy'si adı veya parolayı reddetti
 Save this video	Bu videoyu kaydet
 Show the save button on videos	Videolarda kaydetme düğmesini göster
-Hold TikTok's save button to download	İndirmek için TikTok'un kaydet düğmesini basılı tut
-Press and hold the save button in the right column to save the video with your download settings. A tap still adds it to Favorites. It wins over Hold speed on Favorites.	Videoyu indirme ayarlarınla kaydetmek için sağ sütundaki kaydet düğmesini basılı tut. Dokunmak yine Favorilere ekler. Favoriler'de basılı tutma hızı ayarına üstün gelir.
+Hold TikTok's Favorites button to download	İndirmek için TikTok'un kaydet düğmesini basılı tut
+Press and hold the Favorites button in the right column to save the video with your download settings. A tap still adds it to Favorites. It wins over Hold speed on Favorites.	Videoyu indirme ayarlarınla kaydetmek için sağ sütundaki kaydet düğmesini basılı tut. Dokunmak yine Favorilere ekler. Favoriler'de basılı tutma hızı ayarına üstün gelir.
 Size of the buttons on videos	Videolardaki düğmelerin boyutu
 Size of the LIVE buttons	LIVE düğmelerinin boyutu
 Smallest	En küçük
@@ -2714,7 +2713,7 @@ Watch history cleared	İzleme geçmişi temizlendi
 Couldn't open that video. Try again.	Bu video açılamadı. Tekrar dene.
 Keep the next videos in full screen	Sonraki videoları tam ekranda tut
 Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.	Çoğu sayfada tam ekran yalnızca videonuzu açar, yani kaydıracak bir şey olmaz. Bu, sonraki videoları da getirir.
-Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Adrmodtt's settings stay.	Dokunana kadar kapalı. Bir sonraki açılışta TikTok verilerini bir kez siler ve ona yeni bir Android kimliği ile reklam kimliği verir, böylece tanımadığı bir telefon görür. Oturumunuz kapanır ve taslaklarınızı kaybedersiniz. Adrmodtt ayarları kalır.
+Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Hushfeed's settings stay.	Dokunana kadar kapalı. Bir sonraki açılışta TikTok verilerini bir kez siler ve ona yeni bir Android kimliği ile reklam kimliği verir, böylece tanımadığı bir telefon görür. Oturumunuz kapanır ve taslaklarınızı kaybedersiniz. Hushfeed ayarları kalır.
 In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.	Kullanımda: TikTok burada oluşturduğunuz kimliği görür ve bu kimlik her açılışta aynı kalır. Başka bir tane oluşturmak için dokunun, bu TikTok verilerini yeniden siler.
 Couldn't finish wiping TikTok's data. Tap to try again.	TikTok verileri tamamen silinemedi. Yeniden denemek için dokunun.
 Use this phone's own IDs	Bu telefonun kendi kimliklerini kullan
@@ -2879,7 +2878,7 @@ The On this day memory at the front of the stories tray goes, and the stories af
 Hide profile pictures in comments	Yorumlardaki profil fotoğraflarını gizle
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.	Her yorumun ve yanıtın yanındaki fotoğrafı gizler. Ad ve yorum onun yerine kayar.
 # context: a one-time toast over a TikTok puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
-Hide CAPTCHA popups in Adrmodtt skips these	Bunu atlamak için: CAPTCHA pencerelerini gizle
+Hide CAPTCHA popups in Hushfeed skips these	Bunu atlamak için: CAPTCHA pencerelerini gizle
 # context: Region page row title; a list of countries the LIVE feed asks TikTok for rooms from
 LIVE feed countries	CANLI akışı ülkeleri
 # context: Region page row summary for LIVE feed countries; 'rooms' are LIVE rooms, 'switches above' are the SIM and region switches on the same page
@@ -2919,18 +2918,18 @@ Show the controls	Kontrolleri göster
 Hide Send to new group	Yeni gruba gönder düğmesini gizle
 # context: summary of Hide Send to new group; Send separately is TikTok's red button that stays (#375)
 Hides the button that turns the people you picked into a new group chat. Send separately stays.	Seçtiğin kişilerden yeni bir grup sohbeti oluşturan düğmeyi gizler. Ayrı ayrı gönder kalır.
-# context: Switch in Adrmodtt settings > App > Appearance (#372)
+# context: Switch in Hushfeed settings > App > Appearance (#372)
 AMOLED dark mode	AMOLED karanlık mod
 Dark mode	Karanlık mod
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.	TikTok Lite'ın içinde olan ama hiç seçtirmediği karanlık temayı açar. Değişikliği görmek için TikTok Lite'ı yeniden başlat.
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Karanlık modu yama sırasında seçilen renkle doldurur, başka bir renk seçilmediyse tam siyah. TikTok'un kendi koyu grileri için kapat. Aydınlık mod değişmez. Değişikliği görmek için TikTok'u yeniden başlat.
-# context: Switch in Adrmodtt settings > App, under the startup message rows (#377)
-Check for Adrmodtt updates	Adrmodtt güncellemelerini denetle
-# context: Summary under the Check for Adrmodtt updates switch
-Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a card when it is. The request carries your Adrmodtt version and nothing else.	Günde bir kez, TikTok açıldığında GitHub'a daha yeni bir Adrmodtt çıkıp çıkmadığını sorar ve çıktıysa bir kart gösterir. İstek yalnızca Adrmodtt sürümünü içerir.
+# context: Switch in Hushfeed settings > App, under the startup message rows (#377)
+Check for Hushfeed updates	Hushfeed güncellemelerini denetle
+# context: Summary under the Check for Hushfeed updates switch
+Once a day when TikTok opens, ask GitHub if a newer Hushfeed is out and show a card when it is. The request carries your Hushfeed version and nothing else.	Günde bir kez, TikTok açıldığında GitHub'a daha yeni bir Hushfeed çıkıp çıkmadığını sorar ve çıktıysa bir kart gösterir. İstek yalnızca Hushfeed sürümünü içerir.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
-Adrmodtt %1$s is out	Adrmodtt %1$s çıktı
+Hushfeed %1$s is out	Hushfeed %1$s çıktı
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
 You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.	Sende %1$s var. Morphe Manager'da yamaları güncelle, sonra TikTok'u yeniden yamala.
 # context: Button on that card that opens Morphe Manager
@@ -3586,7 +3585,7 @@ System and other notices	Sistem ve diğer bildirimler
 Keep out of the Inbox	Gelen Kutusu'nun dışında tut
 # context: Summary of the row above; the Activity page is the one TikTok's Activity row in the Inbox opens, with a tab per kind, and the badge is the red count or dot on the Inbox tab
 Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.	Gelen Kutusu'nda hiç görünmeyecek bildirimleri seç. Satırları Gelen Kutusu'ndan kalkar, Etkinlik sayfası onları kendi sekmeleri dışındaki tüm listelerden çıkarır ve Gelen Kutusu sayacı onları saymaz.
-# context: Settings row title under Hold TikTok's save button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
+# context: Settings row title under Hold TikTok's Favorites button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
 Hold saves with	Basılı tutma şununla kaydeder
 # context: Choice in the Hold saves with list. The hold goes wherever the share sheet's Download button goes
 Same as Download	İndir ile aynı
@@ -4153,9 +4152,7 @@ Comments today: %1$d	Bugün yorum: %1$d
 %1$d follows in the last hour. Slow down.	Son bir saatte %1$d takip. Biraz yavaşla.
 %1$d comments in the last hour. Slow down.	Son bir saatte %1$d yorum. Biraz yavaşla.
 # context: Feed screen page, under 'Pages under the bar' with the other See-through bottom bar switches: a feed video whose shape is shorter than the screen sits between the status bar and the tabs instead of running on under them, the way TikTok lays it out on iPhones (#582)
-Only videos that fill the screen go under the bars	Yalnızca ekranı dolduran videolar çubukların altına uzanır
 # context: Feed screen page: note under 'Only videos that fill the screen go under the bars' (#582). 'See-through bottom bar' is the switch above it and keeps that switch's translated name
-A video shorter than the screen stays between the status bar and the tabs on the main feed, the way TikTok shows it on an iPhone. A taller one still runs on under them. Needs See-through bottom bar.	Ana akışta ekrandan kısa bir video, TikTok'un iPhone'da gösterdiği gibi durum çubuğu ile sekmeler arasında kalır. Daha uzun olanlar yine çubukların altına uzanır. Şeffaf alt çubuk açık olmalıdır.
 # context: heading on Backup and restore over the preset rows
 Presets	Hazır ayarlar
 Apply a preset	Hazır ayar uygula
@@ -4246,7 +4243,6 @@ None of them are on	Hiçbiri açık değil
 None of them are in this build	Bu sürümde hiçbiri yok
 # context: Feed screen row (#695). Promote is TikTok's paid boost for your own videos; keep the name Promote as TikTok shows it
 Hide Promote offers on your videos	Videolarındaki Promote tekliflerini gizle
-Hide the Promote banner and button on videos you posted, the Promote prompt TikTok shows right after you post, and Increase views in their share sheet.	Paylaştığın videolardaki Promote afişini ve düğmesini, TikTok'un paylaşımdan hemen sonra gösterdiği Promote önerisini ve paylaşım menüsündeki Promote düğmesini gizle.
 # context: Downloads page row (#627). For You is TikTok's main feed tab; use the name the other offline rows in this table use for it
 Keep offline videos coming in For You	Çevrimdışı videolar Sana Özel'de gelmeye devam etsin
 For You plays your saved offline videos when it can't load new ones, but only the ones you haven't watched, and it holds some of those back. This hands it every one, and once you've watched them all, it starts over.	Sana Özel, yeni video yükleyemediğinde kaydettiğin çevrimdışı videoları oynatır, ama yalnızca izlemediklerini ve bir kısmını kenarda tutar. Bu, hepsini ona verir ve hepsini izlediğinde baştan başlar.
@@ -4348,7 +4344,6 @@ Hide Join this hashtag	Bu etikete katıl düğmesini gizle
 Hide the button for posting a video on hashtag pages.	Etiket sayfalarındaki video paylaşma düğmesini gizle.
 Long-press menu actions	Uzun basma menüsü eylemleri
 Actions on Share	Paylaş menüsü eylemleri
-Check actions to hide them. Use the arrows to change their order.	Gizlemek istediğin eylemleri işaretle. Sırasını oklarla değiştir.
 Open the long-press menu at full height	Uzun basma menüsünü tam yükseklikte aç
 Open Share at full height	Paylaş menüsünü tam yükseklikte aç
 Long-press actions in view	Uzun basınca görünen eylemler
@@ -4392,11 +4387,12 @@ Landscape	Yatay mod
 Full screen button on vertical videos	Dikey videolarda tam ekran düğmesi
 Open a vertical video in landscape. On For You, swipe up for wide videos.	Dikey bir videoyu yatay modda aç. Geniş videolar için Senin İçin'de yukarı kaydır.
 Clear display in landscape	Yatay modda temiz ekran
-Hide controls right away. Tap the video and use the three-dot menu to turn this off.	Kontrolleri hemen gizle. Kapatmak için videoya dokun ve üç noktalı menüyü kullan.
 Choose a collection in landscape	Yatay modda koleksiyon seç
 Pick a collection when you add a video to Favorites.	Favorilerine video eklerken bir koleksiyon seç.
 Black landscape menu	Yatay modda siyah menü
 Give the three-dot menu a solid black background.	Üç noktalı menüde düz siyah arka plan kullan.
+Hold for the menu in landscape	Yatay modda menü için basılı tut
+Hold the middle of a video to open the same menu a hold opens in portrait. Holding either side still plays at 2x.	Dikey modda basılı tutunca açılan menüyü açmak için videonun ortasını basılı tut. Kenarlardan birini basılı tutmak yine 2x oynatır.
 Exit clear display	Temiz ekrandan çık
 Hide the creator's name	İçerik üreticisinin adını gizle
 Hide the name or @username above the caption. The date stays visible.	Açıklamanın üzerindeki adı veya @username bilgisini gizler. Tarih görünür kalır.
@@ -4420,8 +4416,6 @@ Hide the floating Inbox count	Gelen Kutusu üzerindeki sayacı gizle
 Hide the bubble above Inbox and keep the count on the tab.	Gelen Kutusu üzerindeki balonu gizle, sekmedeki sayı kalsın.
 Show full Activity text	Etkinlik bölümünde metnin tamamını göster
 Read long notifications in Activity without opening them.	Etkinlik bölümündeki uzun bildirimleri açmadan oku.
-Move video buttons to the bottom	Video düğmelerini alta taşı
-Put Like, Comments, Save and Share below the caption on the main feed.	Ana akışta Beğen, Yorumlar, Kaydet ve Paylaş düğmelerini açıklamanın altına yerleştir.
 Delay video covers	Video kapaklarını geciktir
 Stop cover images from flashing as you swipe. They still appear if a video takes a while to load.	Kaydırırken kapakların anlık olarak yanıp sönmesini önle. Video geç yüklenirse kapak yine görünür.
 Saved collections	Kaydedilen koleksiyonlar
@@ -4438,7 +4432,6 @@ Remove the create button from the full list and from Collections on your profile
 Glass feed tabs	Cam görünümlü akış sekmeleri
 Show glass behind Following, For You and the other tabs at the top of the feed.	Akışın üstündeki Takip Edilenler, Sizin İçin ve diğer sekmelere cam arka plan ekler.
 Choose streak friends	Seri arkadaşlarını seç
-Pick from your message contacts, recent chats first.	Mesaj kişilerinden seç. Son sohbetler en üstte görünür.
 Saved sticker	Kaydedilen çıkartma
 Choose a saved sticker for your streaks.	Serilerin için kayıtlı bir çıkartma seç.
 Your sticker replaces the message while sparks are off.	Kıvılcımlar kapalıyken mesaj yerine çıkartman gönderilir.
@@ -4455,6 +4448,8 @@ Show inactive or restricted accounts (%1$d)	Etkin olmayan veya kısıtlı hesapl
 Inactive or restricted (%1$s)	Etkin değil veya kısıtlı (%1$s)
 Allow hardware decoding at startup	Başlangıçta donanımla kod çözmeye izin ver
 Lets TikTok use your phone's video decoder from the first video. It can still switch to software when needed.	TikTok ilk videodan itibaren telefonunun video kod çözücüsünü kullanabilir. Gerektiğinde yazılımla kod çözmeye geçebilir.
+Decode videos at low priority	Videoların kodunu düşük öncelikle çöz
+Opens your phone's video decoder without real-time priority. Try it if videos keep freezing for a moment on a phone with a new Snapdragon chip. If playback gets worse, turn it off.	Telefonunun video kod çözücüsünü gerçek zamanlı öncelik olmadan açar. Yeni Snapdragon çipli bir telefonda videolar sık sık bir anlığına donuyorsa bunu dene. Oynatma kötüleşirse kapat.
 Disable QUIC	QUIC'i devre dışı bırak
 Asks TikTok to use TCP. Works with or without a proxy.	TikTok'tan TCP kullanmasını ister. Proxy olsa da olmasa da çalışır.
 Feed videos to preload	Akışta önceden yüklenecek videolar
@@ -4486,10 +4481,17 @@ Saved to the locked vault	Kilitli kasaya kaydedildi
 Copy a video to your gallery	Bir videoyu galerine kopyala
 Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Hushfeed videolarını galeriye veya WebDAV'a kaydetmek yerine burada şifrele. LIVE kayıtları galeride kalır. Uygulamayı kaldırmadan önce videoları dışa aktar.
 Archive new posts	Yeni gönderileri arşivle
-Tap Watch creator in a profile's share sheet to save new public posts that allow downloads. TikTok checks while you use the app. This doesn't follow anyone.	İndirmeye izin veren yeni herkese açık gönderileri kaydetmek için profilin paylaşım menüsünde İçerik üreticisini izle seçeneğine dokun. TikTok uygulamayı kullanırken kontrol eder. Bu işlem kimseyi takip etmeni sağlamaz.
+Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.	Profilin paylaşım menüsüne İçerik üreticisini izle seçeneğini ekler. Aynı menüdeki Yeni gönderileri kaydet, izlediğin içerik üreticisinin indirmeye izin veren yeni herkese açık gönderilerini kaydeder. Sen dokunana kadar hiçbir şey kontrol edilmez. Bu işlem kimseyi takip etmeni sağlamaz.
 Watch creator	İçerik üreticisini izle
 Stop watching	İzlemeyi durdur
 Stop watching a creator first	Önce bir içerik üreticisini çıkar
+Save new posts	Yeni gönderileri kaydet
+Saving new posts	Yeni gönderiler kaydediliyor
+No new posts to save	Kaydedilecek yeni gönderi yok
+Done saving new posts	Yeni gönderiler kaydedildi
+Watched creators	İzlenen içerik üreticileri
+Tap a creator you watch to open their profile.	Profilini açmak için izlediğin bir içerik üreticisine dokun.
+You aren't watching anyone yet	Henüz kimseyi izlemiyorsun
 Hide the camera button	Kamera düğmesini gizle
 Hide the gallery button	Galeri düğmesini gizle
 Hide the emoji button	Emoji düğmesini gizle
@@ -4644,7 +4646,7 @@ Turn off the pull-down speed lock	Aşağı çekerek hız kilidini kapat
 Pulling down while you hold a video won't lock its speed anymore. Holding still speeds it up, and letting go always ends it. Turns off Lock the hold speed with a pull down in Feed screen.	Bir videoyu basılı tutarken aşağı çekmek artık hızını kilitlemez. Basılı tutmak videoyu yine hızlandırır, parmağını kaldırmak da bunu her zaman bitirir. Akış ekranındaki Basılı tutma hızını aşağı çekerek kilitle seçeneğini kapatır.
 # context: Interface page: a switch that draws the Like, Comments, Save and Share buttons beside a video as outlines (#760)
 Outlined video buttons	Ana hatlı video düğmeleri
-Draw Like, Comments, Save and Share as outlines. A video you've liked or saved fills its button in with the usual color. Works with Right column colors.	Beğen, Yorumlar, Kaydet ve Paylaş düğmelerini ana hat olarak çizer. Beğendiğiniz veya kaydettiğiniz videonun düğmesi her zamanki rengiyle dolar. Sağ sütun renkleriyle birlikte çalışır.
+Draw Like, Comments, Favorites and Share as outlines. A video you've liked or saved fills its button in with the usual color. Works with Right column colors.	Beğen, Yorumlar, Kaydet ve Paylaş düğmelerini ana hat olarak çizer. Beğendiğiniz veya kaydettiğiniz videonun düğmesi her zamanki rengiyle dolar. Sağ sütun renkleriyle birlikte çalışır.
 # context: Playback page: a switch that moves each landscape or square video a little up or down, against OLED burn-in (#756)
 Shift wide videos	Geniş videoları kaydır
 For OLED screens. Each landscape or square video sits a little higher or lower than the last, so its edges don't stay on the same pixels. The buttons and the caption stay put.	OLED ekranlar için. Her yatay veya kare video bir öncekinden biraz daha yukarıda ya da aşağıda durur, böylece kenarları aynı piksellerde kalmaz. Düğmeler ve açıklama yerinde kalır.
@@ -4778,3 +4780,148 @@ Image search is off for this post	Bu gönderide görsel arama kapalı
 Hide the + on my profile photo	Profil fotoğrafımdaki + işaretini gizle
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	Kendi profilinde fotoğrafının üzerindeki küçük mavi artı düğmesini kaldırır.
+Keep your LIVE going in a small window	LIVE yayınını küçük bir pencerede sürdür
+Before you go LIVE, turn on the small window in TikTok's LIVE settings and let TikTok show over other apps. Your camera LIVE then keeps going in a small window while you use another app. It doesn't work with guests, a co-host or Shop LIVEs.	LIVE'a başlamadan önce TikTok'un LIVE ayarlarında küçük pencereyi aç ve TikTok'un diğer uygulamaların üzerinde görünmesine izin ver. Böylece kamerayla yaptığın LIVE, başka bir uygulama kullanırken küçük bir pencerede devam eder. Konuklarla, ortak sunucuyla veya Shop LIVE'larında çalışmaz.
+Mark with a bin instead	Bunun yerine çöp kutusuyla işaretle
+A kept message ends with a small bin instead of the word (unsent), so it takes less room.	Saklanan mesaj (geri alındı) kelimesi yerine küçük bir çöp kutusuyla biter, böylece daha az yer kaplar.
+My profile photo on this phone	Bu telefondaki profil fotoğrafım
+Pick a picture to show as your profile photo, only on this phone. It's never uploaded, so everyone else still sees your real one.	Yalnızca bu telefonda profil fotoğrafın olarak görünecek bir resim seç. Hiçbir zaman yüklenmez, bu yüzden herkes gerçek fotoğrafını görmeye devam eder.
+Remove my photo on this phone	Bu telefondaki fotoğrafımı kaldır
+Your real profile photo shows again on this phone.	Gerçek profil fotoğrafın bu telefonda yeniden görünür.
+Your real photo is back	Gerçek fotoğrafın geri geldi
+Keep a notification log	Bildirim kaydı tut
+Keeps the time, title and text of each notification TikTok shows, on this phone only. A like or follow request that's taken back stays in the log after TikTok removes its notification. Uploads, LIVEs and other ongoing ones are left out.	TikTok'un gösterdiği her bildirimin saatini, başlığını ve metnini yalnızca bu telefonda saklar. Geri alınan bir beğeni veya takip isteği, TikTok bildirimini kaldırdıktan sonra da kayıtta kalır. Yüklemeler, LIVE'lar ve süren diğer bildirimler saklanmaz.
+Show the notification log	Bildirim kaydını göster
+Lists the notifications kept, newest first.	Saklanan bildirimleri en yenisi önce olacak şekilde listeler.
+The notification log is empty	Bildirim kaydı boş
+Notification log	Bildirim kaydı
+Notification log cleared	Bildirim kaydı temizlendi
+Italic	İtalik
+Bold italic	Kalın italik
+Bold without serifs	Tırnaksız kalın
+Typewriter	Daktilo
+Outlined	Çift çizgili
+Comment font	Yorum yazı tipi
+Letters and numbers you type in a comment change to this style as you write, and everyone sees them that way. @mentions, #hashtags and links stay as typed. Styled letters take twice the room, so a long comment fits less.	Yorumda yazdığın harfler ve rakamlar yazarken bu stile dönüşür ve herkes onları böyle görür. @bahsetmeler, #etiketler ve bağlantılar yazıldığı gibi kalır. Stilli harfler iki kat yer kaplar, bu yüzden uzun bir yoruma daha az sığar.
+No room left in this comment for the font	Bu yorumda yazı tipi için yer kalmadı
+You're watching unseen	Görünmeden izliyorsun
+Tap the eye to join, chat and share	Katılmak, sohbet etmek ve paylaşmak için göze dokun
+Double tap to join, chat and share	Katılmak, sohbet etmek ve paylaşmak için iki kez dokun
+# context: Comments page: switch that stops a tap on a comment's text, or a tap that misses the heart, from opening the reply box; only TikTok's Reply button under the comment does (#827)
+Reply only from the Reply button	Yalnızca Yanıtla düğmesiyle yanıtla
+# context: note under 'Reply only from the Reply button' (#827). 'Reply' is TikTok's own button label under each comment
+A tap on a comment's text, or one that misses the heart, no longer opens the reply box. Tap Reply under the comment to answer it. Holding a comment still opens its menu, and with a screen reader on, rows work as before.	Bir yorumun metnine ya da kalbin yanına dokunmak artık yanıt kutusunu açmaz. Yanıt vermek için yorumun altındaki Yanıtla'ya dokun. Yoruma basılı tutmak menüsünü yine açar ve ekran okuyucu açıkken her şey eskisi gibi çalışır.
+Force this country	Bu ülkeyi zorla
+Region forced to %1$s	Bölge %1$s olarak zorlandı
+Already forced to %1$s	Zaten %1$s olarak zorlandı
+Unfollow everyone except the ones you keep	Tuttukların dışında herkesi takipten çık
+Lists everyone you follow so you can pick who to keep, then unfollows the rest one at a time.	Takip ettiğin herkesi listeler, kimi tutacağını seçersin, sonra kalanları tek tek takipten çıkarır.
+Pick who to keep	Tutacağın hesapları seç
+Unfollow the rest (%1$d)	Kalanları takipten çık (%1$d)
+You don't follow anyone	Kimseyi takip etmiyorsun
+Couldn't read who you follow. Try again.	Kimi takip ettiğin okunamadı. Tekrar deneyin.
+Auto-advance slide speed	Otomatik geçiş kaydırma hızı
+Fast	Hızlı
+Slow	Yavaş
+How quickly the next video slides in when Auto-advance or Auto scroll moves on by itself. Your own swipes keep their speed.	Otomatik geçiş veya Otomatik kaydırma kendi kendine ilerlediğinde sonraki videonun ne kadar hızlı kayarak geldiği. Kendi kaydırmalarınız hızını korur.
+Resource and battery governor, battery saver	Kaynak ve pil yöneticisi, pil tasarrufu
+launcher shortcut, home screen shortcut	başlatıcı kısayolu, ana ekran kısayolu
+Smaller (0.75x)	Daha küçük (0.75x)
+Small (0.85x)	Küçük (0.85x)
+Hide your own videos in For You	Kendi videolarını Senin İçin'de gizle
+Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.	TikTok'un Senin İçin'e kattığı kendi gönderilerin oradan uzak kalır. Profilin, Takip Edilenler ve bir bağlantıdan ya da bildirimden açtığın gönderiler onları tutar.
+You're offline. It'll send once you're online.	Çevrimdışısın. Bağlanınca gönderilecek.
+Hushfeed is paused: TikTok kept closing at start	Hushfeed duraklatıldı: TikTok açılışta kapanıyordu
+Hushfeed is paused by the hushfeed-safe-mode file	hushfeed-safe-mode dosyası Hushfeed'i duraklattı
+Turn it back on in Hushfeed settings	Hushfeed ayarlarından yeniden aç
+Proxy not in use: its host is empty	Proxy kullanılmıyor: sunucu adı boş
+Proxy not in use: its port is empty	Proxy kullanılmıyor: port boş
+Proxy not in use: its host isn't valid	Proxy kullanılmıyor: sunucu adı geçersiz
+Proxy not in use: its port isn't valid	Proxy kullanılmıyor: port geçersiz
+Proxy not in use: its type isn't valid	Proxy kullanılmıyor: türü geçersiz
+Change messages on this phone	Mesajları bu telefonda değiştir
+Holding a message adds Edit on this phone, and on your own messages Show as theirs. Only this phone shows the changes. Nothing is sent to TikTok.	Bir mesajı basılı tutunca «Bu telefonda düzenle», kendi mesajlarında ise «Onunki gibi göster» eklenir. Değişiklikleri yalnızca bu telefon gösterir. TikTok'a hiçbir şey gönderilmez.
+Show as theirs	Onunki gibi göster
+Show as yours	Seninki gibi göster
+Saved. Open the chat again to see it.	Kaydedildi. Görmek için sohbeti yeniden aç.
+Only this phone shows the new text. Nothing is sent to TikTok, and the other person still sees what was sent.	Yeni metni yalnızca bu telefon gösterir. TikTok'a hiçbir şey gönderilmez, karşı taraf da gönderileni görmeye devam eder.
+Use the real text	Gerçek metni kullan
+Changed so far: %1$d	Şimdiye kadar değiştirilen: %1$d
+Undo message changes	Mesaj değişikliklerini geri al
+Every message you changed on this phone shows its own text and side again.	Bu telefonda değiştirdiğin her mesaj yeniden kendi metnini ve tarafını gösterir.
+Nothing has been changed	Hiçbir şey değiştirilmedi
+Undone: %1$d. Open the chat again to see it.	Geri alındı: %1$d. Görmek için sohbeti yeniden aç.
+Videos under the bar	Çubuğun altındaki videolar
+All go under	Hepsi altına uzanır
+Only ones that fill the screen	Yalnızca ekranı dolduranlar
+None go under	Hiçbiri altına uzanmaz
+Which videos run on under the see-through bar on the main feed. Only ones that fill the screen keeps a shorter video between the status bar and the tabs, the way TikTok shows it on an iPhone. None go under leaves every video where a solid bar has it, and only the bar turns see-through. Needs See-through bottom bar.	Ana akışta hangi videoların şeffaf çubuğun altına uzandığı. "Yalnızca ekranı dolduranlar", daha kısa bir videoyu TikTok'un iPhone'da gösterdiği gibi durum çubuğu ile sekmeler arasında tutar. "Hiçbiri altına uzanmaz" her videoyu normal bir çubukta durduğu yerde bırakır ve yalnızca çubuk şeffaf olur. Şeffaf alt çubuk açık olmalıdır.
+Hide the Promote banner, bubble and button on videos you posted, the Promote prompt TikTok shows right after you post, and Increase views in their share sheet.	Paylaştığın videolardaki Promote afişini, baloncuğunu ve düğmesini, TikTok'un paylaşımdan hemen sonra gösterdiği Promote önerisini ve paylaşım menüsündeki Promote düğmesini gizle.
+Live Photo stories save as	Canlı fotoğraf hikayelerini şöyle kaydet
+Still only	Yalnızca sabit görüntü
+Still and clip	Sabit görüntü ve klip
+Motion Photo	Hareketli fotoğraf
+A Motion Photo is one picture that plays its moment in Google Photos and Samsung Gallery. Still and clip saves an MP4 beside the picture.	Hareketli fotoğraf, Google Fotoğraflar ve Samsung Galeri'de anını oynatan tek bir resimdir. Sabit görüntü ve klip, resmin yanına bir MP4 kaydeder.
+Short counts from 1K	1K'dan itibaren kısa sayılar
+Show counts from 1,000 to 9,999 short, like 4.3K instead of 4345, the way TikTok writes bigger ones. Show exact counts wins when both are on.	1,000 ile 9,999 arasındaki sayıları kısa göster, örneğin 4345 yerine 4.3K, TikTok'un büyük sayıları yazdığı gibi. İkisi de açıkken Tam sayıları göster geçerli olur.
+Open profile in the hold menu	Basılı tutma menüsünde profili aç
+Press and hold a video to go to the creator's profile, handy while Clear display hides the buttons.	İçerik üreticisinin profiline gitmek için bir videoya basılı tut. Temiz ekran düğmeleri gizlerken işe yarar.
+Switch feeds from the hold menu	Basılı tutma menüsünden akışlar arasında geç
+Press and hold a video on For You to go to Following, or on Following to go back to For You, without leaving Clear display first.	Senin İçin akışında bir videoya basılı tutarak Takip Edilenler'e, Takip Edilenler'de basılı tutarak Senin İçin'e dön. Önce Temiz ekrandan çıkman gerekmez.
+Go to Following	Takip Edilenler'e git
+Go to For You	Senin İçin'e git
+Couldn't open that profile. Try again.	Profil açılamadı. Tekrar dene.
+Couldn't switch feeds. Try again.	Akış değiştirilemedi. Tekrar dene.
+Hide controls right away. Tap the video and use the three-dot menu to turn this off or back on.	Kontrolleri hemen gizle. Kapatmak ya da yeniden açmak için videoya dokun ve üç noktalı menüyü kullan.
+Check actions to hide them. Press and hold one to drag it to a new place, or use the arrows.	Gizlemek istediğin eylemleri işaretle. Birini yeni bir yere sürüklemek için basılı tut ya da okları kullan.
+Share sheet height	Paylaşım menüsünün yüksekliği
+How much of the screen Share opens at. Open Share at full height wins while it's on.	Paylaş menüsünün açılırken ekranın ne kadarını kaplayacağı. Açıkken Paylaş menüsünü tam yükseklikte aç önceliklidir.
+Share sheet opacity	Paylaşım menüsünün opaklığı
+Lower this to see the video behind Share and the long-press menu. At 100 they keep their usual look.	Paylaş menüsünün ve uzun basma menüsünün arkasındaki videoyu görmek için düşür. 100'de her ikisi de her zamanki gibi görünür.
+Share sheet blur	Paylaşım menüsünün bulanıklığı
+Blurs the screen behind Share and the long-press menu, more as you raise it. If Share sheet opacity is at 100, the sheet turns a little see-through while this is above 0. Needs Android 12 and up.	Paylaş menüsünün ve uzun basma menüsünün arkasındaki ekranı bulanıklaştırır, değeri artırdıkça daha çok. Paylaşım menüsünün opaklığı 100'deyse bu değer 0'ın üstündeyken menü biraz şeffaflaşır. Android 12 veya üstü gerekir.
+Right column position	Sağ sütunun konumu
+Moves the buttons on the right of a video sideways, with their counts.	Videonun sağındaki düğmeleri sayılarıyla birlikte yana kaydırır.
+Where TikTok puts them	TikTok'un koyduğu yer
+%1$s dp to the left	%1$s dp sola
+%1$s dp to the right	%1$s dp sağa
+# context: Settings, a choice of place for Like, Comments, Favorites and Share
+Move video buttons	Video düğmelerini taşı
+# context: A choice of Move video buttons: over the video, along its right edge
+Right of the video	Videonun sağında
+# context: A choice of Move video buttons: over the video, along its left edge
+Left of the video	Videonun solunda
+# context: A choice of Move video buttons: in a row under the caption
+Below the video	Videonun altında
+# context: Help under Move video buttons
+Where the video buttons sit on the main feed.	Video düğmelerinin ana akıştaki yeri.
+This phone couldn't lock the password away, so it wasn't saved. Try again.	Bu telefon şifreyi güvenle saklayamadı, bu yüzden kaydedilmedi. Tekrar deneyin.
+1 like in the last hour. Slow down.	Son bir saatte 1 beğeni. Biraz yavaşla.
+1 follow in the last hour. Slow down.	Son bir saatte 1 takip. Biraz yavaşla.
+1 comment in the last hour. Slow down.	Son bir saatte 1 yorum. Biraz yavaşla.
+1 result, filtered to %2$s	1 sonuç, filtre: %2$s
+Imported 1 value	1 değer içe aktarıldı
+Imported 1 value. The menu can undo it.	1 değer içe aktarıldı. Menüden geri alabilirsin.
+Sent to %1$d/%2$d chat. It won't get another message today.	%1$d/%2$d sohbete gönderildi. Bugün başka mesaj almayacak.
+Sent to %1$d/%2$d chat. It still needs a message.	%1$d/%2$d sohbete gönderildi. Ona hâlâ mesaj gönderilmesi gerekiyor.
+Delivery unconfirmed: %1$d/%2$d chat. That chat won't be retried today.	Teslimat doğrulanmadı: %1$d/%2$d sohbet. Bugün bu sohbette tekrar denenmeyecek.
+Delivery unconfirmed: %1$d/%2$d chat. It still needs a message.	Teslimat doğrulanmadı: %1$d/%2$d sohbet. Ona hâlâ mesaj gönderilmesi gerekiyor.
+Exported %1$s and %2$s	%1$s ve %2$s dışa aktarıldı
+1 comment	1 yorum
+%1$d comments	%1$d yorum
+1 reply	1 yanıt
+%1$d replies	%1$d yanıt
+1 result so far, and more not counted	Şimdiye kadar 1 sonuç, sayılmayan başkaları da var
+Pick from your message contacts. Chats with a streak come first, then recent ones.	Mesaj kişilerinden seç. Serisi olan sohbetler önce, ardından son sohbetler görünür.
+# context: the one sentence on the account card at the top of Hushfeed's main settings page
+Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.	Şu ana kadar kimse Hushfeed yüzünden yasaklandığını bildirmedi, ancak TikTok kırmızı ! işaretli anahtarları görebilir, bu yüzden güvende olmak için bunları kapalı bırakın.
+Smooth progress bar	Akıcı ilerleme çubuğu
+Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.	İlerleme çubuğu video oynarken küçük sıçramalarla değil, akıcı biçimde ilerlesin. Bu, TikTok'un kendi akıcı kaymasıdır ve çoğu hesapta yoktur.
+Plain names in comments	Yorumlarda sade adlar
+An @name in a comment is drawn in the same color as the rest of the comment instead of TikTok's blue. A tap on it still opens the profile.	Yorumdaki bir @ad, TikTok'un mavisi yerine yorumun geri kalanıyla aynı renkte gösterilir. Ona dokunmak yine profili açar.
+Play the next video in the background	Sonraki videoyu arka planda oynat
+When a video ends while TikTok plays in the background, the feed moves on to the next video instead of stopping. With Replay in the background on too, the last video in the feed starts over.	TikTok arka planda oynarken bir video bittiğinde akış durmak yerine sonraki videoya geçer. Arka planda yeniden oynat da açıksa akıştaki son video baştan başlar.
+Send them once I reply	Yanıt verince gönder
+A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.	Bir sohbet, siz oraya mesaj gönderene kadar karşı taraf için okunmamış kalır. Orada gönderdiğiniz her mesajdan sonra beş dakika boyunca, sohbeti ne zaman okuduğunuzu görür.
+Watch LIVEs signed out	LIVE'ları giriş yapmadan izle
+While you're signed out, a LIVE you tap opens on tiktok.com in your browser instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.	Oturumun kapalıyken dokunduğun LIVE, TikTok'un giriş ekranı yerine tarayıcında tiktok.com'da açılır. Oturum açıkken LIVE'lar her zamanki gibi açılır.

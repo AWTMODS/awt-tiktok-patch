@@ -1,6 +1,6 @@
 /*
- * Copyright 2026 Adrmodtt contributors
- * https://github.com/SysAdminDoc/adrmodtt
+ * Copyright 2026 Hushfeed contributors
+ * https://github.com/SysAdminDoc/hushfeed
  */
 package app.morphe.patches.tiktok.interaction.exactcounts
 
@@ -199,7 +199,8 @@ internal val supporterScoresPatch = bytecodePatch {
 val showExactCountsPatch = bytecodePatch(
     name = "Show exact counts",
     description = "Shows likes, comments and other counts as full numbers, like 1,234,567 " +
-        "instead of 1.2M. Starts off. Turn it on in Adrmodtt settings > Feed screen.",
+        "instead of 1.2M, or the ones under 10,000 short, like 4.3K. Starts off. Turn it on in " +
+        "Hushfeed settings > Feed screen.",
     default = true,
 ) {
     category("Feed")

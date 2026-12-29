@@ -1,4 +1,4 @@
-%1$s isn't a language code. Use two letters, like en, es or de.	%1$s no es un código de idioma. Usa dos letras, como en, es o de.
+%1$s isn't a language code. Use a code like en, es or fil.	%1$s no es un código de idioma. Usa un código como en, es o fil.
 Adds Save cover next to Download when you share a video, so you save the cover only when you want it. While this is on, Download saves just the video, even with Save the cover as well on.	Añade Guardar portada junto a Descargar cuando compartes un vídeo, para que guardes la portada solo cuando la quieras. Mientras esté activado, Descargar guarda solo el vídeo, aunque Guardar también la portada esté activado.
 Also hide them on profiles	Ocultarlos también en los perfiles
 Applies to Save the sound as well and to Save the original sound on a long press. Opus makes a smaller file. Opus and MP3 are encoded again from TikTok's copy, unless it's an MP3 already.	Se aplica a Guardar también el sonido y a Guardar el sonido original al mantener pulsado. Opus da un archivo más pequeño. Opus y MP3 se vuelven a codificar a partir de la copia de TikTok, salvo que ya sea un MP3.
@@ -31,7 +31,7 @@ Puts a save button in the sheet a story's Share button opens. It saves the story
 Save a story from its share sheet	Guardar una historia desde el panel de compartir
 Save cover	Guardar portada
 Save cover button in the share sheet	Botón Guardar portada en el panel de compartir
-Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Adrmodtt.	Los videos guardados muestran el @nombre de usuario y la primera línea de la descripción en la esquina inferior izquierda. Para hacerlo, el teléfono vuelve a codificar todo el video, así que guardar tarda más. Se aplica a lo que guarda Adrmodtt.
+Saved videos show the @username and the first line of the caption in the bottom left corner. The phone encodes the whole video again to do it, so saving takes longer. Applies to saves made by Hushfeed.	Los videos guardados muestran el @nombre de usuario y la primera línea de la descripción en la esquina inferior izquierda. Para hacerlo, el teléfono vuelve a codificar todo el video, así que guardar tarda más. Se aplica a lo que guarda Hushfeed.
 Sound format	Formato del sonido
 Speed up this video, double tap again to undo	Acelerar este vídeo, doble toque otra vez para deshacerlo
 Only a watermarked copy existed. Saved to %1$s	Solo había copia con marca de agua. Guardada en %1$s
@@ -50,7 +50,7 @@ Writing the caption on the video: %1$s	Escribiendo la descripción en el video: 
 Your TikTok account changed. Choose the file again for this account.	Tu cuenta de TikTok cambió. Vuelve a elegir el archivo para esta cuenta.
 Reading watch history	Leyendo el historial de visualización
 Importing watch history	Importando el historial de visualización
-Reopen Adrmodtt settings, then choose the file	Vuelve a abrir los ajustes de Adrmodtt y elige el archivo
+Reopen Hushfeed settings, then choose the file	Vuelve a abrir los ajustes de Hushfeed y elige el archivo
 Couldn't start the import. Try again in a moment.	No se pudo iniciar la importación. Inténtalo de nuevo en un momento.
 Your seen history changed before the import finished. Choose the file again.	Tu historial cambió antes de terminar la importación. Vuelve a elegir el archivo.
 Couldn't import watch history. Your saved history is unchanged.	No se pudo importar el historial de visualización. Tu historial guardado no ha cambiado.
@@ -90,7 +90,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	Revisa %1$d sustituciones
 %1$s is already hidden	%1$s ya está oculto
 %1$s destinations must start with %2$s	Los destinos de %1$s deben empezar por %2$s
 %1$s is too long for a settings backup. Shorten it, then save the backup again.	%1$s es demasiado larga para una copia de seguridad de ajustes. Acórtala y vuelve a guardar la copia.
-%1$s isn't a language code, so no video would ever match it. Use two letters, like en, es or de.	%1$s no es un código de idioma, así que ningún video coincidiría. Usa dos letras, como en, es o de.
+%1$s isn't a language code, so no video would ever match it. Use a code like en, es or fil.	%1$s no es un código de idioma, así que ningún video coincidiría. Usa un código como en, es o fil.
 %1$s needs fixing. %2$s.	Hay que corregir %1$s. %2$s.
 %1$s is a kind of value the Lab can't override.	%1$s es un tipo de valor que el Lab no puede sustituir.
 %1$s has type %2$s, but the file says %3$s.	%1$s tiene el tipo %2$s, pero el archivo indica %3$s.
@@ -103,7 +103,7 @@ Turned off %1$d overrides. Check them for TikTok %2$s.	Revisa %1$d sustituciones
 %1$s videos left	Quedan %1$s videos
 %1$s videos were recorded before each account kept its own list. They hide nothing until you add them here.	%1$s vídeos se registraron antes de que cada cuenta tuviera su propia lista. No ocultan nada hasta que los añadas aquí.
 %1$s was rejected. %2$s	%1$s fue rechazado. %2$s
-%1$s · Adrmodtt's list only	%1$s · solo en la lista de Adrmodtt
+%1$s · Hushfeed's list only	%1$s · solo en la lista de Hushfeed
 %1$s · current value only	%1$s · solo valor actual
 %1$s · declared by TikTok	%1$s · declarado por TikTok
 %1$s · declared by TikTok, with a current value	%1$s · declarado por TikTok, con un valor actual
@@ -205,7 +205,7 @@ Stickers can't be saved to the folder in that file, so your sticker folder was k
 Stop TikTok's speed tests	Detener las pruebas de velocidad de TikTok
 Skipped a creator pattern that could stall: %1$s	Patrón de creador omitido, podría trabarse: %1$s
 That creator pattern could stall the feed, so it wasn't added: %1$s	Ese patrón de creador podría trabar el feed, así que no se añadió: %1$s
-This key isn't in Adrmodtt's list, so its type can't be checked. Reset the override.	Esta clave no está en la lista de Adrmodtt, así que no se puede comprobar su tipo. Restablece la anulación.
+This key isn't in Hushfeed's list, so its type can't be checked. Reset the override.	Esta clave no está en la lista de Hushfeed, así que no se puede comprobar su tipo. Restablece la anulación.
 This key touches account safety. Forcing it can change login, region, payment or security checks.	Esta clave afecta a la protección de la cuenta. Forzarla puede cambiar las comprobaciones de inicio de sesión, región, pagos o seguridad.
 Activity	Actividad
 Activity center (PIA)	Centro de actividad (PIA)
@@ -334,7 +334,7 @@ Clear all Lab data (overrides, switch, recordings)	Borrar todos los datos del La
 Clear all suggested accounts	Borrar todas las cuentas sugeridas
 Clears the recent events, saved crash reports, a recorded screen layout and the Hook status results above.	Borra los eventos recientes, los informes de fallos guardados, un diseño de pantalla grabado y los resultados de Hook status de arriba.
 Record a screen's layout	Grabar el diseño de una pantalla
-Tap, then go to the screen with what you want hidden. After %1$d seconds Adrmodtt records how that screen is built, without any of its text, for the diagnostic report.	Toca aquí y ve a la pantalla con lo que quieres ocultar. Después de %1$d segundos, Adrmodtt graba cómo está construida esa pantalla, sin nada de su texto, para el informe de diagnóstico.
+Tap, then go to the screen with what you want hidden. After %1$d seconds Hushfeed records how that screen is built, without any of its text, for the diagnostic report.	Toca aquí y ve a la pantalla con lo que quieres ocultar. Después de %1$d segundos, Hushfeed graba cómo está construida esa pantalla, sin nada de su texto, para el informe de diagnóstico.
 Waiting to record. Go to the screen you want recorded.	Esperando para grabar. Ve a la pantalla que quieres grabar.
 A screen's layout is recorded. Export the diagnostic report to send it, or tap to record another.	Hay un diseño de pantalla grabado. Exporta el informe de diagnóstico para enviarlo, o toca para grabar otro.
 Go to the screen. Recording in %1$d seconds.	Ve a la pantalla. Grabando en %1$d segundos.
@@ -454,7 +454,7 @@ Diagnostic report copied to the clipboard	Informe de diagnóstico copiado al por
 Diagnostics	Diagnóstico
 Disable	Desactivar
 Stop analytics and tracking	Detener la analítica y el seguimiento
-Long-press Home for Adrmodtt settings	Mantener pulsado Inicio para abrir los ajustes de Adrmodtt
+Long-press Home for Hushfeed settings	Mantener pulsado Inicio para abrir los ajustes de Hushfeed
 Press and hold the Home tab to open these settings. A tap on Home works as before.	Mantén pulsada la pestaña Inicio para abrir estos ajustes. Tocar Inicio funciona como antes.
 Search instead of Home	Buscar en lugar de Inicio
 The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.	La pestaña Inicio se convierte en un botón de búsqueda. Su icono y su nombre dicen Buscar, y al tocarla se abre la búsqueda de TikTok en lugar de Para ti. TikTok se abre en Bandeja de entrada, o en Perfil si la Bandeja de entrada está oculta, así el feed no se reproduce al abrirlo.
@@ -484,7 +484,7 @@ Drag to move, release to place	Arrastra para mover, suelta para colocar
 Drama and Series	Drama y series
 Shows TikTok's text in your phone's font instead of TikTok Sans. Icons and gift animations keep their own fonts. Restart TikTok to see the change.	Muestra el texto de TikTok con la fuente de tu teléfono en lugar de TikTok Sans. Los iconos y las animaciones de regalos conservan sus propias fuentes. Reinicia TikTok para ver el cambio.
 Hide the notification saying somebody new followed you before it reaches the drawer. Every other notification is left alone, and the follower still appears in the Inbox.	Oculta la notificación que dice que alguien nuevo te ha seguido antes de que llegue al panel. Las demás notificaciones se quedan como están, y quien te siguió sigue apareciendo en la bandeja.
-Each area shows how many of the things Adrmodtt looks for were found in this TikTok and how many are missing.	Cada área muestra cuántas de las cosas que busca Adrmodtt se encontraron en este TikTok y cuántas faltan.
+Each area shows how many of the things Hushfeed looks for were found in this TikTok and how many are missing.	Cada área muestra cuántas de las cosas que busca Hushfeed se encontraron en este TikTok y cuántas faltan.
 Empty	Vacío
 Empty the menu that opens when you press and hold TikTok's icon on the home screen. Turning this off asks TikTok to build them again. Tapping the icon still opens the app, and a shortcut you pinned yourself stays where you put it.	Vaciar el menú que se abre al mantener pulsado el icono de TikTok en la pantalla de inicio. Al desactivarlo se pide a TikTok que los vuelva a crear. Tocar el icono sigue abriendo la aplicación, y un acceso directo que hayas anclado permanece donde lo pusiste.
 Enable	Activar
@@ -610,7 +610,7 @@ Hide comments that contain any of the words below, or that come from the account
 Hide controls after each video starts. Tap to restore them.	Ocultar los controles después de que empiece cada vído. Toca para recuperarlos.
 Hide conversations	Ocultar las conversaciones
 Hide every direct message conversation. Leaves the Inbox empty apart from whatever else is still turned on.	Ocultar todas las conversaciones de mensajes directos. Deja la bandeja vacía salvo por lo que sigas teniendo activado.
-Hide the save button on the feed	Ocultar el botón de guardar del feed
+Hide the Favorites button on the feed	Ocultar el botón de guardar del feed
 Hide the search button on the feed	Ocultar el botón de buscar del feed
 Hide the tab names above the feed	Ocultar los nombres de las pestañas sobre el feed
 The Following and For You names above the feed go away. Swiping between the feeds and the search button stay as they are.	Los nombres Siguiendo y Para ti sobre el feed desaparecen. Deslizar entre los feeds y el botón de búsqueda siguen igual.
@@ -680,7 +680,7 @@ Hide the question cards TikTok slides over a video near its end, and the Not int
 Hide the rewards shortcut	Ocultar el acceso a recompensas
 Hide the right column	Ocultar la columna derecha
 The row of story avatars across the top of the Inbox goes. Stories still play from the feed and from profiles.	La fila de fotos de historias de la parte de arriba de la bandeja de entrada desaparece. Las historias se siguen viendo en el feed y en los perfiles.
-Hide the save button in the right column. Ticking Save in the list above hides it too.	Ocultar el botón de guardar de la columna derecha. Marcar Guardar en la lista de arriba también lo oculta.
+Hide the Favorites button in the right column. Ticking Favorites in the list above hides it too.	Ocultar el botón de guardar de la columna derecha. Marcar Guardar en la lista de arriba también lo oculta.
 Hide the magnifying glass at the top right of the feed and the one over the video while comments are open. Search in Inbox and suggestions above comments stay unchanged.	Oculta la lupa de la esquina superior derecha del feed y la que aparece sobre el video con los comentarios abiertos. La búsqueda en la bandeja de entrada y las sugerencias sobre los comentarios no cambian.
 Hide the magnifying glass at the top of Inbox. Search on the feed and in comments is unchanged.	Ocultar la lupa de la parte superior de la bandeja de entrada. La búsqueda en el feed y en los comentarios no cambia.
 Hide recommended searches before you type on TikTok's search page. Your search history stays. This doesn't hide suggestions above comments.	Oculta las búsquedas recomendadas antes de escribir en la página de búsqueda de TikTok. Tu historial de búsqueda se conserva. No oculta las sugerencias sobre los comentarios.
@@ -715,9 +715,9 @@ Hold the feed after the budget	Pausar el feed después del presupuesto
 Home	Inicio
 Hook status	Comprobación de funciones
 How far each edge press moves the video.	Cuánto avanza el vídeo con cada toque en el borde.
-Adrmodtt can't read the creator pattern %1$s	Adrmodtt no puede leer el patrón de creador %1$s
+Hushfeed can't read the creator pattern %1$s	Hushfeed no puede leer el patrón de creador %1$s
 Hid a CAPTCHA. Stuck? Turn off Hide CAPTCHA popups.	Si falla, desactiva «Ocultar las ventanas de CAPTCHA».
-Adrmodtt is active	Adrmodtt está activo
+Hushfeed is active	Hushfeed está activo
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.	Muestra las opciones Dúo y Stitch aunque el creador las haya desactivado. TikTok aún puede rechazar el resultado.
 Shows Add to Story in the share sheet and on stories even when the creator turned off content reuse. TikTok may still refuse to post it.	Muestra Añadir a la historia en el menú de compartir y en las historias aunque el creador haya desactivado la reutilización del contenido. TikTok aún puede rechazar la publicación.
 Import finished	Importación finalizada
@@ -903,8 +903,8 @@ Open website links from profiles, stories, chats and videos in your system brows
 Open the feed anyway	Abrir el feed de todas formas
 Open the feed anyway, %1$d left today	Abrir el feed de todas formas, quedan %1$d hoy
 Open the feed anyway, the last time today	Abrir el feed de todas formas, por última vez hoy
-Open the feed once so Adrmodtt can see which bottom tabs TikTok loaded.	Abre el inicio de TikTok para detectar las pestañas inferiores cargadas.
-Open the feed once so Adrmodtt can see which tabs TikTok loaded.	Abre el feed de inicio de TikTok para detectar las pestañas cargadas.
+Open the feed once so Hushfeed can see which bottom tabs TikTok loaded.	Abre el inicio de TikTok para detectar las pestañas inferiores cargadas.
+Open the feed once so Hushfeed can see which tabs TikTok loaded.	Abre el feed de inicio de TikTok para detectar las pestañas cargadas.
 Open the profile again and try once more	Abre el perfil otra vez e inténtalo de nuevo
 Open the story again and try once more	Abre la historia otra vez e inténtalo de nuevo
 Open TikTok on	Abrir TikTok en
@@ -1040,7 +1040,7 @@ Saved photos, covers, story photos and stickers that don't move are the exact fi
 Save field values	Guardar los valores de los campos
 Save full report	Guardar informe completo
 Save media	Guardar el contenido
-Saves your Adrmodtt settings and Feature Gate Lab rules to a file.	Guarda tus ajustes de Adrmodtt y las reglas del Feature Gate Lab en un archivo.
+Saves your Hushfeed settings and Feature Gate Lab rules to a file.	Guarda tus ajustes de Hushfeed y las reglas del Feature Gate Lab en un archivo.
 Save subtitles beside videos	Guardar los subtítulos junto a los vídeos
 Saves TikTok's latest crash report on this phone so it can go in the diagnostic report.	Guarda en este teléfono el último informe de fallos de TikTok para que pueda ir en el informe de diagnóstico.
 Asks TikTok to clear its caches when its memory nears the point where Android closes the main screen and the feed starts over.	Pide a TikTok que vacíe sus cachés cuando su memoria se acerca al punto en que Android cierra la pantalla principal y el feed vuelve a empezar.
@@ -1235,7 +1235,7 @@ Tap the like heart twice within %1$d seconds. Removing a like stays immediate.	T
 Tap to start the feed	Toca para poner el feed en marcha
 Technical details	Detalles técnicos
 Technical details, %1$s	Detalles técnicos, %1$s
-That backup was written by a newer Adrmodtt than this one. Nothing was altered.	Esa copia de seguridad la escribió un Adrmodtt más nuevo que este. No se ha cambiado nada.
+That backup was written by a newer Hushfeed than this one. Nothing was altered.	Esa copia de seguridad la escribió un Hushfeed más nuevo que este. No se ha cambiado nada.
 That creator is already in the list	Ese creador ya está en la lista
 Skipped a creator pattern that's too long: %1$s	Patrón de creador demasiado largo, omitido: %1$s
 That creator pattern is too long, so it wasn't added: %1$s	Ese patrón de creador es demasiado largo, así que no se añadió: %1$s
@@ -1245,20 +1245,20 @@ That file is too large to be a settings backup. Nothing was altered.	Ese archivo
 That folder name has a character Android doesn't allow. Use letters, numbers, spaces or dashes.	El destino contiene un nombre de carpeta no válido.
 That is %1$d minutes today	Eso son %1$d minutos hoy
 That is %1$d videos today	Eso son %1$d vídeos hoy
-That isn't a Adrmodtt settings backup. Nothing was altered.	Eso no es una copia de seguridad de ajustes de Adrmodtt. No se ha cambiado nada.
+That isn't a Hushfeed settings backup. Nothing was altered.	Eso no es una copia de seguridad de ajustes de Hushfeed. No se ha cambiado nada.
 That isn't an app name. Try something like com.example.downloader, or leave the box empty to keep saving in TikTok.	Eso no es un nombre de app. Prueba con algo como com.example.downloader, o deja el campo vacío para seguir guardando en TikTok.
 That is one minute today	Eso es un minuto hoy
 That is one video today	Eso es un vídeo hoy
 That list has too many entries. Keep it to %1$s or fewer.	Esa lista tiene demasiadas entradas. Limítala a %1$s o menos.
 That list is too large. Keep it to %1$s KB or less.	Esa lista es demasiado grande. Limítala a %1$s KB o menos.
 That preset isn't recognized. Choose another.	Ajuste preestablecido de SIM no válido.
-That settings backup contains a feed rule list larger than Adrmodtt accepts. Nothing was altered.	Esa copia de seguridad contiene una lista de reglas del feed mayor de lo que Adrmodtt admite. No se ha cambiado nada.
-That settings backup holds a value Adrmodtt can't read. Nothing was altered.	Esa copia de seguridad contiene un valor que Adrmodtt no puede leer. No se ha cambiado nada.
+That settings backup contains a feed rule list larger than Hushfeed accepts. Nothing was altered.	Esa copia de seguridad contiene una lista de reglas del feed mayor de lo que Hushfeed admite. No se ha cambiado nada.
+That settings backup holds a value Hushfeed can't read. Nothing was altered.	Esa copia de seguridad contiene un valor que Hushfeed no puede leer. No se ha cambiado nada.
 That settings backup holds more Feature Gate Lab rules than the Lab takes. Nothing was altered.	Esa copia de seguridad de ajustes tiene más reglas del Feature Gate Lab de las que el Lab acepta. No se ha cambiado nada.
 That settings backup is damaged or only partly downloaded. Nothing was altered.	Esa copia de seguridad está dañada o solo se descargó en parte. No se ha cambiado nada.
 That settings backup is incomplete, so it may have been cut short. Nothing was altered.	Esa copia de seguridad está incompleta, así que puede haberse cortado. No se ha cambiado nada.
 That settings change didn't go through. Nothing was altered.	Ese cambio de ajustes no llegó a aplicarse. No se ha cambiado nada.
-That sticker is in a format Adrmodtt can't read	Adrmodtt no puede leer el formato de este sticker
+That sticker is in a format Hushfeed can't read	Hushfeed no puede leer el formato de este sticker
 The Lab can't check this. TikTok gets it exactly as typed.	El Lab no puede verificar esto. TikTok lo recibe exactamente como lo escribes.
 The Lab couldn't open. Go back and open it again.	El Lab no abrió. Vuelve atrás y ábrelo de nuevo.
 %2$s rules, but the limit is %1$s. Nothing changed.	%2$s reglas, pero el límite es %1$s. No se cambió nada.
@@ -1341,7 +1341,7 @@ Turns off at %1$s	Se desactiva a las %1$s
 That loosens the budget. It waits until %1$s.	Eso afloja el presupuesto. Espera hasta las %1$s.
 That loosens the lock. It waits until %1$s.	Eso afloja el bloqueo. Espera hasta las %1$s.
 Today can't start over while Wait a day to loosen the budget is on. The day starts over at %1$s.	Hoy no puede empezar de nuevo mientras Esperar un día para aflojar el presupuesto esté activado. El día vuelve a empezar a las %1$s.
-Wait a day to loosen the budget is on, so Adrmodtt stays on	Esperar un día para aflojar el presupuesto está activado, así que Adrmodtt sigue activo
+Wait a day to loosen the budget is on, so Hushfeed stays on	Esperar un día para aflojar el presupuesto está activado, así que Hushfeed sigue activo
 Today has moved on, so there's nothing to put back	El día ha avanzado, así que no hay nada que recuperar
 Today is back where it was	Hoy está como estaba
 Today started over. Tap again to put the counts back.	Hoy ha empezado de nuevo. Toca otra vez para recuperar las cuentas.
@@ -1416,7 +1416,7 @@ WebP, exactly as TikTok sent it	WebP, exactamente como lo envió TikTok
 What TikTok gets	Lo que TikTok recibe
 When TikTok requests this key, return the selected value below	Cuando TikTok pida esta clave, devolver el valor elegido abajo
 When a video ends in full screen, stay on it instead of moving to the next one. Swiping still moves on.	Cuando un vídeo termina a pantalla completa, se queda en él en lugar de pasar al siguiente. Deslizar sigue avanzando.
-While diagnostic logging is on, a message names the part of Adrmodtt that failed. Off keeps failures in the report only.	Mientras el registro de diagnóstico está activado, un mensaje indica la parte de Adrmodtt que falló. Desactivado, los fallos solo quedan en el informe.
+While diagnostic logging is on, a message names the part of Hushfeed that failed. Off keeps failures in the report only.	Mientras el registro de diagnóstico está activado, un mensaje indica la parte de Hushfeed que falló. Desactivado, los fallos solo quedan en el informe.
 Window width needed to enable the layout. Restart TikTok to apply this.	Anchura de ventana necesaria para activar el diseño. Reinicia TikTok para que se aplique.
 Words, countries and languages	Palabras, países e idiomas
 Write the video's sound beside it, in the format picked under Sound format. Android 10 and later file audio separately, so it lands in Music under the same folder name as your videos.	Escribir el sonido del vídeo a su lado, en el formato elegido en Formato del sonido. Android 10 y posteriores archivan el audio por separado, así que acaba en Music, en una carpeta con el mismo nombre que la de tus vídeos.
@@ -1428,10 +1428,10 @@ Your filters hid everything TikTok sent, %1$d times in a row. Most were %2$s.	Tu
 Your operator's name, like T-Mobile.	El nombre de tu operador, como T-Mobile.
 Your operator's numeric code, like 310260.	El código numérico de tu operador, como 310260.
 Zero means the way out of the hold is always there. Any other number is how many times a day it works. Once they're used up, the hold stays until the day starts over. Ignored while the budget is locked, which removes the way out.	Cero significa que la salida del bloqueo siempre está disponible. Cualquier otro número es las veces al día que funciona. Cuando se agotan, el bloqueo sigue hasta que el día empiece de nuevo. Se ignora mientras el presupuesto esté bloqueado, porque eso quita la salida.
-Zero means no limit. Counts the videos Adrmodtt advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Cero significa sin límite. Cuenta los vídeos que Adrmodtt pasó por ti, no los que deslizaste tú, y empieza de nuevo cuando el feed se reconstruye o cambias este número.
+Zero means no limit. Counts the videos Hushfeed advanced past for you, not the ones you swiped yourself, and starts again when the feed is rebuilt or you change this number.	Cero significa sin límite. Cuenta los vídeos que Hushfeed pasó por ti, no los que deslizaste tú, y empieza de nuevo cuando el feed se reconstruye o cambias este número.
 Zero shows the notice and leaves the feed alone. Anything else covers the feed for that many minutes once a budget is reached. Messages, profiles and search keep working, and nothing in the feed is thrown away.	Cero muestra el aviso y deja el feed en paz. Cualquier otro valor cubre el feed durante esos minutos en cuanto se alcanza un límite. Los mensajes, los perfiles y la búsqueda siguen funcionando, y no se descarta nada del feed.
 Zero switches this off. A short reminder after that many minutes of watching, and again after the same again. Time on messages, a profile or search doesn't count, and nothing is shown while the feed is on hold.	Cero lo desactiva. Un aviso breve tras esos minutos de visionado, y otra vez después de los mismos. El tiempo en mensajes, un perfil o la búsqueda no cuenta, y no se muestra nada mientras el feed está en pausa.
-Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Adrmodtt moved past for you.	Cero lo desactiva. Cuenta cada video que aparece en el feed y te avisa al llegar al límite. Es independiente del límite de sesión de avance automático de Reproducción, que solo cuenta los videos que Adrmodtt pasó por ti.
+Zero switches this off. Counts every video that comes up in the feed and tells you when you reach the limit. Separate from the auto-advance session limit under Playback, which counts only videos Hushfeed moved past for you.	Cero lo desactiva. Cuenta cada video que aparece en el feed y te avisa al llegar al límite. Es independiente del límite de sesión de avance automático de Reproducción, que solo cuenta los videos que Hushfeed pasó por ti.
 Zero switches this off. Count the minutes the player spends running in the feed. Time on messages, a profile or search doesn't count.	Cero lo desactiva. Cuenta los minutos que el reproductor pasa funcionando en el feed. El tiempo en mensajes, un perfil o la búsqueda no cuenta.
 collapsed	Contraído
 expanded	Expandido
@@ -1451,7 +1451,7 @@ Hide feed videos with place badges, even when they aren't paid ads. To keep the 
 Location-tagged videos	Videos con ubicación
 Makes the heart easier to tap by using the empty space around it. The icon and spacing look the same, and Reply and other buttons keep their own space.	Hace el corazón más fácil de tocar usando el espacio vacío que lo rodea. El icono y el espaciado se ven igual, y Responder y los demás botones conservan su propio espacio.
 Hides the comment count, the sort, translate and close buttons and the suggestions above them. Use Back or swipe down to close comments.	Oculta el número de comentarios, los botones de orden, de traducir y de cerrar y las sugerencias que hay encima. Usa Atrás o desliza hacia abajo para cerrar los comentarios.
-Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Adrmodtt's comment-search box.	Oculta el banner «Buscar: ...» de TikTok sobre el número de comentarios. No oculta los comentarios ni el cuadro de búsqueda de comentarios de Adrmodtt.
+Hide TikTok's "Search: ..." banner above the comment count. This doesn't hide the comments or Hushfeed's comment-search box.	Oculta el banner «Buscar: ...» de TikTok sobre el número de comentarios. No oculta los comentarios ni el cuadro de búsqueda de comentarios de Hushfeed.
 Hide the Report button on videos	Ocultar el botón Denunciar en los videos
 Hide the flag button TikTok puts above the creator's picture in some regions. You can still report a video from the share menu.	Oculta el botón con la bandera que TikTok pone encima de la foto del creador en algunas regiones. Puedes seguir denunciando un video desde el menú de compartir.
 Hide search rewards	Ocultar las recompensas de búsqueda
@@ -1604,7 +1604,7 @@ Allow storage for TikTok to save the clip	Permite el almacenamiento de TikTok pa
 This original sound isn't on YouTube Music	Este sonido original no está en YouTube Music
 Not a handle or id, so ignored: %1$s	No es un nombre de cuenta ni un id, así que se ignora: %1$s
 What's new	Novedades
-Changes in Adrmodtt %1$s	Cambios en Adrmodtt %1$s
+Changes in Hushfeed %1$s	Cambios en Hushfeed %1$s
 Reviewed presets	Ajustes verificados
 Show See translation	Mostrar la opción de traducir
 Reviewed for TikTok %1$s	Verificado para TikTok %1$s
@@ -1619,12 +1619,12 @@ Preset doesn't match the gates. Nothing changed.	Ajuste incompatible con los int
 About overrides	Acerca de las sustituciones
 Use {creator}, {date} and {video_id} to build the name. Start with {creator}/ to put each creator in a folder. The file ending is added for you.	Usa {creator}, {date} y {video_id} para formar el nombre. Empieza con {creator}/ para poner a cada creador en su propia carpeta. La extensión del archivo se añade sola.
 Save details beside the video	Guardar detalles junto al video
-Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Adrmodtt.	Guarda la descripción, el creador, el enlace y la fecha de publicación en un archivo de texto junto al video, o en un solo archivo para las fotos originales de una publicación de fotos. En Android 10 y posteriores, van a Download o Documents con el mismo nombre de carpeta. Se aplica a los guardados hechos por Adrmodtt.
+Saves the caption, creator, link and post date in a text file next to the video, or one file for a photo post's original photos. On Android 10 and later, they go in Download or Documents under the same folder name. Applies to saves made by Hushfeed.	Guarda la descripción, el creador, el enlace y la fecha de publicación en un archivo de texto junto al video, o en un solo archivo para las fotos originales de una publicación de fotos. En Android 10 y posteriores, van a Download o Documents con el mismo nombre de carpeta. Se aplica a los guardados hechos por Hushfeed.
 Couldn't write the details file. Save the post again.	No se escribió el archivo de detalles. Guarda otra vez.
 Check for already-saved videos	Comprobar videos ya guardados
 Forget saved videos	Olvidar los vídeos guardados
 Undo forgetting saved videos	Deshacer el olvido de los vídeos guardados
-Forget which videos Adrmodtt saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Olvida qué vídeos guardó Adrmodtt aquí, para que la comprobación de vídeos ya guardados empiece de nuevo. Los archivos guardados y tus ajustes se quedan. Desactivar la comprobación no borra este registro.
+Forget which videos Hushfeed saved here, so the already-saved check starts over. The saved files and your settings stay. Turning the check off doesn't erase this record.	Olvida qué vídeos guardó Hushfeed aquí, para que la comprobación de vídeos ya guardados empiece de nuevo. Los archivos guardados y tus ajustes se quedan. Desactivar la comprobación no borra este registro.
 Forgetting saved videos	Olvidando los vídeos guardados
 Putting the saved videos back	Recuperando los vídeos guardados
 Forgotten. Tap to put them back.	Olvidados. Toca para recuperarlos.
@@ -1660,10 +1660,10 @@ Saving video: %1$s	Guardando vídeo: %1$s
 Saving %1$s of %2$s: %3$s	Guardando %1$s de %2$s: %3$s
 Couldn't save the change. Try again.	No se pudo guardar el cambio. Inténtalo de nuevo.
 Off. TikTok can report views and typing.	Desactivado. TikTok puede informar de las visualizaciones y de que estás escribiendo.
-Adrmodtt is paused. Ghost mode isn't active.	Adrmodtt está en pausa. El modo fantasma no está activo.
+Hushfeed is paused. Ghost mode isn't active.	Hushfeed está en pausa. El modo fantasma no está activo.
 Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.	Se detectó un problema. Las visualizaciones de historias podrían seguir notificándose. Consulta el diagnóstico del modo fantasma. La advertencia se mantiene hasta reiniciar TikTok.
-Adrmodtt blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Adrmodtt bloqueó aquí los informes de TikTok. Aún no ha confirmado que no apareces en las listas de espectadores.
-On. Adrmodtt hasn't seen TikTok send any reports since it started.	Activado. Adrmodtt no ha visto que TikTok envíe ningún informe desde que se inició.
+Hushfeed blocked TikTok's reports here. It hasn't confirmed that you stay off viewer lists.	Hushfeed bloqueó aquí los informes de TikTok. Aún no ha confirmado que no apareces en las listas de espectadores.
+On. Hushfeed hasn't seen TikTok send any reports since it started.	Activado. Hushfeed no ha visto que TikTok envíe ningún informe desde que se inició.
 Ghost mode diagnostics	Diagnóstico del modo fantasma
 The partial file couldn't be removed. Delete it from the folder you chose.	No se pudo eliminar el archivo incompleto. Bórralo de la carpeta que elegiste.
 The backup didn't start and its partial file couldn't be removed. Delete it from the folder you chose.	La copia de seguridad no se inició y no se pudo eliminar el archivo incompleto. Bórralo de la carpeta que elegiste.
@@ -1679,7 +1679,7 @@ The video you're watching keeps playing after you leave TikTok Lite or turn the 
 Playing in the background	Reproduciendo en segundo plano
 Replay in the background	Repetir en segundo plano
 When a video ends while TikTok plays in the background, it starts over instead of waiting for you to press Play in the notification. A call or another app's sound still pauses it.	Cuando un video termina mientras TikTok se reproduce en segundo plano, vuelve a empezar en lugar de esperar a que toques Reproducir en la notificación. Una llamada o el sonido de otra app lo siguen pausando.
-Keep playing in the background is on in Adrmodtt's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Seguir reproduciendo en segundo plano está activado en los ajustes de Reproducción de Adrmodtt, así que TikTok recibe 2 para esta clave y una sustitución aquí no tiene efecto hasta que desactives ese interruptor.
+Keep playing in the background is on in Hushfeed's Playback settings, so TikTok gets 2 for this key and an override here has no effect until that switch is off.	Seguir reproduciendo en segundo plano está activado en los ajustes de Reproducción de Hushfeed, así que TikTok recibe 2 para esta clave y una sustitución aquí no tiene efecto hasta que desactives ese interruptor.
 2, from Keep playing in the background	2, por Seguir reproduciendo en segundo plano
 Let the last video finish	Dejar terminar el último vídeo
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Cuando se acaba el presupuesto, el video en pantalla se reproduce hasta el final antes de que empiece el bloqueo, y mientras tanto no puedes deslizar a otro video. Si el desvanecimiento ya atenuó el feed, el bloqueo empieza enseguida. Necesita un bloqueo. Espera %1$d minutos como máximo.
@@ -1745,7 +1745,7 @@ Hide the Clear display controls leaves the progress bar in sight, so you can sti
 While Clear display is on, also hide the progress bar, the close button and the pause and speed buttons at the bottom. You can still drag along the bottom edge to move through the video. To leave Clear display, press and hold the video and tap Restore display, or pinch the screen.	Con Controles ocultos activado, oculta también la barra de progreso, el botón de cerrar y los botones de pausa y velocidad de abajo. Aún puedes arrastrar por el borde inferior para moverte por el video. Para salir de Controles ocultos, mantén presionado el video y toca Restaurar pantalla, o pellizca la pantalla.
 Take the Add comment bar off videos you open from a profile, a hashtag, a sound or search, so the video fills the screen down to the bottom. The comment button on the right still opens comments.	Quita la barra para escribir un comentario de los videos que abres desde un perfil, un hashtag, un sonido o la búsqueda, para que el video ocupe la pantalla hasta abajo. El botón de comentarios de la derecha sigue abriendo los comentarios.
 Build details	Detalles de la compilación
-Copy or save which patches and options this Adrmodtt was built with.	Copia o guarda con qué parches y opciones se creó este Adrmodtt.
+Copy or save which patches and options this Hushfeed was built with.	Copia o guarda con qué parches y opciones se creó este Hushfeed.
 Copy build details	Copiar detalles de la compilación
 Save build details	Guardar detalles de la compilación
 Build details copied to the clipboard	Detalles de la compilación copiados al portapapeles
@@ -1876,7 +1876,6 @@ Export JSON	Exportar JSON
 1 comment or reply loaded	1 comentario o respuesta cargado
 %1$d comments and replies loaded	%1$d comentarios y respuestas cargados
 No comments are loaded to export yet.	Aún no hay comentarios cargados para exportar.
-Exported %1$d comments and %2$d replies	Se exportaron %1$d comentarios y %2$d respuestas
 # context: Shown beside the Export buttons while the replies load. The first number is the replies loaded so far, the second how many TikTok says there are
 Loading replies, %1$d of %2$d	Cargando respuestas, %1$d de %2$d
 Some replies weren't loaded, so they aren't in the file.	Algunas respuestas no se cargaron, así que no están en el archivo.
@@ -1978,7 +1977,7 @@ Logging until %1$s. Tap to stop now.	Registrando hasta las %1$s. Toca para deten
 Logging diagnostics until %1$s	Registrando diagnósticos hasta las %1$s
 Timed logging stopped	Registro temporal detenido
 Preview with a made-up post:	Vista previa con una publicación inventada:
-Adrmodtt's downloader: %1$s	Descargador de Adrmodtt: %1$s
+Hushfeed's downloader: %1$s	Descargador de Hushfeed: %1$s
 TikTok's downloader: %1$s	Descargador de TikTok: %1$s
 Sound: %1$s	Sonido: %1$s
 Details: %1$s	Detalles: %1$s
@@ -1986,15 +1985,15 @@ Subtitles: %1$s	Subtítulos: %1$s
 Stickers: %1$s	Stickers: %1$s
 Live photo clips: %1$s	Clips de fotos en vivo: %1$s
 TikTok's own name	El nombre propio de TikTok
-Not a part Adrmodtt fills in, so it's kept as typed: %1$s	No es una parte que Adrmodtt rellene, así que se deja tal como lo escribiste: %1$s
-Adrmodtt's downloader doesn't fill this in, so it's kept as typed: %1$s	El descargador de Adrmodtt no rellena esto, así que se deja tal como lo escribiste: %1$s
+Not a part Hushfeed fills in, so it's kept as typed: %1$s	No es una parte que Hushfeed rellene, así que se deja tal como lo escribiste: %1$s
+Hushfeed's downloader doesn't fill this in, so it's kept as typed: %1$s	El descargador de Hushfeed no rellena esto, así que se deja tal como lo escribiste: %1$s
 If that name is taken, Android adds a number to the new file.	Si ese nombre ya existe, Android añade un número al archivo nuevo.
-If that name is taken, Adrmodtt adds a number to the new file.	Si ese nombre ya existe, Adrmodtt añade un número al archivo nuevo.
+If that name is taken, Hushfeed adds a number to the new file.	Si ese nombre ya existe, Hushfeed añade un número al archivo nuevo.
 Don't start the first video	No poner en marcha el primer video
 When you open TikTok from its icon, the first video in the feed waits for one tap before it plays. A link, a notification or a shortcut opens as usual.	Cuando abres TikTok desde su icono, el primer video del feed espera un toque antes de reproducirse. Un enlace, una notificación o un acceso directo se abren como siempre.
 Network proxy	Proxy de red
 Send TikTok through a proxy	Enviar TikTok por un proxy
-Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Adrmodtt also connect directly, after their own address checks. Other apps aren't affected.	Envía el feed, la búsqueda, los comentarios y el resto del tráfico de TikTok a través del proxy de abajo. Los videos y las transmisiones LIVE siguen conectándose directamente. Los guardados y las consultas de enlaces cortos de Adrmodtt también se conectan directamente, tras sus propias comprobaciones de dirección. Las demás apps no se ven afectadas.
+Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from Hushfeed also connect directly, after their own address checks. Other apps aren't affected.	Envía el feed, la búsqueda, los comentarios y el resto del tráfico de TikTok a través del proxy de abajo. Los videos y las transmisiones LIVE siguen conectándose directamente. Los guardados y las consultas de enlaces cortos de Hushfeed también se conectan directamente, tras sus propias comprobaciones de dirección. Las demás apps no se ven afectadas.
 Proxy type	Tipo de proxy
 HTTP	HTTP
 SOCKS5	SOCKS5
@@ -2032,8 +2031,8 @@ Save seen history to a file	Guardar el historial de vídeos vistos en un archivo
 Restore seen history from a file	Restaurar el historial de vídeos vistos desde un archivo
 Save the videos @%1$s has seen, and when, to a JSON file. Anyone who opens the file can see that viewing history.	Guardar en un archivo JSON los vídeos que ha visto @%1$s y cuándo los vio. Quien abra el archivo podrá ver ese historial de visualización.
 Save this account's seen videos, and when they were watched, to a JSON file. Anyone who opens the file can see that viewing history.	Guardar en un archivo JSON los vídeos vistos de esta cuenta y cuándo se vieron. Quien abra el archivo podrá ver ese historial de visualización.
-Add a seen-history file saved by Adrmodtt to the videos @%1$s has seen. A video in both keeps the newer date.	Añadir un archivo de historial guardado por Adrmodtt a los vídeos que ha visto @%1$s. Si un vídeo está en ambos, se queda la fecha más reciente.
-Add a seen-history file saved by Adrmodtt to this account's seen videos. A video in both keeps the newer date.	Añadir un archivo de historial guardado por Adrmodtt a los vídeos vistos de esta cuenta. Si un vídeo está en ambos, se queda la fecha más reciente.
+Add a seen-history file saved by Hushfeed to the videos @%1$s has seen. A video in both keeps the newer date.	Añadir un archivo de historial guardado por Hushfeed a los vídeos que ha visto @%1$s. Si un vídeo está en ambos, se queda la fecha más reciente.
+Add a seen-history file saved by Hushfeed to this account's seen videos. A video in both keeps the newer date.	Añadir un archivo de historial guardado por Hushfeed a los vídeos vistos de esta cuenta. Si un vídeo está en ambos, se queda la fecha más reciente.
 Sign in to TikTok before saving or restoring seen history.	Inicia sesión en TikTok antes de guardar o restaurar el historial de vídeos vistos.
 Saving seen history	Guardando el historial de vídeos vistos
 Reading the seen-history file	Leyendo el archivo de historial
@@ -2057,10 +2056,10 @@ Added %1$s seen videos.	Se añadieron %1$s vídeos vistos.
 %1$s older seen video was dropped to keep the newest %2$s.	Se quitó %1$s vídeo visto más antiguo para conservar los %2$s más recientes.
 %1$s older seen videos were dropped to keep the newest %2$s.	Se quitaron %1$s vídeos vistos más antiguos para conservar los %2$s más recientes.
 Couldn't restore seen history. Your saved history is unchanged.	No se pudo restaurar el historial de vídeos vistos. Tu historial guardado no cambió.
-That file is larger than %1$s MB. Choose a seen-history file saved by Adrmodtt.	Ese archivo pesa más de %1$s MB. Elige un archivo de historial guardado por Adrmodtt.
+That file is larger than %1$s MB. Choose a seen-history file saved by Hushfeed.	Ese archivo pesa más de %1$s MB. Elige un archivo de historial guardado por Hushfeed.
 That file lists more than %1$s videos. Nothing was restored.	Ese archivo incluye más de %1$s vídeos. No se restauró nada.
-That isn't a seen-history file saved by Adrmodtt. For TikTok's own data export, use Import watch history.	Ese no es un archivo de historial guardado por Adrmodtt. Para la exportación de datos del propio TikTok, usa Importar historial de visualización.
-That file was saved by a newer Adrmodtt. Update Adrmodtt, then try again.	Ese archivo lo guardó una versión más nueva de Adrmodtt. Actualiza Adrmodtt y vuelve a intentarlo.
+That isn't a seen-history file saved by Hushfeed. For TikTok's own data export, use Import watch history.	Ese no es un archivo de historial guardado por Hushfeed. Para la exportación de datos del propio TikTok, usa Importar historial de visualización.
+That file was saved by a newer Hushfeed. Update Hushfeed, then try again.	Ese archivo lo guardó una versión más nueva de Hushfeed. Actualiza Hushfeed y vuelve a intentarlo.
 That seen-history file is damaged or was edited. Nothing was restored.	Ese archivo de historial está dañado o fue editado. No se restauró nada.
 Turn off haptics	Desactivar la respuesta háptica
 Stop the short vibrations TikTok plays on its own taps and gestures. Your keyboard and your phone's own haptics stay as they are.	Detiene las vibraciones cortas que TikTok reproduce en sus propios toques y gestos. Tu teclado y la respuesta háptica de tu teléfono se quedan como están.
@@ -2095,7 +2094,7 @@ Turns off TikTok's notification service, so nothing it sends reaches your notifi
 Save details as JSON	Guardar los detalles como JSON
 Saves the details file in JSON format instead of plain text. Useful if another tool will read it.	Guarda el archivo de detalles en formato JSON en lugar de texto simple. Útil si otra herramienta lo va a leer.
 Tag saved videos with their details	Etiquetar los vídeos guardados con sus detalles
-Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Adrmodtt.	Guarda la descripción, el creador, la fecha de publicación y el enlace dentro del propio archivo de video, donde los reproductores pueden leerlos. Se aplica a los guardados hechos por Adrmodtt.
+Stores the caption, creator, post date and link inside the video file, where media players can read them. Applies to saves made by Hushfeed.	Guarda la descripción, el creador, la fecha de publicación y el enlace dentro del propio archivo de video, donde los reproductores pueden leerlos. Se aplica a los guardados hechos por Hushfeed.
 Save the video's cover	Guardar la portada del vídeo
 Save the cover as well	Guardar también la portada
 Save the video's cover picture at the largest size TikTok has, each time you tap Download. It goes to your photo folder, named after the video.	Guarda la imagen de portada del vídeo en el tamaño más grande que tenga TikTok, cada vez que toques Descargar. Va a tu carpeta de fotos, con el nombre del vídeo.
@@ -2136,11 +2135,11 @@ Liked videos	Vídeos que le gustaron
 Public	Públicos
 Copy	Copiar
 Copy the full link for short links	Copiar el enlace completo en los enlaces cortos
-When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Adrmodtt opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Cuando Copiar enlace da un enlace corto de vt.tiktok.com o vm.tiktok.com, Adrmodtt lo abre una vez en segundo plano para encontrar el enlace completo del video y copia ese. TikTok ve esa visita, y se conecta directamente aunque haya un proxy activo. Los enlaces que envías a otra app salen tal cual.
+When Copy link gives a short vt.tiktok.com or vm.tiktok.com link, Hushfeed opens it once in the background to find the full video link and copies that instead. TikTok sees that visit, and it connects directly even when a proxy is on. Links you send to another app go out as they were.	Cuando Copiar enlace da un enlace corto de vt.tiktok.com o vm.tiktok.com, Hushfeed lo abre una vez en segundo plano para encontrar el enlace completo del video y copia ese. TikTok ve esa visita, y se conecta directamente aunque haya un proxy activo. Los enlaces que envías a otra app salen tal cual.
 Full link copied	Enlace completo copiado
 Mark saved videos	Marcar los vídeos guardados
-Puts a ✓ by videos and photo posts you saved with Adrmodtt, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Pone un ✓ en los videos y las publicaciones de fotos que guardaste con Adrmodtt, en las cuadrículas de perfil y junto a la hora en el feed. Solo funciona mientras Comprobar videos ya guardados esté activado.
-Also replaces the saved region and country code TikTok sends with every request. Signing in still sends your real region. Your IP address and your account's own rules still apply.	También reemplaza la región guardada y el código de país que TikTok envía con cada solicitud. Al iniciar sesión se sigue enviando tu región real. Tu dirección IP y las reglas propias de tu cuenta siguen aplicándose.
+Puts a ✓ by videos and photo posts you saved with Hushfeed, on profile grids and next to the time in the feed. Works only while Check for already-saved videos is on.	Pone un ✓ en los videos y las publicaciones de fotos que guardaste con Hushfeed, en las cuadrículas de perfil y junto a la hora en el feed. Solo funciona mientras Comprobar videos ya guardados esté activado.
+Also replaces the saved region and country code TikTok sends with every request. Signing in and TikTok Rewards still send your real region. Your IP address and your account's own rules still apply.	También reemplaza la región guardada y el código de país que TikTok envía con cada solicitud. Al iniciar sesión y en TikTok Rewards se sigue enviando tu región real. Tu dirección IP y las reglas propias de tu cuenta siguen aplicándose.
 Turn off double tap to react	Desactivar doble toque para reaccionar
 A double tap on a message no longer adds a heart to it. A single tap and a long press work as before.	Un doble toque en un mensaje ya no le añade un corazón. Un toque y una pulsación larga funcionan como antes.
 Turn off swipe to reply	Desactivar deslizar para responder
@@ -2180,7 +2179,7 @@ Hide the Thoughts bubble TikTok shows above a profile picture, and the prompt to
 Turn on Thoughts	Activar Thoughts
 Show Thoughts on profiles and in your inbox, and the prompt to share one, for accounts TikTok hasn't turned them on for. TikTok's servers may still refuse to post one. Restart TikTok to apply this.	Muestra Thoughts en los perfiles y en la Bandeja de entrada, y la invitación a compartir uno, en cuentas a las que TikTok no se los ha activado. Los servidores de TikTok pueden rechazar igualmente la publicación. Reinicia TikTok para que se aplique.
 
-About Adrmodtt	Acerca de Adrmodtt
+About Hushfeed	Acerca de Hushfeed
 Version, changes and licenses	Versión, cambios y licencias
 Paused	En pausa
 Budgets and reminders	Límites y recordatorios
@@ -2296,16 +2295,16 @@ Your feed	Tu feed
 Saving and sharing	Guardar y compartir
 # context: a heading on the settings home page, over Privacy, App, Region, Backup and restore and Feature Gate Lab
 Privacy and app	Privacidad y aplicación
-# context: a heading on the settings home page, over Adrmodtt's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
-Adrmodtt	Adrmodtt
-Open Adrmodtt settings	Abrir los ajustes de Adrmodtt
+# context: a heading on the settings home page, over Hushfeed's status, Pause, Diagnostics, About, Report a problem and Support; the app's name, usually kept as is
+Hushfeed	Hushfeed
+Open Hushfeed settings	Abrir los ajustes de Hushfeed
 Several photos in one comment	Varias fotos en un comentario
 Scrolling comments on videos	Comentarios que se deslizan sobre los videos
 See-through bottom bar	Barra inferior transparente
 Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.	Deja que el vídeo llegue en el feed principal hasta el borde inferior de la pantalla y muestra las pestañas encima, sin barra detrás.
 LIVE chat auto-translate	Traducción automática del chat de LIVE
 
-The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Adrmodtt settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	El botón Traducir comentarios de una sala LIVE también necesita una SIM japonesa. Activa Sustituir los datos de la SIM en los ajustes de Adrmodtt > Región, pon País preestablecido de la SIM en Japan, NTT DOCOMO (44010) y reinicia TikTok.
+The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in Hushfeed settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.	El botón Traducir comentarios de una sala LIVE también necesita una SIM japonesa. Activa Sustituir los datos de la SIM en los ajustes de Hushfeed > Región, pon País preestablecido de la SIM en Japan, NTT DOCOMO (44010) y reinicia TikTok.
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.	Los vídeos horizontales en los que TikTok lo permite muestran un botón para añadir comentarios de una línea debajo del vídeo y una barra para ellos en pantalla completa. Los demás vídeos no cambian.
 
 Pick posts to save from grids and playlists	Elegir publicaciones de cuadrículas y listas para guardar
@@ -2633,9 +2632,9 @@ Couldn't make the sticker. Try again.	No se creó el sticker. Inténtalo otra ve
 Couldn't read that photo. Try another one.	No se pudo leer esa foto. Prueba con otra.
 This account can't make stickers	Esta cuenta no puede crear stickers
 Sticker added to Saved	Sticker añadido a tus guardados
-# context: the comment sticker panel. Recently used is a heading Adrmodtt adds above Saved, over the last stickers you sent. TikTok's own label for it isn't in the APK, so this is the usual phone wording
+# context: the comment sticker panel. Recently used is a heading Hushfeed adds above Saved, over the last stickers you sent. TikTok's own label for it isn't in the APK, so this is the usual phone wording
 Recently used	Usados recientemente
-# context: A video's share sheet. Make sticker is a button Adrmodtt adds after Save cover, and it turns the video's cover into one of your saved comment stickers. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
+# context: A video's share sheet. Make sticker is a button Hushfeed adds after Save cover, and it turns the video's cover into one of your saved comment stickers. Keep it about as short as Save cover, since share sheet labels get two short lines under the icon
 Make sticker	Crear sticker
 TikTok refused the comment: %1$s	TikTok rechazó el comentario: %1$s
 TikTok refused the like: %1$s	TikTok rechazó el me gusta: %1$s
@@ -2647,7 +2646,7 @@ Copy name	Copiar nombre
 Background play in the long-press menu	Reproducción en segundo plano en el menú de pulsación larga
 Adds TikTok's own background play row to the long-press menu, so you pick it for one video and other videos stop as usual. Has no effect while Keep playing in the background is on. Restart TikTok to apply this.	Añade la fila de reproducción en segundo plano de TikTok al menú de pulsación larga, para elegirla en un solo video mientras los demás se detienen como siempre. No tiene efecto mientras Seguir reproduciendo en segundo plano esté activado. Reinicia TikTok para aplicarlo.
 1, from Background play in the long-press menu	1, por Reproducción en segundo plano en el menú de pulsación larga
-Background play in the long-press menu is on in Adrmodtt's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Reproducción en segundo plano en el menú de pulsación larga está activado en los ajustes de Reproducción de Adrmodtt, así que TikTok recibe 1 para esta clave y una sustitución aquí no tiene efecto hasta que desactives ese interruptor.
+Background play in the long-press menu is on in Hushfeed's Playback settings, so TikTok gets 1 for this key and an override here has no effect until that switch is off.	Reproducción en segundo plano en el menú de pulsación larga está activado en los ajustes de Reproducción de Hushfeed, así que TikTok recibe 1 para esta clave y una sustitución aquí no tiene efecto hasta que desactives ese interruptor.
 Keep LIVEs from these creators	Mantener los LIVE de estos creadores
 With Hide LIVE videos on, these creators' LIVEs stay when TikTok sends them. Separate handles or user IDs with commas.	Con Ocultar los vídeos LIVE activado, los LIVE de estos creadores se quedan cuando TikTok los envía. Separa los nombres de usuario o los ID con comas.
 Optional. Leave empty for a proxy without a password. TikTok signs in through a small relay on this phone, which other apps here could reach while TikTok is open.	Opcional. Déjalo vacío si el proxy no tiene contraseña. TikTok inicia sesión a través de un pequeño relé en este teléfono, al que otras apps de aquí podrían acceder mientras TikTok esté abierto.
@@ -2655,8 +2654,8 @@ Proxy %1$s needs a user name and password	El proxy %1$s pide usuario y contrase�
 Proxy %1$s refused your user name or password	El proxy %1$s rechazó usuario o contraseña
 Save this video	Guardar este video
 Show the save button on videos	Mostrar el botón de guardar en los videos
-Hold TikTok's save button to download	Mantén pulsado el botón de guardar de TikTok para descargar
-Press and hold the save button in the right column to save the video with your download settings. A tap still adds it to Favorites. It wins over Hold speed on Favorites.	Mantén pulsado el botón de guardar de la columna derecha para guardar el video con tus ajustes de descarga. Un toque lo sigue añadiendo a Favoritos. Tiene prioridad sobre Velocidad al mantener en Favoritos.
+Hold TikTok's Favorites button to download	Mantén pulsado el botón de guardar de TikTok para descargar
+Press and hold the Favorites button in the right column to save the video with your download settings. A tap still adds it to Favorites. It wins over Hold speed on Favorites.	Mantén pulsado el botón de guardar de la columna derecha para guardar el video con tus ajustes de descarga. Un toque lo sigue añadiendo a Favoritos. Tiene prioridad sobre Velocidad al mantener en Favoritos.
 Size of the buttons on videos	Tamaño de los botones en los videos
 Size of the LIVE buttons	Tamaño de los botones de LIVE
 Smallest	El más pequeño
@@ -2714,7 +2713,7 @@ Watch history cleared	Historial de visualización borrado
 Couldn't open that video. Try again.	No se pudo abrir ese video. Inténtalo de nuevo.
 Keep the next videos in full screen	Mantener los siguientes vídeos en pantalla completa
 Full screen opens with just your video on most pages, so there's nothing to swipe to. This brings the videos after it along.	En la mayoría de las páginas, la pantalla completa abre solo tu vídeo, así que no hay nada a lo que deslizar. Esto trae también los vídeos siguientes.
-Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Adrmodtt's settings stay.	Apagado hasta que lo toques. Borra los datos de TikTok una vez, en el próximo inicio, y le da un nuevo ID de Android y un nuevo ID de publicidad, para que vea un teléfono que no conoce. Se cerrará tu sesión y perderás tus borradores. Los ajustes de Adrmodtt se quedan.
+Off until you tap it. Wipes TikTok's data once, on the next start, and gives it a new Android ID and advertising ID, so it sees a phone it hasn't met. You'll be signed out and lose your drafts. Hushfeed's settings stay.	Apagado hasta que lo toques. Borra los datos de TikTok una vez, en el próximo inicio, y le da un nuevo ID de Android y un nuevo ID de publicidad, para que vea un teléfono que no conoce. Se cerrará tu sesión y perderás tus borradores. Los ajustes de Hushfeed se quedan.
 In use: TikTok sees the identity you made here, and it stays the same on every start. Tap to make another one, which wipes TikTok's data again.	En uso: TikTok ve la identidad que creaste aquí, y sigue igual en cada inicio. Toca para crear otra, lo que vuelve a borrar los datos de TikTok.
 Couldn't finish wiping TikTok's data. Tap to try again.	No se pudieron borrar del todo los datos de TikTok. Toca para volver a intentarlo.
 Use this phone's own IDs	Usar los ID propios de este teléfono
@@ -2879,7 +2878,7 @@ The On this day memory at the front of the stories tray goes, and the stories af
 Hide profile pictures in comments	Ocultar las fotos de perfil en los comentarios
 Hide the picture beside each comment and reply. The name and the comment move over to fill its place.	Oculta la foto junto a cada comentario y respuesta. El nombre y el comentario se desplazan para ocupar su lugar.
 # context: a one-time toast over a TikTok puzzle while Hide CAPTCHA popups is off; names that switch, which would have skipped the puzzle
-Hide CAPTCHA popups in Adrmodtt skips these	Esto se oculta con «Ocultar las ventanas de CAPTCHA»
+Hide CAPTCHA popups in Hushfeed skips these	Esto se oculta con «Ocultar las ventanas de CAPTCHA»
 # context: Region page row title; a list of countries the LIVE feed asks TikTok for rooms from
 LIVE feed countries	Países del feed de LIVE
 # context: Region page row summary for LIVE feed countries; 'rooms' are LIVE rooms, 'switches above' are the SIM and region switches on the same page
@@ -2919,18 +2918,18 @@ Show the controls	Mostrar los controles
 Hide Send to new group	Ocultar Enviar a un grupo nuevo
 # context: summary of Hide Send to new group; Send separately is TikTok's red button that stays (#375)
 Hides the button that turns the people you picked into a new group chat. Send separately stays.	Oculta el botón que convierte a las personas que elegiste en un chat grupal nuevo. Enviar por separado se queda.
-# context: Switch in Adrmodtt settings > App > Appearance (#372)
+# context: Switch in Hushfeed settings > App > Appearance (#372)
 AMOLED dark mode	Modo oscuro AMOLED
 Dark mode	Modo oscuro
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.	Activa el tema oscuro que TikTok Lite trae pero nunca deja elegir. Reinicia TikTok Lite para ver el cambio.
 # context: Summary under the AMOLED dark mode switch
 Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.	Llena el modo oscuro con el color elegido al parchear, negro puro salvo que se eligiera otro. Desactívalo para tener los grises oscuros propios de TikTok. El modo claro no cambia. Reinicia TikTok para ver el cambio.
-# context: Switch in Adrmodtt settings > App, under the startup message rows (#377)
-Check for Adrmodtt updates	Buscar actualizaciones de Adrmodtt
-# context: Summary under the Check for Adrmodtt updates switch
-Once a day when TikTok opens, ask GitHub if a newer Adrmodtt is out and show a card when it is. The request carries your Adrmodtt version and nothing else.	Una vez al día, al abrir TikTok, pregunta a GitHub si hay un Adrmodtt más nuevo y muestra una tarjeta si lo hay. La solicitud solo lleva tu versión de Adrmodtt.
+# context: Switch in Hushfeed settings > App, under the startup message rows (#377)
+Check for Hushfeed updates	Buscar actualizaciones de Hushfeed
+# context: Summary under the Check for Hushfeed updates switch
+Once a day when TikTok opens, ask GitHub if a newer Hushfeed is out and show a card when it is. The request carries your Hushfeed version and nothing else.	Una vez al día, al abrir TikTok, pregunta a GitHub si hay un Hushfeed más nuevo y muestra una tarjeta si lo hay. La solicitud solo lleva tu versión de Hushfeed.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
-Adrmodtt %1$s is out	Ya salió Adrmodtt %1$s
+Hushfeed %1$s is out	Ya salió Hushfeed %1$s
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
 You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.	Tienes la %1$s. Actualiza los parches en Morphe Manager y luego vuelve a parchear TikTok.
 # context: Button on that card that opens Morphe Manager
@@ -3586,7 +3585,7 @@ System and other notices	Avisos del sistema y otros
 Keep out of the Inbox	Mantener fuera de la Bandeja de entrada
 # context: Summary of the row above; the Activity page is the one TikTok's Activity row in the Inbox opens, with a tab per kind, and the badge is the red count or dot on the Inbox tab
 Pick which notifications never show in your Inbox. Their rows leave the Inbox, the Activity page leaves them out of every list but their own tab, and the Inbox badge stops counting them.	Elige qué notificaciones nunca aparecen en tu Bandeja de entrada. Sus filas salen de la Bandeja de entrada, la página Actividad las deja fuera de todas las listas salvo su propia pestaña y el indicador de Bandeja de entrada deja de contarlas.
-# context: Settings row title under Hold TikTok's save button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
+# context: Settings row title under Hold TikTok's Favorites button to download. It picks where a hold on the save button sends the video: the same place as Download, Hushfeed itself, or the other app set in Send links to another app
 Hold saves with	Mantener pulsado guarda con
 # context: Choice in the Hold saves with list. The hold goes wherever the share sheet's Download button goes
 Same as Download	Igual que Descargar
@@ -4153,9 +4152,7 @@ Comments today: %1$d	Comentarios hoy: %1$d
 %1$d follows in the last hour. Slow down.	%1$d seguimientos en la última hora. Más despacio.
 %1$d comments in the last hour. Slow down.	%1$d comentarios en la última hora. Más despacio.
 # context: Feed screen page, under 'Pages under the bar' with the other See-through bottom bar switches: a feed video whose shape is shorter than the screen sits between the status bar and the tabs instead of running on under them, the way TikTok lays it out on iPhones (#582)
-Only videos that fill the screen go under the bars	Solo los vídeos que llenan la pantalla pasan bajo las barras
 # context: Feed screen page: note under 'Only videos that fill the screen go under the bars' (#582). 'See-through bottom bar' is the switch above it and keeps that switch's translated name
-A video shorter than the screen stays between the status bar and the tabs on the main feed, the way TikTok shows it on an iPhone. A taller one still runs on under them. Needs See-through bottom bar.	En el feed principal, un vídeo más corto que la pantalla se queda entre la barra de estado y las pestañas, como lo muestra TikTok en un iPhone. Uno más alto sigue pasando por debajo de ellas. Necesita Barra inferior transparente.
 # context: heading on Backup and restore over the preset rows
 Presets	Preajustes
 Apply a preset	Aplicar un preajuste
@@ -4246,7 +4243,6 @@ None of them are on	Ninguno está activado
 None of them are in this build	Ninguno está en esta versión
 # context: Feed screen row (#695). Promote is TikTok's paid boost for your own videos; keep the name Promote as TikTok shows it
 Hide Promote offers on your videos	Ocultar las ofertas de Promote en tus videos
-Hide the Promote banner and button on videos you posted, the Promote prompt TikTok shows right after you post, and Increase views in their share sheet.	Oculta el banner y el botón de Promote en los videos que publicaste, el aviso de Promote que TikTok muestra justo después de publicar y el botón de Promote en su menú de compartir.
 # context: Downloads page row (#627). For You is TikTok's main feed tab; use the name the other offline rows in this table use for it
 Keep offline videos coming in For You	Seguir mostrando videos sin conexión en Para ti
 For You plays your saved offline videos when it can't load new ones, but only the ones you haven't watched, and it holds some of those back. This hands it every one, and once you've watched them all, it starts over.	Para ti reproduce tus videos guardados sin conexión cuando no puede cargar nuevos, pero solo los que no has visto, y guarda algunos aparte. Esto se los da todos, y cuando ya los viste todos, vuelve a empezar.
@@ -4348,7 +4344,6 @@ Hide Join this hashtag	Ocultar Unirse a este hashtag
 Hide the button for posting a video on hashtag pages.	Oculta el botón para publicar un vídeo en las páginas de hashtags.
 Long-press menu actions	Acciones al mantener pulsado
 Actions on Share	Acciones al compartir
-Check actions to hide them. Use the arrows to change their order.	Marca las acciones que quieras ocultar. Usa las flechas para cambiar su orden.
 Open the long-press menu at full height	Abrir el menú de pulsación larga a altura completa
 Open Share at full height	Abrir Compartir a altura completa
 Long-press actions in view	Acciones visibles al mantener pulsado
@@ -4392,11 +4387,12 @@ Landscape	Modo horizontal
 Full screen button on vertical videos	Botón de pantalla completa en vídeos verticales
 Open a vertical video in landscape. On For You, swipe up for wide videos.	Abre un vídeo vertical en horizontal. En Para ti, desliza hacia arriba para ver vídeos panorámicos.
 Clear display in landscape	Controles ocultos en horizontal
-Hide controls right away. Tap the video and use the three-dot menu to turn this off.	Oculta los controles de inmediato. Toca el vídeo y desactiva la opción en el menú de tres puntos.
 Choose a collection in landscape	Elegir colección en horizontal
 Pick a collection when you add a video to Favorites.	Elige una colección al añadir un vídeo a Favoritos.
 Black landscape menu	Menú negro en horizontal
 Give the three-dot menu a solid black background.	Pon un fondo negro opaco en el menú de tres puntos.
+Hold for the menu in landscape	Mantener para el menú en horizontal
+Hold the middle of a video to open the same menu a hold opens in portrait. Holding either side still plays at 2x.	Mantén pulsado el centro de un vídeo para abrir el mismo menú que en vertical. Si mantienes pulsado un lado, se sigue reproduciendo a 2x.
 Exit clear display	Mostrar controles
 Hide the creator's name	Ocultar el nombre del creador
 Hide the name or @username above the caption. The date stays visible.	Oculta el nombre o @username sobre la descripción. La fecha sigue visible.
@@ -4420,8 +4416,6 @@ Hide the floating Inbox count	Ocultar el contador flotante de la bandeja de entr
 Hide the bubble above Inbox and keep the count on the tab.	Oculta la burbuja sobre la bandeja de entrada y conserva el contador de la pestaña.
 Show full Activity text	Mostrar el texto completo en Actividad
 Read long notifications in Activity without opening them.	Lee las notificaciones largas en Actividad sin abrirlas.
-Move video buttons to the bottom	Mover los botones del video abajo
-Put Like, Comments, Save and Share below the caption on the main feed.	Coloca Me gusta, Comentarios, Guardar y Compartir debajo de la descripción en el inicio.
 Delay video covers	Retrasar las portadas de los videos
 Stop cover images from flashing as you swipe. They still appear if a video takes a while to load.	Evita que las portadas parpadeen al deslizar. Si un video tarda en cargar, verás la portada.
 Saved collections	Colecciones guardadas
@@ -4438,7 +4432,6 @@ Remove the create button from the full list and from Collections on your profile
 Glass feed tabs	Pestañas de cristal
 Show glass behind Following, For You and the other tabs at the top of the feed.	Usa un fondo de cristal en Siguiendo, Para ti y las demás pestañas de la parte superior.
 Choose streak friends	Elegir amigos para la racha
-Pick from your message contacts, recent chats first.	Elige entre tus contactos de mensajes. Los chats recientes aparecen primero.
 Saved sticker	Sticker guardado
 Choose a saved sticker for your streaks.	Elige un sticker guardado para tus rachas.
 Your sticker replaces the message while sparks are off.	El sticker sustituye al mensaje cuando las chispas están desactivadas.
@@ -4455,6 +4448,8 @@ Show inactive or restricted accounts (%1$d)	Mostrar cuentas inactivas o restring
 Inactive or restricted (%1$s)	Cuenta inactiva o restringida (%1$s)
 Allow hardware decoding at startup	Permitir la decodificación por hardware al iniciar
 Lets TikTok use your phone's video decoder from the first video. It can still switch to software when needed.	TikTok puede usar el decodificador de tu teléfono desde el primer video y cambiar a la decodificación por software si hace falta.
+Decode videos at low priority	Decodificar videos con prioridad baja
+Opens your phone's video decoder without real-time priority. Try it if videos keep freezing for a moment on a phone with a new Snapdragon chip. If playback gets worse, turn it off.	Abre el decodificador de video de tu teléfono sin prioridad de tiempo real. Pruébalo si los videos se congelan un momento una y otra vez en un teléfono con un chip Snapdragon nuevo. Si la reproducción empeora, desactívalo.
 Disable QUIC	Desactivar QUIC
 Asks TikTok to use TCP. Works with or without a proxy.	Pide a TikTok que use TCP. Funciona con o sin proxy.
 Feed videos to preload	Videos que se precargan en el feed
@@ -4486,10 +4481,17 @@ Saved to the locked vault	Guardado en la bóveda bloqueada
 Copy a video to your gallery	Copiar un vídeo a tu galería
 Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.	Cifra aquí los vídeos de Hushfeed en vez de guardarlos en la galería o en WebDAV. Las grabaciones de LIVE se quedan en la galería. Exporta los vídeos antes de desinstalar.
 Archive new posts	Archivar publicaciones nuevas
-Tap Watch creator in a profile's share sheet to save new public posts that allow downloads. TikTok checks while you use the app. This doesn't follow anyone.	Pulsa «Vigilar creador» al compartir un perfil para guardar las publicaciones públicas nuevas que permiten descargas. TikTok las busca mientras usas la app. Esto no hace que sigas a nadie.
+Adds Watch creator to a profile's share sheet. Save new posts in that sheet saves a watched creator's new public posts that allow downloads. Nothing is checked until you tap it. This doesn't follow anyone.	Añade «Vigilar creador» al menú de compartir de un perfil. «Guardar publicaciones nuevas» en ese menú guarda las publicaciones públicas nuevas de un creador vigilado que permiten descargas. No se busca nada hasta que lo pulses. Esto no hace que sigas a nadie.
 Watch creator	Vigilar creador
 Stop watching	Dejar de vigilar
 Stop watching a creator first	Primero deja de ver a un creador
+Save new posts	Guardar publicaciones nuevas
+Saving new posts	Guardando publicaciones nuevas
+No new posts to save	No hay publicaciones nuevas que guardar
+Done saving new posts	Publicaciones nuevas guardadas
+Watched creators	Creadores vigilados
+Tap a creator you watch to open their profile.	Pulsa un creador vigilado para abrir su perfil.
+You aren't watching anyone yet	Aún no vigilas a nadie
 Hide the camera button	Ocultar el botón de la cámara
 Hide the gallery button	Ocultar el botón de la galería
 Hide the emoji button	Ocultar el botón de emojis
@@ -4644,7 +4646,7 @@ Turn off the pull-down speed lock	Desactivar el bloqueo de velocidad al deslizar
 Pulling down while you hold a video won't lock its speed anymore. Holding still speeds it up, and letting go always ends it. Turns off Lock the hold speed with a pull down in Feed screen.	Deslizar hacia abajo mientras mantienes pulsado un video ya no fijará su velocidad. Mantener pulsado sigue acelerándolo y al soltar siempre termina. Desactiva «Fijar la velocidad al mantener pulsado deslizando hacia abajo» en Pantalla del feed.
 # context: Interface page: a switch that draws the Like, Comments, Save and Share buttons beside a video as outlines (#760)
 Outlined video buttons	Botones del video con contorno
-Draw Like, Comments, Save and Share as outlines. A video you've liked or saved fills its button in with the usual color. Works with Right column colors.	Dibuja Me gusta, Comentarios, Guardar y Compartir como contornos. Si te gustó o guardaste un video, su botón se rellena con el color habitual. Funciona con los colores de la columna derecha.
+Draw Like, Comments, Favorites and Share as outlines. A video you've liked or saved fills its button in with the usual color. Works with Right column colors.	Dibuja Me gusta, Comentarios, Guardar y Compartir como contornos. Si te gustó o guardaste un video, su botón se rellena con el color habitual. Funciona con los colores de la columna derecha.
 # context: Playback page: a switch that moves each landscape or square video a little up or down, against OLED burn-in (#756)
 Shift wide videos	Desplazar los videos anchos
 For OLED screens. Each landscape or square video sits a little higher or lower than the last, so its edges don't stay on the same pixels. The buttons and the caption stay put.	Para pantallas OLED. Cada video horizontal o cuadrado queda un poco más arriba o más abajo que el anterior, así sus bordes no se quedan en los mismos píxeles. Los botones y la descripción no se mueven.
@@ -4778,3 +4780,148 @@ Image search is off for this post	Búsqueda por imagen desactivada aquí
 Hide the + on my profile photo	Ocultar el + de mi foto de perfil
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	Quita el pequeño botón azul con el signo más de tu foto en tu propio perfil.
+Keep your LIVE going in a small window	Mantén tu LIVE en una ventana pequeña
+Before you go LIVE, turn on the small window in TikTok's LIVE settings and let TikTok show over other apps. Your camera LIVE then keeps going in a small window while you use another app. It doesn't work with guests, a co-host or Shop LIVEs.	Antes de empezar el LIVE, activa la ventana pequeña en los ajustes de LIVE de TikTok y deja que TikTok se muestre sobre otras apps. Así tu LIVE con la cámara sigue en una ventana pequeña mientras usas otra app. No funciona con invitados, un coanfitrión ni LIVEs de Shop.
+Mark with a bin instead	Marcar con una papelera en su lugar
+A kept message ends with a small bin instead of the word (unsent), so it takes less room.	Un mensaje conservado termina con una pequeña papelera en vez de la palabra (retirado), así ocupa menos espacio.
+My profile photo on this phone	Mi foto de perfil en este teléfono
+Pick a picture to show as your profile photo, only on this phone. It's never uploaded, so everyone else still sees your real one.	Elige una imagen para mostrar como tu foto de perfil, solo en este teléfono. Nunca se sube, así que los demás siguen viendo la real.
+Remove my photo on this phone	Quitar mi foto en este teléfono
+Your real profile photo shows again on this phone.	Tu foto de perfil real vuelve a verse en este teléfono.
+Your real photo is back	Tu foto real ha vuelto
+Keep a notification log	Guardar un registro de notificaciones
+Keeps the time, title and text of each notification TikTok shows, on this phone only. A like or follow request that's taken back stays in the log after TikTok removes its notification. Uploads, LIVEs and other ongoing ones are left out.	Guarda la hora, el título y el texto de cada notificación que muestra TikTok, solo en este teléfono. Un me gusta o una solicitud de seguimiento que se retira sigue en el registro después de que TikTok quite su notificación. Las subidas, los LIVE y otras notificaciones en curso no se guardan.
+Show the notification log	Mostrar el registro de notificaciones
+Lists the notifications kept, newest first.	Muestra las notificaciones guardadas, las más recientes primero.
+The notification log is empty	El registro de notificaciones está vacío
+Notification log	Registro de notificaciones
+Notification log cleared	Registro de notificaciones borrado
+Italic	Cursiva
+Bold italic	Negrita cursiva
+Bold without serifs	Negrita sin serifa
+Typewriter	Máquina de escribir
+Outlined	Contorneado
+Comment font	Fuente de comentarios
+Letters and numbers you type in a comment change to this style as you write, and everyone sees them that way. @mentions, #hashtags and links stay as typed. Styled letters take twice the room, so a long comment fits less.	Las letras y los números que escribes en un comentario cambian a este estilo mientras escribes, y todos los ven así. Las @menciones, los #hashtags y los enlaces se quedan como los escribiste. Las letras con estilo ocupan el doble, así que en un comentario largo cabe menos.
+No room left in this comment for the font	No queda espacio en este comentario para la fuente
+You're watching unseen	Estás viendo sin que te vean
+Tap the eye to join, chat and share	Toca el ojo para unirte, chatear y compartir
+Double tap to join, chat and share	Toca dos veces para unirte, chatear y compartir
+# context: Comments page: switch that stops a tap on a comment's text, or a tap that misses the heart, from opening the reply box; only TikTok's Reply button under the comment does (#827)
+Reply only from the Reply button	Responder solo con el botón Responder
+# context: note under 'Reply only from the Reply button' (#827). 'Reply' is TikTok's own button label under each comment
+A tap on a comment's text, or one that misses the heart, no longer opens the reply box. Tap Reply under the comment to answer it. Holding a comment still opens its menu, and with a screen reader on, rows work as before.	Tocar el texto de un comentario, o fallar el corazón, ya no abre el cuadro de respuesta. Toca Responder debajo del comentario para contestar. Mantener pulsado un comentario sigue abriendo su menú y, con un lector de pantalla, todo funciona como antes.
+Force this country	Forzar este país
+Region forced to %1$s	Región forzada a %1$s
+Already forced to %1$s	Ya está forzado a %1$s
+Unfollow everyone except the ones you keep	Dejar de seguir a todos menos a los que conserves
+Lists everyone you follow so you can pick who to keep, then unfollows the rest one at a time.	Muestra a todas las cuentas que sigues para que elijas cuáles conservar y luego deja de seguir al resto, una por una.
+Pick who to keep	Elige a quién conservar
+Unfollow the rest (%1$d)	Dejar de seguir al resto (%1$d)
+You don't follow anyone	No sigues a nadie
+Couldn't read who you follow. Try again.	No se pudo leer a quién sigues. Vuelve a intentarlo.
+Auto-advance slide speed	Velocidad del deslizamiento del avance automático
+Fast	Rápido
+Slow	Lento
+How quickly the next video slides in when Auto-advance or Auto scroll moves on by itself. Your own swipes keep their speed.	Lo rápido que entra el siguiente vídeo cuando el avance automático o Auto scroll pasan solos. Tus propios deslizamientos mantienen su velocidad.
+Resource and battery governor, battery saver	Control de recursos y batería, ahorro de batería
+launcher shortcut, home screen shortcut	acceso directo del launcher, acceso directo de la pantalla de inicio
+Smaller (0.75x)	Más pequeño (0,75x)
+Small (0.85x)	Pequeño (0,85x)
+Hide your own videos in For You	Ocultar tus propios vídeos en Para ti
+Your own posts that TikTok slips into For You stay out of it. Your profile, Following and posts you open from a link or a notification keep them.	Tus propias publicaciones que TikTok cuela en Para ti se quedan fuera. Tu perfil, Siguiendo y las publicaciones que abres desde un enlace o una notificación las conservan.
+You're offline. It'll send once you're online.	Sin conexión. Se enviará al reconectarte.
+Hushfeed is paused: TikTok kept closing at start	Hushfeed está en pausa: TikTok se cerraba al abrir
+Hushfeed is paused by the hushfeed-safe-mode file	El archivo hushfeed-safe-mode pausó Hushfeed
+Turn it back on in Hushfeed settings	Vuelve a activarlo en los ajustes de Hushfeed
+Proxy not in use: its host is empty	Proxy sin usar: el host está vacío
+Proxy not in use: its port is empty	Proxy sin usar: el puerto está vacío
+Proxy not in use: its host isn't valid	Proxy sin usar: el host no es válido
+Proxy not in use: its port isn't valid	Proxy sin usar: el puerto no es válido
+Proxy not in use: its type isn't valid	Proxy sin usar: el tipo no es válido
+Change messages on this phone	Cambiar mensajes en este teléfono
+Holding a message adds Edit on this phone, and on your own messages Show as theirs. Only this phone shows the changes. Nothing is sent to TikTok.	Al mantener pulsado un mensaje aparece «Editar en este teléfono» y, en tus propios mensajes, «Mostrar como suyo». Solo este teléfono muestra los cambios. No se envía nada a TikTok.
+Show as theirs	Mostrar como suyo
+Show as yours	Mostrar como tuyo
+Saved. Open the chat again to see it.	Guardado. Vuelve a abrir el chat para verlo.
+Only this phone shows the new text. Nothing is sent to TikTok, and the other person still sees what was sent.	Solo este teléfono muestra el texto nuevo. No se envía nada a TikTok y la otra persona sigue viendo lo que se envió.
+Use the real text	Usar el texto real
+Changed so far: %1$d	Cambiados hasta ahora: %1$d
+Undo message changes	Deshacer los cambios en mensajes
+Every message you changed on this phone shows its own text and side again.	Cada mensaje que cambiaste en este teléfono vuelve a mostrar su propio texto y su lado.
+Nothing has been changed	No se ha cambiado nada
+Undone: %1$d. Open the chat again to see it.	Deshechos: %1$d. Vuelve a abrir el chat para verlo.
+Videos under the bar	Vídeos bajo la barra
+All go under	Todos pasan por debajo
+Only ones that fill the screen	Solo los que llenan la pantalla
+None go under	Ninguno pasa por debajo
+Which videos run on under the see-through bar on the main feed. Only ones that fill the screen keeps a shorter video between the status bar and the tabs, the way TikTok shows it on an iPhone. None go under leaves every video where a solid bar has it, and only the bar turns see-through. Needs See-through bottom bar.	Qué vídeos del feed principal pasan por debajo de la barra transparente. «Solo los que llenan la pantalla» deja un vídeo más corto entre la barra de estado y las pestañas, como lo muestra TikTok en un iPhone. «Ninguno pasa por debajo» deja cada vídeo donde lo tiene una barra normal, y solo la barra se vuelve transparente. Necesita Barra inferior transparente.
+Hide the Promote banner, bubble and button on videos you posted, the Promote prompt TikTok shows right after you post, and Increase views in their share sheet.	Oculta el banner, la burbuja y el botón de Promote en los videos que publicaste, el aviso de Promote que TikTok muestra justo después de publicar y el botón de Promote en su menú de compartir.
+Live Photo stories save as	Guardar historias con fotos en vivo como
+Still only	Solo la imagen fija
+Still and clip	Imagen fija y clip
+Motion Photo	Foto con movimiento
+A Motion Photo is one picture that plays its moment in Google Photos and Samsung Gallery. Still and clip saves an MP4 beside the picture.	Una foto con movimiento es una sola imagen que reproduce su momento en Google Fotos y en la Galería de Samsung. Imagen fija y clip guarda un MP4 junto a la imagen.
+Short counts from 1K	Cifras cortas desde 1K
+Show counts from 1,000 to 9,999 short, like 4.3K instead of 4345, the way TikTok writes bigger ones. Show exact counts wins when both are on.	Muestra las cifras de 1,000 a 9,999 en corto, como 4.3K en vez de 4345, igual que TikTok escribe las más grandes. Si las dos están activadas, gana Mostrar cifras exactas.
+Open profile in the hold menu	Abrir perfil en el menú al mantener pulsado
+Press and hold a video to go to the creator's profile, handy while Clear display hides the buttons.	Mantén pulsado un vídeo para ir al perfil de quien lo creó, útil cuando Controles ocultos esconde los botones.
+Switch feeds from the hold menu	Cambiar de feed desde el menú al mantener pulsado
+Press and hold a video on For You to go to Following, or on Following to go back to For You, without leaving Clear display first.	Mantén pulsado un vídeo en Para ti para ir a Siguiendo, o en Siguiendo para volver a Para ti, sin salir antes de Controles ocultos.
+Go to Following	Ir a Siguiendo
+Go to For You	Ir a Para ti
+Couldn't open that profile. Try again.	No se abrió el perfil. Reintenta.
+Couldn't switch feeds. Try again.	No se cambió de feed. Reintenta.
+Hide controls right away. Tap the video and use the three-dot menu to turn this off or back on.	Oculta los controles de inmediato. Toca el vídeo y desactiva o vuelve a activar la opción en el menú de tres puntos.
+Check actions to hide them. Press and hold one to drag it to a new place, or use the arrows.	Marca las acciones que quieras ocultar. Mantén pulsada una para arrastrarla a otro sitio, o usa las flechas.
+Share sheet height	Altura del panel de compartir
+How much of the screen Share opens at. Open Share at full height wins while it's on.	Cuánta pantalla ocupa Compartir al abrirse. Abrir Compartir a altura completa manda mientras esté activado.
+Share sheet opacity	Opacidad del panel de compartir
+Lower this to see the video behind Share and the long-press menu. At 100 they keep their usual look.	Bájalo para ver el video detrás de Compartir y del menú de mantener pulsado. En 100 conservan su aspecto de siempre.
+Share sheet blur	Desenfoque del panel de compartir
+Blurs the screen behind Share and the long-press menu, more as you raise it. If Share sheet opacity is at 100, the sheet turns a little see-through while this is above 0. Needs Android 12 and up.	Desenfoca la pantalla detrás de Compartir y del menú de mantener pulsado, más cuanto más lo subes. Si Opacidad del panel de compartir está en 100, el panel se vuelve un poco transparente mientras esto esté por encima de 0. Necesita Android 12 o posterior.
+Right column position	Posición de la columna derecha
+Moves the buttons on the right of a video sideways, with their counts.	Mueve hacia un lado los botones a la derecha del video, con sus contadores.
+Where TikTok puts them	Donde los pone TikTok
+%1$s dp to the left	%1$s dp a la izquierda
+%1$s dp to the right	%1$s dp a la derecha
+# context: Settings, a choice of place for Like, Comments, Favorites and Share
+Move video buttons	Mover los botones del vídeo
+# context: A choice of Move video buttons: over the video, along its right edge
+Right of the video	A la derecha del vídeo
+# context: A choice of Move video buttons: over the video, along its left edge
+Left of the video	A la izquierda del vídeo
+# context: A choice of Move video buttons: in a row under the caption
+Below the video	Debajo del vídeo
+# context: Help under Move video buttons
+Where the video buttons sit on the main feed.	Dónde se colocan los botones del vídeo en el inicio.
+This phone couldn't lock the password away, so it wasn't saved. Try again.	Este teléfono no pudo guardar la contraseña bajo llave, así que no se guardó. Inténtalo de nuevo.
+1 like in the last hour. Slow down.	1 me gusta en la última hora. Más despacio.
+1 follow in the last hour. Slow down.	1 seguimiento en la última hora. Más despacio.
+1 comment in the last hour. Slow down.	1 comentario en la última hora. Más despacio.
+1 result, filtered to %2$s	1 resultado, filtrado por %2$s
+Imported 1 value	1 valor importado
+Imported 1 value. The menu can undo it.	1 valor importado. Deshacer en el menú.
+Sent to %1$d/%2$d chat. It won't get another message today.	Enviado a %1$d/%2$d chat. Hoy no recibirá otro mensaje.
+Sent to %1$d/%2$d chat. It still needs a message.	Enviado a %1$d/%2$d chat. Todavía necesita un mensaje.
+Delivery unconfirmed: %1$d/%2$d chat. That chat won't be retried today.	Entrega sin confirmar: %1$d/%2$d chat. No se volverá a intentar en ese chat hoy.
+Delivery unconfirmed: %1$d/%2$d chat. It still needs a message.	Entrega sin confirmar: %1$d/%2$d chat. Todavía necesita un mensaje.
+Exported %1$s and %2$s	Se exportaron %1$s y %2$s
+1 comment	1 comentario
+%1$d comments	%1$d comentarios
+1 reply	1 respuesta
+%1$d replies	%1$d respuestas
+1 result so far, and more not counted	1 resultado hasta ahora, y más sin contar
+Pick from your message contacts. Chats with a streak come first, then recent ones.	Elige entre tus contactos de mensajes. Primero aparecen los chats con racha y luego los recientes.
+# context: the one sentence on the account card at the top of Hushfeed's main settings page
+Nobody has reported a ban from Hushfeed, but TikTok can see the switches with a red !, so leave those off to be safe.	Nadie ha informado de un bloqueo por Hushfeed, pero TikTok puede ver los interruptores con un ! rojo, así que déjalos desactivados para ir a lo seguro.
+Smooth progress bar	Barra de progreso fluida
+Let the progress bar glide along as the video plays instead of moving in small jumps. It's TikTok's own glide, which most accounts don't get.	Haz que la barra de progreso avance con suavidad mientras se reproduce el video en lugar de moverse a saltitos. Es el deslizamiento propio de TikTok, que la mayoría de las cuentas no tiene.
+Plain names in comments	Nombres sin color en los comentarios
+An @name in a comment is drawn in the same color as the rest of the comment instead of TikTok's blue. A tap on it still opens the profile.	Un @nombre en un comentario se muestra del mismo color que el resto del comentario en lugar del azul de TikTok. Tocarlo sigue abriendo el perfil.
+Play the next video in the background	Reproducir el siguiente video en segundo plano
+When a video ends while TikTok plays in the background, the feed moves on to the next video instead of stopping. With Replay in the background on too, the last video in the feed starts over.	Cuando un video termina mientras TikTok se reproduce en segundo plano, el feed pasa al siguiente video en lugar de detenerse. Si Repetir en segundo plano también está activado, el último video del feed vuelve a empezar.
+Send them once I reply	Enviarlas cuando responda
+A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.	Un chat sigue sin leer para la otra persona hasta que envíes un mensaje en él. Durante cinco minutos después de cada mensaje que envíes allí, verá cuándo leíste el chat.
+Watch LIVEs signed out	Ver LIVEs sin iniciar sesión
+While you're signed out, a LIVE you tap opens on tiktok.com in your browser instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.	Si no has iniciado sesión, el LIVE que toques se abre en tiktok.com en tu navegador en lugar de la pantalla de inicio de sesión de TikTok. Con la sesión iniciada, los LIVEs se abren como siempre.

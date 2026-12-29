@@ -25,7 +25,7 @@
 
     TikTok shows the language picked in its own settings whatever the phone or per-app locale
     says, so the walk finds the app's screens through its profile's labels (walk-app-core.ps1, in
-    English and Italian) and Adrmodtt's through its own translation tables.
+    English and Italian) and Hushfeed's through its own translation tables.
 
     A PASS means the installed APK came from -Bundle and reached every planned screen without
     crashing or restarting. Only the Lite shortcut check leaves the app for the launcher.
@@ -35,7 +35,7 @@
     task take the phone in the seconds between them, twice in one release.
 
 .EXAMPLE
-    ./scripts/walk-app.ps1 -Serial $env:ADRMODTT_DEVICE_SERIAL -Bundle patches/build/release/patches-0.78.0.mpp `
+    ./scripts/walk-app.ps1 -Serial $env:HUSHFEED_DEVICE_SERIAL -Bundle patches/build/release/patches-0.78.0.mpp `
         -PatchArgs @{ Apk = 'C:/fixtures/tiktok.apk'; Keystore = 'C:/keys/device.keystore'; KeyAlias = 'Morphe' }
 
 .EXAMPLE
@@ -55,8 +55,8 @@ param(
     [string]$AuditBuild,
     # The exact signed APK beside -AuditBuild, or an explicit path if the receipt was renamed.
     [string]$PatchedApk,
-    [string]$LeaseDir = $env:ADRMODTT_DEVICE_LEASE_DIR,
-    [string]$ChatIdentity = $env:ADRMODTT_CHAT_IDENTITY,
+    [string]$LeaseDir = $env:HUSHFEED_DEVICE_LEASE_DIR,
+    [string]$ChatIdentity = $env:HUSHFEED_CHAT_IDENTITY,
     [string]$Out,
     [string]$Query = 'cats',
     # Passed to patch-for-device.ps1 as they are: Apk, DesktopJar, Java, Keystore, KeyAlias,
@@ -86,8 +86,8 @@ $receiptProfile = Get-WalkProfileName $WalkPackage
 $lite = $receiptProfile -ceq 'tiktok-lite-smoke-v1'
 if (-not $receiptProfile) { throw "walk-receipt.ps1 has no receipt profile for $WalkPackage." }
 
-if (-not $LeaseDir) { throw '-LeaseDir or ADRMODTT_DEVICE_LEASE_DIR names the shared device lease folder.' }
-if (-not $ChatIdentity) { throw '-ChatIdentity or ADRMODTT_CHAT_IDENTITY names who is driving the phone.' }
+if (-not $LeaseDir) { throw '-LeaseDir or HUSHFEED_DEVICE_LEASE_DIR names the shared device lease folder.' }
+if (-not $ChatIdentity) { throw '-ChatIdentity or HUSHFEED_CHAT_IDENTITY names who is driving the phone.' }
 if (-not $Out) { $Out = Join-Path $root 'build/walk/walk-receipt.json' }
 $work = Split-Path -Parent ([IO.Path]::GetFullPath($Out))
 $dumps = Join-Path $work 'screens'
@@ -138,7 +138,7 @@ if (-not $AuditBuild) {
     if (-not $patch.ContainsKey('OutDir')) { $patch.OutDir = Join-Path $work 'apk' }
     Write-WalkLog "patching and installing from $releaseBundle"
     & (Join-Path $PSScriptRoot 'patch-for-device.ps1') @patch
-    $AuditBuild = Join-Path $patch.OutDir "adrmodtt-$(Get-BundleVersion -Root $root)-signed.apk.audit-build.json"
+    $AuditBuild = Join-Path $patch.OutDir "hushfeed-$(Get-BundleVersion -Root $root)-signed.apk.audit-build.json"
 }
 if (-not (Test-Path -LiteralPath $AuditBuild -PathType Leaf)) { throw "There's no build receipt at $AuditBuild." }
 $build = Get-Content -LiteralPath $AuditBuild -Raw | ConvertFrom-Json
@@ -163,8 +163,8 @@ $planned = [Collections.Generic.List[string]]::new()
 $reached = [Collections.Generic.List[string]]::new()
 $faults = [Collections.Generic.List[string]]::new()
 $script:dumpCount = 0
-$translations = Get-AdrmodttTranslations -Root $root
-$remoteDump = '/sdcard/adrmodtt-walk.xml'
+$translations = Get-HushfeedTranslations -Root $root
+$remoteDump = '/sdcard/hushfeed-walk.xml'
 
 function Invoke-WalkAdb {
     Assert-DeviceLease -Lease $script:lease -Serial $Serial
@@ -327,8 +327,8 @@ function Get-WalkScreen([string]$Name, [switch]$AllowPause) {
 function Save-WalkShot([string]$Name) {
     $safe = ($Name -replace '[^\w]+', '-').Trim('-')
     $local = Join-Path $dumps ('{0:d3}-{1}.png' -f $script:dumpCount, $safe)
-    Invoke-WalkAdb shell 'screencap -p /sdcard/adrmodtt-walk.png' | Out-Null
-    Invoke-WalkAdb pull /sdcard/adrmodtt-walk.png $local | Out-Null
+    Invoke-WalkAdb shell 'screencap -p /sdcard/hushfeed-walk.png' | Out-Null
+    Invoke-WalkAdb pull /sdcard/hushfeed-walk.png $local | Out-Null
 }
 
 function Invoke-WalkTap($Node, [string]$What, [int]$WaitMs = 2000, [string]$Title) {
@@ -483,8 +483,8 @@ function Select-WalkRow($Nodes, [string]$Label, [string]$Id, [int]$Height) {
 
 function Find-WalkRow([string]$Label, [int]$Width, [int]$Height, [string]$Name, [string]$Id) {
     # Settings rows: scroll the page up until the row shows or the top stops moving, then down
-    # until it shows. Adrmodtt's page rows carry the id "title", which keeps the walk off
-    # Adrmodtt home's quick setup buttons (one of them is "Privacy", like the page). The way up
+    # until it shows. Hushfeed's page rows carry the id "title", which keeps the walk off
+    # Hushfeed home's quick setup buttons (one of them is "Privacy", like the page). The way up
     # reads every screen: a header being collapsed sits above its controls, and an expanded Feed
     # filter runs about twelve screens, so eight blind swipes up left the walk under the header.
     # Feed screen runs about 32 on a 720x1600 emulator, past the old cap of 30.
@@ -551,14 +551,16 @@ function Invoke-WalkScrollToEnd([string]$Name, [int]$Width, [int]$Height, [strin
     return $false
 }
 
-function Test-WalkAdrmodttHome([string]$HubLabel, [string]$Name) {
+function Test-WalkHushfeedHome([string]$HubLabel, [string]$Name) {
+    # The settings bar's search button, named by its content description: the search row it
+    # replaced (id "title") is folded behind it since the 2026-12-28 look.
     $hub = Get-WalkScreen $Name
-    return [bool]@(Find-UiNode -Nodes $hub -Label $HubLabel -Id 'title')
+    return [bool]@($hub | Where-Object { $_.Desc -match $HubLabel -and $_.Right -gt $_.Left -and $_.Bottom -gt $_.Top })
 }
 
-# Opens Adrmodtt's home: Profile's menu > Settings and privacy > Adrmodtt first, then a long press
-# on Home (HomeTabSettingsShortcut) when that route has no Adrmodtt row.
-function Open-WalkAdrmodtt([string]$HubLabel, [int]$Width, [int]$Height) {
+# Opens Hushfeed's home: Profile's menu > Settings and privacy > Hushfeed first, then a long press
+# on Home (HomeTabSettingsShortcut) when that route has no Hushfeed row.
+function Open-WalkHushfeed([string]$HubLabel, [int]$Width, [int]$Height) {
     $nodes = Get-WalkScreen 'profile'
     $menu = @(Find-UiNode -Nodes $nodes -Label $WalkLabels.ProfileMenu | Where-Object { $_.Top -lt $Height * 0.15 }) | Select-Object -First 1
     if (-not $menu) { Write-WalkLog 'no Profile menu button' }
@@ -569,12 +571,12 @@ function Open-WalkAdrmodtt([string]$HubLabel, [int]$Width, [int]$Height) {
         if (-not $settings) { Write-WalkLog 'no Settings and privacy in the profile menu' }
         else {
             Invoke-WalkTap $settings 'Settings and privacy' 3000
-            $row = Find-WalkRow '^Adrmodtt$' $Width $Height 'settings and privacy'
-            if (-not $row) { Write-WalkLog 'no Adrmodtt row in Settings and privacy' }
+            $row = Find-WalkRow '^Hushfeed$' $Width $Height 'settings and privacy'
+            if (-not $row) { Write-WalkLog 'no Hushfeed row in Settings and privacy' }
             else {
-                Invoke-WalkTap $row 'Adrmodtt' 3000
-                if (Test-WalkAdrmodttHome $HubLabel 'adrmodtt home') { return $true }
-                Write-WalkLog 'the Adrmodtt row opened no Adrmodtt home'
+                Invoke-WalkTap $row 'Hushfeed' 3000
+                if (Test-WalkHushfeedHome $HubLabel 'hushfeed home') { return $true }
+                Write-WalkLog 'the Hushfeed row opened no Hushfeed home'
             }
         }
     }
@@ -585,8 +587,8 @@ function Open-WalkAdrmodtt([string]$HubLabel, [int]$Width, [int]$Height) {
     Write-WalkLog "long press Home at $($homeNav.X),$($homeNav.Y)"
     Invoke-WalkAdb shell input swipe $homeNav.X $homeNav.Y $homeNav.X $homeNav.Y 1000 | Out-Null
     Start-Sleep -Seconds 3
-    if (Test-WalkAdrmodttHome $HubLabel 'adrmodtt home from Home') { return $true }
-    Write-WalkLog "Home's long press opened no Adrmodtt home"
+    if (Test-WalkHushfeedHome $HubLabel 'hushfeed home from Home') { return $true }
+    Write-WalkLog "Home's long press opened no Hushfeed home"
     return $false
 }
 
@@ -798,7 +800,8 @@ try {
             if (-not $row) { $faults.Add("no row for $title on the Hushfeed home"); continue }
             Invoke-WalkTap $row "open $title" 2500 $label
             $page = Get-WalkScreen "page $title"
-            if (-not (& $onPage $page) -or -not @(Find-UiNode -Nodes $page -Label $label -Id 'title' | Where-Object { $_.Top -lt $H * 0.5 })) {
+            # The page names itself in the bar by Back, above the pinned tabs.
+            if (-not (& $onPage $page) -or -not @(Find-UiNode -Nodes $page -Label $label | Where-Object { $_.Text -and $_.Bottom -lt $H * 0.11 })) {
                 $faults.Add("$title opened no page of its own"); Invoke-WalkBack $title; continue
             }
             # Every page ends with Reset to defaults but the two with nothing of their own to reset
@@ -811,7 +814,10 @@ try {
             if ((& $onPage $backHome) -or -not @(Find-UiNode -Nodes $backHome -Label $pageLabel -Id 'title')) { $faults.Add("Back from $title didn't return to the Hushfeed home"); break }
             Complete-WalkScreen "settings: $title"
         }
-        $row = Find-WalkRow $searchLabel $W $H 'home for search' 'title'
+        # Search opens from the bar's button at the top of the home page.
+        $homeNodes = Get-WalkScreen 'home for search'
+        $row = @($homeNodes | Where-Object { $_.Desc -match $searchLabel -and $_.Bottom -lt $H * 0.11 -and $_.Right -gt $_.Left }) | Select-Object -First 1
+        if (-not $row) { $faults.Add('no search button in the Hushfeed bar') }
         if ($row) {
             Invoke-WalkTap $row 'Search settings' 2500 $searchLabel
             # English words stay searchable beside a translation, so "pause" finds
