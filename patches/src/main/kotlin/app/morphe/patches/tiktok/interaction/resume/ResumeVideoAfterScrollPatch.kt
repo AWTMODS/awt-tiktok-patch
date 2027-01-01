@@ -15,11 +15,13 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tiktok.feedfilter.FeedCheckLoadMoreFingerprint
 import app.morphe.patches.tiktok.feedfilter.MainFeedResponseFingerprint
 import app.morphe.patches.tiktok.interaction.cleardisplay.FeedPagerPageSelectedFingerprint
 import app.morphe.patches.tiktok.interaction.offlinevideos.ForYouRefreshFingerprint
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
+import app.morphe.patches.tiktok.misc.settings.isTikTokLite
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.patches.tiktok.shared.requireLocals
@@ -51,9 +53,22 @@ val resumeVideoAfterScrollPatch = bytecodePatch(
     category("Interaction")
     dependsOn(settingsPatch, sharedExtensionPatch)
 
-    compatibleWith(*AppCompatibilities.tiktok())
+    compatibleWith(*AppCompatibilities.tiktokAndLite())
 
     execute {
+        // TikTok Lite has neither the config gate nor the feed PlayerController below, so its own
+        // player session keeps and hands back the positions (#860).
+        if (isTikTokLite(packageMetadata.packageName)) {
+            if (hookLiteResume()) {
+                SettingsStatusLoadFingerprint.method.addInstruction(
+                    0,
+                    "invoke-static {}, " +
+                        "Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableResumeVideoAfterScroll()V",
+                )
+            }
+            return@execute
+        }
+
         // Everything the writes below need is read off the host and checked before the first of
         // them, because the patcher does not take a failed patch's writes back out.
         val settingsStatus = SettingsStatusLoadFingerprint.method
@@ -116,10 +131,11 @@ val resumeVideoAfterScrollPatch = bytecodePatch(
                 ColdStartListTakeFingerprint.method,
                 ForYouRefreshFingerprint.method,
                 FeedPanelMoveFingerprint.method,
-                FeedCacheRequestFingerprint.method,
                 UnwatchedFeedStashFingerprint.method,
                 FeedPagerPageSelectedFingerprint.method,
                 MainFeedResponseFingerprint.method,
+                ForYouMayLoadMoreFingerprint.method,
+                FeedCheckLoadMoreFingerprint.method,
             )
         } catch (problem: Exception) {
             if (packageMetadata.versionName in declaredVersions()) throw problem

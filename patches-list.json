@@ -1,5 +1,5 @@
 {
-  "version": "v1.6.0",
+  "version": "v1.7.0",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -240,7 +240,7 @@
     },
     {
       "name": "Account cleanup",
-      "description": "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, Remove selected comments, Remove all notifications, Unfollow accounts that don't follow you back and Unfollow everyone except the ones you keep to AWTMODS settings > Privacy. Each one takes items off your account one at a time through TikTok's own requests, with a pause between them, and stops on the first error. A switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
+      "description": "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, Remove selected comments, Remove all notifications, Unfollow accounts that don't follow you back and Unfollow everyone except the ones you keep to AWTMODS settings > Privacy. Each one takes items off your account one at a time through TikTok's own requests, with a pause between them, and stops on the first error. Export your account lists saves the same lists, plus your blocked accounts, as CSV files and removes nothing. A switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -1029,7 +1029,7 @@
     },
     {
       "name": "Always show publish date",
-      "description": "Shows the date a video was posted next to the creator's name, so you can tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, chats and search results too. On by default. Turn it off in AWTMODS settings > Feed screen.",
+      "description": "Shows the date a video was posted next to the creator's name, so you can tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, reposts, your Activity, chats and search results too. On by default. Turn it off in AWTMODS settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -1102,6 +1102,15 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
+          "values": null
+        },
+        {
+          "key": "hide_publish_date",
+          "title": "Default: hide publish date",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         },
         {
@@ -1406,7 +1415,7 @@
     },
     {
       "name": "App lock",
-      "description": "Asks for your fingerprint, face or PIN before TikTok opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in AWTMODS settings > Privacy.",
+      "description": "Asks for your fingerprint, face or PIN before TikTok opens, and again when you come back after a time you pick, so nobody else can open it on your phone. It can cover only the Inbox and chats instead. Starts off. Turn it on in AWTMODS settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -1464,6 +1473,15 @@
           "required": false,
           "type": "kotlin.String",
           "default": "0",
+          "values": null
+        },
+        {
+          "key": "app_lock_inbox_only",
+          "title": "Default: app lock inbox only",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         }
       ]
@@ -2526,7 +2544,7 @@
     },
     {
       "name": "Comment sort controls",
-      "description": "Shows TikTok's full comment sort menu on every video, with hot, newest, media and creator options, even when your account only got a cut-down version. Starts off. Turn it on in AWTMODS settings > Comments.",
+      "description": "Shows TikTok's full comment sort menu on every video, with hot, newest, media and creator options, even when your account only got a cut-down version. It can also leave out the options you don't use and put each new batch of hot comments in order of likes. Starts off. Turn it on in AWTMODS settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -2576,6 +2594,42 @@
           "type": "kotlin.Boolean",
           "default": false,
           "values": null
+        },
+        {
+          "key": "comment_sort_hide_newest",
+          "title": "Default: comment sort hide newest",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_sort_hide_media",
+          "title": "Default: comment sort hide media",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_sort_hide_creator",
+          "title": "Default: comment sort hide creator",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_sort_by_likes",
+          "title": "Default: comment sort by likes",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
         }
       ]
     },
@@ -2585,6 +2639,7 @@
       "category": "Comments",
       "use": true,
       "dependencies": [
+        "Comment publish diagnostics",
         "Double-tap controls",
         "Patch",
         "Settings"
@@ -2624,6 +2679,15 @@
         }
       ],
       "options": [
+        {
+          "key": "color_comment_text",
+          "title": "Default: color comment text",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
         {
           "key": "pause_on_comments",
           "title": "Default: pause on comments",
@@ -2676,6 +2740,15 @@
           "required": false,
           "type": "kotlin.String",
           "default": "",
+          "values": null
+        },
+        {
+          "key": "open_all_replies",
+          "title": "Default: open all replies",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         },
         {
@@ -2987,6 +3060,15 @@
         {
           "key": "caption_above_comments",
           "title": "Default: caption above comments",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "caption_row_labels",
+          "title": "Default: caption row labels",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -4168,7 +4250,7 @@
     },
     {
       "name": "Disable login requirement",
-      "description": "Stops TikTok from forcing you to sign in before you can keep browsing. Works as soon as you patch it in, with no switch. Watch LIVEs signed out under Playback opens a LIVE's web page in your browser while you're signed out.",
+      "description": "Stops TikTok from forcing you to sign in before you can keep browsing. Works as soon as you patch it in, with no switch. Watch LIVEs signed out under Playback plays a LIVE on tiktok.com's page inside TikTok while you're signed out.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -5148,7 +5230,7 @@
     },
     {
       "name": "Feed filter",
-      "description": "Hides ads in the feed, and lets you hide other things you don't want to see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you pick. Hiding ads and creator commission posts is on by default. Everything else starts off in AWTMODS settings > Feed filter.",
+      "description": "Hides ads in the feed, and lets you hide other things you don't want to see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you pick. Hiding ads and creator commission posts is on by default. Everything else starts off in AWTMODS settings > Feed filter. On TikTok Lite, long press the music disc beside a video to block its sound.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -5692,6 +5774,15 @@
           "values": null
         },
         {
+          "key": "hide_pinedrama_button",
+          "title": "Default: hide pinedrama button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "hide_playlist_bar",
           "title": "Default: hide playlist bar",
           "description": null,
@@ -5748,6 +5839,15 @@
         {
           "key": "live_feed_filter",
           "title": "Default: live feed filter",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "live_hide_age_restricted",
+          "title": "Default: live hide age restricted",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -5857,7 +5957,7 @@
     },
     {
       "name": "Feed tab navigation",
-      "description": "Lets you hide feed and bottom tabs you don't use, put Discover, Community or Shop in the bottom bar and Friends in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, choose the tab TikTok opens on, stop For You reloading when you tap Home and hold Profile to open your Watch history. In TikTok Lite, it can hide feed and bottom tabs. Starts off, except holding Home to open AWTMODS settings. Find it in AWTMODS settings > Feed tabs.",
+      "description": "Lets you hide feed and bottom tabs you don't use, put Discover, Community or Shop in the bottom bar and Friends, Community, Shop, STEM or Nearby in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, choose the tab TikTok opens on, stop For You reloading when you tap Home and hold Profile to open your Watch history. In TikTok Lite, it can hide feed and bottom tabs and put Search in place of Explore. Starts off, except holding Home to open AWTMODS settings. Find it in AWTMODS settings > Feed tabs.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -5942,6 +6042,15 @@
           "values": null
         },
         {
+          "key": "feed_tab_order",
+          "title": "Default: feed tab order",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
           "key": "feed_navigation_block_new_tabs",
           "title": "Default: feed navigation block new tabs",
           "description": null,
@@ -5978,6 +6087,15 @@
           "values": null
         },
         {
+          "key": "lite_search_tab",
+          "title": "Default: lite search tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "discover_bottom_tab",
           "title": "Default: discover bottom tab",
           "description": null,
@@ -6007,6 +6125,51 @@
         {
           "key": "shop_bottom_tab",
           "title": "Default: shop bottom tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "community_top_tab",
+          "title": "Default: community top tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "shop_top_tab",
+          "title": "Default: shop top tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stem_top_tab",
+          "title": "Default: stem top tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "series_top_tab",
+          "title": "Default: series top tab",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "nearby_top_tab",
+          "title": "Default: nearby top tab",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -6065,6 +6228,15 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        },
+        {
+          "key": "color_bottom_bar",
+          "title": "Default: color bottom bar",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
           "values": null
         },
         {
@@ -6338,6 +6510,69 @@
           "values": null
         },
         {
+          "key": "bottom_bar_like",
+          "title": "Default: bottom bar like",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "bottom_bar_comments",
+          "title": "Default: bottom bar comments",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "bottom_bar_save",
+          "title": "Default: bottom bar save",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "bottom_bar_share",
+          "title": "Default: bottom bar share",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "bottom_bar_order",
+          "title": "Default: bottom bar order",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "bottom_bar_removed",
+          "title": "Default: bottom bar removed",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "bottom_bar_names",
+          "title": "Default: bottom bar names",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
           "key": "start_page",
           "title": "Default: start page",
           "description": null,
@@ -6431,10 +6666,11 @@
     },
     {
       "name": "Feed text sizes",
-      "description": "Lets you make video descriptions, creator names and post dates bigger or smaller, or give them a color and a backdrop, so they're easier to read. Starts off. Pick them in AWTMODS settings > Feed screen.",
+      "description": "Lets you make video descriptions, creator names and post dates bigger or smaller, or give them a color and a backdrop, so they're easier to read. Starts off. Pick them in AWTMODS settings > Feed screen. TikTok Lite gets the description and name sizes.",
       "category": "Interface",
       "use": true,
       "dependencies": [
+        "BytecodePatch",
         "Patch",
         "Settings"
       ],
@@ -6447,6 +6683,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -6467,6 +6706,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -6657,6 +6917,15 @@
         {
           "key": "wide_video_backdrop",
           "title": "Default: wide video backdrop",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "keep_video_zoom",
+          "title": "Default: keep video zoom",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -7689,7 +7958,7 @@
     },
     {
       "name": "Hide feed LIVE button",
-      "description": "Removes the LIVE button and the side menu button from the top left of the feed, for a cleaner screen, and can stop a right swipe on For You from opening the side menu. Each has its own switch, and all start off. Turn them on in AWTMODS settings > Feed screen.",
+      "description": "Removes the LIVE button and the side menu button from the top left of the feed, for a cleaner screen, and can stop a right swipe on For You from opening the side menu. Each has its own switch, and all start off. In TikTok Lite, it hides the LIVE button. Turn them on in AWTMODS settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7705,6 +7974,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -7725,6 +7997,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -8458,6 +8751,42 @@
           "values": null
         },
         {
+          "key": "hide_chat_time_lines",
+          "title": "Default: hide chat time lines",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_chat_forward_button",
+          "title": "Default: hide chat forward button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "glass_chat_bars",
+          "title": "Default: glass chat bars",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "story_ring_visit_profile",
+          "title": "Default: story ring visit profile",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "show_seen_times",
           "title": "Default: show seen times",
           "description": null,
@@ -8504,6 +8833,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -8524,6 +8856,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -9089,7 +9442,7 @@
     },
     {
       "name": "Hide video overlays",
-      "description": "Lets you hide clutter over videos, like the caption, the music line, buttons on the right, surveys and location labels, so you see more of the video. It can also make the music disc spin again or keep it still. Each has its own switch. In TikTok Lite, it can hide the buttons on the right, their counts, the caption and the search suggestion under a video. Starts off. Turn it on in AWTMODS settings > Feed screen.",
+      "description": "Lets you hide clutter over videos, like the caption, the music line, buttons on the right, surveys and location labels, so you see more of the video. It can also make the music disc spin again or keep it still. Each has its own switch. In TikTok Lite, it can hide the buttons on the right, their counts, the caption, the search suggestion under a video and the comment bar on opened videos, and put Favorites where Save is. Starts off. Turn it on in AWTMODS settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -9534,6 +9887,15 @@
           "values": null
         },
         {
+          "key": "glass_no_dim",
+          "title": "Default: glass no dim",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "comment_sheet_opacity",
           "title": "Default: comment sheet opacity",
           "description": null,
@@ -9606,12 +9968,30 @@
           "values": null
         },
         {
+          "key": "glass_bar_shrink",
+          "title": "Default: glass bar shrink",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "glass_blur_strength",
           "title": "Default: glass blur strength",
           "description": null,
           "required": false,
           "type": "kotlin.String",
           "default": "standard",
+          "values": null
+        },
+        {
+          "key": "glass_blur_smooth",
+          "title": "Default: glass blur smooth",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         },
         {
@@ -9626,6 +10006,15 @@
         {
           "key": "glass_bar_height",
           "title": "Default: glass bar height",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "standard",
+          "values": null
+        },
+        {
+          "key": "glass_bar_width",
+          "title": "Default: glass bar width",
           "description": null,
           "required": false,
           "type": "kotlin.String",
@@ -9732,6 +10121,15 @@
           "values": null
         },
         {
+          "key": "video_buttons_on_opened",
+          "title": "Default: video buttons on opened",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "video_buttons_place",
           "title": "Default: video buttons place",
           "description": null,
@@ -9761,6 +10159,15 @@
         {
           "key": "hide_rail_favourite",
           "title": "Default: hide rail favourite",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "lite_favorites_for_save",
+          "title": "Default: lite favorites for save",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -10029,6 +10436,105 @@
           "values": null
         },
         {
+          "key": "color_like_button",
+          "title": "Default: color like button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_comments_button",
+          "title": "Default: color comments button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_save_button",
+          "title": "Default: color save button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_share_button",
+          "title": "Default: color share button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_like_count",
+          "title": "Default: color like count",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_comments_count",
+          "title": "Default: color comments count",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_save_count",
+          "title": "Default: color save count",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_share_count",
+          "title": "Default: color share count",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "glass_video_buttons",
+          "title": "Default: glass video buttons",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "color_live_button",
+          "title": "Default: color live button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "color_feed_tabs",
+          "title": "Default: color feed tabs",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
           "key": "fade_top_tabs_opacity",
           "title": "Default: fade top tabs opacity",
           "description": null,
@@ -10251,6 +10757,15 @@
           "required": false,
           "type": "kotlin.String",
           "default": "",
+          "values": null
+        },
+        {
+          "key": "auto_streak_everyone",
+          "title": "Default: auto streak everyone",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         },
         {
@@ -11448,6 +11963,24 @@
           "values": null
         },
         {
+          "key": "preview_gifts",
+          "title": "Default: preview gifts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hide_coin_balance",
+          "title": "Default: hide coin balance",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "live_auto_tap",
           "title": "Default: live auto tap",
           "description": null,
@@ -11867,6 +12400,15 @@
           "values": null
         },
         {
+          "key": "like_hold_repost",
+          "title": "Default: like hold repost",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "hold_save_to_download",
           "title": "Default: hold save to download",
           "description": null,
@@ -12043,6 +12585,15 @@
         {
           "key": "feed_muted",
           "title": "Default: feed muted",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "feed_muted_at_launch",
+          "title": "Default: feed muted at launch",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -12657,6 +13208,15 @@
           "values": null
         },
         {
+          "key": "paused_search_words",
+          "title": "Default: paused search words",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "paused_translate",
           "title": "Default: paused translate",
           "description": null,
@@ -12886,6 +13446,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -12906,6 +13469,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -14147,6 +14731,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -14167,6 +14754,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -14546,6 +15154,7 @@
       "category": "Settings",
       "use": true,
       "dependencies": [
+        "BytecodePatch",
         "Patch"
       ],
       "compatiblePackages": {
@@ -14886,7 +15495,7 @@
     },
     {
       "name": "Share sheet tools",
-      "description": "Lets you hide people, apps and buttons you don't use from the share sheet, add apps you do use, and copy a video's link with one press on Share. Starts off. Turn it on in AWTMODS settings > Share sheet.",
+      "description": "Lets you hide people, apps and buttons you don't use from the share sheet, add apps you do use, copy a video's link with one press on Share, and repeat a section of a video from its hold menu. Starts off. Turn it on in AWTMODS settings > Share sheet.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -14947,6 +15556,15 @@
           "values": null
         },
         {
+          "key": "keep_share_copy_link",
+          "title": "Default: keep share copy link",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "hide_share_actions",
           "title": "Default: hide share actions",
           "description": null,
@@ -14976,6 +15594,15 @@
         {
           "key": "share_full_height",
           "title": "Default: share full height",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "share_compact",
+          "title": "Default: share compact",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -15048,6 +15675,15 @@
         {
           "key": "feed_tab_in_hold_menu",
           "title": "Default: feed tab in hold menu",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "repeat_in_hold_menu",
+          "title": "Default: repeat in hold menu",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -15448,6 +16084,15 @@
           "type": "kotlin.Boolean",
           "default": false,
           "values": null
+        },
+        {
+          "key": "color_comment_names",
+          "title": "Default: color comment names",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
         }
       ]
     },
@@ -15576,6 +16221,7 @@
       "category": "Interaction",
       "use": true,
       "dependencies": [
+        "BytecodePatch",
         "Patch",
         "Settings"
       ],
@@ -15696,6 +16342,15 @@
           "values": null
         },
         {
+          "key": "profile_likes_heart",
+          "title": "Default: profile likes heart",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
           "key": "yellow_private_lists",
           "title": "Default: yellow private lists",
           "description": null,
@@ -15777,6 +16432,15 @@
           "values": null
         },
         {
+          "key": "my_profile_names",
+          "title": "Default: my profile names",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
           "key": "hide_my_profile_photo",
           "title": "Default: hide my profile photo",
           "description": null,
@@ -15793,12 +16457,21 @@
           "type": "kotlin.Boolean",
           "default": false,
           "values": null
+        },
+        {
+          "key": "default_profile_photo_row",
+          "title": "Default: default profile photo row",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
         }
       ]
     },
     {
       "name": "Show the progress bar",
-      "description": "Shows the progress bar on videos where TikTok hides it, so you can see how long a video is and skip around. On by default. Turn it off in AWTMODS settings > Playback, where you can also show the time beside the bar or give it a bigger handle. Seek bars for video stories and sound previews are there too.",
+      "description": "Shows the progress bar on videos where TikTok hides it, so you can see how long a video is and skip around. On by default. Turn it off in AWTMODS settings > Playback, where you can also show the time beside the bar or give it a bigger handle. Seek bars for video stories and sound previews are there too. TikTok Lite gets its thin bar along the bottom of every video, and the time over it.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -15814,6 +16487,9 @@
           "48.2.1",
           "48.3.3",
           "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
         ]
       },
       "compatibility": [
@@ -15834,6 +16510,27 @@
                 "ARMEABI_V7A": 2024804020,
                 "X86": 2024804020,
                 "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
               }
             }
           ]
@@ -15879,6 +16576,24 @@
         {
           "key": "seekbar_big_handle",
           "title": "Default: seekbar big handle",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "color_progress_bar",
+          "title": "Default: color progress bar",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "glass_seekbar",
+          "title": "Default: glass seekbar",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -16147,6 +16862,62 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Skip sponsor reads",
+      "description": "Skips the part of a video where its English or Russian captions read out a sponsor message or ask you to use a promo code or link, and shows Undo. Works without Promo words, and a video without captions plays as usual. Starts off. Turn it on in AWTMODS settings > Feed filter.",
+      "category": "Playback",
+      "use": false,
+      "dependencies": [
+        "Feed filter",
+        "Patch",
+        "Subtitle tools"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
+          "48.2.1",
+          "48.3.3",
+          "48.4.2"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.4.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024804020,
+                "ARMEABI_V7A": 2024804020,
+                "X86": 2024804020,
+                "X86_64": 2024804020
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "skip_sponsor_reads",
+          "title": "Default: skip sponsor reads",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         }
       ]
@@ -16780,6 +17551,24 @@
           "type": "kotlin.Boolean",
           "default": false,
           "values": null
+        },
+        {
+          "key": "story_clear_display",
+          "title": "Default: story clear display",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "story_hide_reply",
+          "title": "Default: story hide reply",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
         }
       ]
     },
@@ -17060,6 +17849,74 @@
       ]
     },
     {
+      "name": "Switch off TikTok's report services",
+      "description": "Turns off TikTok's network traffic report service and, in TikTok Lite, Google's Firebase Analytics, the way TikTok already ships Firebase Analytics off. It's set while patching, so Pause AWTMODS can't turn them back on. Patch again without it to undo it.",
+      "category": "Privacy",
+      "use": false,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "47.7.2",
+          "47.7.3",
+          "47.8.3",
+          "48.0.4",
+          "48.2.1",
+          "48.3.3",
+          "48.4.2"
+        ],
+        "com.zhiliaoapp.musically.go": [
+          "47.8.2"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.4.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024804020,
+                "ARMEABI_V7A": 2024804020,
+                "X86": 2024804020,
+                "X86_64": 2024804020
+              }
+            }
+          ]
+        },
+        {
+          "name": "TikTok Lite",
+          "packageName": "com.zhiliaoapp.musically.go",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "d7811ec4166fea6cc720ba66699dc84b584ac9e6986613a76d4e43d8cbe32b27"
+          ],
+          "targets": [
+            {
+              "version": "47.8.2",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 470802,
+                "ARMEABI_V7A": 470802,
+                "X86": 470802,
+                "X86_64": 470802
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Translate comments",
       "description": "Translates comments as they load, using TikTok's own translator, so you don't have to tap Translate on each one. Starts off. Turn it on in AWTMODS settings > Comments, where more rows list languages TikTok's automatic translation should leave alone, keep videos in the language they were made in, pick the language translations come out in, and add TikTok's translate button beside the comment count.",
       "category": "Comments",
@@ -17164,6 +18021,42 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        },
+        {
+          "key": "comment_translation_service",
+          "title": "Default: comment translation service",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "tiktok",
+          "values": null
+        },
+        {
+          "key": "comment_translation_key",
+          "title": "Default: comment translation key",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "comment_translation_base_url",
+          "title": "Default: comment translation base url",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "comment_translation_model",
+          "title": "Default: comment translation model",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
           "values": null
         },
         {

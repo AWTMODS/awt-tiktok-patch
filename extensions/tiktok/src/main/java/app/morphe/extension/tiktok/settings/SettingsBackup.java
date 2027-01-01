@@ -209,6 +209,10 @@ public final class SettingsBackup {
                 notes.add(L10n.f("That file turned off the %1$s switch", L10n.t((String) guarded[1])));
             }
         }
+        if (Settings.APP_LOCK.savedValue() && !Settings.APP_LOCK_INBOX_ONLY.savedValue()
+                && Boolean.TRUE.equals(updates.get(Settings.APP_LOCK_INBOX_ONLY))) {
+            notes.add(L10n.t("That file made App lock cover only the Inbox"));
+        }
         String domain = changedTo(Settings.CUSTOM_SHARE_DOMAIN, updates);
         if (domain != null) {
             notes.add(domain.isEmpty()
@@ -321,10 +325,12 @@ public final class SettingsBackup {
             operation.abort();
             throw error;
         }
-        // The proxy's sign-in never goes into a file, so the defaults above leave it out and it
-        // outlived every reset. Nothing can bring it back either: Undo reads a file too.
+        // The proxy's sign-in and the translation service's key (#852) never go into a file, so
+        // the defaults above leave them out and the proxy's outlived every reset. Nothing can
+        // bring them back either: Undo reads a file too.
         Settings.NETWORK_PROXY_USER.resetToDefault();
         Settings.NETWORK_PROXY_PASSWORD.resetToDefault();
+        Settings.COMMENT_TRANSLATION_KEY.resetToDefault();
     }
 
     /** @param undoCopy the text is the device's own undo copy, put back by {@link #undo}. */
@@ -808,6 +814,7 @@ public final class SettingsBackup {
         absent -= migrateOnlyFullVideos(values, updates);
         absent -= migrateVideoButtons(values, updates);
         absent -= migrateAdSplit(values, updates);
+        absent -= clearBottomBar(values, updates);
         List<DownloadDestination.Kind> keptFolders = holdRuleLists
                 ? keepUsableFolders(values, updates) : Collections.<DownloadDestination.Kind>emptyList();
         // Read against the phone as it is now, so it means something only before the restore.
@@ -994,6 +1001,19 @@ public final class SettingsBackup {
             updates.put(setting, hidden);
         }
         return filled;
+    }
+
+    /**
+     * A file from before Modify bottom bar has the switches it replaced. The bar arranged on this
+     * device goes, or a tab the file asks for could stay off.
+     *
+     * @return how many settings the file lacked and this filled in, so they aren't also counted as missing.
+     */
+    private static int clearBottomBar(JSONObject values, Map<Setting<?>, Object> updates) {
+        if (!values.has(Settings.DISCOVER_BOTTOM_TAB.key) || values.has(Settings.BOTTOM_BAR_ORDER.key)) return 0;
+        updates.put(Settings.BOTTOM_BAR_ORDER, Settings.BOTTOM_BAR_ORDER.defaultValue);
+        updates.put(Settings.BOTTOM_BAR_REMOVED, Settings.BOTTOM_BAR_REMOVED.defaultValue);
+        return 2;
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

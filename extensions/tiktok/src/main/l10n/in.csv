@@ -441,8 +441,6 @@ Disable,Matikan
 Stop analytics and tracking,Hentikan analitik dan pelacakan
 Long-press Home for AWTMODS settings,Tekan lama Beranda untuk pengaturan AWTMODS
 Press and hold the Home tab to open these settings. A tap on Home works as before.,Tekan lama tab Beranda untuk membuka pengaturan ini. Mengetuk Beranda tetap berfungsi seperti biasa.
-Search instead of Home,Cari sebagai pengganti Beranda
-"The Home tab becomes a search button. Its icon and name say Search, and a tap opens TikTok's search instead of For You. TikTok starts on Inbox, or on Profile when Inbox is hidden, so the feed doesn't play when you open it.","Tab Beranda berubah menjadi tombol pencarian. Ikon dan namanya menjadi Cari, dan ketukan membuka pencarian TikTok, bukan For You. TikTok dibuka di Kotak Masuk, atau di Profil jika Kotak Masuk disembunyikan, sehingga feed tidak diputar saat Anda membukanya."
 Keep For You on a Home tap,Pertahankan Untuk Kamu saat mengetuk Beranda
 Keep For You on a pull down,Pertahankan Untuk Kamu saat tarik ke bawah
 Keep long press from quick sharing,Jangan biarkan tekan lama membagikan cepat
@@ -552,6 +550,14 @@ Forget what has been counted today and end any hold. The budgets themselves are 
 Friends,Teman
 Discover,Temukan
 Full comment sort options,Opsi urutan komentar lengkap
+Hide sorting by newest,Sembunyikan urutan berdasarkan terbaru
+"Takes Newest out of the comment sort menu. Top always stays. If the comments are sorted by Newest, they go back to Top the next time you open the menu.","Menghapus ""Terbaru"" dari menu urutan komentar. ""Populer"" selalu tetap ada. Jika komentar diurutkan berdasarkan ""Terbaru"", urutannya kembali ke ""Populer"" saat kamu membuka menu lagi."
+Hide sorting by media,Sembunyikan urutan berdasarkan media
+"Takes With media out of the comment sort menu. Top always stays. If the comments are sorted that way, they go back to Top the next time you open the menu.","Menghapus ""Dengan media"" dari menu urutan komentar. ""Populer"" selalu tetap ada. Jika komentar diurutkan seperti itu, urutannya kembali ke ""Populer"" saat kamu membuka menu lagi."
+Hide sorting by creator,Sembunyikan urutan berdasarkan kreator
+"Takes From creator out of the comment sort menu. Top always stays. If the comments are sorted that way, they go back to Top the next time you open the menu.","Menghapus ""Dari kreator"" dari menu urutan komentar. ""Populer"" selalu tetap ada. Jika komentar diurutkan seperti itu, urutannya kembali ke ""Populer"" saat kamu membuka menu lagi."
+Order Top by likes,"Urutkan ""Populer"" berdasarkan suka"
+"While the comments are sorted by Top, each batch that loads goes from most to fewest likes. Comments already on screen don't move, a pinned comment stays where TikTok put it, and nothing extra is loaded.","Selama komentar diurutkan berdasarkan ""Populer"", setiap kelompok yang dimuat berurutan dari suka terbanyak ke paling sedikit. Komentar yang sudah ada di layar tidak berpindah, komentar yang disematkan tetap di tempat TikTok menaruhnya, dan tidak ada yang dimuat tambahan."
 Full license,Lisensi lengkap
 Full report saved to %1$s,Laporan lengkap disimpan ke %1$s
 GIF,GIF
@@ -635,7 +641,7 @@ Hide tabs TikTok adds later unless you allow them.,"Sembunyikan tab yang TikTok 
 The Activity row of likes and comments on your posts leaves the Inbox. Notifications about them still arrive.,Baris Aktivitas berisi suka dan komentar di postinganmu hilang dari Kotak Masuk. Notifikasinya tetap masuk.
 The Archive row leaves the Inbox. Archived chats are kept.,Baris Arsip hilang dari Kotak Masuk. Obrolan yang diarsipkan tetap tersimpan.
 Hide the LIVE button,Sembunyikan tombol LIVE
-Hide the LIVE button in the top left corner of the feed.,Sembunyikan tombol LIVE di pojok kiri atas feed.
+Hide the LIVE button at the top of the feed.,Sembunyikan tombol LIVE di bagian atas feed.
 Hide the side menu button,Sembunyikan tombol menu samping
 "Hide the button at the top left of the feed that opens TikTok's side menu, with Your orders, TikTok Minis and more.","Sembunyikan tombol di pojok kiri atas feed yang membuka menu samping TikTok, berisi Pesananmu, TikTok Minis, dan lainnya."
 Hide LIVE videos from the feed.,Sembunyikan video LIVE dari feed.
@@ -961,6 +967,8 @@ Remove sponsored videos and the ad cards TikTok inserts into feeds.,Hapus video 
 Hide the Share via row.,Sembunyikan baris Bagikan lewat.
 Keep Repost,Pertahankan Posting ulang
 "With Hide sharing apps on, Repost stays in the Share via row and only the apps go.","Saat Sembunyikan aplikasi berbagi aktif, Posting ulang tetap ada di baris Bagikan lewat dan hanya aplikasinya yang hilang."
+Keep Copy link,Pertahankan Salin tautan
+"With Hide sharing apps on, Copy link stays in the Share via row and only the apps go.","Saat Sembunyikan aplikasi berbagi aktif, Salin tautan tetap ada di baris Bagikan lewat dan hanya aplikasinya yang hilang."
 Hide the actions row of the share sheet.,Sembunyikan baris aksi di menu bagikan.
 Cuts the tracking bits out of links you share.,Menghapus bagian pelacak dari tautan yang kamu bagikan.
 Remove watermark,Hapus tanda air
@@ -2095,12 +2103,6 @@ Turn off swipe to reply,Matikan geser untuk membalas
 Swiping a message sideways no longer starts a reply to it. Taps and long presses work as before.,Menggeser pesan ke samping tidak lagi memulai balasan. Ketukan dan tekan lama tetap berfungsi seperti biasa.
 Hide the bottom tab names,Sembunyikan nama tab bawah
 "The words under the bottom tab icons go away. The icons stay, and each tab opens what it always did.","Tulisan di bawah ikon tab bawah hilang. Ikonnya tetap ada, dan setiap tab membuka hal yang sama seperti biasa."
-Home tab name,Nama tab Beranda
-Friends tab name,Nama tab Teman
-Inbox tab name,Nama tab Kotak masuk
-Profile tab name,Nama tab Profil
-Shop tab name,Nama tab Toko
-A name of your own under this tab's icon. Leave it empty to keep TikTok's.,Nama pilihan Anda sendiri di bawah ikon tab ini. Biarkan kosong untuk memakai nama dari TikTok.
 Hide TikTok's wind-down screens,Sembunyikan layar penenang TikTok
 "Stops the bedtime wind-down, the breathing exercise and the daily limit screen TikTok puts over the feed. Works only on accounts TikTok knows belong to adults. Teen accounts, and ones a parent links with Family Pairing, keep them. With Leave when TikTok says time is up on, the daily limit screen still shows so that switch can work.","Menghentikan jeda sebelum tidur, latihan napas, dan layar batas harian yang ditaruh TikTok di atas feed. Hanya berfungsi di akun yang TikTok tahu milik orang dewasa. Akun remaja, dan akun yang dihubungkan orang tua lewat Family Pairing, tetap memilikinya. Saat “Keluar saat TikTok bilang waktunya habis” menyala, layar batas harian tetap muncul agar sakelar itu bisa bekerja."
 Hide Footnotes,Sembunyikan Footnotes
@@ -2240,8 +2242,6 @@ No app on this phone opens web links,Tidak ada aplikasi di ponsel ini yang membu
 "Open AWTMODS settings","Buka pengaturan AWTMODS"
 "Several photos in one comment","Beberapa foto dalam satu komentar"
 "Scrolling comments on videos","Komentar berjalan di atas video"
-"See-through bottom bar","Bilah bawah transparan"
-"Let the video reach the bottom of the screen on the main feed and show the tabs over it with no bar behind them.","Biarkan video di feed utama menjangkau bagian bawah layar dan tampilkan tab di atasnya tanpa bilah di belakangnya."
 "LIVE chat auto-translate","Terjemahan otomatis chat LIVE"
 "The Translate comments button in a LIVE room also needs a Japanese SIM. Turn on Override SIM details in AWTMODS settings > Region, set SIM country preset to Japan, NTT DOCOMO (44010), then restart TikTok.","Tombol Terjemahkan komentar di ruang LIVE juga memerlukan SIM Jepang. Aktifkan Timpa detail SIM di pengaturan AWTMODS > Wilayah, atur Praset negara SIM ke Japan, NTT DOCOMO (44010), lalu mulai ulang TikTok."
 Wide videos TikTok allows it on get an Add one-liner button under the video and a one-liner bar in full screen. Other videos stay the same.,Video lebar yang diizinkan TikTok mendapat tombol untuk menambah komentar satu baris di bawah video dan bilah untuk komentar itu dalam layar penuh. Video lain tetap sama.
@@ -2324,11 +2324,9 @@ Hide coin purchases closed this page,“Sembunyikan pembelian koin” menutup ha
 Hide Balance from the menu your profile's top right button opens. Your coins and gifts stay as they are.,Sembunyikan Saldo dari menu yang dibuka tombol kanan atas di profilmu. Koin dan hadiahmu tetap seperti semula.
 See-through status bar,Bilah status transparan
 "Let the video reach the top of the screen, with the clock and status icons over it. Works on the main feed and on videos you open from search, a profile or your Liked and Favorites. The tabs at the top stay where they are.","Biarkan video menjangkau bagian atas layar, dengan jam dan ikon status di atasnya. Berlaku di feed utama dan pada video yang kamu buka dari pencarian, profil, atau Disukai dan Favorit milikmu. Tab di bagian atas tetap di tempatnya."
-Floating bottom bar,Bilah bawah mengambang
-"Show the main feed's tabs on a rounded, see-through dark pill that floats over the video. Needs See-through bottom bar.","Tampilkan tab feed utama di atas kapsul gelap yang membulat dan transparan, yang mengambang di atas video. Perlu Bilah bawah transparan."
-Liquid glass look,Tampilan kaca cair
-"Draw the main feed's floating pill as glass, lighter and more see-through, with a bright rim along its top edge. Needs Floating bottom bar.","Gambar kapsul mengambang di feed utama sebagai kaca, lebih terang dan lebih transparan, dengan tepi terang di sisi atasnya. Perlu Bilah bawah mengambang."
 Glass lens on the current tab,Lensa kaca di tab saat ini
+Pill width,Lebar kapsul
+"How much of the main feed's width the floating pill takes, folded or unfolded. The tabs move closer together on a narrower pill.","Seberapa besar lebar feed utama yang dipakai kapsul mengambang, saat ponsel dilipat atau dibuka. Tab makin berdekatan pada kapsul yang lebih sempit."
 Pill height,Tinggi kapsul
 Compact,Ringkas
 Standard,Standar
@@ -2340,23 +2338,17 @@ Glass opacity,Kepekatan kaca
 Most see-through,Paling tembus pandang
 More see-through,Lebih tembus pandang
 Frosted,Buram
-"On the main feed, a raised bubble of glass sits behind the tab you're on and slides to the next tab you pick. Works on any bottom bar, with or without Liquid glass look.","Di feed utama, gelembung kaca yang menonjol ada di belakang tab yang sedang kamu buka dan bergeser ke tab berikutnya yang kamu pilih. Berfungsi di bilah bawah mana pun, dengan atau tanpa Tampilan kaca cair."
 Slide across the tabs,Geser di sepanjang tab
-"On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before. Needs Glass lens on the current tab.","Di feed utama, geser jari di sepanjang tab dan lensanya ikut. Lepas jari dan tab itu terbuka. Ketuk dan tekan lama tetap seperti biasa. Perlu Lensa kaca di tab saat ini."
 Liquid glass when held,Kaca cair saat ditahan
-"On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video. Needs Glass lens on the current tab.","Di feed utama, tahan jari di tab dan lensa kacanya bergeser ke bawah jari lalu membesar, tab di bawahnya ikut membesar, lalu semuanya bergoyang kembali saat dilepas. Di Android 13 ke atas, tab melengkung di tepi lensa dan terpecah jadi warna, dan dengan Buramkan video di belakang bilah videonya juga. Perlu Lensa kaca di tab saat ini."
 Haptics on the tabs,Getaran di tab
-"On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger. Needs Glass lens on the current tab.","Di feed utama, getaran ringan setiap kali lensa kaca melewati sebuah tab, saat bergeser setelah ketukan atau di bawah jarimu. Perlu Lensa kaca di tab saat ini."
 Haptic style,Gaya getaran
 Short pulse,Denyut singkat
 Phone's click,Klik bawaan HP
 Soft tick,Ketukan lembut
 Full tick,Ketukan penuh
 The tick on the main feed's tabs. Short pulse is one quick tap of the motor. Phone's click is the click your phone makes elsewhere. Soft tick rings a little longer. Full tick is the phone's strongest tick.,Getaran di tab feed utama. Denyut singkat adalah satu ketukan cepat dari motor. Klik bawaan HP adalah klik yang biasa dibuat HP kamu di tempat lain. Ketukan lembut bergetar sedikit lebih lama. Ketukan penuh adalah ketukan terkuat HP kamu.
-Blur strength,Kekuatan blur
 Soft blur,Blur lembut
 Strong blur,Blur kuat
-How much the video behind the glass pill on the main feed is blurred.,Seberapa kuat video di belakang kapsul kaca di feed utama diburamkan.
 Bring back TikTok's translation,Kembalikan terjemahan TikTok
 "Brings back the translation rows on TikTok's Language page, under Settings and privacy, for accounts that only see App language there.","Mengembalikan baris terjemahan di halaman Bahasa TikTok, di Pengaturan dan privasi, untuk akun yang di sana hanya melihat Bahasa aplikasi."
 For accounts TikTok took translation away from. Brings back See translation under video descriptions and in captions. Restart TikTok to see the change.,Untuk akun yang terjemahannya dihapus TikTok. Mengembalikan Lihat terjemahan di bawah deskripsi video dan di teks video. Mulai ulang TikTok untuk melihat perubahannya.
@@ -2413,7 +2405,6 @@ Sort loaded videos on sound pages,Urutkan video yang dimuat di halaman suara
 Same as profile grids,Sama seperti kisi profil
 Sort this grid,Urutkan kisi ini
 Blur the video behind the bar,Buramkan video di belakang bilah
-"Blur the part of the video that sits behind the glass pill on the main feed, so it looks like frosted glass. Needs Liquid glass look and Android 12 and up.","Buramkan bagian video di feed utama yang ada di belakang pil kaca, sehingga terlihat seperti kaca buram. Perlu Tampilan kaca cair dan Android 12 ke atas."
 LIVE recording source,Sumber rekaman LIVE
 Stream only,Hanya siaran
 Screen,Layar
@@ -2671,7 +2662,6 @@ In the menu: %1$s,Di menu: %1$s
 Nothing in the menu.,Tidak ada apa pun di menu.
 Your other feed tabs,Tab feed Anda yang lain
 Hidden feed tabs in the Home menu,Tab feed tersembunyi di menu Beranda
-"Feed tabs you turned off above stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.","Tab feed yang Anda matikan di atas tetap ada di menu Beranda, tanpa nama di atas feed. Menggeser antar feed juga sampai ke tab itu. Mulai ulang TikTok agar berlaku."
 Show read receipts,Tampilkan tanda sudah dibaca
 AWTMODS settings,Pengaturan AWTMODS
 Compact long-press menu everywhere,Menu tekan lama ringkas di mana saja
@@ -2772,8 +2762,6 @@ Offer Audio only in LIVE quality,Tawarkan Hanya audio di kualitas LIVE
 Audio only,Hanya audio
 "Adds Audio only to a LIVE's Video quality list. The room plays its sound without the picture, which uses much less data, until you pick another quality or leave. Recording from the stream still saves the video.","Menambahkan Hanya audio ke daftar kualitas video LIVE. Ruang memutar suaranya tanpa gambar, yang jauh lebih hemat data, sampai kamu memilih kualitas lain atau keluar. Merekam dari siaran tetap menyimpan videonya."
 Pick a video quality to record the screen,Pilih kualitas video untuk merekam layar
-Discover in the bottom bar,Temukan di bilah bawah
-"Discover takes the place of Friends in the bottom bar, the way TikTok lays it out in some countries. Your region and your feed stay as they are.","Temukan menggantikan Teman di bilah bawah, seperti tata letak TikTok di beberapa negara. Wilayah dan feed kamu tetap seperti semula."
 "%1$s, new","%1$s, baru"
 Startup message,Pesan pembuka
 Show a message of your own each time TikTok opens.,Tampilkan pesanmu sendiri setiap kali TikTok dibuka.
@@ -2787,10 +2775,7 @@ dialog popup greeting,dialog popup sapaan
 Don't show again,Jangan tampilkan lagi
 Stop the blink under the bar,Hentikan kedipan di bawah bilah
 Pages under the bar,Halaman di bawah bilah
-"If the feed's video blinks as you swipe with See-through bottom bar on, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery. Needs See-through bottom bar.","Jika video berkedip saat Anda menggeser dengan Bilah bawah transparan aktif, ini menggambar video di dalam TikTok, bukan di lapisan tersendiri. Bisa memakai sedikit lebih banyak baterai. Perlu Bilah bawah transparan."
-"Lets Profile, Inbox, Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs. Needs See-through bottom bar.","Membiarkan Profil, Kotak Masuk, kisi Komunitas di Beranda, dan halaman lain yang berhenti di atas tab berlanjut ke bawah bilah transparan, sehingga terlihat melaluinya alih-alih pita hitam atau putih. Baris terakhirnya tetap bisa digulir sampai di atas tab. Perlu Bilah bawah transparan."
 Bend the video at the edges,Lengkungkan video di tepinya
-"The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer. Needs Blur the video behind the bar and Android 13 and up.","Tepi pil kaca melengkungkan video buram di belakangnya, seperti tepi kaca sungguhan, dan warnanya tampil sedikit lebih kaya. Perlu Buramkan video di belakang bilah dan Android 13 ke atas."
 Hide On this day,Sembunyikan On this day
 "The On this day memory at the front of the stories tray goes, and the stories after it move into its place. Nothing is deleted.","Kenangan On this day di awal deret Story hilang, dan Story setelahnya mengisi tempatnya. Tidak ada yang dihapus."
 Hide profile pictures in comments,Sembunyikan foto profil di komentar
@@ -2836,7 +2821,6 @@ Drag handle and jump buttons on grids,Pegangan seret dan tombol lompat di kisi
 Top,Atas
 End,Akhir
 Bottom bar icons,Ikon bilah bawah
-"TikTok tests more than one set of icons for the bottom bar. Pick one here, or leave it to TikTok.","TikTok menguji beberapa set ikon untuk bilah bawah. Pilih salah satu di sini, atau biarkan TikTok yang memilih."
 New style 1,Gaya baru 1
 New style 2,Gaya baru 2
 Bottom bar height,Tinggi bilah bawah
@@ -3066,7 +3050,7 @@ Sort pinned videos with the rest,Urutkan video yang disematkan bersama lainnya
 Hide or reorder profile tabs,Sembunyikan atau urutkan ulang tab profil
 "Pick the tabs to hide from the strip above a profile's videos, such as Reposts or Liked videos, and use the arrows to put the rest in your order. One tab always stays. Restart TikTok to apply this.","Pilih tab yang disembunyikan dari strip di atas video profil, misalnya Postingan ulang atau Video yang disukai, lalu pakai tanda panah untuk mengatur urutan tab lainnya. Satu tab selalu tetap ada. Mulai ulang TikTok agar berlaku."
 Hide tips on your profile,Sembunyikan tips di profil Anda
-"Hide the Add bio and Add college prompts, the post ideas above your videos and the tip bubbles TikTok points at things on your own profile. You can still add a bio or college from Edit profile.","Sembunyikan ajakan Tambahkan bio dan Tambahkan kampus, ide postingan di atas video Anda, serta gelembung tips yang ditunjukkan TikTok ke berbagai hal di profil Anda sendiri. Anda tetap bisa menambahkan bio atau kampus dari Edit profil."
+"Hide the Add bio and Add college prompts, the post ideas above your videos, the pop-up by the bottom bar that asks for a photo, name or bio, and the tip bubbles TikTok points at things on your own profile. You can still add a bio or college from Edit profile.","Sembunyikan ajakan Tambahkan bio dan Tambahkan kampus, ide postingan di atas video Anda, pop-up di dekat bilah bawah yang meminta foto, nama, atau bio, serta gelembung tips yang ditunjukkan TikTok ke berbagai hal di profil Anda sendiri. Anda tetap bisa menambahkan bio atau kampus dari Edit profil."
 Show the picture before saving,Tampilkan foto sebelum menyimpan
 "With the long press save on, holding a profile picture opens it full screen at full size, with a Save button under it.","Saat simpan dengan tekan lama aktif, menahan foto profil membukanya di layar penuh dalam ukuran penuh, dengan tombol Simpan di bawahnya."
 The profile picture couldn't be loaded. Try again.,Foto profilnya tidak bisa dimuat. Coba lagi.
@@ -3129,6 +3113,9 @@ Skip promo lines,Lewati baris promosi
 Promo words,Kata promosi
 "Separate words or phrases with commas, like casino, promo code. Capital letters don't matter, and ""a"" & ""b"" or ""a"" !& ""b"" work as they do for Blocked caption words.","Pisahkan kata atau frasa dengan koma, seperti casino, promo code. Huruf besar tidak berpengaruh, dan ""a"" & ""b"" atau ""a"" !& ""b"" berfungsi sama seperti di Kata yang diblokir di keterangan."
 Skipped a promo line,Baris promosi dilewati
+Skip sponsor reads,Lewati pesan sponsor
+"Skips the part of a video where its English or Russian captions read out a sponsor message or ask you to use a promo code or link, and shows Undo. It works without Promo words. It can miss a read or skip the wrong part, and a video without captions plays as usual.","Melewati bagian video yang teks bahasa Inggris atau Rusianya membacakan pesan sponsor atau meminta Anda memakai kode promo atau tautan, lalu menampilkan Urungkan. Fitur ini berjalan tanpa Kata promosi. Fitur ini bisa luput mengenali pesan atau melewati bagian yang salah, dan video tanpa teks diputar seperti biasa."
+Skipped a sponsor read,Pesan sponsor dilewati
 Country and date text size,Ukuran teks negara dan tanggal
 "Use 0 for the usual size or %1$d to %2$d for the country and date, beside the name or under the caption.",Gunakan 0 untuk ukuran biasa atau %1$d hingga %2$d untuk negara dan tanggal di samping nama atau di bawah keterangan.
 Post date's size,Ukuran tanggal postingan
@@ -3146,7 +3133,7 @@ Fade the controls out,Pudarkan kontrol
 Date instead of age,Tanggal alih-alih usia
 "Recent videos show the date they were posted by the creator's name, like 10-12, in place of an age like 2d ago. Day before month and Write the month as a word change it the same way.","Video baru menampilkan tanggal diunggah di samping nama kreator, seperti 10-12, alih-alih usia seperti 2 hr lalu. Hari sebelum bulan dan Tulis bulan sebagai kata mengubahnya dengan cara yang sama."
 Use this date format everywhere,Gunakan format tanggal ini di mana saja
-"Writes the dates on comments, the date headers in chats and the dates on search results the way the three rows above write the date by the creator's name.","Menulis tanggal pada komentar, judul tanggal di chat, dan tanggal pada hasil pencarian dengan cara yang sama seperti tiga baris di atas menulis tanggal di samping nama kreator."
+"Writes the dates on comments, reposts, your Activity, search results and chat headers the way the rows above write the date by the creator's name. Show the time to the second adds the time there too.","Menulis tanggal di komentar, repost, Aktivitas, hasil pencarian, dan judul tanggal obrolan seperti baris di atas menulis tanggal di samping nama kreator. Tampilkan waktu hingga detik juga menambahkan waktu di sana."
 Keep your place in chats,Pertahankan posisi di obrolan
 A chat you've scrolled up in stays where you were when you come back from a video or send a reply. Sending a regular message or tapping the down arrow still takes you to the newest.,Obrolan yang sudah kamu gulir ke atas tetap di posisimu saat kembali dari video atau mengirim balasan. Mengirim pesan biasa atau mengetuk panah bawah tetap membawamu ke yang terbaru.
 Fill wide videos too,Penuhi juga dengan video lebar
@@ -3205,7 +3192,7 @@ Copy all,Salin semua
 Copied to the clipboard,Disalin ke papan klip
 "A profile's share sheet gets an Account facts button. It shows what TikTok already sent about the account: when it joined, its region and language, its gifter level and SecUID, how many posts, liked videos, favorites and reposts it has, when its username and display name last changed, whether it's private and whether its liked videos are public. Links to its profile picture and cover come last. Tap a value to copy just that one. Nothing extra is fetched.","Lembar bagikan profil mendapat tombol Fakta akun. Tombol ini menampilkan apa yang sudah dikirim TikTok tentang akun itu: kapan bergabung, wilayah dan bahasanya, level pemberi hadiah dan SecUID-nya, berapa banyak postingan, video yang disukai, favorit, dan postingan ulangnya, kapan nama pengguna dan nama tampilannya terakhir diubah, apakah akunnya privat, dan apakah video yang disukainya publik. Tautan foto profil dan sampulnya ada di bagian akhir. Ketuk sebuah nilai untuk menyalin nilai itu saja. Tidak ada data tambahan yang diambil."
 Yellow counts for private lists,Angka kuning untuk daftar privat
-"On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too.","Di profil yang menyembunyikan daftar pengikut atau yang diikutinya, angka itu tampil kuning, jadi kamu tahu itu privat sebelum mengetuknya. Punyamu juga."
+"On a profile that keeps its followers or following list private, that count shows in yellow, so you can tell it's private before you tap it. Yours too. In LIVE, the card that opens when you tap a name does the same, after asking TikTok for that profile.","Di profil yang menyembunyikan daftar pengikut atau yang diikutinya, angka itu tampil kuning, jadi kamu tahu itu privat sebelum mengetuknya. Punyamu juga. Di LIVE, kartu yang terbuka saat kamu mengetuk nama juga begitu, setelah meminta profil itu ke TikTok."
 Links to other apps in bios,Tautan ke aplikasi lain di bio
 "A username named after IG, Snap, YT, X, Twitch, Threads or FB in a bio turns into a pill in that app's color. Tapping it opens that account's public page in the app or your browser. Nothing is looked up before you tap.","Nama pengguna yang ditulis setelah IG, Snap, YT, X, Twitch, Threads, atau FB di bio berubah menjadi pil berwarna aplikasi itu. Mengetuknya membuka halaman publik akun itu di aplikasinya atau browser kamu. Tidak ada yang dicari sebelum kamu mengetuk."
 Badge picture,Gambar lencana
@@ -3286,8 +3273,6 @@ Stopped. Something opened over the list.,Berhenti. Ada yang terbuka di atas daft
 Stopped because you left the list,Berhenti karena kamu keluar dari daftar
 Stopped. TikTok asked for a check.,Berhenti. TikTok meminta verifikasi.
 Stopped. TikTok showed an error.,Berhenti. TikTok menampilkan galat.
-Community in the bottom bar,Komunitas di bilah bawah
-"Community leaves the tabs at the top of the feed and gets a button in the bottom bar, with TikTok's own icon for it. TikTok only lets it sit in the second spot, so it takes the place of Friends or Discover there.","Komunitas keluar dari tab di bagian atas feed dan mendapat tombol di bilah bawah, dengan ikon TikTok sendiri. TikTok hanya mengizinkannya di posisi kedua, jadi di sana Komunitas mengambil tempat Teman atau Temukan."
 Leave out of the Inbox badge,Jangan hitung di lencana Kotak Masuk
 Pick which notifications the Inbox badge and the bubble over it don't count. They still show in your Inbox. This applies the next time a count comes in.,Pilih notifikasi yang tidak dihitung oleh lencana Kotak Masuk dan gelembung di atasnya. Notifikasi itu tetap muncul di Kotak Masuk. Ini berlaku saat hitungan berikutnya masuk.
 System and other notices,Notifikasi sistem dan lainnya
@@ -3312,9 +3297,7 @@ Hide the quick comment bar,Sembunyikan bilah komentar cepat
 Hide Not interested,Sembunyikan Tidak tertarik
 "Removes Not interested from the share sheet, so a stray press can't change your For You feed.","Menghapus Tidak tertarik dari menu bagikan, agar ketukan tidak sengaja tidak mengubah feed Untuk Kamu."
 Light the glass rim,Terangi tepi kaca
-"Light the main feed's glass pill from the top left, so its rim shines on the curve facing the light and stays faint where it turns away, in place of the plain bright line along the top. Needs Liquid glass look and Android 13 and up.","Terangi pil kaca di feed utama dari kiri atas, sehingga tepinya berkilau di lengkungan yang menghadap cahaya dan tetap redup di bagian yang membelakanginya, menggantikan garis terang biasa di sisi atas. Perlu Tampilan kaca cair dan Android 13 ke atas."
 Glass bar motion,Gerakan bilah kaca
-"The main feed's glass pill swells a little when you press and hold anywhere on it, lighting up under your finger, and squishes while the feed scrolls, then springs back. Needs Liquid glass look and Android 13 and up.","Pil kaca di feed utama sedikit membesar saat kamu menekan lama di mana saja di atasnya, menyala di bawah jarimu, dan memipih saat feed digulir, lalu kembali seperti semula. Perlu Tampilan kaca cair dan Android 13 ke atas."
 See-through lock prompt,Petunjuk kunci tembus pandang
 "Draws the prompt to pull down and lock the hold speed like the floating bottom bar, a dark see-through pill, so the video shows behind it. It still turns white once letting go locks.","Menggambar petunjuk tarik ke bawah untuk mengunci kecepatan tahan seperti bilah bawah mengambang, pil gelap tembus pandang, sehingga video terlihat di belakangnya. Petunjuk tetap berubah putih saat melepas akan mengunci."
 Comment panel side,Sisi panel komentar
@@ -3324,8 +3307,6 @@ Left,Kiri
 Comment panel width,Lebar panel komentar
 "How much of the window's width the comments take while they're beside the video. Use 0 for TikTok's width, or %1$d to %2$d percent. Restart TikTok to apply this.","Seberapa banyak lebar jendela yang dipakai komentar saat berada di samping video. Gunakan 0 untuk lebar dari TikTok, atau %1$d sampai %2$d persen. Mulai ulang TikTok agar berlaku."
 TikTok's width,Lebar dari TikTok
-Search in the bottom bar,Pencarian di bilah bawah
-"Adds a Search tab after your last bottom tab. A tap opens TikTok's search, and Home, Friends, Inbox and Profile stay where they are. Search instead of Home replaces it while that's on.","Menambahkan tab Pencarian setelah tab bawah terakhir Anda. Ketukan membuka pencarian TikTok, dan Beranda, Teman, Kotak Masuk, serta Profil tetap di tempatnya. Cari sebagai pengganti Beranda menggantikannya selama itu aktif."
 Show likes on stories,Tampilkan suka di story
 "Show the like count under the like button on someone else's story, when TikTok sends it. Your own like adds to it.","Menampilkan jumlah suka di bawah tombol suka pada story orang lain, saat TikTok mengirimkan jumlahnya. Suka dari Anda juga ikut dihitung."
 Allow playlists,Izinkan playlist
@@ -3476,7 +3457,7 @@ The circles in the trays at the top of the Inbox and the Following feed. The nam
 Story ring color,Warna cincin Story
 The ring around a story you haven't watched yet. Rings around stories you've seen stay gray.,Cincin di sekitar Story yang belum kamu tonton. Cincin di sekitar Story yang sudah kamu lihat tetap abu-abu.
 Hide Thoughts in the Inbox,Sembunyikan Thoughts di Kotak Masuk
-"The Thoughts circles in the stories tray go, note bubbles and all. Hide Thoughts on profiles covers the bubble above a profile picture.","Lingkaran Thoughts di deret Story hilang beserta gelembung catatannya. Gelembung di atas foto profil disembunyikan oleh ""Sembunyikan Thoughts di profil""."
+"The Thoughts circles in the stories tray go, note bubbles and all. The note bubbles in the chat list go too, once you restart TikTok. Hide Thoughts on profiles covers the bubble above a profile picture.","Lingkaran Thoughts di deret Story hilang beserta gelembung catatannya. Gelembung catatan di daftar chat juga hilang setelah TikTok dimulai ulang. Gelembung di atas foto profil disembunyikan oleh ""Sembunyikan Thoughts di profil""."
 Count my likes and follows,Hitung suka dan ikuti saya
 "After each like or follow you send, a short note says how many you've sent in the last 24 hours. Unlikes and unfollows don't count. The count stays on this phone.","Setelah setiap suka atau ikuti yang kamu kirim, catatan singkat menunjukkan berapa banyak yang sudah kamu kirim dalam 24 jam terakhir. Batal suka dan berhenti mengikuti tidak dihitung. Hitungannya tetap di ponsel ini."
 Daily like limit,Batas suka harian
@@ -3580,10 +3561,7 @@ On,Hidup
 "Picture: %1$s, %2$s, then %3$s","Gambar: %1$s, %2$s, lalu %3$s"
 Show settings by category,Tampilkan pengaturan per kategori
 Show categories as rows,Tampilkan kategori sebagai baris
-Extra button in the bottom bar,Tombol tambahan di bilah bawah
-"One more button after your last bottom tab. A tap opens the TikTok page picked here, and your other tabs stay where they are.","Satu tombol lagi setelah tab bawah terakhir Anda. Ketuk untuk membuka halaman TikTok yang dipilih di sini, dan tab lainnya tetap di tempatnya."
 Watch history,Riwayat tontonan
-Settings and privacy,Pengaturan dan privasi
 History,Riwayat
 TikTok didn't open that page,TikTok tidak membuka halaman itu
 Vehicle motion cues,Isyarat gerakan kendaraan
@@ -3772,7 +3750,7 @@ Long-press actions in view,Tindakan yang terlihat saat ditekan lama
 Share actions in view,Tindakan berbagi yang terlihat
 Choose how many actions to show at first. Zero keeps TikTok's layout. Full height takes priority.,Pilih jumlah tindakan yang terlihat di awal. Nol mempertahankan tata letak TikTok. Tinggi penuh diutamakan.
 Separate download buttons,Tombol unduh terpisah
-Replace Download in Share with two choices for this video. Your usual watermark setting stays the same.,Ganti Unduh di menu Bagikan dengan dua pilihan untuk video ini. Setelan tanda air tidak berubah.
+"Replace Download in Share with two choices, with and without the watermark, for videos and photo posts. Your usual watermark setting stays the same.","Ganti Unduh di menu Bagikan dengan dua pilihan, dengan dan tanpa tanda air, untuk video dan postingan foto. Setelan tanda air tidak berubah."
 Download with watermark,Unduh dengan tanda air
 Download without watermark,Unduh tanpa tanda air
 Create a streak card,Buat kartu rentetan
@@ -3837,7 +3815,7 @@ Following tab,Tab Mengikuti
 Hide the floating Inbox count,Sembunyikan penghitung mengambang di Kotak Masuk
 Hide the bubble above Inbox and keep the count on the tab.,Sembunyikan gelembung di atas Kotak Masuk dan pertahankan angka di tabnya.
 Show full Activity text,Tampilkan teks lengkap di Aktivitas
-Read long notifications in Activity without opening them.,Baca notifikasi panjang di Aktivitas tanpa membukanya.
+Read long notifications in Activity without opening them. The notification rows in the Inbox list get a second line.,Baca notifikasi panjang di Aktivitas tanpa membukanya. Baris notifikasi di daftar Kotak Masuk mendapat baris teks kedua.
 Delay video covers,Tunda tampilan sampul video
 Stop cover images from flashing as you swipe. They still appear if a video takes a while to load.,Cegah sampul berkedip saat menggeser. Sampul tetap muncul jika video lama dimuat.
 Saved collections,Koleksi tersimpan
@@ -3852,7 +3830,7 @@ Separate names with | to show them first in both lists. Other collections keep t
 Hide Create new collection,Sembunyikan Buat koleksi baru
 Remove the create button from the full list and from Collections on your profile.,Hapus tombol buat dari daftar lengkap dan dari Koleksi di profil Anda.
 Glass feed tabs,Tab beranda kaca
-"Show glass behind Following, For You and the other tabs at the top of the feed.","Tampilkan efek kaca di belakang Mengikuti, Untuk Anda dan tab lain di bagian atas beranda."
+"Show glass behind Following, For You and the other tabs at the top of the feed, and round glass behind LIVE and Search.","Tampilkan kaca di belakang Mengikuti, Untuk Anda, dan tab lain di bagian atas feed, serta kaca bulat di belakang LIVE dan Cari."
 Choose streak friends,Pilih teman untuk streak
 Saved sticker,Stiker tersimpan
 Choose a saved sticker for your streaks.,Pilih stiker tersimpan untuk streak kamu.
@@ -3869,7 +3847,7 @@ No one to unfollow in the scanned list.,Tidak ada akun di daftar yang diperiksa 
 Show inactive or restricted accounts (%1$d),Tampilkan akun tidak aktif atau dibatasi (%1$d)
 Inactive or restricted (%1$s),Tidak aktif atau dibatasi (%1$s)
 Allow hardware decoding at startup,Izinkan dekode perangkat keras saat aplikasi dibuka
-Lets TikTok use your phone's video decoder from the first video. It can still switch to software when needed.,TikTok bisa menggunakan dekoder video ponselmu sejak video pertama dan beralih ke perangkat lunak jika perlu.
+"Lets TikTok use your phone's video decoder from the first video, even where its server picks software. It can still switch to software when needed.","TikTok bisa menggunakan dekoder video ponselmu sejak video pertama, meski servernya memilih perangkat lunak, dan beralih ke perangkat lunak jika perlu."
 Decode videos at low priority,Dekode video dengan prioritas rendah
 "Opens your phone's video decoder without real-time priority. Try it if videos keep freezing for a moment on a phone with a new Snapdragon chip. If playback gets worse, turn it off.","Membuka dekoder video ponselmu tanpa prioritas waktu nyata. Coba ini jika video sering membeku sesaat di ponsel dengan chip Snapdragon baru. Jika pemutaran memburuk, matikan."
 Disable QUIC,Nonaktifkan QUIC
@@ -4118,8 +4096,6 @@ Collapse the bottom bar,Ciutkan bilah bawah
 "Tap a small arrow beside Profile to slide the bottom bar away, on the feed and on every other tab. What's on the page moves down into the bar's place. The arrow brings the bar back.","Ketuk panah kecil di samping Profil untuk menggeser bilah bawah hingga hilang, di feed dan di setiap tab lain. Isi halaman turun ke tempat bilah. Panah itu mengembalikan bilah."
 Hide the bottom bar,Sembunyikan bilah bawah
 Show the bottom bar,Tampilkan bilah bawah
-Shop in the bottom bar,Toko di bilah bawah
-"Shop takes the second spot in the bottom bar, in place of Friends, Discover or Community. What it shows is up to TikTok Shop, so it can be empty in a country that doesn't have it.","Toko menempati posisi kedua di bilah bawah, menggantikan Teman, Temukan, atau Komunitas. Isinya ditentukan TikTok Shop, jadi bisa kosong di negara yang tidak memilikinya."
 "Hide film, show and game tags","Sembunyikan tag film, serial, dan game"
 "Hide the tags above a video's description that name the film, series, anime, book, podcast or game it's about. Location labels and effect tags have their own switches.","Sembunyikan tag di atas deskripsi video yang menyebut film, serial, anime, buku, podcast, atau game yang dibahasnya. Label lokasi dan tag efek punya tombolnya sendiri."
 transparent navigation bar transparent bottom bar translucent bar,bilah navigasi transparan bilah bawah transparan bilah tembus pandang
@@ -4143,17 +4119,25 @@ Search this image,Cari gambar ini
 Image search is off for this post,Pencarian gambar nonaktif di postingan ini
 Hide the + on my profile photo,Sembunyikan + di foto profil saya
 Take the small blue plus button off your picture on your own profile.,Hilangkan tombol plus biru kecil dari fotomu di profilmu sendiri.
+Use default photo,Gunakan foto bawaan
+Default photo in Change photo,Foto bawaan di Ubah foto
+"Add Use default photo to Change photo in Edit profile. It uploads TikTok's plain gray picture as your photo, the same way Upload photo does.","Menambahkan Gunakan foto bawaan ke Ubah foto di Edit profil. Ini mengunggah gambar abu-abu polos TikTok sebagai fotomu, sama seperti Unggah foto."
+Save the default photo,Simpan foto bawaan
+"Save TikTok's plain gray profile picture to Pictures/Hushfeed. Pick it with Change photo, then Upload photo, to put it back as your photo.","Simpan gambar profil abu-abu polos TikTok ke Pictures/Hushfeed. Pilih lewat Ubah foto, lalu Unggah foto, untuk menjadikannya fotomu lagi."
+Saved to Pictures/Hushfeed,Disimpan ke Pictures/Hushfeed
+Couldn't save the default photo. Try again.,Foto tidak dapat disimpan. Coba lagi.
+Couldn't open the default photo. Try again.,Foto tidak dapat dibuka. Coba lagi.
 Keep your LIVE going in a small window,Biarkan LIVE kamu tetap berjalan di jendela kecil
 "Before you go LIVE, turn on the small window in TikTok's LIVE settings and let TikTok show over other apps. Your camera LIVE then keeps going in a small window while you use another app. It doesn't work with guests, a co-host or Shop LIVEs.","Sebelum mulai LIVE, aktifkan jendela kecil di pengaturan LIVE TikTok dan izinkan TikTok tampil di atas aplikasi lain. LIVE kamera kamu lalu tetap berjalan di jendela kecil saat kamu memakai aplikasi lain. Ini tidak berlaku dengan tamu, co-host, atau LIVE Shop."
 Mark with a bin instead,Tandai dengan tempat sampah saja
-"A kept message ends with a small bin instead of the word (unsent), so it takes less room.","Pesan yang disimpan diakhiri tempat sampah kecil, bukan kata (ditarik), jadi lebih hemat tempat."
+"A small red bin sits under a kept message instead, photos and stickers included, and its text stays as it was sent.","Sebagai gantinya, tempat sampah merah kecil muncul di bawah pesan yang disimpan, termasuk foto dan stiker, dan teksnya tetap seperti saat dikirim."
 My profile photo on this phone,Foto profil saya di ponsel ini
 "Pick a picture to show as your profile photo, only on this phone. It's never uploaded, so everyone else still sees your real one.","Pilih gambar untuk ditampilkan sebagai foto profilmu, hanya di ponsel ini. Gambar ini tidak pernah diunggah, jadi orang lain tetap melihat foto aslimu."
 Remove my photo on this phone,Hapus foto saya di ponsel ini
 Your real profile photo shows again on this phone.,Foto profil aslimu tampil lagi di ponsel ini.
 Your real photo is back,Foto aslimu kembali
 Keep a notification log,Simpan log notifikasi
-"Keeps the time, title and text of each notification TikTok shows, on this phone only. A like or follow request that's taken back stays in the log after TikTok removes its notification. Uploads, LIVEs and other ongoing ones are left out.","Menyimpan waktu, judul, dan teks setiap notifikasi yang ditampilkan TikTok, hanya di ponsel ini. Suka atau permintaan mengikuti yang ditarik tetap ada di log setelah TikTok menghapus notifikasinya. Unggahan, LIVE, dan notifikasi berjalan lainnya tidak disimpan."
+"Keeps what TikTok tells you about on this phone only, with its time: notifications, the alerts that slide in while TikTok is open, and what your Activity list shows. A like or follow request that's taken back stays in the log, unless it was taken back before this phone heard of it.","Menyimpan hal yang diberitahukan TikTok beserta waktunya, hanya di ponsel ini: notifikasi, peringatan yang muncul saat TikTok terbuka, dan isi daftar Aktivitas. Suka atau permintaan mengikuti yang ditarik tetap ada di log, kecuali ditarik sebelum ponsel ini mengetahuinya."
 Show the notification log,Tampilkan log notifikasi
 "Lists the notifications kept, newest first.","Menampilkan notifikasi yang disimpan, terbaru lebih dulu."
 The notification log is empty,Log notifikasi kosong
@@ -4216,7 +4200,6 @@ Videos under the bar,Video di bawah bilah
 All go under,Semua masuk ke bawah
 Only ones that fill the screen,Hanya yang memenuhi layar
 None go under,Tidak ada yang masuk ke bawah
-"Which videos run on under the see-through bar on the main feed. Only ones that fill the screen keeps a shorter video between the status bar and the tabs, the way TikTok shows it on an iPhone. None go under leaves every video where a solid bar has it, and only the bar turns see-through. Needs See-through bottom bar.","Video mana di feed utama yang berlanjut ke bawah bilah transparan. ""Hanya yang memenuhi layar"" menjaga video yang lebih pendek tetap di antara bilah status dan tab, seperti yang ditampilkan TikTok di iPhone. ""Tidak ada yang masuk ke bawah"" membiarkan setiap video di tempatnya seperti dengan bilah biasa, dan hanya bilahnya yang jadi transparan. Perlu Bilah bawah transparan."
 "Hide the Promote banner, bubble and button on videos you posted, the Promote prompt TikTok shows right after you post, and Increase views in their share sheet.","Sembunyikan banner, gelembung, dan tombol Promote di video yang kamu posting, ajakan Promote yang ditampilkan TikTok tepat setelah kamu memposting, serta tombol Promote di menu bagikannya."
 Live Photo stories save as,Simpan story foto live sebagai
 Still only,Hanya gambar diam
@@ -4250,6 +4233,7 @@ Move video buttons,Pindahkan tombol video
 Right of the video,Di kanan video
 Left of the video,Di kiri video
 Below the video,Di bawah video
+Hidden,Disembunyikan
 Where the video buttons sit on the main feed.,Letak tombol video di beranda utama.
 "This phone couldn't lock the password away, so it wasn't saved. Try again.","Ponsel ini tidak bisa mengunci kata sandi dengan aman, jadi kata sandi tidak disimpan. Coba lagi."
 1 like in the last hour. Slow down.,1 suka dalam satu jam terakhir. Pelan-pelan.
@@ -4279,4 +4263,224 @@ Play the next video in the background,Putar video berikutnya di latar belakang
 Send them once I reply,Kirim setelah saya membalas
 "A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.","Chat tetap belum dibaca bagi orang lain sampai kamu mengirim pesan di dalamnya. Selama lima menit setelah setiap pesan yang kamu kirim di sana, mereka melihat kapan kamu membaca chat itu."
 Watch LIVEs signed out,Tonton LIVE tanpa masuk
-"While you're signed out, a LIVE you tap opens on tiktok.com in your browser instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.","Saat kamu belum masuk, LIVE yang kamu ketuk terbuka di tiktok.com pada browser-mu, bukan di layar masuk TikTok. Saat sudah masuk, LIVE terbuka seperti biasa."
+"While you're signed out, a LIVE you tap plays on tiktok.com's page inside TikTok instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.","Saat kamu belum masuk, LIVE yang kamu ketuk diputar di halaman tiktok.com di dalam TikTok, bukan di layar masuk TikTok. Saat sudah masuk, LIVE terbuka seperti biasa."
+Translation service,Layanan terjemahan
+"TikTok's own translator is the default. With another service picked, the text of each comment you translate goes to that service with your key, and nothing else does.","Penerjemah TikTok sendiri adalah bawaannya. Jika layanan lain dipilih, teks setiap komentar yang kamu terjemahkan dikirim ke layanan itu bersama kuncimu, dan tidak ada yang lain."
+TikTok,TikTok
+DeepL,DeepL
+Google Cloud Translation,Google Cloud Translation
+OpenAI-compatible,Kompatibel OpenAI
+API key,Kunci API
+"Your key for the service picked above. It isn't shown, logged or put in a backup.","Kuncimu untuk layanan yang dipilih di atas. Tidak ditampilkan, dicatat, atau dimasukkan ke cadangan."
+Base URL,URL dasar
+"Where your OpenAI-compatible service answers, up to /v1. Use https, or plain http only for this phone or your home network.","Tempat layanan kompatibel OpenAI milikmu menjawab, sampai /v1. Gunakan https, atau http biasa hanya untuk ponsel ini atau jaringan rumahmu."
+Model,Model
+"The model name your service expects, like gpt-4o-mini.","Nama model yang diharapkan layananmu, seperti gpt-4o-mini."
+Use an https address. Plain http works only for this phone or your home network.,Gunakan alamat https. Http biasa hanya berfungsi untuk ponsel ini atau jaringan rumahmu.
+Pick a service other than TikTok in %1$s first.,Pilih dulu layanan selain TikTok di %1$s.
+Pick %1$s in %2$s first.,Pilih dulu %1$s di %2$s.
+No API key set. Using TikTok.,Kunci API belum diatur. Memakai TikTok.
+Check the base URL and model. Using TikTok.,Periksa URL dasar dan model. Memakai TikTok.
+Translator error %1$s. Using TikTok.,Galat penerjemah %1$s. Memakai TikTok.
+Unreadable translation. Using TikTok.,Terjemahan tak terbaca. Memakai TikTok.
+Translator didn't answer. Using TikTok.,Penerjemah tidak menjawab. Memakai TikTok.
+Behavior,Perilaku
+"Feed tabs you turned off stay in the Home menu, with no name above the feed. Swiping between the feeds reaches them too. Restart TikTok to apply this.","Tab feed yang Anda matikan tetap ada di menu Beranda, tanpa nama di atas feed. Menggeser antar feed juga sampai ke tab itu. Mulai ulang TikTok agar berlaku."
+Modify bottom bar,Ubah bilah bawah
+Pick the buttons on TikTok's bottom bar and put them in your order.,Pilih tombol di bilah bawah TikTok dan susun sesuai urutanmu.
+On the bar: %1$s,Di bilah: %1$s
+Hold a button and drag it onto the bar. Drag it back up to take it off.,Tahan tombol lalu seret ke bilah. Seret kembali ke atas untuk melepasnya.
+Your bottom bar,Bilah bawahmu
+"TikTok has one spot for Friends, Discover, Community and Shop. This takes the place of %1$s.","TikTok punya satu tempat untuk Teman, Temukan, Komunitas, dan Toko. Ini menggantikan %1$s."
+"Shows on Home and Friends, where the videos are.","Muncul di Beranda dan Teman, tempat video berada."
+Community,Komunitas
+Favorite video,Favoritkan video
+Add to the bar,Tambahkan ke bilah
+Take off the bar,Lepas dari bilah
+Saving isn't available for this video,Video ini tidak bisa disimpan
+Sharing isn't available for this video,Video ini tidak bisa dibagikan
+Rename,Ganti nama
+Rename %1$s,Ganti nama %1$s
+Tap a button to change its name.,Ketuk tombol untuk mengganti namanya.
+TikTok shows no name under this button.,TikTok tidak menampilkan nama di bawah tombol ini.
+Keep Profile or Settings on the bar. They lead back to these settings.,Biarkan Profil atau Setelan di bilah. Dari situ kamu bisa kembali ke setelan ini.
+Home has to stay on the bar. You can still move it.,Beranda harus tetap di bilah. Kamu masih bisa memindahkannya.
+"On the main feed, a raised bubble of glass sits behind the tab you're on and slides to the next tab you pick.","Di feed utama, gelembung kaca yang menonjol ada di belakang tab yang sedang kamu buka dan bergeser ke tab berikutnya yang kamu pilih."
+"On the main feed, slide a finger along the tabs and the lens follows it. Let go and that tab opens. Taps and long presses work as before.","Di feed utama, geser jari di sepanjang tab dan lensanya ikut. Lepas jari dan tab itu terbuka. Ketuk dan tekan lama tetap seperti biasa."
+"On the main feed, hold a finger on the tabs and the glass lens slides under it and swells, the tab beneath it grows, and they wobble back when you let go. On Android 13 and up the tabs bend at the lens's edge and split into color, and with Blur the video behind the bar so does the video.","Di feed utama, tahan jari di tab dan lensa kacanya bergeser ke bawah jari lalu membesar, tab di bawahnya ikut membesar, lalu semuanya bergoyang kembali saat dilepas. Di Android 13 ke atas, tab melengkung di tepi lensa dan terpecah jadi warna, dan dengan Buramkan video di belakang bilah videonya juga."
+"On the main feed, a light tick each time the glass lens passes a tab, as it slides after a tap or under your finger.","Di feed utama, getaran ringan setiap kali lensa kaca melewati sebuah tab, saat bergeser setelah ketukan atau di bawah jarimu."
+"Blur the part of the video that sits behind the glass pill on the main feed, so it looks like frosted glass.","Buramkan bagian video di feed utama yang ada di belakang pil kaca, sehingga terlihat seperti kaca buram."
+"If the feed's video blinks as you swipe, this draws it inside TikTok instead of on a layer of its own. It can use a little more battery.","Jika video berkedip saat Anda menggeser dengan Bilah bawah transparan aktif, ini menggambar video di dalam TikTok, bukan di lapisan tersendiri. Bisa memakai sedikit lebih banyak baterai."
+"Lets Profile, Inbox, Home's Community grid and other pages that stop above the tabs run on under the see-through bar, so they show through it in place of the black or white band. Their last row still scrolls up clear of the tabs.","Membiarkan Profil, Kotak Masuk, kisi Komunitas di Beranda, dan halaman lain yang berhenti di atas tab berlanjut ke bawah bilah transparan, sehingga terlihat melaluinya alih-alih pita hitam atau putih. Baris terakhirnya tetap bisa digulir sampai di atas tab."
+"The glass pill's edges bend the blurred feed video behind them, like the rim of real glass, and its colors come through a little richer.","Tepi pil kaca melengkungkan video buram di belakangnya, seperti tepi kaca sungguhan, dan warnanya tampil sedikit lebih kaya."
+"Light the main feed's glass pill from the top left, so its rim shines on the curve facing the light and stays faint where it turns away, in place of the plain bright line along the top.","Terangi pil kaca di feed utama dari kiri atas, sehingga tepinya berkilau di lengkungan yang menghadap cahaya dan tetap redup di bagian yang membelakanginya, menggantikan garis terang biasa di sisi atas."
+"The main feed's glass pill swells a little when you press and hold anywhere on it, lighting up under your finger, and squishes while the feed scrolls, then springs back.","Pil kaca di feed utama sedikit membesar saat kamu menekan lama di mana saja di atasnya, menyala di bawah jarimu, dan memipih saat feed digulir, lalu kembali seperti semula."
+"Which videos run on under the see-through bar on the main feed. Only ones that fill the screen keeps a shorter video between the status bar and the tabs, the way TikTok shows it on an iPhone. None go under leaves every video where a solid bar has it, and only the bar turns see-through.","Video mana di feed utama yang berlanjut ke bawah bilah transparan. ""Hanya yang memenuhi layar"" menjaga video yang lebih pendek tetap di antara bilah status dan tab, seperti yang ditampilkan TikTok di iPhone. ""Tidak ada yang masuk ke bawah"" membiarkan setiap video di tempatnya seperti dengan bilah biasa, dan hanya bilahnya yang jadi transparan."
+Bottom bar appearance,Tampilan bilah bawah
+Pick how TikTok's bottom bar looks and see it change as you go.,Pilih tampilan bilah bawah TikTok dan lihat perubahannya langsung.
+Bar style,Gaya bilah
+"TikTok default is TikTok's own solid bar. See-through lets the video run on under the tabs. Floating puts them on a dark pill over the video, and Glass turns that pill into frosted glass.","Bawaan TikTok adalah bilah padat milik TikTok sendiri. Tembus pandang membiarkan video berlanjut di bawah tab. Mengambang menaruh tab di kapsul gelap di atas video, dan Kaca mengubah kapsul itu menjadi kaca buram."
+See-through,Tembus pandang
+Floating,Mengambang
+Glass,Kaca
+Size and names,Ukuran dan nama
+Highlight,Sorotan
+Behind the bar,Di balik bilah
+Export your account lists,Ekspor daftar akunmu
+"Saves your reposts, likes, Favorites, comments, following and blocked accounts as CSV files in Download/Hushfeed, one per list. Nothing is removed.","Menyimpan postingan ulang, suka, Favorit, komentar, akun yang kamu ikuti, dan akun yang diblokir sebagai file CSV di Download/Hushfeed, satu file per daftar. Tidak ada yang dihapus."
+Pick the lists to export,Pilih daftar yang akan diekspor
+Export (%1$d),Ekspor (%1$d)
+Exporting: %1$s (%2$s),Mengekspor: %1$s (%2$s)
+Saved to %1$s,Disimpan di %1$s
+%1$s couldn't be read. Try again in a moment.,Tidak bisa membaca daftar %1$s. Coba lagi sebentar lagi.
+Only the first %1$s rows are in the file.,Hanya %1$s baris pertama yang ada di file.
+Import creators to hide,Impor kreator untuk disembunyikan
+"Adds the accounts in a file to Creators hidden on this phone: a following or blocked list AWTMODS saved, a text file with one @username or profile link per line, or your TikTok data export in JSON format, whose block list is read. Nothing is sent to TikTok.","Menambahkan akun dalam file ke Kreator yang disembunyikan di ponsel ini: daftar yang diikuti atau diblokir yang disimpan AWTMODS, file teks berisi satu @username atau tautan profil per baris, atau ekspor data TikTok-mu dalam format JSON, yang daftar blokirnya dibaca. Tidak ada yang dikirim ke TikTok."
+No accounts found in that file. Choose another one.,Tidak ada akun di file itu. Pilih file lain.
+Creators added: %1$d. Already hidden: %2$d.,Kreator ditambahkan: %1$d. Sudah disembunyikan: %2$d.
+"The list is full, so %1$d weren't added.","Daftarnya penuh, jadi %1$d tidak ditambahkan."
+Reading the file,Membaca file
+Separate settings for @%1$s,Pengaturan terpisah untuk @%1$s
+Separate settings for this account,Pengaturan terpisah untuk akun ini
+"Keeps a copy of AWTMODS's settings just for this account, starting from what's set now. Other accounts keep the shared settings.","Menyimpan salinan pengaturan AWTMODS khusus untuk akun ini, dimulai dari yang diatur sekarang. Akun lain tetap memakai pengaturan bersama."
+Sign in to TikTok to give an account its own settings.,Masuk ke TikTok untuk memberi akun pengaturannya sendiri.
+Couldn't save this account's settings. Try again.,Tidak bisa menyimpan pengaturan akun ini. Coba lagi.
+Restart to use @%1$s's settings,Mulai ulang untuk memakai pengaturan @%1$s
+Restart to use this account's settings,Mulai ulang untuk memakai pengaturan akun ini
+Restart to use the shared settings,Mulai ulang untuk memakai pengaturan bersama
+"Sorts the videos a profile grid has loaded, with pinned videos first. Videos that load as you scroll are sorted in with the rest.","Mengurutkan video yang sudah dimuat di kisi profil, dan video yang disematkan tetap di depan. Video yang dimuat saat Anda menggulir ikut diurutkan bersama yang lain."
+"audio delay, audio drift, out of sync, lip sync","suara tertunda, suara bergeser, tidak sinkron, sinkron bibir"
+Start every launch muted,Selalu mulai tanpa suara
+"Each time TikTok starts, the feed starts muted, even if you turned the sound on last time.","Setiap kali TikTok dibuka, feed dimulai tanpa suara, meskipun terakhir kali Anda menyalakan suara."
+Taken back at %1$s,Ditarik pada %1$s
+Heart for the likes count,Hati untuk jumlah suka
+"On a profile, a heart goes with the likes count instead of the word Likes.","Di profil, jumlah suka disertai hati, bukan kata Suka."
+Keep a video zoomed,Pertahankan video tetap diperbesar
+"Pinch a video bigger and it stays that way when you let go, until you pinch it back or move to another one. Restart TikTok to apply this.","Cubit video agar lebih besar dan ukurannya tetap begitu saat dilepas, sampai Anda mencubitnya kembali atau pindah ke video lain. Mulai ulang TikTok untuk menerapkannya."
+Hide age-restricted LIVEs,Sembunyikan LIVE dengan batasan usia
+Skip LIVEs TikTok marks as only for adults. One without the mark stays in the feed.,Lewati LIVE yang ditandai TikTok hanya untuk orang dewasa. LIVE tanpa tanda itu tetap ada di feed.
+Hide the PineDrama button,Sembunyikan tombol PineDrama
+"In a mini drama's episode list, TikTok's own Add to Favorites comes back in place of the button that opens the PineDrama app.","Di daftar episode drama mini, tombol Tambahkan ke Favorit milik TikTok kembali menggantikan tombol yang membuka aplikasi PineDrama."
+Hold Like to repost,Tahan Suka untuk memposting ulang
+"Press and hold Like and TikTok reposts the video without asking, as it does for some accounts. Let go early to stop it. Accounts with a Repost button in the right column keep using that.","Tekan dan tahan Suka, lalu TikTok memposting ulang video tanpa bertanya, seperti di sebagian akun. Lepaskan lebih awal untuk membatalkannya. Akun dengan tombol Posting ulang di kolom kanan tetap memakai tombol itu."
+Move them on opened videos too,Pindahkan juga pada video yang dibuka
+"A video you open from a profile, your favorites or a message has its buttons in the same place as on the feed.","Video yang kamu buka dari profil, favorit, atau pesan punya tombol di tempat yang sama seperti di feed."
+Hide the publish date,Sembunyikan tanggal unggah
+"No date by the creator's name anywhere, also on videos opened from a profile or search. Wins over Always show publish date.","Tidak ada tanggal di samping nama kreator di mana pun, termasuk pada video yang dibuka dari profil atau pencarian. Lebih diutamakan daripada Selalu tampilkan tanggal unggah."
+"Photo or Live Photo, effects and templates like CapCut, and See translation, even when they're hidden on the feed.","Foto atau Live Photo, efek dan templat seperti CapCut, serta Lihat terjemahan, meski disembunyikan di feed."
+Live Photo,Live Photo
+See translation,Lihat terjemahan
+Caption labels above comments,Label keterangan di atas komentar
+Compact Share sheet,Menu bagikan ringkas
+"Hides the bar above the rows, with the title, the search and the close button. Use Back or swipe down to close Share.","Menyembunyikan bilah di atas baris, berisi judul, pencarian, dan tombol tutup. Pakai Kembali atau geser ke bawah untuk menutup Bagikan."
+Show the suggested search on paused videos,Tampilkan pencarian yang disarankan di video yang dijeda
+Put the words TikTok suggests searching for under the play icon while a video is paused. Tap them to search. They show even with the search bar below videos hidden.,Menaruh kata yang disarankan TikTok untuk dicari di bawah ikon putar saat video dijeda. Ketuk untuk mencari. Kata itu tetap muncul meski bilah pencarian di bawah video disembunyikan.
+Clear display for stories,Tampilan bersih untuk story
+"Watch stories without the progress bars, name, Close button and bottom row, one after another. Tapping still moves on, and Back leaves the story.","Tonton story satu per satu tanpa bilah progres, nama, tombol Tutup, dan baris bawah. Ketukan tetap berpindah ke berikutnya, dan Kembali keluar dari story."
+Hide the reply box on stories,Sembunyikan kotak balasan di story
+Hide the message box under a story. The like and share buttons beside it stay.,Menyembunyikan kotak pesan di bawah story. Tombol suka dan bagikan di sampingnya tetap ada.
+Message every chat with a streak,Kirim pesan ke setiap chat dengan rentetan
+"Adds every friend you have a streak with, so you don't have to pick them. It checks who that is once a day, right before the first message goes out.","Menambahkan setiap teman yang punya rentetan denganmu, jadi kamu tidak perlu memilihnya. Daftarnya diperiksa sekali sehari, tepat sebelum pesan pertama dikirim."
+Chats with a streak at the last look: %1$d.,Chat dengan rentetan pada pemeriksaan terakhir: %1$d.
+No chat has a streak right now. It looks again at %1$s.,Belum ada chat dengan rentetan saat ini. Akan diperiksa lagi pukul %1$s.
+Hide the time lines between messages,Sembunyikan baris waktu di antara pesan
+Takes out the dates and times TikTok writes in the middle of a chat. Open the chat again to see it. Show message times still puts a time under each message.,Menghapus tanggal dan jam yang ditulis TikTok di tengah chat. Buka lagi chatnya untuk melihat hasilnya. Tampilkan waktu pesan tetap menaruh waktu di bawah setiap pesan.
+Hide the forward button beside messages,Sembunyikan tombol teruskan di samping pesan
+"Hides the small arrow next to photos, videos and other messages. Hold a message to forward it.","Menghilangkan panah kecil di samping foto, video, dan pesan lain. Tahan pesan untuk meneruskannya."
+Visit profile,Kunjungi profil
+Visit profile in the story ring menu,Kunjungi profil di menu lingkaran Story
+"Hold a story circle at the top of the Inbox and the menu with Mute starts with Visit profile, which opens that account's profile.","Tahan lingkaran Story di bagian atas Kotak Masuk, dan menu bisukan diawali dengan Kunjungi profil yang membuka profil akun itu."
+Glass title bar and message box,Bilah judul dan kotak pesan kaca
+"Your messages and the wallpaper show through the bar at the top of a chat and the box you type in, blurred on Android 12 and up. Glass opacity on the Feed screen page sets how much. Open the chat again to see it.","Pesan dan wallpaper terlihat menembus bilah di atas chat dan kotak tempat Anda mengetik, buram di Android 12 ke atas. Kepekatan kaca di halaman Layar feed mengatur seberapa jelas. Buka lagi chatnya untuk melihat hasilnya."
+Favorites or Save,Favorit atau Simpan
+Favorites in place of Save,Favorit sebagai ganti Simpan
+"TikTok Lite gives some accounts a Save button in the right column, for watching offline, where others have Favorites. With this on you get Favorites there, and Save moves to the share menu. Restart TikTok to see the change.","TikTok Lite memberi sebagian akun tombol Simpan di kolom kanan untuk menonton offline, sedangkan akun lain punya Favorit di sana. Jika aktif, Favorit muncul di situ dan Simpan pindah ke menu bagikan. Mulai ulang TikTok untuk melihat perubahannya."
+"Hide the Add comment bar under videos you open from a profile, its reposts or a chat. The video keeps its size, so the strip under it stays empty. The comment button on the right still opens comments.","Sembunyikan bilah untuk menulis komentar di bawah video yang kamu buka dari profil, repost-nya, atau obrolan. Ukuran video tetap sama, jadi strip di bawahnya tetap kosong. Tombol komentar di kanan tetap membuka komentar."
+Search in place of Explore,Pencarian sebagai ganti Jelajahi
+"The Explore tab in the bottom bar turns into Search, and a tap opens the same page as the magnifier at the top.","Tab Jelajahi di bilah bawah berubah menjadi Pencarian, dan ketukan membuka halaman yang sama dengan kaca pembesar di atas."
+No dimming behind glass,Tanpa peredupan di belakang kaca
+"Keep the screen behind a glass sheet, menu or dialog as bright as it was. The blur stays. Needs Glass sheets and menus.","Layar di belakang panel, menu, atau dialog kaca tetap seterang semula. Efek blur tetap ada. Perlu Panel dan menu kaca."
+Smoother glass blur,Blur kaca lebih halus
+"Draw the blur in glass bars, buttons and sheets finer, with the colors behind the glass a little stronger. Needs Android 12 or newer and uses a bit more power.","Menggambar blur di bilah, tombol, dan panel kaca lebih halus, dengan warna di belakang kaca sedikit lebih kuat. Perlu Android 12 atau lebih baru dan sedikit lebih boros daya."
+Glass progress bar,Bilah progres kaca
+Run the progress bar through a round strip of glass. Android 12 and up blurs the video behind it.,Bilah progres melewati strip kaca bulat. Android 12 ke atas memburamkan video di belakangnya.
+Community in the top tabs,Komunitas di tab atas
+Shop in the top tabs,Toko di tab atas
+STEM in the top tabs,STEM di tab atas
+Drama and Series in the top tabs,Drama dan Serial di tab atas
+Nearby in the top tabs,Terdekat di tab atas
+"Adds this tab above the feed. If it's in your bottom bar, it stays there.","Menambahkan tab ini di atas feed. Jika ada di bilah bawah Anda, tab ini tetap di sana."
+Adds this tab above the feed. What it shows depends on your region.,Menambahkan tab ini di atas feed. Isinya tergantung wilayah Anda.
+Preview gifts,Pratinjau hadiah
+Sending a gift in a LIVE plays it on your phone only. Nothing is sent and no coins are spent. Turn it off to send gifts for real.,Hadiah yang kamu kirim di LIVE hanya diputar di ponselmu. Tidak ada yang terkirim dan tidak ada koin yang terpakai. Matikan untuk benar-benar mengirim hadiah.
+Preview only. Nothing was sent.,Hanya pratinjau. Tidak ada yang terkirim.
+This gift can't be previewed. Nothing was sent.,Hadiah ini tidak bisa dipratinjau. Tidak ada yang terkirim.
+Hide your coin balance,Sembunyikan saldo koinmu
+Shows dots instead of your coin count when you open the gifts in a LIVE.,Menampilkan titik sebagai ganti jumlah koinmu saat kamu membuka hadiah di LIVE.
+Coin balance hidden,Saldo koin disembunyikan
+These dots are Vehicle motion cues,Titik-titik ini adalah Isyarat gerakan kendaraan
+Repeat a section,Ulangi satu bagian
+Repeat a section from the hold menu,Ulangi satu bagian dari menu tahan
+Press and hold a video to pick a start and an end. The video loops between them until you scroll away.,Tahan video untuk memilih awal dan akhir. Video berulang di antara keduanya sampai kamu menggulir ke video lain.
+Section start,Awal bagian
+Section end,Akhir bagian
+Start earlier,Mulai lebih awal
+Start later,Mulai lebih lambat
+End earlier,Akhiri lebih awal
+End later,Akhiri lebih lambat
+Repeat,Ulangi
+Stop repeating,Berhenti mengulang
+Repeating %1$s to %2$s,Mengulang %1$s sampai %2$s
+That video isn't playing anymore,Video itu sudah tidak diputar
+Only lock the Inbox,Hanya kunci Kotak Masuk
+"The feed opens without asking. The Inbox, chats, notification pages and AWTMODS settings ask for the unlock, and again once you've been away from them for the time above. Calls still ring and can be answered.","Feed terbuka tanpa bertanya. Kotak Masuk, obrolan, halaman notifikasi, dan Pengaturan AWTMODS meminta buka kunci, lalu meminta lagi setelah kamu meninggalkannya selama waktu di atas. Panggilan tetap berdering dan bisa dijawab."
+Your Inbox is locked,Kotak Masuk terkunci
+AWTMODS settings are locked,Pengaturan AWTMODS terkunci
+Not now,Jangan sekarang
+That file made App lock cover only the Inbox,File itu membuat Kunci aplikasi hanya melindungi Kotak Masuk
+Open every reply at once,Buka semua balasan sekaligus
+"Press and hold a comment with replies, then tap Show all replies. The rest of the thread opens page by page, up to 2,000 loaded comments.","Tekan lama komentar yang punya balasan, lalu ketuk Tampilkan semua balasan. Sisanya terbuka halaman demi halaman, hingga 2.000 komentar dimuat."
+Show all replies,Tampilkan semua balasan
+Stop opening replies,Berhenti membuka balasan
+All replies are open,Semua balasan sudah terbuka
+TikTok didn't send the rest of the replies,TikTok tidak mengirim sisa balasannya
+Stopped at %1$s loaded comments,Berhenti di %1$s komentar yang dimuat
+Turn them off in AWTMODS settings > App,Matikan di pengaturan AWTMODS > Aplikasi
+Recently hidden posts,Postingan yang baru disembunyikan
+Posts your feed filters hide show up here,Postingan yang disembunyikan filter feed kamu muncul di sini
+List cleared,Daftar dihapus
+"See which rule hid a post, and open it once without changing the rule. The list empties when TikTok closes and leaves out ads and LIVEs.","Lihat aturan mana yang menyembunyikan postingan, lalu buka sekali tanpa mengubah aturannya. Daftar ini kosong saat TikTok ditutup dan tidak memuat iklan dan LIVE."
+Loaded posts these words would hide: %1$s of %2$s,Postingan dimuat yang akan disembunyikan kata-kata ini: %1$s dari %2$s
+Loaded For You posts these words would keep: %1$s of %2$s,Postingan Untuk Kamu yang dimuat dan akan dipertahankan kata-kata ini: %1$s dari %2$s
+Adding TikTok's watermark,Menambahkan tanda air TikTok
+Adding TikTok's watermark: %1$s,Menambahkan tanda air TikTok: %1$s
+No watermark added. Saved TikTok's copy to %1$s,Tanpa tanda air. Salinan TikTok ada di %1$s
+TikTok has no watermarked copy of these photos,TikTok tidak punya salinan foto ini dengan tanda air
+My name on this phone,Nama saya di ponsel ini
+"Show another display name or username on your own profile, only on this phone. Nothing is sent to TikTok, so everyone else still sees your real ones.","Tampilkan nama tampilan atau nama pengguna lain di profilmu sendiri, hanya di ponsel ini. Tidak ada yang dikirim ke TikTok, jadi orang lain tetap melihat yang asli."
+Smaller bar while you scroll,Bilah lebih kecil saat menggulir
+"The whole bar gets smaller while you swipe through videos or scroll a page, then springs back to full size when it stops.","Seluruh bilah mengecil saat kamu menggeser video atau menggulir halaman, lalu memantul kembali ke ukuran penuh saat berhenti."
+Like button color,Warna tombol Suka
+Comments button color,Warna tombol komentar
+Favorites button color,Warna tombol Favorit
+Share button color,Warna tombol Bagikan
+Like count color,Warna jumlah suka
+Comment count color,Warna jumlah komentar
+Favorites count color,Warna jumlah favorit
+Share count color,Warna jumlah dibagikan
+Glass behind the video buttons,Kaca di belakang tombol video
+LIVE button color,Warna tombol LIVE
+Feed tab name color,Warna nama tab feed
+Bottom bar color,Warna bilah bawah
+Progress bar color,Warna bilah progres
+Commenter name color,Warna nama pengomentar
+Comment text color,Warna teks komentar
+Colors this button beside a video. A video you've liked or saved keeps its usual color.,Mewarnai tombol ini di samping video. Video yang sudah kamu sukai atau simpan tetap memakai warna biasanya.
+Colors the number under this button.,Mewarnai angka di bawah tombol ini.
+"Puts a strip of glass behind the buttons beside a video, so they stand out on a bright one. Glass opacity sets how dark it is. Android 12 and up blurs the video behind it.","Menaruh bilah kaca di belakang tombol di samping video supaya tetap jelas di video yang terang. Kepekatan kaca mengatur seberapa gelapnya. Di Android 12 ke atas, video di belakangnya dibuat buram."
+Colors the LIVE icon above the feed.,Mewarnai ikon LIVE di atas feed.
+"Colors Following, For You and the other names above the feed. The open tab stays brighter.","Mewarnai Following, For You, dan nama lain di atas feed. Tab yang terbuka tetap lebih terang."
+Colors the icons and names in the bottom bar. The create button keeps its look.,Mewarnai ikon dan nama di bilah bawah. Tombol buat tetap seperti biasa.
+"Colors the played part of the progress bar and its handle, from the next video on.","Mewarnai bagian bilah progres yang sudah diputar dan pegangannya, mulai dari video berikutnya."
+One color for every commenter's name. Goes before Color commenter names.,Satu warna untuk nama semua pengomentar. Didahulukan dari Warnai nama pengomentar.
+Colors the words of comments and replies. Links and @names keep their own color.,Mewarnai kata-kata di komentar dan balasan. Tautan dan @nama tetap memakai warnanya sendiri.

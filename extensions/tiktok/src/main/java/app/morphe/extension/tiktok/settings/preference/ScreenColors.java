@@ -151,6 +151,21 @@ public final class ScreenColors {
                 new int[]{disabled, focused, focused, focused, focused, focused, normal});
     }
 
+    /**
+     * A row card's edge: [fill] at rest, the heading under a keyboard's focus. The list marks the
+     * focused row selected, and a greyed row a tap still reaches takes that focus too, so selected
+     * comes before disabled here (#857); the list's own grey used to show it around the card. The
+     * category open beside the list is activated and keeps an accent edge, so the focus still
+     * shows when it reaches that row.
+     */
+    private ColorStateList rowOutline(@ColorInt int fill) {
+        return new ColorStateList(new int[][]{
+                {android.R.attr.state_selected}, {-android.R.attr.state_enabled},
+                {android.R.attr.state_focused}, {android.R.attr.state_hovered},
+                {android.R.attr.state_activated}, {android.R.attr.state_checked}, {}},
+                new int[]{heading, fill, heading, heading, accent, heading, fill});
+    }
+
     /** A press in [color] at 20%, and none on a disabled row. */
     static ColorStateList interactionRipple(@ColorInt int color) {
         return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
@@ -161,6 +176,26 @@ public final class ScreenColors {
     ColorStateList choiceFill(@ColorInt int normal) {
         return new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}},
                 new int[]{(accent & 0x00FFFFFF) | 0x22000000, normal});
+    }
+
+    /**
+     * Whether [preference] is the category open in the pane beside the list on a wide screen
+     * (#856), whose row the list marks.
+     */
+    static boolean isCurrent(Preference preference) {
+        return preference instanceof SettingsMenuPreference && ((SettingsMenuPreference) preference).isCurrent();
+    }
+
+    /**
+     * The card under the category open beside the list: the card with the accent mixed in at 16%,
+     * opaque, so the page's background never shows through it and the title keeps its contrast.
+     */
+    @ColorInt int currentCard() {
+        float share = 0.16f;
+        return Color.rgb(
+                Math.round(Color.red(card) + (Color.red(accent) - Color.red(card)) * share),
+                Math.round(Color.green(card) + (Color.green(accent) - Color.green(card)) * share),
+                Math.round(Color.blue(card) + (Color.blue(accent) - Color.blue(card)) * share));
     }
 
     /** A switch's track and thumb while greyed: the colour at half strength, as Material draws it. */
@@ -222,6 +257,10 @@ public final class ScreenColors {
             summary.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
             summary.setPaddingRelative(0, dp(row, 2), 0, 0);
         }
+        // The category open in the pane beside the list (#856) names itself in medium.
+        if (title != null && isCurrent(preference)) {
+            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        }
         SettingsUi.styleSwitches(row);
         paintChevron(row, preference);
         int lead = paintLead(row, preference, overview);
@@ -254,7 +293,7 @@ public final class ScreenColors {
             }
             icon.setPadding(0, 0, 0, 0);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            icon.setImageTintList(dimmedWhenDisabled(summary));
+            icon.setImageTintList(dimmedWhenDisabled(isCurrent(preference) ? accent : summary));
             icon.setBackground(null);
             icon.setVisibility(View.VISIBLE);
             if (frame != null) frame.setVisibility(View.VISIBLE);
@@ -354,7 +393,7 @@ public final class ScreenColors {
     }
 
     /** Keyed tag in the app's id space: what a row's surface was last painted as. */
-    private static final int TAG_SURFACE = 0x7f7f4007;
+    static final int TAG_SURFACE = 0x7f7f4007;
 
     /** A card's outer corners. The rows inside one meet square, a hairline between them. */
     public static final int CARD_RADIUS_DP = 12;
@@ -377,16 +416,17 @@ public final class ScreenColors {
      */
     void paintSurface(View row, Preference preference, boolean overview, boolean first, boolean last) {
         boolean selectable = preference.isSelectable();
+        boolean current = isCurrent(preference);
         // A list recycles its rows on every frame of a scroll. One that comes back with the same
         // shape in the same theme keeps the card it has.
         Integer look = (light ? 1 : 0) | (overview ? 2 : 0) | (first ? 4 : 0) | (last ? 8 : 0)
-                | (selectable ? 16 : 0);
+                | (selectable ? 16 : 0) | (current ? 32 : 0);
         if (!look.equals(row.getTag(TAG_SURFACE)) || row.getBackground() == null) {
             float radius = dp(row, CARD_RADIUS_DP);
             GradientDrawable surface = new GradientDrawable();
-            surface.setColor(card);
-            surface.setStroke(dp(row, 1), selectable ? interactionOutline(card, heading, card)
-                    : ColorStateList.valueOf(card));
+            int fill = current ? currentCard() : card;
+            surface.setColor(fill);
+            surface.setStroke(dp(row, 1), selectable ? rowOutline(fill) : ColorStateList.valueOf(fill));
             float top = first ? radius : 0;
             float bottom = last ? radius : 0;
             surface.setCornerRadii(new float[]{top, top, top, top, bottom, bottom, bottom, bottom});
@@ -452,13 +492,78 @@ public final class ScreenColors {
     static final int VALUE_AT_END_CHARS = 24;
 
     /**
+     * A title beside its value keeps room for its longest word and at least this many ems of its
+     * size; with less the value goes under it.
+     */
+    static final int TITLE_BESIDE_VALUE_EMS = 4;
+
+    /**
      * A row of choices shows what's picked at the end of the title's line, before the chevron, as
      * HushGram's 2026-12-28 redesign draws them. Only a short one-line value: a greyed row's reason,
      * a red line or a long choice stays under the title, as on every other row. A recycled row moved
      * here is put back. True when [row]'s summary now sits at the end.
+     *
+     * <p>The title has the width first: a row [rowWidth] pixels wide is measured with the value at
+     * the end, and when that leaves the title less than its longest word or
+     * {@link #TITLE_BESIDE_VALUE_EMS} ems, the value stays under it instead. In the page beside
+     * the categories (#856) "Video download quality" came out a letter or two a line beside
+     * "Automatic", and "Saves at once" 52 px wide. Zero skips the measuring.
      */
     @SuppressWarnings("deprecation")
-    static boolean valueAtEnd(View row, Preference preference) {
+    static boolean valueAtEnd(View row, Preference preference, int rowWidth) {
+        boolean atEnd = moveValueToEnd(row, preference);
+        if (!atEnd || rowWidth <= 0) return atEnd;
+        TextView title = row.findViewById(android.R.id.title);
+        row.measure(View.MeasureSpec.makeMeasureSpec(rowWidth, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        if (title.getMeasuredWidth() >= Math.min(fullWidth(title), titleMinimum(title))) return true;
+        valueUnder(row);
+        return false;
+    }
+
+    /** What [title] needs on one line, its "?" and padding included. */
+    private static int fullWidth(TextView title) {
+        CharSequence text = title.getText();
+        return (int) Math.ceil(title.getPaint().measureText(text, 0, text.length()))
+                + title.getCompoundPaddingLeft() + title.getCompoundPaddingRight();
+    }
+
+    /** The least a title beside its value keeps: its longest word, and never under a few ems. */
+    static int titleMinimum(TextView title) {
+        CharSequence text = title.getText();
+        float longest = 0;
+        int start = 0;
+        for (int i = 0; i <= text.length(); i++) {
+            if (i < text.length() && !Character.isWhitespace(text.charAt(i))) continue;
+            if (i > start) longest = Math.max(longest, title.getPaint().measureText(text, start, i));
+            start = i + 1;
+        }
+        float least = Math.max(longest, title.getTextSize() * TITLE_BESIDE_VALUE_EMS);
+        return (int) Math.ceil(least) + title.getCompoundPaddingLeft() + title.getCompoundPaddingRight();
+    }
+
+    /** Puts a value {@link #valueAtEnd} moved to the end back under its title. */
+    @SuppressWarnings("deprecation")
+    private static void valueUnder(View row) {
+        TextView title = row.findViewById(android.R.id.title);
+        TextView summary = row.findViewById(android.R.id.summary);
+        RelativeLayout.LayoutParams titleAt = (RelativeLayout.LayoutParams) title.getLayoutParams();
+        RelativeLayout.LayoutParams summaryAt = (RelativeLayout.LayoutParams) summary.getLayoutParams();
+        titleAt.removeRule(RelativeLayout.START_OF);
+        titleAt.removeRule(RelativeLayout.ALIGN_PARENT_START);
+        summaryAt.removeRule(RelativeLayout.ALIGN_BASELINE);
+        summaryAt.removeRule(RelativeLayout.ALIGN_PARENT_END);
+        summaryAt.addRule(RelativeLayout.BELOW, android.R.id.title);
+        summaryAt.addRule(RelativeLayout.ALIGN_START, android.R.id.title);
+        summaryAt.setMarginStart(0);
+        title.setLayoutParams(titleAt);
+        summary.setLayoutParams(summaryAt);
+        summary.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+    }
+
+    /** {@link #valueAtEnd} without the measuring: the value at the end whenever it's short. */
+    @SuppressWarnings("deprecation")
+    private static boolean moveValueToEnd(View row, Preference preference) {
         TextView title = row.findViewById(android.R.id.title);
         TextView summary = row.findViewById(android.R.id.summary);
         if (title == null || summary == null || !(title.getParent() instanceof RelativeLayout)
@@ -471,36 +576,28 @@ public final class ScreenColors {
         boolean wanted = preference instanceof ListPreference
                 && summary.getVisibility() == View.VISIBLE && !TextUtils.isEmpty(text)
                 && text.length() <= VALUE_AT_END_CHARS && TextUtils.indexOf(text, '\n') < 0;
-        RelativeLayout.LayoutParams titleAt = (RelativeLayout.LayoutParams) title.getLayoutParams();
-        RelativeLayout.LayoutParams summaryAt = (RelativeLayout.LayoutParams) summary.getLayoutParams();
-        if (wanted) {
-            // Both ends held: the title starts at the row's text inset and stops at the value. With
-            // only its end tied to the value, a short title lined its end up there instead and
-            // floated toward the value, and moved again whenever its width changed.
-            titleAt.addRule(RelativeLayout.ALIGN_PARENT_START);
-            titleAt.addRule(RelativeLayout.START_OF, android.R.id.summary);
-            summaryAt.removeRule(RelativeLayout.BELOW);
-            summaryAt.removeRule(RelativeLayout.ALIGN_START);
-            summaryAt.removeRule(RelativeLayout.ALIGN_LEFT);
-            summaryAt.addRule(RelativeLayout.ALIGN_BASELINE, android.R.id.title);
-            summaryAt.addRule(RelativeLayout.ALIGN_PARENT_END);
-            summaryAt.setMarginStart(dp(row, 12));
-        } else if (atEnd(summary)) {
+        if (!wanted) {
             // Android's own layout: the summary under the title, lined up with its start.
-            titleAt.removeRule(RelativeLayout.START_OF);
-            titleAt.removeRule(RelativeLayout.ALIGN_PARENT_START);
-            summaryAt.removeRule(RelativeLayout.ALIGN_BASELINE);
-            summaryAt.removeRule(RelativeLayout.ALIGN_PARENT_END);
-            summaryAt.addRule(RelativeLayout.BELOW, android.R.id.title);
-            summaryAt.addRule(RelativeLayout.ALIGN_START, android.R.id.title);
-            summaryAt.setMarginStart(0);
-        } else {
+            if (atEnd(summary)) valueUnder(row);
             return false;
         }
+        RelativeLayout.LayoutParams titleAt = (RelativeLayout.LayoutParams) title.getLayoutParams();
+        RelativeLayout.LayoutParams summaryAt = (RelativeLayout.LayoutParams) summary.getLayoutParams();
+        // Both ends held: the title starts at the row's text inset and stops at the value. With
+        // only its end tied to the value, a short title lined its end up there instead and
+        // floated toward the value, and moved again whenever its width changed.
+        titleAt.addRule(RelativeLayout.ALIGN_PARENT_START);
+        titleAt.addRule(RelativeLayout.START_OF, android.R.id.summary);
+        summaryAt.removeRule(RelativeLayout.BELOW);
+        summaryAt.removeRule(RelativeLayout.ALIGN_START);
+        summaryAt.removeRule(RelativeLayout.ALIGN_LEFT);
+        summaryAt.addRule(RelativeLayout.ALIGN_BASELINE, android.R.id.title);
+        summaryAt.addRule(RelativeLayout.ALIGN_PARENT_END);
+        summaryAt.setMarginStart(dp(row, 12));
         title.setLayoutParams(titleAt);
         summary.setLayoutParams(summaryAt);
-        summary.setTextAlignment(wanted ? View.TEXT_ALIGNMENT_VIEW_END : View.TEXT_ALIGNMENT_VIEW_START);
-        return wanted;
+        summary.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        return true;
     }
 
     /** Whether [summary] sits at the end of its title's line, put there by {@link #valueAtEnd}. */

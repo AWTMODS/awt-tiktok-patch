@@ -4,6 +4,7 @@
  */
 package app.morphe.extension.tiktok.navigation;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -20,6 +21,7 @@ import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.featurecontrols.LiveButtonReport;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 public final class NavigationTabsFilter {
     private static String lastDebugSignature;
@@ -213,11 +215,12 @@ public final class NavigationTabsFilter {
                     Settings.FEED_NAVIGATION_OBSERVED_TABS.get()
             );
             observeTabs(tabs, previousObservedKeys);
+            rememberTikToksOrder(tabs);
             // Community moved to the bottom bar has to leave the top whatever the list says (#558).
-            if (DiscoverTab.communityHasTheSpot()) {
+            if (DiscoverTab.asksFor(DiscoverTab.EXPLORE)) {
                 tabs = withoutTopTab(tabs, NavigationTabOptions.EXPLORE);
             }
-            if (DiscoverTab.shopHasTheSpot()) {
+            if (DiscoverTab.asksFor(DiscoverTab.MALL)) {
                 tabs = withoutTopTab(tabs, NavigationTabOptions.MALL);
             }
 
@@ -232,7 +235,7 @@ public final class NavigationTabsFilter {
                     Settings.FEED_NAVIGATION_OBSERVED_TABS.get()
             );
             boolean blockNewTabs = Settings.FEED_NAVIGATION_BLOCK_NEW_TABS.get();
-            // Asked for by its own switch, so it isn't a tab the list or block-new can take away.
+            // Asked for by a switch of their own, so they aren't tabs the list or block-new can take away.
             boolean keepFriends = Settings.FRIENDS_TOP_TAB.get();
             CopyOnWriteArrayList filtered = new CopyOnWriteArrayList();
             Object hotTab = null;
@@ -250,7 +253,7 @@ public final class NavigationTabsFilter {
                     sawLiveTopTab = true;
                 }
 
-                if ((keepFriends && NavigationTabOptions.FRIENDS.equals(key))
+                if ((keepFriends && NavigationTabOptions.FRIENDS.equals(key)) || AddedTopTabs.keeps(key)
                         || shouldKeepTab(key, enabledKeys, previousObservedKeys, observedKeys, blockNewTabs)) {
                     filtered.add(tab);
                     named++;
@@ -276,8 +279,10 @@ public final class NavigationTabsFilter {
 
             keptForMenu = forMenu;
             liveTopTabHidden = sawLiveTopTab && !keptLiveTopTab;
-            debugTabs("filtered", tabs, filtered);
-            return filtered;
+            List<?> arranged = arrangeTopTabs(filtered,
+                    NavigationTabOptions.parseObservedKeys(Settings.FEED_TAB_ORDER.get()));
+            debugTabs("filtered", tabs, arranged);
+            return arranged;
         } catch (Throwable throwable) {
             liveTopTabHidden = false;
             Logger.printException(() -> "Feed tab navigation failed; returning original tabs", throwable);
@@ -285,8 +290,100 @@ public final class NavigationTabsFilter {
         }
     }
 
-    @SuppressWarnings({"unused", "rawtypes", "unchecked"})
+    /** TikTok's feed tabs as it last handed them over, left to right, before the filter (#867). */
+    private static volatile List<String> tikToksTopOrder = Collections.emptyList();
+
+    private static void rememberTikToksOrder(List<?> tabs) {
+        List<String> keys = new ArrayList<>();
+        for (Object tab : tabs) {
+            String key = NavigationTabOptions.normalizeRuntimeTag(getTag(tab));
+            if (key != null && !keys.contains(key)) keys.add(key);
+        }
+        tikToksTopOrder = Collections.unmodifiableList(keys);
+    }
+
+    /** The keys of TikTok's feed tabs in its own order, for Feed tabs to keep's arrows. Empty before Home loads. */
+    public static List<String> tikToksTopTabOrder() {
+        return tikToksTopOrder;
+    }
+
+    /**
+     * The kept tabs in the order Feed tabs to keep saved (#867): the tabs it names first, in its order,
+     * then any it doesn't name (a tab TikTok added since) in TikTok's order. The pager and the strip
+     * both build from this list, and Home finds its tabs by tag, so moving one moves its page too.
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    static List<?> arrangeTopTabs(List<?> kept, Set<String> order) {
+        if (kept == null || order.isEmpty() || kept.size() < 2) return kept;
+        List<String> ranked = new ArrayList<>(order);
+        List<Object> named = new ArrayList<>();
+        List<Object> rest = new ArrayList<>();
+        for (Object tab : kept) {
+            String key = NavigationTabOptions.normalizeRuntimeTag(getTag(tab));
+            (key != null && ranked.contains(key) ? named : rest).add(tab);
+        }
+        // Stable, so two tabs with one key (a tag TikTok repeats) keep TikTok's order between them.
+        Collections.sort(named, (a, b) -> Integer.compare(
+                ranked.indexOf(NavigationTabOptions.normalizeRuntimeTag(getTag(a))),
+                ranked.indexOf(NavigationTabOptions.normalizeRuntimeTag(getTag(b)))));
+        CopyOnWriteArrayList arranged = new CopyOnWriteArrayList(named);
+        arranged.addAll(rest);
+        return arranged;
+    }
+
+    /** The keys of TikTok's bottom tabs at this start, before and after the filter. */
+    private static volatile List<String> madeBottomTabs = Collections.emptyList();
+    private static volatile List<String> keptBottomTabs = Collections.emptyList();
+
+    /** What {@link DiscoverTab#spotTabs} asked for then, or null before a bar was made. */
+    private static volatile List<String> askedAtStart;
+
+    /** Whether another tab is asked for by now, by a restored backup say, which takes a restart. */
+    static boolean asksForOtherTabs() {
+        List<String> asked = askedAtStart;
+        return asked != null && !asked.equals(DiscoverTab.spotTabs());
+    }
+
+    static List<String> madeBottomTabs() {
+        return madeBottomTabs;
+    }
+
+    static List<String> keptBottomTabs() {
+        return keptBottomTabs;
+    }
+
+    private static List<String> bottomKeys(List<?> tabs) {
+        LinkedHashSet<String> keys = new LinkedHashSet<>();
+        for (Object tab : tabs) {
+            String key = BottomNavigationTabOptions.normalizeRuntimeTag(getTag(tab));
+            if (key != null) keys.add(key);
+        }
+        return Collections.unmodifiableList(new ArrayList<>(keys));
+    }
+
+    public static void bottomTabsForTests(List<String> made, List<String> kept) {
+        madeBottomTabs = made;
+        keptBottomTabs = kept;
+        askedAtStart = null;
+    }
+
+    @SuppressWarnings("unused")
     public static List<?> filterBottomTabs(List<?> tabs) {
+        List<?> kept = keepBottomTabs(tabs);
+        try {
+            if (tabs != null) {
+                madeBottomTabs = bottomKeys(tabs);
+                keptBottomTabs = bottomKeys(kept);
+                askedAtStart = new ArrayList<>(DiscoverTab.spotTabs());
+            }
+        } catch (Throwable error) {
+            Logger.printException(() -> "Could not note TikTok's bottom tabs", error);
+        }
+        return kept;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static List<?> keepBottomTabs(List<?> tabs) {
         try {
             if (tabs == null) {
                 return tabs;
@@ -297,7 +394,11 @@ public final class NavigationTabsFilter {
             );
             observeBottomTabs(tabs, previousObservedKeys);
 
-            if (!Settings.BOTTOM_NAVIGATION.get()) {
+            // Lite has no editor, so a backup from TikTok can't take tabs off there.
+            List<String> removed = SettingsStatus.liteFeedTabsEnabled ? Collections.<String>emptyList()
+                    : BottomBarLayout.split(Settings.BOTTOM_BAR_REMOVED.get());
+            boolean listed = Settings.BOTTOM_NAVIGATION.get();
+            if (!listed && removed.isEmpty()) {
                 liveBottomTabHidden = false;
                 debugBottomTabs("observed", tabs, tabs);
                 return tabs;
@@ -310,9 +411,9 @@ public final class NavigationTabsFilter {
             boolean blockNewTabs = Settings.BOTTOM_NAVIGATION_BLOCK_NEW_TABS.get();
             // Asked for by a switch, so it isn't a tab the list or block-new can take away. Friends
             // on top counts too, since TikTok gives its bottom spot to Discover then.
-            boolean keepDiscover = DiscoverTab.discoverHasTheSpot();
-            boolean keepCommunity = DiscoverTab.communityHasTheSpot();
-            boolean keepShop = DiscoverTab.shopHasTheSpot();
+            boolean keepDiscover = DiscoverTab.asksFor(DiscoverTab.DISCOVER);
+            boolean keepCommunity = DiscoverTab.asksFor(DiscoverTab.EXPLORE);
+            boolean keepShop = DiscoverTab.asksFor(DiscoverTab.MALL);
             CopyOnWriteArrayList filtered = new CopyOnWriteArrayList();
             Object homeTab = null;
 
@@ -322,7 +423,10 @@ public final class NavigationTabsFilter {
                     homeTab = tab;
                 }
 
-                if ((keepDiscover && DiscoverTab.FILTER_KEY.equals(key))
+                // Profile stays in TikTok's list, and BottomBarArranger takes it off the bar.
+                if (removed.contains(key) && !BottomNavigationTabOptions.isRequiredKey(key)) continue;
+
+                if (!listed || (keepDiscover && DiscoverTab.FILTER_KEY.equals(key))
                         || (keepCommunity && DiscoverTab.COMMUNITY_FILTER_KEY.equals(key))
                         || (keepShop && BottomNavigationTabOptions.MALL.equals(key))
                         || shouldKeepBottomTab(key, enabledKeys, previousObservedKeys, observedKeys, blockNewTabs)) {
@@ -466,7 +570,7 @@ public final class NavigationTabsFilter {
         liveBottomTabHidden = false;
     }
 
-    private static String getTag(Object tab) {
+    static String getTag(Object tab) {
         if (tab == null) {
             return null;
         }

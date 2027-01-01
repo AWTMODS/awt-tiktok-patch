@@ -125,12 +125,19 @@ public class FeedScreenCoverageTest {
         // both windows (#47). A LIVE room has its own screen with no rail.
         for (String rail : new String[]{"hide_rail_follow", "hide_rail_like", "hide_rail_comments",
                 "hide_rail_favourite", "hide_rail_share", "hide_rail_music", "hide_rail_counts",
-                "feed_button_color", "outline_feed_buttons"}) {
+                "feed_button_color", "outline_feed_buttons",
+                "color_like_button", "color_comments_button", "color_save_button", "color_share_button",
+                "color_like_count", "color_comments_count", "color_save_count", "color_share_count",
+                "glass_video_buttons"}) {
             put(rail, YES, YES, NONE);
         }
         put("hide_feed_action_bar", YES, YES, NONE);
         // An opened video keeps its buttons in the rail.
         put("video_buttons_place", YES, Reach.NO, NONE, "on the main feed");
+        // The switch that takes Left and Below to an opened video too (#784). It acts nowhere else.
+        put("video_buttons_on_opened", NONE, YES, NONE);
+        // Lite's own column, whose save slot the same cell draws in both windows (#860).
+        put("lite_favorites_for_save", YES, YES, NONE);
         put("touch_target_scale", YES, YES, NONE);
         // The same walk as the size, on the same column (#784).
         put("feed_button_shift", YES, YES, NONE);
@@ -162,7 +169,7 @@ public class FeedScreenCoverageTest {
         }
         // Beside the play icon of whichever cell just paused, in either window. A LIVE room has no
         // play icon.
-        for (String paused : new String[]{"paused_find_song", "paused_translate"}) {
+        for (String paused : new String[]{"paused_find_song", "paused_translate", "paused_search_words"}) {
             put(paused, YES, YES, NONE);
         }
         // The chooser after a Not interested tap, so it reaches where that button does.
@@ -183,6 +190,8 @@ public class FeedScreenCoverageTest {
         put("feed_text_color", YES, YES, NONE);
         put("feed_text_backdrop", YES, YES, NONE);
         put("always_show_publish_date", YES, YES, NONE);
+        // The same date taken off, the one TikTok adds on opened videos included (#784).
+        put("hide_publish_date", YES, YES, NONE);
         put("publish_date_exact_time", YES, YES, NONE);
         // Both only shape the exact time, so they reach where it does.
         put("publish_date_time_zone", YES, YES, NONE);
@@ -265,6 +274,7 @@ public class FeedScreenCoverageTest {
         // which an opened video doesn't have.
         put("hide_live_entrance", YES, NONE, NONE);
         put("black_live_button", YES, NONE, NONE);
+        put("color_live_button", YES, NONE, NONE);
         put("hide_feed_sidebar_button", YES, NONE, NONE);
         // The swipe to that same side menu, which an opened video doesn't have (#213).
         put("disable_feed_sidebar_swipe", YES, NONE, NONE);
@@ -372,47 +382,15 @@ public class FeedScreenCoverageTest {
                 "Videos you open from a profile or search keep their controls.");
         put("invisible_controls_fade_eye", YES, Reach.NO, NONE, "On the main feed");
         put("invisible_controls_keep_caption", YES, Reach.NO, NONE, "on the main feed");
-        // The tab bar belongs to the main feed; an opened video has none (#145).
-        put("see_through_bottom_bar", YES, NONE, NONE);
-        // How the video under that same bar is drawn (#232).
-        put("see_through_video_in_window", YES, NONE, NONE);
         // The band behind the search bar in the feed's cells, opened videos' included (#770).
         put("see_through_search_bar", YES, YES, NONE);
-        // The tab pages under that same bar (#436), Community's grid, profiles and the inbox: none
-        // of the three windows, whose feed it leaves where it is.
-        put("pages_under_bottom_bar", NONE, NONE, NONE);
-        // Which pictures go under that bar and a clear status bar (#582, #793). An opened
-        // video has no tab bar, and its picture still fills under a see-through status bar.
-        put("feed_videos_under_bar", YES, Reach.NO, NONE, "on the main feed");
-        // Only the look of that same bar (#124).
-        put("floating_bottom_bar", YES, NONE, NONE);
-        // And of that pill (#218).
-        put("liquid_glass_bottom_bar", YES, NONE, NONE);
-        // And of the lens inside it (#231).
-        put("glass_tab_lens", YES, NONE, NONE);
-        // And of the blur behind that pill (#231).
-        put("glass_video_blur", YES, NONE, NONE);
-        // And of the bent edge of that blur (#231).
-        put("glass_refraction", YES, NONE, NONE);
-        // And of that pill's lit rim (#573).
-        put("glass_edge_light", YES, NONE, NONE);
-        // And of that pill moving under a finger and with the feed's scroll (#573).
-        put("glass_bar_motion", YES, NONE, NONE);
-        // And of putting that bar away with its arrow (#766).
-        put("collapse_bottom_bar", YES, NONE, NONE);
-        // The line belongs to that bar as well (#777).
-        put("hide_bottom_bar_line", YES, NONE, NONE);
-        // The pill's height and blur strength, and the lens's slide and ticks.
-        put("glass_bar_height", YES, NONE, NONE);
-        put("glass_blur_strength", YES, NONE, NONE);
-        put("glass_tab_slide", YES, NONE, NONE);
-        put("glass_liquid_hold", YES, NONE, NONE);
-        put("glass_haptics", YES, NONE, NONE);
-        put("glass_haptic_style", YES, NONE, NONE);
         // The sheets open from a video in either window (#549). A LIVE room's share sheet is a TUX
         // sheet too, but its own comment and gift panels aren't hooked.
         // Both the bar and the sheets use the corner and opacity choices.
         put("glass_sheets", YES, YES, Reach.NO, "LIVE panels stay as they are.");
+        // LIVE's own panels get no glass, so there is no dimming or blur of ours to change there.
+        put("glass_no_dim", YES, YES, NONE);
+        put("glass_blur_smooth", YES, YES, NONE);
         put("glass_corners", YES, YES, Reach.NO, "LIVE panels stay as they are.");
         put("glass_opacity", YES, YES, Reach.NO, "LIVE panels stay as they are.");
         // An opened video keeps the feed's status bar spacer, so it goes under the bar too (#407).
@@ -458,6 +436,8 @@ public class FeedScreenCoverageTest {
         put("rail_hold_comment", YES, YES, NONE);
         put("rail_hold_share", YES, YES, NONE);
         put("rail_hold_favorites", YES, YES, NONE);
+        // A held Like in the same column asks TikTok's own repost test, whichever window it is in (#675).
+        put("like_hold_repost", YES, YES, NONE);
         put("enable_long_press_speed_lock", YES, YES, NONE);
         put("disable_long_press_quick_share", YES, YES, NONE);
         put("disable_long_press_repost", YES, YES, NONE);

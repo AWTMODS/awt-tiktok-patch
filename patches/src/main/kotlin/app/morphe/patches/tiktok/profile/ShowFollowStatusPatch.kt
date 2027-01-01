@@ -7,8 +7,11 @@ package app.morphe.patches.tiktok.profile
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patches.tiktok.misc.settings.configurableBytecodePatch as bytecodePatch
+import app.morphe.patches.tiktok.misc.theme.declaredVersions
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tiktok.interaction.feedtext.textLineHeightPatch
 import app.morphe.patches.tiktok.misc.extension.sharedExtensionPatch
 import app.morphe.patches.tiktok.misc.settings.SettingsStatusLoadFingerprint
 import app.morphe.patches.tiktok.misc.settings.settingsPatch
@@ -87,7 +90,7 @@ val showFollowStatusPatch = bytecodePatch(
     default = true,
 ) {
     category("Interaction")
-    dependsOn(settingsPatch, sharedExtensionPatch)
+    dependsOn(settingsPatch, sharedExtensionPatch, textLineHeightPatch)
     compatibleWith(*AppCompatibilities.tiktok())
 
     execute {
@@ -131,7 +134,15 @@ val showFollowStatusPatch = bytecodePatch(
             )
         }
         hookLocalProfileCounts()
+        LiveCardHeaderBindFingerprint.method.hookLiveCardCounts()
         hookLocalProfileAppearance()
         hookLocalOtherProfiles(commonInfo)
+        // Use default photo in Change photo (#815), held to each declared build by DefaultProfilePhotoRowTest.
+        try {
+            hookDefaultProfilePhoto()
+        } catch (problem: Exception) {
+            if (packageMetadata.versionName in declaredVersions()) throw problem
+            println("[Show follow status] Left out $DEFAULT_PHOTO_FEATURE on ${packageMetadata.versionName}: ${problem.message}")
+        }
     }
 }

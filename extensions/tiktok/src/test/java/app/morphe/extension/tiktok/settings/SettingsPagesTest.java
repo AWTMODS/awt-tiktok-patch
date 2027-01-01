@@ -2173,7 +2173,8 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
     /**
      * A wide list keeps the switch beside the whole text block, at twice the text size too. At
      * the normal size even a 320 dp list keeps this shape, so only the large size shows the width
-     * deciding: the same rows at a 320 dp phone's width move the switch under the text.
+     * deciding: the same rows at a 320 dp phone's width move the switch under the text. At this
+     * width the page shows beside the categories (#856), so its list is the page's 55%.
      */
     @Test @Config(qualifiers = "de-rDE-w960dp-h800dp-night-mdpi")
     public void wideSwitchRowsKeepTheSwitchBesideTheText() throws Exception {
@@ -2531,7 +2532,7 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
     }
 
     @Test public void tabPickerChangesJoinThePersistentRestartDebt() throws Exception {
-        String original = Settings.BOTTOM_NAVIGATION_TABS.get();
+        String original = Settings.FEED_NAVIGATION_TABS.get();
         app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment
                 .restartPending.clear();
         try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
@@ -2540,26 +2541,26 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             TikTokPreferenceFragment page = attachSection(activity, "FEED_NAVIGATION");
             app.morphe.extension.tiktok.settings.preference.TabSelectionPreference tabs =
                     (app.morphe.extension.tiktok.settings.preference.TabSelectionPreference)
-                            page.findPreference(Settings.BOTTOM_NAVIGATION_TABS.key);
-            assertNotNull("the bottom-tab picker is not on Feed tabs", tabs);
-            assertTrue("the bottom-tab picker does not require a restart",
-                    Settings.BOTTOM_NAVIGATION_TABS.rebootApp);
+                            page.findPreference(Settings.FEED_NAVIGATION_TABS.key);
+            assertNotNull("the feed-tab picker is not on Feed tabs", tabs);
+            assertTrue("the feed-tab picker does not require a restart",
+                    Settings.FEED_NAVIGATION_TABS.rebootApp);
 
-            String next = tabs.getValue().contains("FRIENDS")
-                    ? "HOME,PROFILE" : "HOME,FRIENDS,PROFILE";
+            String next = tabs.getValue().contains("LIVE")
+                    ? "HOT,FOLLOWING" : "HOT,FOLLOWING,LIVE";
             assertTrue("the test did not change the selected tabs", tabs.setValue(next));
             Shadows.shadowOf(Looper.getMainLooper()).idle();
 
             assertEquals("the picker and Setting disagree", tabs.getValue(),
-                    Settings.BOTTOM_NAVIGATION_TABS.get());
+                    Settings.FEED_NAVIGATION_TABS.get());
             assertTrue("the custom picker bypassed the restart tracker",
                     app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment
-                            .restartPending.contains(Settings.BOTTOM_NAVIGATION_TABS.key));
+                            .restartPending.contains(Settings.FEED_NAVIGATION_TABS.key));
             assertNotNull("the change did not pin the restart action",
                     page.findPreference(app.morphe.extension.tiktok.settings.preference
                             .RestartPendingPreference.KEY));
         } finally {
-            Settings.BOTTOM_NAVIGATION_TABS.save(original);
+            Settings.FEED_NAVIGATION_TABS.save(original);
             app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment
                     .restartPending.clear();
         }
@@ -2576,7 +2577,11 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
         String key = "section_" + section.toLowerCase(java.util.Locale.ROOT);
         if (fragment.findPreference(key) instanceof SettingsMenuPreference) {
             assertTrue(menuGroup(fragment, key).isExpanded());
-            scrollToMenu(fragment, key);
+            // On a wide screen the page's row is in the categories' list beside it (#856).
+            View categories = fragment.getView().findViewWithTag("hushfeed_settings_list_pane");
+            if (categories == null || ((View) categories.getParent()).getVisibility() != View.VISIBLE) {
+                scrollToMenu(fragment, key);
+            }
         }
         return fragment;
     }
@@ -3416,9 +3421,9 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
 
     /**
      * #629: TikTok Lite's Feed tabs page has the two tab filters and their pickers, with the
-     * summary that says For You stays, and none of TikTok's other rows.
+     * summary that says For You stays, Lite's own Search tab (#860), and none of TikTok's other rows.
      */
-    @Test public void liteFeedTabsPageHasOnlyTheTwoTabFilters() throws Exception {
+    @Test public void liteFeedTabsPageHasOnlyTheTwoTabFiltersAndSearch() throws Exception {
         for (Field field : statuses.keySet()) field.setBoolean(null, false);
         SettingsStatus.liteFeedTabsEnabled = true;
         try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
@@ -3439,6 +3444,9 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             assertNotNull("the bottom tab picker", page.findPreference(Settings.BOTTOM_NAVIGATION_TABS.key));
             assertNotNull(findPreference(screen, "Block new feed tabs"));
             assertNotNull(findPreference(screen, "Block new bottom tabs"));
+            Preference search = findPreference(screen, "Search in place of Explore");
+            assertNotNull("Lite's Search tab is not on the page", search);
+            assertEquals(Settings.LITE_SEARCH_TAB.key, search.getKey());
             for (String tikTokOnly : new String[]{"Open TikTok on", "Hide the tab names above the feed",
                     "Keep For You on a Home tap", "Long-press Home for Hushfeed settings"}) {
                 assertNull(tikTokOnly + " is TikTok's only", findPreference(screen, tikTokOnly));
@@ -3478,6 +3486,41 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             for (String tikTokOnly : new String[]{"Hide the right column", "Feed button size",
                     "Hide the music line", "Hide the LIVE button", "Hide the playlist bar"}) {
                 assertNull(tikTokOnly + " is TikTok's only", findPreference(screen, tikTokOnly));
+            }
+        }
+    }
+
+    /** #860: TikTok Lite's Feed screen has the two text sizes, and none of TikTok's color, backdrop or name rows. */
+    @Test public void liteFeedScreenHasTheTwoTextSizesOnly() throws Exception {
+        for (Field field : statuses.keySet()) field.setBoolean(null, false);
+        SettingsStatus.liteFeedTextSizeEnabled = true;
+        try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            TikTokPreferenceFragment page = attachSection(activity, "INTERFACE");
+            assertNotNull(page.findPreference(Settings.FEED_DESCRIPTION_TEXT_SIZE.key));
+            assertNotNull(page.findPreference(Settings.FEED_AUTHOR_TEXT_SIZE.key));
+            for (String tikTokOnly : new String[]{Settings.FEED_TEXT_COLOR.key, Settings.FEED_TEXT_BACKDROP.key,
+                    Settings.HIDE_FEED_AUTHOR.key}) {
+                assertNull(tikTokOnly + " is TikTok's only", page.findPreference(tikTokOnly));
+            }
+        }
+    }
+
+    @Test public void liteSeekbarHasTheSwitchAndTheTimeOnly() throws Exception {
+        for (Field field : statuses.keySet()) field.setBoolean(null, false);
+        SettingsStatus.showSeekbarEnabled = true;
+        SettingsStatus.liteSeekbarTimeEnabled = true;
+        try (var owner = Robolectric.buildActivity(PageActivity.class).setup().visible()) {
+            Activity activity = owner.get();
+            Utils.setContext(activity);
+            TikTokPreferenceFragment page = attachSection(activity, "PLAYBACK");
+            assertNotNull(page.findPreference(Settings.SHOW_SEEKBAR.key));
+            assertNotNull(page.findPreference(Settings.SEEKBAR_TIME.key));
+            for (String tikTokOnly : new String[]{Settings.SEEKBAR_TIME_PLACEMENT.key,
+                    Settings.SEEKBAR_FULL_WIDTH.key, Settings.SEEKBAR_BIG_HANDLE.key,
+                    Settings.GLASS_SEEKBAR.key}) {
+                assertNull(tikTokOnly + " is TikTok's only", page.findPreference(tikTokOnly));
             }
         }
     }

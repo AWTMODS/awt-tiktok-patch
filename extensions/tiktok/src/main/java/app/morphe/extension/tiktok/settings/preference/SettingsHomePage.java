@@ -132,7 +132,7 @@ final class SettingsHomePage {
                 });
         if (!settingsAsList()) screen.addPreference(gridToggle);
         groupLabels.clear();
-        categoryGrid = new CategoryGrid(context, this::gridTiles);
+        categoryGrid = new CategoryGrid(context, this::gridTiles, fragment::categoryListWidthDp);
         // Right before the groups, which it stands in for while the grid is picked.
         categoryGrid.setOrder(9_999);
         screen.addPreference(categoryGrid);
@@ -243,6 +243,40 @@ final class SettingsHomePage {
         if (gridToggle != null) gridToggle.refresh();
         if (categoryGrid != null) categoryGrid.refresh();
         fragment.refreshShownRows();
+    }
+
+    /**
+     * The category at the top of the list, in the groups' order, or null when none has a page: the
+     * one a wide screen opens beside the list when no page was open yet (#856).
+     */
+    Section firstSection() {
+        for (Group group : Group.values()) {
+            for (Section section : group.sections) {
+                if (sectionMenus.containsKey(section)) return section;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The list beside the open page on a wide screen (#856): the main page as it shows with no
+     * page open, less every category's own rows, which the pane beside it shows. Every category's,
+     * not only the open one's: the platform hands the rows over a message after a page changes,
+     * and the page left behind still had its rows in the list until then (#857).
+     */
+    boolean showsInList(Object item, SettingsListAdapter adapter) {
+        if (adapter != null && sectionMenus.containsValue(adapter.menuOf(item))) return false;
+        return showsRow(item, null, adapter);
+    }
+
+    /**
+     * The pane beside the list on a wide screen (#856): the open page's own rows and Reset to
+     * defaults, with no head and no chips, since the list beside it names and switches the page.
+     */
+    boolean showsInPagePane(Object item, Section page, SettingsListAdapter adapter) {
+        if (item instanceof RegionCheckPreference && !RegionCheckPreference.shows()) return false;
+        SettingsMenuPreference menu = page == null ? null : sectionMenus.get(page);
+        return menu != null && adapter != null && adapter.menuOf(item) == menu;
     }
 
     /** The categories the grid shows, in the groups' order: every one with a page. */
@@ -495,10 +529,12 @@ final class SettingsHomePage {
         return row;
     }
 
-    void expandSection(Section section) {
+    /** Opens [section]'s rows under its row, building them the first time. True when it built them now. */
+    boolean expandSection(Section section) {
         SettingsMenuPreference menu = sectionMenus.get(section);
-        if (menu == null) return;
-        if (builtSections.add(section)) {
+        if (menu == null) return false;
+        boolean built = builtSections.add(section);
+        if (built) {
             PreferenceScreen scratch = fragment.getPreferenceManager().createPreferenceScreen(fragment.getActivity());
             PreferenceCategory category = section == Section.DIAGNOSTICS && !DebugPreferenceCategory.isAvailable()
                     ? null : createCategory(fragment.getActivity(), scratch, section);
@@ -518,6 +554,7 @@ final class SettingsHomePage {
         // Each time it opens: a row a section adds while it's closed gets its icon too.
         markRows(menu, SettingsIcons.forMenu(section.icon));
         menu.setExpanded(true);
+        return built;
     }
 
     void expandAbout() {

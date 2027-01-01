@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 import java.util.Arrays;
 import java.util.List;
@@ -48,6 +49,21 @@ public class NavigationTabsFilterTest {
         Settings.BOTTOM_NAVIGATION_TABS.save(BottomNavigationTabOptions.defaultEnabledKeys());
         Settings.BOTTOM_NAVIGATION_OBSERVED_TABS.save("HOME,PROFILE");
         Settings.BOTTOM_NAVIGATION_BLOCK_NEW_TABS.save(false);
+        Settings.FEED_TAB_ORDER.save("");
+    }
+
+    @Test public void keptFeedTabsFollowTheSavedOrderAndTheRestKeepTikToks() {
+        Settings.FEED_NAVIGATION_TABS.save("HOT,EXPLORE,FOLLOWING");
+        Settings.FEED_NAVIGATION_OBSERVED_TABS.save("HOT,EXPLORE,FOLLOWING");
+        Settings.FEED_TAB_ORDER.save("FOLLOWING,HOT");
+        GetterTab hot = new GetterTab("For You");
+        GetterTab explore = new GetterTab("Explore");
+        FallbackTab following = new FallbackTab("Following");
+
+        List<?> result = NavigationTabsFilter.filterTopTabs(Arrays.asList(hot, explore, following));
+
+        assertEquals(Arrays.asList(following, hot, explore), result);
+        assertEquals(Arrays.asList("HOT", "EXPLORE", "FOLLOWING"), NavigationTabsFilter.tikToksTopTabOrder());
     }
 
     @Test public void tagGetterAndFallbackGetterKeepOnlyConfiguredTab() {
@@ -126,6 +142,15 @@ public class NavigationTabsFilterTest {
         Settings.BOTTOM_NAVIGATION.save(false);
         assertSame("the top filter off leaves Lite's list as it was", top, NavigationTabsFilter.filterLiteTopTabs(top, "L"));
         assertSame("the bottom filter off leaves Lite's list as it was", bottom, NavigationTabsFilter.filterLiteBottomTabs(bottom, "L"));
+        Settings.BOTTOM_BAR_REMOVED.save("EXPLORE");
+        SettingsStatus.liteFeedTabsEnabled = true;
+        try {
+            assertSame("a backup from TikTok's editor takes nothing off Lite's bar", bottom,
+                    NavigationTabsFilter.filterLiteBottomTabs(bottom, "L"));
+        } finally {
+            SettingsStatus.liteFeedTabsEnabled = false;
+            Settings.BOTTOM_BAR_REMOVED.resetToDefault();
+        }
     }
 
     @Test public void theCornerLiveButtonComesBackOnlyWhenTheFilterTookTikToksLiveTab() {

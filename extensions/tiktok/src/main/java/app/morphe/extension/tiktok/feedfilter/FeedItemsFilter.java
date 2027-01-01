@@ -238,6 +238,7 @@ public final class FeedItemsFilter {
         }
         FeedFilterFeedback.resetForTests();
         CaptionReasons.resetForTests();
+        RecentPosts.forgetForTests();
         FeedFilterCounters.clear();
     }
 
@@ -289,9 +290,13 @@ public final class FeedItemsFilter {
         }
     }
 
-    /** The video the landscape player was opened on, for one of its own pages, or null. */
+    /**
+     * The video the landscape player was opened on, for one of its own pages, or null. Every
+     * read runs this, Lite's too, so it asks about TikTok's list class first: on Lite a bare
+     * instanceof threw, and every Lite batch went through unfiltered (#862).
+     */
     private static String openedAid(Object owner) {
-        if (!(owner instanceof FeedItemList)) return null;
+        if (!isTikTokFeedItemList(owner)) return null;
         synchronized (MAIN_FEED_LISTS) {
             String aid = MAIN_FEED_LISTS.get(owner);
             return aid == null || aid.isEmpty() ? null : aid;
@@ -443,7 +448,7 @@ public final class FeedItemsFilter {
     static boolean tiktokFeedItemListPresent = classPresent("com.ss.android.ugc.aweme.feed.model.FeedItemList");
     static boolean tiktokFollowFeedListPresent = classPresent("com.ss.android.ugc.aweme.follow.presenter.FollowFeedList");
 
-    private static boolean classPresent(String name) {
+    static boolean classPresent(String name) {
         try {
             Class.forName(name, false, FeedItemsFilter.class.getClassLoader());
             return true;
@@ -1190,6 +1195,7 @@ public final class FeedItemsFilter {
             boolean mutualsOnly = Settings.FRIENDS_MUTUALS_ONLY.get();
             if (activeFilters.isEmpty() && !hideLive && !mutualsOnly) {
                 FeedCapture.noRules(source);
+                if (raw instanceof List) RecentPosts.sawAll((List) raw, FeedItemsFilter::friendsEntryAweme, false);
                 return;
             }
 
@@ -1216,6 +1222,7 @@ public final class FeedItemsFilter {
                             : Reflect.readField(entry, "roomStruct") != null ? "live" : "other";
                     capture.entry(kind, video, reason);
                 }
+                RecentPosts.saw(friendsEntryAweme(entry), reason, false);
                 if (reason == null) {
                     kept.add(entry);
                 } else {
@@ -1733,12 +1740,12 @@ public final class FeedItemsFilter {
         List<IFilter> activeRangeFilters = getActiveFilters(RANGE_FILTERS);
         if (activeContentFilters.isEmpty() && activeRangeFilters.isEmpty()) {
             FeedCapture.noRules(source);
+            RecentPosts.sawAll(list, extractor, forYou);
             return;
         }
         boolean countDistribution = forYou && activeContentFilters.contains(UNPERSONALIZED_FILTER);
 
         String filterMask = getFilterMask(activeContentFilters, activeRangeFilters);
-        ListFingerprint beforeFingerprint = ListFingerprint.from(list, extractor);
         boolean probeEnabled = verbose;
         int callId = probeEnabled ? filterCallProbeCount.incrementAndGet() : 0;
         long startNs = probeEnabled ? System.nanoTime() : 0;
@@ -1757,7 +1764,8 @@ public final class FeedItemsFilter {
 
         if (allowRecentSkip && shouldSkipRecentlyProcessedList(
             listId,
-            beforeFingerprint,
+            list,
+            extractor,
             filterMask,
             callId,
             source,
@@ -1818,7 +1826,7 @@ public final class FeedItemsFilter {
             // The video a link from outside TikTok opened arrives in a For You response of its
             // own, and taking it out left TikTok's error screen in its place (#117).
             if ((contentReason != null || rangeReason != null) && forYou && LinkedVideo.spares(
-                    source, item, initialSize, contentReason != null ? contentReason : rangeReason)) {
+                    source, owner, item, initialSize, contentReason != null ? contentReason : rangeReason)) {
                 if (capture != null) {
                     capture.spared(item, contentReason != null ? contentReason : rangeReason, "linked-video");
                 }
@@ -1843,6 +1851,7 @@ public final class FeedItemsFilter {
                 incrementReason(reasonCounts, contentReason);
                 logItem(item, contentReason, verbose);
                 if (capture != null) capture.hidden(item, contentReason);
+                RecentPosts.saw(item, contentReason, forYou);
                 continue;
             }
 
@@ -1851,10 +1860,12 @@ public final class FeedItemsFilter {
                 incrementReason(reasonCounts, rangeReason);
                 logItem(item, rangeReason, verbose);
                 if (capture != null) capture.hidden(item, rangeReason);
+                RecentPosts.saw(item, rangeReason, forYou);
                 continue;
             }
 
             if (capture != null) capture.kept(item);
+            RecentPosts.saw(item, null, forYou);
             rangeKept.add(container);
         }
 
@@ -1868,6 +1879,7 @@ public final class FeedItemsFilter {
             if (capture != null) {
                 capture.putBack(extractor.extract(first), UNPERSONALIZED_REASON, "batch-all-fill-in");
             }
+            RecentPosts.saw(extractor.extract(first), null, forYou);
             rangeKept.add(first);
             contentRemoved--;
             int left = reasonCounts.get(UNPERSONALIZED_REASON) - 1;
@@ -1888,6 +1900,7 @@ public final class FeedItemsFilter {
             if (capture != null) {
                 capture.putBack(extractor.extract(first), KEPT_WORDS_REASON, "batch-without-a-match");
             }
+            RecentPosts.saw(extractor.extract(first), null, forYou);
             rangeKept.add(first);
             contentRemoved--;
             int left = reasonCounts.get(KEPT_WORDS_REASON) - 1;
@@ -1910,10 +1923,11 @@ public final class FeedItemsFilter {
         // tab either, on its response or its reads: that list grows under the video playing, so
         // one put back would go again the moment a video that passes arrives, from under the player.
         if (rangeKept.isEmpty() && qualityFallback != null && phase == FilterPhase.RESPONSE
-            && !(owner instanceof FollowFeedList)) {
+            && !isTikTokFollowFeedList(owner)) {
             if (capture != null) {
                 capture.putBack(extractor.extract(qualityFallback), "QualityFilter", "closest-to-quality-rule");
             }
+            RecentPosts.saw(extractor.extract(qualityFallback), null, forYou);
             rangeKept.add(qualityFallback);
         }
         List kept = rangeKept;
@@ -2408,9 +2422,15 @@ public final class FeedItemsFilter {
         return itemLogCount.getAndIncrement() < MAX_ITEM_LOGS;
     }
 
+    /**
+     * Whether this exact list was filtered a moment ago with the same rules and hasn't changed.
+     * The list's fingerprint walks every item with its ad evidence, so it is built only once the
+     * cheap checks (a known list, the same rules, the same size, not expired) say it could match.
+     */
     private static boolean shouldSkipRecentlyProcessedList(
         int listId,
-        ListFingerprint fingerprint,
+        List list,
+        AwemeExtractor extractor,
         String filterMask,
         int callId,
         String source,
@@ -2420,6 +2440,7 @@ public final class FeedItemsFilter {
         long now = System.currentTimeMillis();
         String missReason = null;
         int skipCount = 0;
+        ListFingerprint fingerprint = null;
 
         synchronized (processedListCache) {
             state = processedListCache.get(listId);
@@ -2427,15 +2448,22 @@ public final class FeedItemsFilter {
                 missReason = "newList";
             } else if (!state.filterMask.equals(filterMask)) {
                 missReason = "filterMask";
-            } else if (state.fingerprint.size != fingerprint.size) {
+            } else if (state.fingerprint.size != list.size()) {
                 missReason = "size";
-            } else if (!state.fingerprint.matches(fingerprint)) {
-                missReason = "sample";
             } else if (now - state.processedAtMs > PROCESSED_LIST_CACHE_TTL_MS) {
                 missReason = "expired";
-            } else {
-                state.skipCount++;
-                skipCount = state.skipCount;
+            }
+        }
+        if (missReason == null) {
+            // Outside the lock: the walk reads every item through reflection.
+            fingerprint = ListFingerprint.from(list, extractor);
+            synchronized (processedListCache) {
+                if (processedListCache.get(listId) != state || !state.fingerprint.matches(fingerprint)) {
+                    missReason = "sample";
+                } else {
+                    state.skipCount++;
+                    skipCount = state.skipCount;
+                }
             }
         }
 
@@ -2452,15 +2480,16 @@ public final class FeedItemsFilter {
 
         if (probeEnabled && shouldLogCacheSkip(skipCount)) {
             int skipCountFinal = skipCount;
+            ListFingerprint matched = fingerprint;
             Logger.printInfo(() -> "[Morphe TikTok FeedFilterProbe]"
                 + " call=" + callId
                 + " source=" + source
                 + " list=" + listId
                 + " cacheHit=true"
                 + " skipCount=" + skipCountFinal
-                + " size=" + fingerprint.size
+                + " size=" + matched.size
                 + " filters=\"" + filterMask + "\""
-                + " sample=\"" + fingerprint.toSampleString() + "\"");
+                + " sample=\"" + matched.toSampleString() + "\"");
         }
 
         return true;

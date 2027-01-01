@@ -21,6 +21,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.interaction.live.ENTER_ROOM_CONFIG
 import app.morphe.patches.tiktok.interaction.live.LIVE_PLAY_FRAGMENT
+import app.morphe.patches.tiktok.interaction.live.LIVE_ROOM_STRUCT
 import app.morphe.patches.tiktok.interaction.live.LivePlayFragmentResumeFingerprint
 import app.morphe.patches.tiktok.interaction.publishdate.LikedListRequestFingerprint
 import app.morphe.patches.tiktok.misc.theme.declaredVersions
@@ -243,6 +244,37 @@ internal fun MutableMethod.keepWatchedStoriesWatched() {
     )
 }
 
+internal const val USER_STORY = "Lcom/ss/android/ugc/aweme/feed/model/story/UserStory;"
+
+/**
+ * Where TikTok picks the story a person's stories open on (#866): the server's first unwatched
+ * one, while the person's stories carry the flag to start there, and the one last shown
+ * otherwise. R8 names it (48.4.2 LX/0IxN;->LIZJ); its one parameter and those two reads find it.
+ */
+internal object StoryStartIndexFingerprint : Fingerprint(
+    returnType = "I",
+    parameters = listOf(USER_STORY),
+    filters = listOf(
+        methodCall(definingClass = USER_STORY, name = "getShouldStartFromUnViewedStoryIdx"),
+        methodCall(definingClass = USER_STORY, name = "getFirstUnViewedStoryIdx"),
+    ),
+)
+
+/**
+ * Hands the person's stories to [STORY_READS_EXTENSION] at the top of the method, so the start
+ * TikTok reads is already past the stories Ghost mode kept unreported.
+ */
+internal fun MutableMethod.startPastWatchedStories() {
+    if (parameterTypes.map { it.toString() } != listOf(USER_STORY)) {
+        throw PatchException("Ghost mode: the story start no longer takes only the person's stories.")
+    }
+    val stories = if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
+    addInstruction(
+        0,
+        "invoke-static/range {p$stories .. p$stories}, $STORY_READS_EXTENSION->startPastWatched(Ljava/lang/Object;)V",
+    )
+}
+
 internal const val CALL_SERVER_INTERCEPTOR = "Lcom/bytedance/retrofit2/CallServerInterceptor;"
 /** TikTok's lancet around every request its network layer sends, the static form with the interceptor first. */
 internal const val NETWORK_EXECUTE_CALL =
@@ -326,6 +358,29 @@ internal fun MutableMethod.noteProfileLiveHost() {
         0,
         "invoke-static/range {p2 .. p3}, " +
             "$LIVE_UNSEEN_BAR_EXTENSION->noteProfileHost(Ljava/lang/Object;Ljava/lang/Object;)V",
+    )
+}
+
+/**
+ * TikTok's one turn of a LIVE it loaded outside the LIVE screens (the feed's LiveRoomStruct) into
+ * the enter config a room page opens with (#834). Search's LIVE tab sends the room tapped and each
+ * room of its results through it. It copies the room's and the host's IDs and the stream, and
+ * leaves the host's name and picture and the viewer count behind, so the room page names no host
+ * until its enter is answered. Static, and the only method of that shape logging its "RoomId
+ * Exception" on 48.4.2.
+ */
+internal object LiveRoomStructEnterFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf(LIVE_ROOM_STRUCT, ENTER_ROOM_CONFIG),
+    strings = listOf("RoomId Exception", "anchor_id"),
+)
+
+/** Hands the room (p0) to the bar's host lookup first (#834); nothing is read back. */
+internal fun MutableMethod.noteLiveRoomStruct() {
+    addInstruction(
+        0,
+        "invoke-static/range {p0 .. p0}, $LIVE_UNSEEN_BAR_EXTENSION->noteLiveRoomStruct(Ljava/lang/Object;)V",
     )
 }
 
@@ -884,6 +939,11 @@ val ghostModePatch = bytecodePatch(
         if (profileOpen == null) {
             println("[Ghost mode] LIVEs opened from a profile picture name no host while unseen on ${packageMetadata.versionName}: no such open found.")
         }
+        val roomStructEnter = if (packageMetadata.versionName in declaredVersions()) LiveRoomStructEnterFingerprint.method
+        else LiveRoomStructEnterFingerprint.methodOrNull
+        if (roomStructEnter == null) {
+            println("[Ghost mode] LIVEs opened from search name no host while unseen on ${packageMetadata.versionName}: no LIVE room conversion found.")
+        }
         val reEnter = planLiveReEnter(roomEnters.single(), roomResets.single()) { classDefByOrNull(it) }
         val unseen = mutableClassDefBy(LIVE_UNSEEN_EXTENSION)
         val reEnterStub = unseen.methods.filter { it.name == "enterAgain" }
@@ -979,6 +1039,9 @@ val ghostModePatch = bytecodePatch(
         // A story whose report is held back above comes back unwatched from the server once
         // TikTok's own record of the play is gone. Its ring is worked out as watched (#427).
         StoryStatusComputeFingerprint.method.keepWatchedStoriesWatched()
+        // The server still counts those stories unwatched, so reopening a person's stories
+        // started on the first one every time (#866).
+        StoryStartIndexFingerprint.method.startPastWatchedStories()
         // Record each opened profile's uid, secUid and handle before reportView runs.
         profileConversion?.rememberProfileForGhostMode()
 
@@ -1022,6 +1085,8 @@ val ghostModePatch = bytecodePatch(
         if (inboxOpen != null && inboxHandover != null) inboxOpen.openHiddenInboxLivesWithoutHandover(inboxHandover)
         // The host of a LIVE opened from their picture, for a room page that names none (#744).
         profileOpen?.noteProfileLiveHost()
+        // The host and viewer count of a LIVE opened from search, for a room page that names none (#834).
+        roomStructEnter?.noteLiveRoomStruct()
 
         // Open shared links privately (#613). A link from outside gets the extension before
         // TikTok reads it: the startup check, which sends a cold start's short link to TikTok's

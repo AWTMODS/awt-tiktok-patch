@@ -29,6 +29,7 @@ import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 
 import com.ss.android.ugc.aweme.common.widget.VerticalViewPager;
+import com.ss.android.ugc.aweme.detail.ui.DetailActivity;
 
 import org.junit.After;
 import org.junit.Before;
@@ -60,7 +61,8 @@ public class BottomVideoActionsTest {
     static {
         String[] names = {"view_rootview", "widget_container", "viewpager_container", "video_seek_bar",
                 "48.4.2:f3x", "48.4.2:qn7", "48.4.2:f43", "48.4.2:e86", "48.4.2:nlb", "48.4.2:h9n", "48.4.2:ki6",
-                "48.4.2:ik_", "48.4.2:h38", "48.4.2:kgo", "48.4.2:y_m", "48.4.2:nl0", "48.4.2:rn7"};
+                "48.4.2:ik_", "48.4.2:h38", "48.4.2:kgo", "48.4.2:y_m", "48.4.2:nl0", "48.4.2:rn7",
+                "48.4.2:sn9"};
         for (int i = 0; i < names.length; i++) IDS.put(names[i], 0x7f0a7760 + i);
     }
     private static final int HOME_ID = 0x7f0a7790;
@@ -679,6 +681,25 @@ public class BottomVideoActionsTest {
         }
     }
 
+    /** TikTok clears its column under the comments, and a glass sheet showed the row through it (#784). */
+    @Test
+    public void theRowGoesWhileTheCommentsAreOpen() {
+        settle();
+        assertEquals(View.VISIBLE, now.row().getVisibility());
+        View sheet = new View(activity), title = new View(activity);
+        sheet.setId(0x7f0a1001);
+        title.setId(0x7f0a1002);
+        FeedVisibility.resolveForTests(activity.getPackageName(), "48.4.2:rvm", sheet.getId());
+        FeedVisibility.resolveForTests(activity.getPackageName(), "48.4.2:yl4", title.getId());
+        mask.addView(sheet, new FrameLayout.LayoutParams(WIDTH, HEIGHT / 2));
+        mask.addView(title, new FrameLayout.LayoutParams(WIDTH, 40));
+        settle();
+        assertEquals("the row showed through the comments", View.INVISIBLE, now.row().getVisibility());
+        sheet.setVisibility(View.GONE);
+        settle();
+        assertEquals("the row didn't come back", View.VISIBLE, now.row().getVisibility());
+    }
+
     /** The whole column goes across, and the caption into the room it had. */
     @Test
     public void theLeftOfTheVideoSwapsTheColumnAndTheCaption() {
@@ -704,6 +725,96 @@ public class BottomVideoActionsTest {
         assertEquals(0f, caption.getTranslationX(), 0f);
         assertTrue("the column isn't as TikTok drew it", now.rail.getMatrix().isIdentity());
         assertFalse(VideoButtonSide.holdsAny());
+    }
+
+    /**
+     * Hidden (#851) takes TikTok's whole column off the main feed and puts no row in its place. A
+     * video opened from search plays in a page over the main feed, and one opened from a profile in
+     * the detail pager: both keep their buttons, which is how Hidden differs from Hide the right
+     * column.
+     */
+    @Test
+    public void hiddenTakesTheButtonsOffTheMainFeedOnly() {
+        settle();
+        Settings.VIDEO_BUTTONS_PLACE.save("hidden");
+        settle();
+        assertFalse("a row stayed", BottomVideoActions.active());
+        assertEquals("this video kept its column", View.GONE, now.rail.getVisibility());
+        assertEquals("the next video kept its column", View.GONE, next.rail.getVisibility());
+        assertEquals("a button left TikTok's column", now.rail, slotOf(now.like).getParent());
+
+        Cell opened = new Cell();
+        mask.addView(opened.root, new FrameLayout.LayoutParams(WIDTH, HEIGHT));
+        Object page = new Object();
+        FeedVisibility.onDetailView(page, opened.root);
+        FeedVisibility.onDetailResume(page);
+        try {
+            settle();
+            assertEquals("the video opened from search lost its buttons", View.VISIBLE, opened.rail.getVisibility());
+            assertEquals("a button left the opened video's column", opened.rail, slotOf(opened.like).getParent());
+            assertFalse("the opened video got a row", BottomVideoActions.active());
+        } finally {
+            FeedVisibility.onDetailDestroyed(page);
+            mask.removeView(opened.root);
+        }
+        settle();
+        assertEquals("back on the feed its column came back", View.GONE, now.rail.getVisibility());
+
+        Activity feed = activity;
+        try (ActivityController<DetailActivity> detail = Robolectric.buildActivity(DetailActivity.class).setup().visible()) {
+            activity = detail.get();
+            Cell fromProfile = new Cell();
+            activity.setContentView(fromProfile.root, new ViewGroup.LayoutParams(WIDTH, HEIGHT));
+            idle();
+            for (int i = 0; i < 4; i++) {
+                VideoOverlayHider.applyTo(activity);
+                idle();
+            }
+            assertEquals("the video opened from a profile lost its buttons", View.VISIBLE, fromProfile.rail.getVisibility());
+        } finally {
+            activity = feed;
+        }
+
+        Settings.VIDEO_BUTTONS_PLACE.save("right");
+        settle();
+        assertEquals(View.VISIBLE, now.rail.getVisibility());
+    }
+
+    /** #784: Left and Below stopped at the main feed, so an opened video had its buttons somewhere else. */
+    @Test
+    public void anOpenedVideoMovesItsButtonsWithTheirSwitch() {
+        Activity feed = activity;
+        Settings.VIDEO_BUTTONS_PLACE.save("below");
+        try (ActivityController<DetailActivity> detail = Robolectric.buildActivity(DetailActivity.class).setup().visible()) {
+            activity = detail.get();
+            Cell opened = new Cell();
+            FrameLayout page = new FrameLayout(activity);
+            FrameLayout pages = new FrameLayout(activity);
+            pages.addView(opened.root, new FrameLayout.LayoutParams(WIDTH, HEIGHT));
+            page.addView(pages, new FrameLayout.LayoutParams(WIDTH, HEIGHT));
+            // The comment bar lies over the end of a video that goes on under it.
+            View comments = view("48.4.2:sn9");
+            FrameLayout.LayoutParams place = new FrameLayout.LayoutParams(WIDTH, 120);
+            place.topMargin = HEIGHT - 120;
+            page.addView(comments, place);
+            activity.setContentView(page, new ViewGroup.LayoutParams(WIDTH, HEIGHT));
+            idle();
+            settle();
+            assertEquals("the buttons moved with the switch off", opened.rail, slotOf(opened.like).getParent());
+
+            Settings.VIDEO_BUTTONS_ON_OPENED.save(true);
+            settle();
+            assertTrue("the buttons stayed in the column", BottomVideoActions.holds(opened.like));
+            float end = topInPage(opened.row(), opened) + opened.row().getHeight();
+            assertTrue("the buttons end at " + end + ", under the comment bar", end <= HEIGHT - 120);
+
+            Settings.VIDEO_BUTTONS_ON_OPENED.save(false);
+            settle();
+            assertEquals("the buttons didn't go back", opened.rail, slotOf(opened.like).getParent());
+        } finally {
+            Settings.VIDEO_BUTTONS_ON_OPENED.resetToDefault();
+            activity = feed;
+        }
     }
 
     private void assertSpread(String when, View... icons) {
